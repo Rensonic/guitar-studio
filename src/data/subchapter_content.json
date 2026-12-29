@@ -1,0 +1,60 @@
+{
+  "schemaVersion": "1.0.0",
+  "entries": {
+    "five-basic-chord-forms-contiguous-caged-sequence": {
+      "coreTakeaway": "Five movable open-position shapes (C, A, G, E, D) interlock end-to-end across the neck so the end of one form is the beginning of the next.",
+      "guitarPrompt": "Play a single C major chord through all five CAGED shapes up the neck, naming both the guitar form and the root string aloud before strumming.",
+      "chapterMilestoneCue": "Connect all five CAGED chord forms for any major or minor chord without pausing to count from the nut.",
+      "defaultPreset": {
+        "key": "C",
+        "scaleId": "ionian",
+        "onlyStringIndex": null
+      }
+    },
+    "relative-ear-training-via-song-association": {
+      "coreTakeaway": "Anchor every ascending and descending interval to a familiar melody opening so your ear recognizes pitch distance before your fingers move.",
+      "guitarPrompt": "Turn on the A drone, sing a Major 6th and Minor 3rd aloud, find each pitch on one string, and press V to verify on the fretboard.",
+      "chapterMilestoneCue": "Identify all simple intervals by ear from a drone and immediately locate them on any string.",
+      "defaultPreset": {
+        "key": "A",
+        "scaleId": "ionian",
+        "songAssociationAnchors": [
+          { "interval": "m2 ↑", "song": "Jaws Theme" },
+          { "interval": "M2 ↑", "song": "Happy Birthday" },
+          { "interval": "m3 ↑", "song": "Smoke on the Water" },
+          { "interval": "M3 ↑", "song": "Oh When the Saints" },
+          { "interval": "P4 ↑", "song": "Here Comes the Bride" },
+          { "interval": "P5 ↑", "song": "Star Wars Theme" },
+          { "interval": "M6 ↑", "song": "My Bonnie Lies Over the Ocean" },
+          { "interval": "m7 ↑", "song": "Somewhere (West Side Story)" }
+        ]
+      }
+    },
+    "closed-vs-open-triads": {
+      "coreTakeaway": "Spreading triad voices beyond one octave (open triads) eliminates midrange mud and creates wide, piano-like clarity on guitar.",
+      "guitarPrompt": "Compare a C Major open triad (strings 5–3–2) moving smoothly into an A Minor open triad, listening to the shared common tones.",
+      "guitarAdaptationNote": "Place the root on string 5, skip string 4, and voice the 5th and 3rd on strings 3 and 2 for effortless 4-finger resonance.",
+      "chapterMilestoneCue": "Voice-lead a 4-chord progression in one 4-fret zone using only open triads and inversions.",
+      "defaultPreset": {
+        "key": "C",
+        "voicingA": { "root": "C", "templateId": "open-triad-maj-root" },
+        "voicingB": { "root": "A", "templateId": "open-triad-min-root" }
+      }
+    },
+    "subtract-add-replace-add-a-pedal-point": {
+      "coreTakeaway": "Break out of a static 4-chord loop by applying four surgical pitch operations: Subtract a chord, Add a passing chord, Replace via chord family, or hold a Pedal Point.",
+      "guitarPrompt": "Build a 4-bar verse progression, click Add Pedal Tone to generate a contrasting pre-chorus, record it in the looper (R), and sing or phrase over the change.",
+      "chapterMilestoneCue": "Generate two contrasting song sections from one 4-chord loop and pin a recorded guitar take to your Song Vault.",
+      "defaultPreset": {
+        "key": "D",
+        "scaleId": "dorian",
+        "progression": [
+          { "bar": 1, "chord": "Dm7", "roman": "i7", "lyric": "" },
+          { "bar": 2, "chord": "G7", "roman": "IV7", "lyric": "" },
+          { "bar": 3, "chord": "Dm7", "roman": "i7", "lyric": "" },
+          { "bar": 4, "chord": "Cadd9", "roman": "bVIIadd9", "lyric": "" }
+        ]
+      }
+    }
+  }
+}
