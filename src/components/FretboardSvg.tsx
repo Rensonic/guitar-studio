@@ -7,6 +7,12 @@ import type { FretNote, PitchClass } from "../music/theoryEngine";
 import { referenceEngine } from "../audio/referenceEngine";
 
 export type FadeStage = "full" | "chord_tones" | "roots_only" | "blank";
+export type IntervalFilterMode =
+  | "all"
+  | "chord_tones"
+  | "only_octaves"
+  | "only_3rds"
+  | "only_5ths";
 
 interface FretboardSvgProps {
   root: PitchClass;
@@ -14,11 +20,13 @@ interface FretboardSvgProps {
   maxFret?: number;
   labelMode?: "degrees" | "notes";
   fadeStage?: FadeStage;
+  intervalFilter?: IntervalFilterMode;
   onlyStringIndex?: number | null;
   highlightMidis?: number[];
   highlightPositions?: Array<{ stringIndex: number; fret: number }>;
   hideLabels?: boolean;
   guessedKeys?: Set<string>;
+  compact?: boolean;
   onFretClick?: (note: FretNote) => void;
 }
 
@@ -30,11 +38,13 @@ export function FretboardSvg({
   maxFret = 15,
   labelMode = "degrees",
   fadeStage = "full",
+  intervalFilter = "all",
   onlyStringIndex = null,
   highlightMidis,
   highlightPositions,
   hideLabels = false,
   guessedKeys,
+  compact = false,
   onFretClick,
 }: FretboardSvgProps) {
   const matrix = useMemo(
@@ -56,13 +66,14 @@ export function FretboardSvg({
   );
 
   const fretCount = maxFret + 1;
-  const leftPad = 48;
-  const topPad = 24;
-  const bottomPad = 28;
-  const stringGap = 36;
-  const fretWidth = maxFret > 15 ? 46 : 62;
+  const leftPad = 44;
+  const topPad = compact ? 18 : 24;
+  const bottomPad = compact ? 22 : 28;
+  const stringGap = compact ? 29 : 36;
+  const fretWidth = maxFret > 15 ? 45 : compact ? 56 : 62;
   const width = leftPad + fretCount * fretWidth + 16;
   const height = topPad + 5 * stringGap + bottomPad;
+  const dotRadius = compact ? 10.5 : 12;
 
   const displayRows = [...matrix].reverse();
 
@@ -72,26 +83,26 @@ export function FretboardSvg({
       style={{
         width: "100%",
         overflowX: "auto",
-        padding: "12px 10px",
+        padding: compact ? "8px 10px" : "12px 10px",
       }}
     >
       <svg
         width="100%"
         viewBox={`0 0 ${width} ${height}`}
-        style={{ display: "block", minWidth: 780 }}
+        style={{ display: "block", minWidth: maxFret > 15 ? 920 : 760 }}
       >
-        {/* Dark Rosewood / Smoked Ebony Fingerboard Bed */}
+        {/* Smoked Ebony Fingerboard Bed (High-contrast in both Dark and Light Studio modes) */}
         <rect
           x={leftPad}
           y={topPad - 11}
           width={fretCount * fretWidth}
           height={5 * stringGap + 22}
           rx={6}
-          fill="rgba(13, 14, 18, 0.88)"
-          stroke="rgba(255, 255, 255, 0.1)"
+          fill="#101217"
+          stroke="rgba(255, 255, 255, 0.14)"
         />
 
-        {/* Bone / Brushed Silver Nut */}
+        {/* Brushed Bone/Silver Nut */}
         <line
           x1={leftPad + fretWidth}
           y1={topPad - 11}
@@ -114,7 +125,7 @@ export function FretboardSvg({
                   y1={topPad - 11}
                   x2={x}
                   y2={topPad + 5 * stringGap + 11}
-                  stroke="rgba(255, 255, 255, 0.11)"
+                  stroke="rgba(255, 255, 255, 0.13)"
                   strokeWidth={1.25}
                 />
               )}
@@ -122,17 +133,32 @@ export function FretboardSvg({
                 <>
                   {fret === 12 || fret === 24 ? (
                     <>
-                      <circle cx={midX} cy={topPad + 1.5 * stringGap} r={3.5} fill="rgba(255,255,255,0.14)" />
-                      <circle cx={midX} cy={topPad + 3.5 * stringGap} r={3.5} fill="rgba(255,255,255,0.14)" />
+                      <circle
+                        cx={midX}
+                        cy={topPad + 1.5 * stringGap}
+                        r={3.5}
+                        fill="rgba(255,255,255,0.17)"
+                      />
+                      <circle
+                        cx={midX}
+                        cy={topPad + 3.5 * stringGap}
+                        r={3.5}
+                        fill="rgba(255,255,255,0.17)"
+                      />
                     </>
                   ) : (
-                    <circle cx={midX} cy={topPad + 2.5 * stringGap} r={3.5} fill="rgba(255,255,255,0.14)" />
+                    <circle
+                      cx={midX}
+                      cy={topPad + 2.5 * stringGap}
+                      r={3.5}
+                      fill="rgba(255,255,255,0.17)"
+                    />
                   )}
                   <text
                     x={midX}
-                    y={height - 6}
+                    y={height - 5}
                     textAnchor="middle"
-                    fontSize={11.5}
+                    fontSize={11}
                     fontFamily="var(--font-mono)"
                     fill="var(--text-muted)"
                   >
@@ -155,7 +181,7 @@ export function FretboardSvg({
             <g key={`str-${stringIndex}`} opacity={dimmed ? 0.22 : 1}>
               <text
                 x={20}
-                y={y + 5}
+                y={y + 4.5}
                 textAnchor="middle"
                 fontSize={12.5}
                 fontFamily="var(--font-mono)"
@@ -169,7 +195,7 @@ export function FretboardSvg({
                 y1={y}
                 x2={leftPad + fretCount * fretWidth}
                 y2={y}
-                stroke="rgba(216, 220, 227, 0.34)"
+                stroke="rgba(216, 220, 227, 0.36)"
                 strokeWidth={0.9 + (5 - stringIndex) * 0.32}
               />
 
@@ -179,10 +205,24 @@ export function FretboardSvg({
                 const isGuessed = guessedKeys?.has(cellKey) ?? false;
 
                 let showDot = false;
+                let showGhostRoot = false;
+
                 if (highlightPosSet) {
                   showDot = highlightPosSet.has(cellKey);
                 } else if (highlightMidiSet) {
                   showDot = highlightMidiSet.has(note.midi);
+                } else if (intervalFilter !== "all") {
+                  if (intervalFilter === "only_octaves") {
+                    showDot = note.isRoot;
+                  } else if (intervalFilter === "only_3rds") {
+                    showDot = note.isThird;
+                    showGhostRoot = note.isRoot;
+                  } else if (intervalFilter === "only_5ths") {
+                    showDot = note.isFifth;
+                    showGhostRoot = note.isRoot;
+                  } else if (intervalFilter === "chord_tones") {
+                    showDot = note.isChordTone;
+                  }
                 } else if (fadeStage === "full") {
                   showDot = note.inScale;
                 } else if (fadeStage === "chord_tones") {
@@ -197,9 +237,13 @@ export function FretboardSvg({
                   ? "#cfa66e"
                   : note.isRoot
                     ? "#cfa66e"
-                    : note.isDifferentiating
-                      ? "#c96453"
-                      : "#63a39e";
+                    : intervalFilter === "only_3rds"
+                      ? "#7fa8c9"
+                      : intervalFilter === "only_5ths"
+                        ? "#63be8c"
+                        : note.isDifferentiating
+                          ? "#c96453"
+                          : "#63a39e";
 
                 const dotText = hideLabels
                   ? "?"
@@ -223,14 +267,27 @@ export function FretboardSvg({
                       height={stringGap - 4}
                       fill="transparent"
                     />
+                    {showGhostRoot && !showDot && (
+                      <circle
+                        cx={cx}
+                        cy={y}
+                        r={dotRadius - 2}
+                        fill="none"
+                        stroke="rgba(207, 166, 110, 0.35)"
+                        strokeWidth={1.25}
+                        strokeDasharray="2.5 2.5"
+                      />
+                    )}
                     {showDot && (
                       <>
                         <circle
                           cx={cx}
                           cy={y}
-                          r={12}
+                          r={dotRadius}
                           fill={
-                            fadeStage === "blank" && !note.inScale && !highlightPosSet
+                            fadeStage === "blank" &&
+                            !note.inScale &&
+                            !highlightPosSet
                               ? "#c96453"
                               : dotFill
                           }
@@ -239,9 +296,9 @@ export function FretboardSvg({
                         />
                         <text
                           x={cx}
-                          y={y + 4}
+                          y={y + 3.8}
                           textAnchor="middle"
-                          fontSize={10.5}
+                          fontSize={compact ? 9.8 : 10.5}
                           fontFamily="var(--font-mono)"
                           fontWeight={700}
                           fill="#0e1014"

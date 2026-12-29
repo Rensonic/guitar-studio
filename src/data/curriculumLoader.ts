@@ -2,16 +2,16 @@ import rawIndex from "./app_index_v2.json";
 import type {
   AnalyticalEntry,
   AppIndex,
+  ConceptRef,
   CurriculumFilters,
   MasteryState,
   Module,
-  SubchapterRef,
 } from "../types/curriculum";
 
 export const curriculum: AppIndex = rawIndex as AppIndex;
 
-const subchapterMap = new Map<string, SubchapterRef>();
-const allSubchapters: SubchapterRef[] = [];
+const conceptMap = new Map<string, ConceptRef>();
+const allConcepts: ConceptRef[] = [];
 
 function normalize(value: string): string {
   return value
@@ -25,9 +25,10 @@ for (const mod of curriculum.modules) {
     mod.id.includes("experimental-vault") ||
     mod.tier.toLowerCase().includes("experimental vault");
   for (const ch of mod.chapters) {
-    for (const sub of ch.subchapters) {
-      const ref: SubchapterRef = {
-        subchapter: sub,
+    for (const concept of ch.subchapters) {
+      const ref: ConceptRef = {
+        concept,
+        subchapter: concept,
         chapterId: ch.id,
         chapterTitle: ch.title,
         moduleId: mod.id,
@@ -35,55 +36,69 @@ for (const mod of curriculum.modules) {
         moduleTier: mod.tier,
         isVault,
       };
-      subchapterMap.set(sub.id, ref);
-      allSubchapters.push(ref);
+      conceptMap.set(concept.id, ref);
+      allConcepts.push(ref);
     }
   }
+}
+
+export function isExperimentalVaultModule(mod: Module): boolean {
+  return (
+    mod.id.includes("experimental-vault") ||
+    mod.tier.toLowerCase().includes("experimental vault")
+  );
 }
 
 export function getAllModules(includeVault = false): Module[] {
   return curriculum.modules.filter((m) => {
     if (includeVault) return true;
-    return (
-      !m.id.includes("experimental-vault") &&
-      !m.tier.toLowerCase().includes("experimental vault")
-    );
+    return !isExperimentalVaultModule(m);
   });
 }
 
-export function getAllSubchapters(includeVault = true): SubchapterRef[] {
-  return includeVault
-    ? allSubchapters
-    : allSubchapters.filter((ref) => !ref.isVault);
+export function getExperimentalVaultModule(): Module | undefined {
+  return curriculum.modules.find(isExperimentalVaultModule);
 }
 
-export function getSubchapterById(id: string): SubchapterRef | undefined {
-  return subchapterMap.get(id);
+export function getAllConcepts(includeVault = true): ConceptRef[] {
+  return includeVault
+    ? allConcepts
+    : allConcepts.filter((ref) => !ref.isVault);
 }
+
+export const getAllSubchapters = getAllConcepts;
+
+export function getConceptById(id: string): ConceptRef | undefined {
+  return conceptMap.get(id);
+}
+
+export const getSubchapterById = getConceptById;
 
 /**
  * Resolves a human-readable `suggestedFoundation` or `connectsTo` label
- * from `app_index_v2.json` to the closest matching SubchapterRef.
+ * from `app_index_v2.json` to the closest matching ConceptRef.
  */
-export function resolveLinkLabel(label: string): SubchapterRef | undefined {
+export function resolveLinkLabel(label: string): ConceptRef | undefined {
   const needle = normalize(label);
   if (!needle) return undefined;
 
-  // 1. Exact title or substring match
-  for (const ref of allSubchapters) {
-    const titleNorm = normalize(ref.subchapter.title);
-    if (titleNorm === needle || titleNorm.includes(needle) || needle.includes(titleNorm)) {
+  for (const ref of allConcepts) {
+    const titleNorm = normalize(ref.concept.title);
+    if (
+      titleNorm === needle ||
+      titleNorm.includes(needle) ||
+      needle.includes(titleNorm)
+    ) {
       return ref;
     }
   }
 
-  // 2. Best token-overlap match
   const needleTokens = new Set(needle.split(" ").filter((w) => w.length > 2));
-  let bestRef: SubchapterRef | undefined;
+  let bestRef: ConceptRef | undefined;
   let bestScore = 0;
 
-  for (const ref of allSubchapters) {
-    const tokens = new Set(normalize(ref.subchapter.title).split(" "));
+  for (const ref of allConcepts) {
+    const tokens = new Set(normalize(ref.concept.title).split(" "));
     let score = 0;
     for (const t of needleTokens) {
       if (tokens.has(t)) score += t.length >= 5 ? 2 : 1;
@@ -97,35 +112,50 @@ export function resolveLinkLabel(label: string): SubchapterRef | undefined {
   return bestScore >= 2 ? bestRef : undefined;
 }
 
-export function filterSubchapters(
+export function filterConcepts(
   filters: CurriculumFilters,
   masteryLookup: Record<string, MasteryState>,
-): SubchapterRef[] {
+): ConceptRef[] {
   const q = filters.query ? normalize(filters.query) : "";
-  return allSubchapters.filter((ref) => {
-    if (!filters.includeVault && ref.isVault) return false;
+  // Experimental Vault lives inside Workshop, so Workshop or includeVault surfaces it
+  const allowVault =
+    Boolean(filters.includeVault) || filters.nodeType === "Workshop";
+
+  return allConcepts.filter((ref) => {
+    if (!allowVault && ref.isVault) return false;
     if (
       filters.tier &&
       !ref.moduleTier.toLowerCase().includes(filters.tier.toLowerCase())
     ) {
       return false;
     }
-    if (filters.nodeType && !ref.subchapter.nodeTypes.includes(filters.nodeType)) {
-      return false;
+    if (filters.nodeType) {
+      // Inside Workshop, include all Experimental Vault concepts as Workshop expansions
+      const matchesWorkshopVault =
+        filters.nodeType === "Workshop" && ref.isVault;
+      if (
+        !matchesWorkshopVault &&
+        !ref.concept.nodeTypes.includes(filters.nodeType)
+      ) {
+        return false;
+      }
     }
     if (filters.masteryState) {
-      const current = masteryLookup[ref.subchapter.id] ?? ref.subchapter.masteryState;
+      const current =
+        masteryLookup[ref.concept.id] ?? ref.concept.masteryState;
       if (current !== filters.masteryState) return false;
     }
     if (q) {
       const haystack = normalize(
-        `${ref.subchapter.title} ${ref.chapterTitle} ${ref.moduleTitle} ${ref.subchapter.highYieldFocus}`,
+        `${ref.concept.title} ${ref.chapterTitle} ${ref.moduleTitle} ${ref.concept.highYieldFocus}`,
       );
       if (!haystack.includes(q)) return false;
     }
     return true;
   });
 }
+
+export const filterSubchapters = filterConcepts;
 
 export function searchAnalyticalIndex(query: string): AnalyticalEntry[] {
   const q = normalize(query);

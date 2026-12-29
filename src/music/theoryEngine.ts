@@ -34,9 +34,17 @@ export const DEGREE_NAMES = [
   "7",
 ] as const;
 
+export type ScaleGroup =
+  | "Core Scales"
+  | "Diatonic Modes"
+  | "Pentatonic, Blues & Hexatonic"
+  | "Harmonic & Melodic Minor Modes"
+  | "Symmetrical & Chromatic";
+
 export interface ScaleDefinition {
   id: string;
   name: string;
+  group: ScaleGroup;
   intervals: number[];
   degreeLabels: string[];
   differentiatingDegree?: string;
@@ -44,78 +52,28 @@ export interface ScaleDefinition {
 }
 
 export const SCALES: Record<string, ScaleDefinition> = {
+  // Core Scales
   ionian: {
     id: "ionian",
     name: "Major (Ionian)",
+    group: "Core Scales",
     intervals: [0, 2, 4, 5, 7, 9, 11],
     degreeLabels: ["1", "2", "3", "4", "5", "6", "7"],
-    chordToneIndices: [0, 2, 4, 6],
-  },
-  dorian: {
-    id: "dorian",
-    name: "Dorian",
-    intervals: [0, 2, 3, 5, 7, 9, 10],
-    degreeLabels: ["1", "2", "b3", "4", "5", "6", "b7"],
-    differentiatingDegree: "6",
-    chordToneIndices: [0, 2, 4, 6],
-  },
-  phrygian: {
-    id: "phrygian",
-    name: "Phrygian",
-    intervals: [0, 1, 3, 5, 7, 8, 10],
-    degreeLabels: ["1", "b2", "b3", "4", "5", "b6", "b7"],
-    differentiatingDegree: "b2",
-    chordToneIndices: [0, 2, 4, 6],
-  },
-  lydian: {
-    id: "lydian",
-    name: "Lydian",
-    intervals: [0, 2, 4, 6, 7, 9, 11],
-    degreeLabels: ["1", "2", "3", "#4", "5", "6", "7"],
-    differentiatingDegree: "#4",
-    chordToneIndices: [0, 2, 4, 6],
-  },
-  mixolydian: {
-    id: "mixolydian",
-    name: "Mixolydian",
-    intervals: [0, 2, 4, 5, 7, 9, 10],
-    degreeLabels: ["1", "2", "3", "4", "5", "6", "b7"],
-    differentiatingDegree: "b7",
     chordToneIndices: [0, 2, 4, 6],
   },
   aeolian: {
     id: "aeolian",
     name: "Natural Minor (Aeolian)",
+    group: "Core Scales",
     intervals: [0, 2, 3, 5, 7, 8, 10],
     degreeLabels: ["1", "2", "b3", "4", "5", "b6", "b7"],
     differentiatingDegree: "b6",
     chordToneIndices: [0, 2, 4, 6],
   },
-  locrian: {
-    id: "locrian",
-    name: "Locrian",
-    intervals: [0, 1, 3, 5, 6, 8, 10],
-    degreeLabels: ["1", "b2", "b3", "4", "b5", "b6", "b7"],
-    differentiatingDegree: "b5",
-    chordToneIndices: [0, 2, 4, 6],
-  },
-  major_pentatonic: {
-    id: "major_pentatonic",
-    name: "Major Pentatonic",
-    intervals: [0, 2, 4, 7, 9],
-    degreeLabels: ["1", "2", "3", "5", "6"],
-    chordToneIndices: [0, 2, 3],
-  },
-  minor_pentatonic: {
-    id: "minor_pentatonic",
-    name: "Minor Pentatonic",
-    intervals: [0, 3, 5, 7, 10],
-    degreeLabels: ["1", "b3", "4", "5", "b7"],
-    chordToneIndices: [0, 1, 3],
-  },
   harmonic_minor: {
     id: "harmonic_minor",
     name: "Harmonic Minor",
+    group: "Core Scales",
     intervals: [0, 2, 3, 5, 7, 8, 11],
     degreeLabels: ["1", "2", "b3", "4", "5", "b6", "7"],
     differentiatingDegree: "7",
@@ -123,28 +81,179 @@ export const SCALES: Record<string, ScaleDefinition> = {
   },
   melodic_minor: {
     id: "melodic_minor",
-    name: "Melodic Minor",
+    name: "Melodic Minor (Ascending)",
+    group: "Core Scales",
     intervals: [0, 2, 3, 5, 7, 9, 11],
     degreeLabels: ["1", "2", "b3", "4", "5", "6", "7"],
     differentiatingDegree: "6",
     chordToneIndices: [0, 2, 4, 6],
   },
+
+  // Diatonic Modes
+  lydian: {
+    id: "lydian",
+    name: "Lydian (Brightest · #4)",
+    group: "Diatonic Modes",
+    intervals: [0, 2, 4, 6, 7, 9, 11],
+    degreeLabels: ["1", "2", "3", "#4", "5", "6", "7"],
+    differentiatingDegree: "#4",
+    chordToneIndices: [0, 2, 4, 6],
+  },
+  mixolydian: {
+    id: "mixolydian",
+    name: "Mixolydian (Dominant · b7)",
+    group: "Diatonic Modes",
+    intervals: [0, 2, 4, 5, 7, 9, 10],
+    degreeLabels: ["1", "2", "3", "4", "5", "6", "b7"],
+    differentiatingDegree: "b7",
+    chordToneIndices: [0, 2, 4, 6],
+  },
+  dorian: {
+    id: "dorian",
+    name: "Dorian (Minor + Nat 6)",
+    group: "Diatonic Modes",
+    intervals: [0, 2, 3, 5, 7, 9, 10],
+    degreeLabels: ["1", "2", "b3", "4", "5", "6", "b7"],
+    differentiatingDegree: "6",
+    chordToneIndices: [0, 2, 4, 6],
+  },
+  phrygian: {
+    id: "phrygian",
+    name: "Phrygian (Spanish · b2)",
+    group: "Diatonic Modes",
+    intervals: [0, 1, 3, 5, 7, 8, 10],
+    degreeLabels: ["1", "b2", "b3", "4", "5", "b6", "b7"],
+    differentiatingDegree: "b2",
+    chordToneIndices: [0, 2, 4, 6],
+  },
+  locrian: {
+    id: "locrian",
+    name: "Locrian (Half-Dim · b2, b5)",
+    group: "Diatonic Modes",
+    intervals: [0, 1, 3, 5, 6, 8, 10],
+    degreeLabels: ["1", "b2", "b3", "4", "b5", "b6", "b7"],
+    differentiatingDegree: "b5",
+    chordToneIndices: [0, 2, 4, 6],
+  },
+
+  // Pentatonic, Blues & Hexatonic
+  major_pentatonic: {
+    id: "major_pentatonic",
+    name: "Major Pentatonic",
+    group: "Pentatonic, Blues & Hexatonic",
+    intervals: [0, 2, 4, 7, 9],
+    degreeLabels: ["1", "2", "3", "5", "6"],
+    chordToneIndices: [0, 2, 3],
+  },
+  minor_pentatonic: {
+    id: "minor_pentatonic",
+    name: "Minor Pentatonic",
+    group: "Pentatonic, Blues & Hexatonic",
+    intervals: [0, 3, 5, 7, 10],
+    degreeLabels: ["1", "b3", "4", "5", "b7"],
+    chordToneIndices: [0, 1, 3, 4],
+  },
+  blues_major: {
+    id: "blues_major",
+    name: "Major Blues (1–2–b3–3–5–6)",
+    group: "Pentatonic, Blues & Hexatonic",
+    intervals: [0, 2, 3, 4, 7, 9],
+    degreeLabels: ["1", "2", "b3", "3", "5", "6"],
+    differentiatingDegree: "b3",
+    chordToneIndices: [0, 3, 4],
+  },
+  blues_minor: {
+    id: "blues_minor",
+    name: "Minor Blues (1–b3–4–b5–5–b7)",
+    group: "Pentatonic, Blues & Hexatonic",
+    intervals: [0, 3, 5, 6, 7, 10],
+    degreeLabels: ["1", "b3", "4", "b5", "5", "b7"],
+    differentiatingDegree: "b5",
+    chordToneIndices: [0, 1, 4, 5],
+  },
   hexatonic: {
     id: "hexatonic",
-    name: "Major Hexatonic",
+    name: "Major Hexatonic (No 7th)",
+    group: "Pentatonic, Blues & Hexatonic",
     intervals: [0, 2, 4, 5, 7, 9],
     degreeLabels: ["1", "2", "3", "4", "5", "6"],
     chordToneIndices: [0, 2, 4],
   },
-  blues_minor: {
-    id: "blues_minor",
-    name: "Minor Blues",
-    intervals: [0, 3, 5, 6, 7, 10],
-    degreeLabels: ["1", "b3", "4", "b5", "5", "b7"],
+  minor_hexatonic: {
+    id: "minor_hexatonic",
+    name: "Minor Hexatonic (No 6th)",
+    group: "Pentatonic, Blues & Hexatonic",
+    intervals: [0, 2, 3, 5, 7, 10],
+    degreeLabels: ["1", "2", "b3", "4", "5", "b7"],
+    chordToneIndices: [0, 2, 4, 5],
+  },
+
+  // Harmonic & Melodic Minor Modes
+  phrygian_dominant: {
+    id: "phrygian_dominant",
+    name: "Phrygian Dominant (5th Harm. Min)",
+    group: "Harmonic & Melodic Minor Modes",
+    intervals: [0, 1, 4, 5, 7, 8, 10],
+    degreeLabels: ["1", "b2", "3", "4", "5", "b6", "b7"],
+    differentiatingDegree: "3",
+    chordToneIndices: [0, 2, 4, 6],
+  },
+  lydian_dominant: {
+    id: "lydian_dominant",
+    name: "Lydian Dominant (4th Mel. Min · #4, b7)",
+    group: "Harmonic & Melodic Minor Modes",
+    intervals: [0, 2, 4, 6, 7, 9, 10],
+    degreeLabels: ["1", "2", "3", "#4", "5", "6", "b7"],
+    differentiatingDegree: "#4",
+    chordToneIndices: [0, 2, 4, 6],
+  },
+  altered: {
+    id: "altered",
+    name: "Altered / Super Locrian (7th Mel. Min)",
+    group: "Harmonic & Melodic Minor Modes",
+    intervals: [0, 1, 3, 4, 6, 8, 10],
+    degreeLabels: ["1", "b9", "#9", "3", "b5", "#5", "b7"],
+    differentiatingDegree: "b9",
+    chordToneIndices: [0, 3, 4, 6],
+  },
+
+  // Symmetrical & Chromatic
+  whole_tone: {
+    id: "whole_tone",
+    name: "Whole Tone (6 Equal Whole Steps)",
+    group: "Symmetrical & Chromatic",
+    intervals: [0, 2, 4, 6, 8, 10],
+    degreeLabels: ["1", "2", "3", "#4", "#5", "b7"],
+    differentiatingDegree: "#5",
+    chordToneIndices: [0, 2, 4, 5],
+  },
+  diminished_hw: {
+    id: "diminished_hw",
+    name: "Diminished Half-Whole (Dominant Dim)",
+    group: "Symmetrical & Chromatic",
+    intervals: [0, 1, 3, 4, 6, 7, 9, 10],
+    degreeLabels: ["1", "b9", "#9", "3", "#11", "5", "13", "b7"],
+    differentiatingDegree: "b9",
+    chordToneIndices: [0, 3, 5, 7],
+  },
+  diminished_wh: {
+    id: "diminished_wh",
+    name: "Diminished Whole-Half (Fully Dim7)",
+    group: "Symmetrical & Chromatic",
+    intervals: [0, 2, 3, 5, 6, 8, 9, 11],
+    degreeLabels: ["1", "2", "b3", "4", "b5", "b6", "bb7", "7"],
     differentiatingDegree: "b5",
-    chordToneIndices: [0, 1, 4],
+    chordToneIndices: [0, 2, 4, 6],
   },
 };
+
+export const SCALE_GROUPS: ScaleGroup[] = [
+  "Core Scales",
+  "Diatonic Modes",
+  "Pentatonic, Blues & Hexatonic",
+  "Harmonic & Melodic Minor Modes",
+  "Symmetrical & Chromatic",
+];
 
 export interface FretNote {
   /** 0 = String 6 (Low E), 5 = String 1 (High e) */
@@ -158,12 +267,18 @@ export interface FretNote {
   inScale: boolean;
   degreeLabel: string | null;
   isRoot: boolean;
+  isThird: boolean;
+  isFifth: boolean;
   isChordTone: boolean;
   isDifferentiating: boolean;
 }
 
 export function midiToFrequency(midi: number): number {
   return 440 * Math.pow(2, (midi - 69) / 12);
+}
+
+export function frequencyToMidiFloat(freq: number): number {
+  return 69 + 12 * Math.log2(freq / 440);
 }
 
 export function pitchClassToIndex(pc: PitchClass): number {
@@ -211,6 +326,25 @@ export function buildFretboardMatrix(
       const degreeLabel =
         scaleIdx !== undefined ? scale.degreeLabels[scaleIdx] : null;
 
+      const isThird =
+        inScale &&
+        (degreeLabel === "3" ||
+          degreeLabel === "b3" ||
+          ((intervalFromRoot === 3 || intervalFromRoot === 4) &&
+            degreeLabel !== "#9"));
+
+      const isFifth =
+        inScale &&
+        (degreeLabel === "5" ||
+          degreeLabel === "b5" ||
+          degreeLabel === "#5" ||
+          ((intervalFromRoot === 7 ||
+            intervalFromRoot === 6 ||
+            intervalFromRoot === 8) &&
+            degreeLabel !== "#4" &&
+            degreeLabel !== "#11" &&
+            degreeLabel !== "b6"));
+
       row.push({
         stringIndex,
         fret,
@@ -222,6 +356,8 @@ export function buildFretboardMatrix(
         inScale,
         degreeLabel,
         isRoot: inScale && intervalFromRoot === 0,
+        isThird,
+        isFifth,
         isChordTone:
           inScale &&
           scaleIdx !== undefined &&
@@ -249,7 +385,12 @@ export interface VoicingNote {
 export interface GuitarVoicing {
   id: string;
   label: string;
-  category: "Open Triad" | "Closed Triad" | "3-Note Shell" | "Drop 2" | "Color Chord";
+  category:
+    | "Open Triad"
+    | "Closed Triad"
+    | "3-Note Shell"
+    | "Drop 2"
+    | "Color Chord";
   root: PitchClass;
   quality: string;
   notes: VoicingNote[];
@@ -327,6 +468,19 @@ const VOICING_TEMPLATES: VoicingOffsetTemplate[] = [
     ],
   },
   {
+    id: "drop2-maj7-4321",
+    label: "Drop 2 (Root Pos, 4–3–2–1)",
+    category: "Drop 2",
+    quality: "Maj7",
+    anchorString: 2,
+    offsets: [
+      [2, 0, "1"],
+      [3, 2, "5"],
+      [4, 2, "7"],
+      [5, 2, "3"],
+    ],
+  },
+  {
     id: "add9-5",
     label: "Add9 Voicing (Root on 5)",
     category: "Color Chord",
@@ -363,7 +517,7 @@ export function buildGuitarVoicing(
   const rootIdx = pitchClassToIndex(root);
   const openMidi = STANDARD_TUNING_MIDI[tpl.anchorString];
   let anchorFret = (rootIdx - (openMidi % 12) + 12) % 12;
-  if (anchorFret < 2) anchorFret += 12; // keep movable shapes cleanly fretted
+  if (anchorFret < 2) anchorFret += 12;
 
   const notes: VoicingNote[] = tpl.offsets.map(([stringIndex, delta, degree]) => {
     const fret = Math.max(0, anchorFret + delta);
@@ -410,10 +564,6 @@ export interface VoiceLeadingDiff {
   }>;
 }
 
-/**
- * Computes common tones (teal) and minimal voice movement (amber)
- * between two guitar voicings for the `[Voicing]` template.
- */
 export function computeVoiceLeadingDiff(
   chordA: GuitarVoicing,
   chordB: GuitarVoicing,

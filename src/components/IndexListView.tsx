@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { BookOpen, Search } from "lucide-react";
 import {
-  filterSubchapters,
+  filterConcepts,
   searchAnalyticalIndex,
 } from "../data/curriculumLoader";
 import { useStudioStore } from "../store/useStudioStore";
@@ -23,20 +23,20 @@ function accentForNodeType(type: NodeType): string {
 
 export function IndexListView() {
   const {
-    showExperimentalVault,
     filterNodeType,
     filterMasteryState,
     selectedSubchapterId,
-    openSubchapterTemplate,
+    openConceptTemplate,
+    openCitationModal,
     masteryById,
   } = useStudioStore();
 
   const [mode, setMode] = useState<"curriculum" | "analytical">("curriculum");
   const [query, setQuery] = useState("");
 
-  const subchapters = filterSubchapters(
+  const concepts = filterConcepts(
     {
-      includeVault: showExperimentalVault,
+      includeVault: true,
       nodeType: filterNodeType,
       masteryState: filterMasteryState,
       query,
@@ -61,8 +61,11 @@ export function IndexListView() {
           }}
         >
           {[
-            { id: "curriculum", label: `Subchapters (${subchapters.length})` },
-            { id: "analytical", label: `A–Z Analytical Index (${analyticalEntries.length})` },
+            { id: "curriculum", label: `Concepts (${concepts.length})` },
+            {
+              id: "analytical",
+              label: `A–Z Analytical Index (${analyticalEntries.length})`,
+            },
           ].map((tab) => {
             const active = mode === tab.id;
             return (
@@ -74,7 +77,9 @@ export function IndexListView() {
                   padding: "6px 12px",
                   borderRadius: 4,
                   border: "none",
-                  background: active ? "var(--bg-panel-elevated)" : "transparent",
+                  background: active
+                    ? "var(--bg-panel-elevated)"
+                    : "transparent",
                   color: active ? "var(--text-primary)" : "var(--text-muted)",
                   fontFamily: "var(--font-label)",
                   fontSize: 12,
@@ -107,7 +112,7 @@ export function IndexListView() {
             onChange={(e) => setQuery(e.target.value)}
             placeholder={
               mode === "curriculum"
-                ? "Filter subchapters, chapters, or high-yield focus..."
+                ? "Filter concepts, chapters, modules, or high-yield focus..."
                 : "Search A–Z analytical concepts or book authors..."
             }
             style={{
@@ -123,47 +128,61 @@ export function IndexListView() {
         </div>
       </div>
 
-      {/* Curriculum List Mode */}
+      {/* Curriculum Concept List Mode */}
       {mode === "curriculum" ? (
         <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
-          {subchapters.map((ref) => {
-            const isSelected = selectedSubchapterId === ref.subchapter.id;
-            const primaryType = ref.subchapter.nodeTypes[0] ?? "Map";
+          {concepts.map((ref) => {
+            const isSelected = selectedSubchapterId === ref.concept.id;
+            const primaryType = ref.concept.nodeTypes[0] ?? "Map";
             const col = accentForNodeType(primaryType);
-            const mState = masteryById[ref.subchapter.id] ?? ref.subchapter.masteryState;
+            const mState =
+              masteryById[ref.concept.id] ?? ref.concept.masteryState;
 
             return (
               <div
-                key={ref.subchapter.id}
+                key={ref.concept.id}
                 className="glass-panel"
-                onClick={() => openSubchapterTemplate(ref.subchapter.id, primaryType, "theory")}
+                onClick={() =>
+                  openConceptTemplate(ref.concept.id, primaryType, "theory")
+                }
                 style={{
                   display: "flex",
                   alignItems: "center",
                   justifyContent: "space-between",
                   gap: 16,
                   padding: "13px 18px",
-                  borderColor: isSelected ? "rgba(207,166,110,0.55)" : "var(--border-etch)",
+                  borderColor: isSelected
+                    ? "rgba(207,166,110,0.55)"
+                    : "var(--border-etch)",
                   cursor: "pointer",
                 }}
               >
                 <div>
-                  <div style={{ fontSize: 15, fontWeight: 500 }}>
-                    {ref.subchapter.title}
+                  <div style={{ fontSize: 15, fontWeight: 600 }}>
+                    {ref.concept.title}
                   </div>
-                  <div style={{ fontSize: 12, color: "var(--text-muted)", marginTop: 2 }}>
+                  <div
+                    style={{
+                      fontSize: 12,
+                      color: "var(--text-muted)",
+                      marginTop: 2,
+                    }}
+                  >
                     {ref.moduleTitle} › {ref.chapterTitle}
                   </div>
                 </div>
                 <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
                   <span className="studio-label" style={{ color: col }}>
-                    {ref.subchapter.nodeTypes.join(" · ")}
+                    {ref.concept.nodeTypes.join(" · ")}
                   </span>
                   <span
                     className="studio-mono"
                     style={{
                       fontSize: 11,
-                      color: mState === "not_started" ? "var(--text-muted)" : "var(--accent-amber)",
+                      color:
+                        mState === "not_started"
+                          ? "var(--text-muted)"
+                          : "var(--accent-amber)",
                       padding: "2px 7px",
                       borderRadius: 4,
                       border: "1px solid var(--border-etch)",
@@ -182,11 +201,9 @@ export function IndexListView() {
           {analyticalEntries.map((entry) => (
             <div
               key={entry.id}
+              className="glass-panel"
               style={{
                 padding: "14px 16px",
-                borderRadius: "var(--radius-sm)",
-                background: "var(--bg-panel)",
-                border: "1px solid var(--border-etch)",
               }}
             >
               <div style={{ fontSize: 16, fontWeight: 600, marginBottom: 8 }}>
@@ -194,24 +211,19 @@ export function IndexListView() {
               </div>
               <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
                 {entry.citations.map((cite) => (
-                  <span
+                  <button
                     key={cite}
-                    className="studio-mono"
+                    type="button"
+                    onClick={() => openCitationModal(cite)}
+                    className="studio-btn studio-mono"
                     style={{
-                      display: "inline-flex",
-                      alignItems: "center",
-                      gap: 5,
                       fontSize: 12,
-                      color: "var(--text-secondary)",
-                      background: "var(--bg-chassis)",
-                      border: "1px solid var(--border-etch)",
                       padding: "4px 9px",
-                      borderRadius: 4,
                     }}
                   >
                     <BookOpen size={12} color="var(--accent-teal)" />
                     {cite}
-                  </span>
+                  </button>
                 ))}
               </div>
             </div>

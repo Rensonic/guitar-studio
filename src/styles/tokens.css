@@ -1,46 +1,145 @@
 /* ==========================================================================
-   Guitar Studio — Neural DSP Archetype: John Mayer X Design Language
-   Smoked Translucent Studio Glass · Specular Hairline Borders · Satin Metals
+   Guitar Studio v2 — Neural DSP Archetype: John Mayer X Design Language
+   Dark Studio (Smoked Obsidian Glass) & Light Studio (Frosted Sunlit Alabaster)
    ========================================================================== */
 
-:root {
-  /* Core Translucent & Metallic Surfaces */
+:root,
+[data-theme="dark"] {
   --bg-void: #0d0e11;
-  --bg-chassis: rgba(16, 18, 22, 0.72);
-  --bg-panel: rgba(22, 25, 30, 0.66);
-  --bg-panel-elevated: rgba(32, 36, 44, 0.78);
-  --bg-control: rgba(14, 16, 20, 0.82);
-  --bg-faceplate: rgba(26, 29, 35, 0.76);
-  --bg-faceplate-muted: rgba(18, 20, 25, 0.68);
-  --bg-silver-plate: linear-gradient(180deg, rgba(226, 230, 236, 0.11) 0%, rgba(180, 186, 196, 0.04) 100%);
+  --bg-header: rgba(15, 17, 21, 0.78);
+  --bg-dock: rgba(15, 17, 21, 0.86);
+  --bg-inspector: rgba(12, 14, 18, 0.48);
+  --bg-chassis: rgba(16, 18, 22, 0.74);
+  --bg-panel: rgba(22, 25, 30, 0.68);
+  --bg-panel-elevated: rgba(34, 38, 46, 0.82);
+  --bg-control: rgba(13, 15, 19, 0.85);
+  --bg-faceplate: rgba(25, 28, 34, 0.78);
+  --bg-faceplate-muted: rgba(17, 19, 24, 0.7);
+  --bg-silver-plate: linear-gradient(
+    180deg,
+    rgba(226, 230, 236, 0.11) 0%,
+    rgba(180, 186, 196, 0.03) 100%
+  );
+  --bg-modal-backdrop: rgba(8, 10, 14, 0.74);
+  --bg-popover: rgba(20, 23, 29, 0.94);
 
-  /* Hairline Specular Borders (Archetype X precision rims) */
-  --border-etch: rgba(255, 255, 255, 0.09);
-  --border-etch-strong: rgba(255, 255, 255, 0.17);
-  --border-etch-light: rgba(255, 255, 255, 0.11);
+  /* Specular 1px Hairline Borders */
+  --border-etch: rgba(255, 255, 255, 0.1);
+  --border-etch-strong: rgba(255, 255, 255, 0.18);
+  --border-etch-light: rgba(255, 255, 255, 0.12);
   --rim-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.11);
 
-  /* Typography Colors */
+  /* Typography */
   --text-primary: #eceef2;
-  --text-secondary: #b6bcc6;
-  --text-muted: #7d8490;
+  --text-secondary: #b8bec8;
+  --text-muted: #7f8794;
   --text-on-cream: #eceef2;
   --text-on-cream-muted: #9aa1ad;
 
-  /* John Mayer X Boutique Hardware Accents (Muted, Period-Correct) */
-  --accent-silver: #d8dce3;     /* Signature '83 brushed silver faceplate */
-  --accent-teal: #63a39e;       /* Tealbreaker muted studio seafoam */
-  --accent-blue: #7fa8c9;       /* Silver-Sky / Ice indicator LED */
-  --accent-amber: #cfa66e;      /* Champagne brass / warm tube filament */
-  --accent-coral: #c96453;      /* Vintage jewel pilot light */
-  --led-green: #63be8c;         /* Subtle boutique bypass/active LED */
+  /* Hardware Accents */
+  --accent-silver: #d8dce3;
+  --accent-teal: #63a39e;
+  --accent-blue: #7fa8c9;
+  --accent-amber: #cfa66e;
+  --accent-coral: #c96453;
+  --led-green: #63be8c;
 
-  /* Typography Families */
+  /* Button & Table Surfaces */
+  --btn-bg: rgba(255, 255, 255, 0.045);
+  --btn-bg-hover: rgba(255, 255, 255, 0.1);
+  --btn-primary-bg: linear-gradient(
+    180deg,
+    rgba(207, 166, 110, 0.28) 0%,
+    rgba(207, 166, 110, 0.15) 100%
+  );
+  --btn-primary-bg-hover: linear-gradient(
+    180deg,
+    rgba(207, 166, 110, 0.38) 0%,
+    rgba(207, 166, 110, 0.22) 100%
+  );
+  --btn-primary-text: #f7e9d3;
+  --table-stripe: rgba(255, 255, 255, 0.025);
+  --scrollbar-thumb: rgba(255, 255, 255, 0.15);
+  --scrollbar-thumb-hover: rgba(255, 255, 255, 0.28);
+
+  --shadow-rack: var(--rim-highlight), 0 -10px 32px rgba(0, 0, 0, 0.52);
+  --shadow-faceplate: var(--rim-highlight), 0 12px 32px rgba(0, 0, 0, 0.4);
+  --vignette-inner: 14, 16, 21;
+  --vignette-outer: 8, 9, 12;
+}
+
+/* ==========================================================================
+   Light Studio Mode — Sunlit Minimalist White & Cedar Live Room
+   ========================================================================== */
+[data-theme="light"] {
+  --bg-void: #ebe8e2;
+  --bg-header: rgba(250, 248, 244, 0.82);
+  --bg-dock: rgba(246, 243, 238, 0.88);
+  --bg-inspector: rgba(248, 246, 241, 0.62);
+  --bg-chassis: rgba(242, 239, 233, 0.82);
+  --bg-panel: rgba(252, 250, 247, 0.74);
+  --bg-panel-elevated: rgba(255, 255, 255, 0.9);
+  --bg-control: rgba(255, 255, 255, 0.88);
+  --bg-faceplate: rgba(252, 250, 246, 0.84);
+  --bg-faceplate-muted: rgba(241, 237, 230, 0.78);
+  --bg-silver-plate: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.65) 0%,
+    rgba(232, 227, 218, 0.25) 100%
+  );
+  --bg-modal-backdrop: rgba(24, 26, 30, 0.42);
+  --bg-popover: rgba(252, 250, 246, 0.96);
+
+  /* Hairline Specular Borders */
+  --border-etch: rgba(24, 28, 36, 0.11);
+  --border-etch-strong: rgba(24, 28, 36, 0.2);
+  --border-etch-light: rgba(24, 28, 36, 0.13);
+  --rim-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.85);
+
+  /* High-Contrast Studio Charcoal Typography */
+  --text-primary: #181a1f;
+  --text-secondary: #3f4552;
+  --text-muted: #687080;
+  --text-on-cream: #181a1f;
+  --text-on-cream-muted: #5c6372;
+
+  /* Calibrated Daylight Hardware Accents */
+  --accent-silver: #2a2f3a;
+  --accent-teal: #247872;
+  --accent-blue: #2d6694;
+  --accent-amber: #9b6823;
+  --accent-coral: #b64633;
+  --led-green: #278a55;
+
+  --btn-bg: rgba(24, 28, 36, 0.045);
+  --btn-bg-hover: rgba(24, 28, 36, 0.09);
+  --btn-primary-bg: linear-gradient(
+    180deg,
+    rgba(155, 104, 35, 0.2) 0%,
+    rgba(155, 104, 35, 0.11) 100%
+  );
+  --btn-primary-bg-hover: linear-gradient(
+    180deg,
+    rgba(155, 104, 35, 0.29) 0%,
+    rgba(155, 104, 35, 0.17) 100%
+  );
+  --btn-primary-text: #4c2f08;
+  --table-stripe: rgba(24, 28, 36, 0.03);
+  --scrollbar-thumb: rgba(24, 28, 36, 0.18);
+  --scrollbar-thumb-hover: rgba(24, 28, 36, 0.32);
+
+  --shadow-rack: var(--rim-highlight), 0 -8px 26px rgba(20, 22, 28, 0.12);
+  --shadow-faceplate: var(--rim-highlight), 0 10px 28px rgba(20, 22, 28, 0.1);
+  --vignette-inner: 248, 245, 239;
+  --vignette-outer: 234, 229, 220;
+}
+
+/* Shared Typography & Geometry Variables */
+:root {
   --font-display: "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Display", "Space Grotesk", sans-serif;
   --font-label: "Barlow Condensed", "DIN Condensed", -apple-system, sans-serif;
   --font-mono: "JetBrains Mono", "SF Mono", ui-monospace, Menlo, monospace;
 
-  /* 3-Foot Legibility Scale */
   --text-label: 11.5px;
   --text-body: 15px;
   --text-body-lg: 16px;
@@ -48,18 +147,14 @@
   --text-h2: 22px;
   --text-h1: 27px;
 
-  /* Layout Dimensions */
   --header-height: 54px;
   --inspector-width: 356px;
-  --dock-height: 76px;
+  --dock-height: 78px;
 
-  /* Radii & Glass Shadows */
   --radius-sm: 6px;
   --radius-md: 10px;
   --radius-lg: 14px;
   --blur-glass: blur(22px) saturate(135%);
-  --shadow-rack: var(--rim-highlight), 0 -10px 32px rgba(0, 0, 0, 0.5);
-  --shadow-faceplate: var(--rim-highlight), 0 12px 32px rgba(0, 0, 0, 0.38);
 }
 
 *,
@@ -94,11 +189,11 @@ body,
   background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.14);
+  background: var(--scrollbar-thumb);
   border-radius: 999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(255, 255, 255, 0.25);
+  background: var(--scrollbar-thumb-hover);
 }
 
 /* Micro-Engraved Hardware Label */
@@ -117,7 +212,7 @@ body,
   font-variant-numeric: tabular-nums;
 }
 
-/* Frosted Smoked-Glass Panel (Archetype X Module Surface) */
+/* Frosted Glass Panel */
 .glass-panel {
   background: var(--bg-panel);
   backdrop-filter: var(--blur-glass);
@@ -127,7 +222,7 @@ body,
   box-shadow: var(--shadow-faceplate);
 }
 
-/* Elevated Brushed-Silver Tint Card (Replaces flat cream AI cards) */
+/* Elevated Brushed-Silver Faceplate Card */
 .faceplate-card {
   background: var(--bg-silver-plate), var(--bg-faceplate);
   backdrop-filter: var(--blur-glass);
@@ -138,7 +233,18 @@ body,
   box-shadow: var(--shadow-faceplate);
 }
 
-/* Unified Studio Controls (Eliminates raw browser select/button look) */
+/* Portal Floating Popover Surface */
+.portal-popover {
+  background: var(--bg-popover);
+  backdrop-filter: blur(26px) saturate(145%);
+  -webkit-backdrop-filter: blur(26px) saturate(145%);
+  color: var(--text-primary);
+  border: 1px solid var(--border-etch-strong);
+  border-radius: var(--radius-md);
+  box-shadow: var(--rim-highlight), 0 18px 48px rgba(0, 0, 0, 0.45);
+}
+
+/* Unified Studio Controls */
 .studio-btn {
   display: inline-flex;
   align-items: center;
@@ -147,8 +253,8 @@ body,
   padding: 7px 13px;
   border-radius: var(--radius-sm);
   border: 1px solid var(--border-etch);
-  background: rgba(255, 255, 255, 0.04);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  background: var(--btn-bg);
+  box-shadow: var(--rim-highlight);
   color: var(--text-secondary);
   font-family: var(--font-display);
   font-size: 13px;
@@ -158,20 +264,27 @@ body,
 }
 
 .studio-btn:hover:not(:disabled) {
-  background: rgba(255, 255, 255, 0.09);
+  background: var(--btn-bg-hover);
   border-color: var(--border-etch-strong);
   color: var(--text-primary);
 }
 
+.studio-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
 .studio-btn--primary {
-  background: linear-gradient(180deg, rgba(207, 166, 110, 0.26) 0%, rgba(207, 166, 110, 0.14) 100%);
-  border-color: rgba(207, 166, 110, 0.55);
-  color: #f5e6cf;
+  background: var(--btn-primary-bg);
+  border-color: var(--accent-amber);
+  color: var(--btn-primary-text);
+  font-weight: 600;
 }
 
 .studio-btn--primary:hover:not(:disabled) {
-  background: linear-gradient(180deg, rgba(207, 166, 110, 0.36) 0%, rgba(207, 166, 110, 0.22) 100%);
+  background: var(--btn-primary-bg-hover);
   border-color: var(--accent-amber);
+  color: var(--btn-primary-text);
 }
 
 .studio-select,
@@ -184,13 +297,39 @@ body,
   font-size: 13.5px;
   font-family: var(--font-display);
   outline: none;
-  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.45);
   transition: border-color 140ms ease;
 }
 
 .studio-select:focus,
 .studio-input:focus {
   border-color: var(--accent-amber);
+}
+
+/* Inline Clickable Citation Pill inside Theory Text */
+.citation-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: 5px;
+  padding: 1px 7px;
+  border-radius: 4px;
+  border: 1px solid var(--border-etch-strong);
+  background: var(--btn-bg);
+  color: var(--accent-amber);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 500;
+  line-height: 1.45;
+  cursor: pointer;
+  vertical-align: baseline;
+  transition: all 130ms ease;
+  user-select: none;
+}
+
+.citation-pill:hover {
+  background: var(--btn-primary-bg);
+  border-color: var(--accent-amber);
+  transform: translateY(-0.5px);
 }
 
 /* Subtle Hardware Grain */
@@ -203,8 +342,8 @@ body,
   position: absolute;
   inset: 0;
   pointer-events: none;
-  opacity: 0.025;
-  background-image: radial-gradient(rgba(255, 255, 255, 0.8) 0.5px, transparent 0.5px);
+  opacity: 0.022;
+  background-image: radial-gradient(rgba(128, 128, 128, 0.7) 0.5px, transparent 0.5px);
   background-size: 4px 4px;
 }
 
@@ -214,19 +353,20 @@ body,
   width: 8px;
   height: 8px;
   border-radius: 50%;
+  flex-shrink: 0;
 }
 
 .studio-led--green {
   background: var(--led-green);
-  box-shadow: 0 0 10px rgba(99, 190, 140, 0.75);
+  box-shadow: 0 0 9px rgba(99, 190, 140, 0.7);
 }
 
 .studio-led--coral {
   background: var(--accent-coral);
-  box-shadow: 0 0 10px rgba(201, 100, 83, 0.8);
+  box-shadow: 0 0 9px rgba(201, 100, 83, 0.75);
 }
 
 .studio-led--amber {
   background: var(--accent-amber);
-  box-shadow: 0 0 10px rgba(207, 166, 110, 0.75);
+  box-shadow: 0 0 9px rgba(207, 166, 110, 0.7);
 }

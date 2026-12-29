@@ -1,12 +1,22 @@
 import { useMemo, useState } from "react";
-import { ArrowRight, ChevronDown, ChevronRight, CornerDownRight } from "lucide-react";
+import {
+  ArrowRight,
+  ChevronDown,
+  ChevronRight,
+  CornerDownRight,
+  Layers,
+  Search,
+  Sparkles,
+} from "lucide-react";
 import {
   getAllModules,
-  getSubchapterById,
+  getConceptById,
+  getExperimentalVaultModule,
   resolveLinkLabel,
 } from "../data/curriculumLoader";
 import { useStudioStore } from "../store/useStudioStore";
-import type { MasteryState, Module, NodeType } from "../types/curriculum";
+import { MASTERY_LABELS } from "../types/curriculum";
+import type { Chapter, MasteryState, Module, NodeType } from "../types/curriculum";
 
 function accentForNodeType(type: NodeType): string {
   switch (type) {
@@ -36,9 +46,16 @@ function masteryScore(state: MasteryState): number {
   }
 }
 
-function ModuleProgressRing({ pct }: { pct: number }) {
-  const size = 38;
-  const stroke = 4;
+function ProgressRing({
+  pct,
+  size = 38,
+  color = "var(--accent-amber)",
+}: {
+  pct: number;
+  size?: number;
+  color?: string;
+}) {
+  const stroke = 3.6;
   const r = (size - stroke) / 2;
   const circ = 2 * Math.PI * r;
   const dash = (pct / 100) * circ;
@@ -57,7 +74,7 @@ function ModuleProgressRing({ pct }: { pct: number }) {
         cy={size / 2}
         r={r}
         fill="none"
-        stroke="var(--accent-amber)"
+        stroke={color}
         strokeWidth={stroke}
         strokeDasharray={`${dash} ${circ - dash}`}
         strokeLinecap="round"
@@ -65,9 +82,9 @@ function ModuleProgressRing({ pct }: { pct: number }) {
       />
       <text
         x={size / 2}
-        y={size / 2 + 4}
+        y={size / 2 + 3.5}
         textAnchor="middle"
-        fontSize={10}
+        fontSize={size < 34 ? 9 : 10}
         fontFamily="var(--font-mono)"
         fill="var(--text-secondary)"
       >
@@ -79,106 +96,287 @@ function ModuleProgressRing({ pct }: { pct: number }) {
 
 export function SkillTreeView() {
   const {
+    skillTreeMode,
+    setSkillTreeMode,
     showExperimentalVault,
+    toggleExperimentalVault,
     filterNodeType,
     filterMasteryState,
+    setFilterMasteryState,
     expandedModuleId,
     setExpandedModuleId,
+    expandedChapterIds,
+    toggleChapterExpanded,
+    setChaptersExpanded,
     selectedSubchapterId,
-    selectSubchapter,
-    openSubchapterTemplate,
+    selectConcept,
+    openConceptTemplate,
     masteryById,
   } = useStudioStore();
 
-  const [hoveredSubId, setHoveredSubId] = useState<string | null>(null);
-  const modules = getAllModules(showExperimentalVault);
+  const [hoveredConceptId, setHoveredConceptId] = useState<string | null>(null);
+  const [exploreQuery, setExploreQuery] = useState("");
 
-  const activeFocusId = hoveredSubId ?? selectedSubchapterId;
+  // Experimental Vault lives inside Workshop (or Full Skill Tree when toggled)
+  const includeVaultInList =
+    filterNodeType === "Workshop" ||
+    showExperimentalVault ||
+    skillTreeMode === "full";
+  const coreModules = getAllModules(false);
+  const vaultModule = getExperimentalVaultModule();
+  const modules: Module[] =
+    includeVaultInList && vaultModule
+      ? [...coreModules, vaultModule]
+      : coreModules;
 
-  /** Precompute illuminated patch-cable targets for the focused subchapter */
+  const activeFocusId = hoveredConceptId ?? selectedSubchapterId;
+
   const cableTargets = useMemo(() => {
     const foundations = new Set<string>();
     const connections = new Set<string>();
     if (!activeFocusId) return { foundations, connections };
-    const ref = getSubchapterById(activeFocusId);
+    const ref = getConceptById(activeFocusId);
     if (!ref) return { foundations, connections };
 
-    for (const label of ref.subchapter.suggestedFoundation) {
+    for (const label of ref.concept.suggestedFoundation) {
       const target = resolveLinkLabel(label);
-      if (target) foundations.add(target.subchapter.id);
+      if (target) foundations.add(target.concept.id);
     }
-    for (const label of ref.subchapter.connectsTo) {
+    for (const label of ref.concept.connectsTo) {
       const target = resolveLinkLabel(label);
-      if (target) connections.add(target.subchapter.id);
+      if (target) connections.add(target.concept.id);
     }
     return { foundations, connections };
   }, [activeFocusId]);
 
-  const computeModulePct = (mod: Module) => {
-    const subs = mod.chapters.flatMap((c) => c.subchapters);
-    if (subs.length === 0) return 0;
-    const total = subs.reduce(
-      (acc, s) => acc + masteryScore(masteryById[s.id] ?? s.masteryState),
+  const computeConceptsPct = (concepts: Chapter["subchapters"]) => {
+    if (concepts.length === 0) return 0;
+    const total = concepts.reduce(
+      (acc, c) => acc + masteryScore(masteryById[c.id] ?? c.masteryState),
       0,
     );
-    return (total / (subs.length * 4)) * 100;
+    return (total / (concepts.length * 4)) * 100;
   };
 
-  const jumpToSubchapter = (subId: string) => {
-    const target = getSubchapterById(subId);
+  const computeModulePct = (mod: Module) =>
+    computeConceptsPct(mod.chapters.flatMap((c) => c.subchapters));
+
+  const matchesFilters = (
+    c: Chapter["subchapters"][number],
+    mod: Module,
+    ch: Chapter,
+  ) => {
+    const mState = masteryById[c.id] ?? c.masteryState;
+    const isVaultMod = mod.id.includes("experimental-vault");
+    if (filterNodeType) {
+      const workshopVaultMatch = filterNodeType === "Workshop" && isVaultMod;
+      if (!workshopVaultMatch && !c.nodeTypes.includes(filterNodeType)) {
+        return false;
+      }
+    }
+    if (filterMasteryState && mState !== filterMasteryState) return false;
+    if (exploreQuery.trim()) {
+      const q = exploreQuery.trim().toLowerCase();
+      const hay =
+        `${c.title} ${ch.title} ${mod.title} ${c.highYieldFocus}`.toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  };
+
+  const jumpToConcept = (conceptId: string) => {
+    const target = getConceptById(conceptId);
     if (!target) return;
     setExpandedModuleId(target.moduleId);
-    selectSubchapter(target.subchapter.id);
+    setChaptersExpanded([target.chapterId], true);
+    selectConcept(target.concept.id);
   };
 
+  const isFullTree = skillTreeMode === "full" || exploreQuery.trim().length > 0;
+
   return (
-    <div style={{ display: "flex", flexDirection: "column", gap: 18 }}>
-      {/* Patch-Cable Legend Bar */}
+    <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
+      {/* Skill Tree Exploration & View Mode Toolbar */}
       <div
         className="glass-panel"
         style={{
           display: "flex",
           alignItems: "center",
           justifyContent: "space-between",
-          padding: "10px 16px",
+          flexWrap: "wrap",
+          gap: 12,
+          padding: "11px 16px",
         }}
       >
-        <div style={{ display: "flex", alignItems: "center", gap: 18 }}>
-          <span className="studio-label" style={{ color: "var(--text-primary)" }}>
-            OPEN-WORLD SKILL TREE · NO LOCKS · NO NUMBERING
-          </span>
-          <span style={{ display: "inline-flex", alignItems: "center", gap: 6, fontSize: 12, color: "var(--accent-amber)" }}>
-            <span style={{ borderTop: "2px dashed var(--accent-amber)", width: 18, display: "inline-block" }} />
-            Suggested Foundation
-          </span>
-          <span style={{ display: "inline-flex", alignItems: "center", gap: 6, fontSize: 12, color: "var(--accent-teal)" }}>
-            <span style={{ borderTop: "2px solid var(--accent-teal)", width: 18, display: "inline-block" }} />
-            Connects To
-          </span>
-        </div>
-        {expandedModuleId && (
-          <button
-            type="button"
-            onClick={() => setExpandedModuleId(null)}
+        <div style={{ display: "flex", alignItems: "center", gap: 14, flexWrap: "wrap" }}>
+          <div
             style={{
-              padding: "4px 10px",
-              borderRadius: 4,
+              display: "inline-flex",
+              padding: 3,
+              borderRadius: 6,
+              background: "var(--bg-control)",
               border: "1px solid var(--border-etch)",
-              background: "var(--bg-chassis)",
-              color: "var(--text-secondary)",
-              fontFamily: "var(--font-label)",
-              fontSize: 11,
-              letterSpacing: "0.1em",
-              textTransform: "uppercase",
-              cursor: "pointer",
+              gap: 3,
             }}
           >
-            Collapse Module
-          </button>
-        )}
+            <button
+              type="button"
+              onClick={() => setSkillTreeMode("focused")}
+              className="studio-btn"
+              style={{
+                padding: "4px 10px",
+                fontSize: 12,
+                border: "none",
+                background:
+                  skillTreeMode === "focused"
+                    ? "var(--btn-primary-bg)"
+                    : "transparent",
+                color:
+                  skillTreeMode === "focused"
+                    ? "var(--text-primary)"
+                    : "var(--text-muted)",
+              }}
+            >
+              Module → Chapter → Concept
+            </button>
+            <button
+              type="button"
+              onClick={() => setSkillTreeMode("full")}
+              className="studio-btn"
+              style={{
+                padding: "4px 10px",
+                fontSize: 12,
+                border: "none",
+                background:
+                  skillTreeMode === "full"
+                    ? "var(--btn-primary-bg)"
+                    : "transparent",
+                color:
+                  skillTreeMode === "full"
+                    ? "var(--text-primary)"
+                    : "var(--text-muted)",
+              }}
+            >
+              <Layers size={13} />
+              Full Skill Tree
+            </button>
+          </div>
+
+          {/* Quick Explore Search */}
+          <div
+            style={{
+              display: "inline-flex",
+              alignItems: "center",
+              gap: 7,
+              padding: "4px 10px",
+              borderRadius: 6,
+              background: "var(--bg-control)",
+              border: "1px solid var(--border-etch)",
+              minWidth: 230,
+            }}
+          >
+            <Search size={13.5} color="var(--text-muted)" />
+            <input
+              value={exploreQuery}
+              onChange={(e) => setExploreQuery(e.target.value)}
+              placeholder="Explore modules, chapters, concepts..."
+              style={{
+                background: "transparent",
+                border: "none",
+                outline: "none",
+                color: "var(--text-primary)",
+                fontSize: 12.5,
+                width: "100%",
+                fontFamily: "var(--font-display)",
+              }}
+            />
+          </div>
+
+          {/* Mastery Progress Filter */}
+          <select
+            value={filterMasteryState ?? ""}
+            onChange={(e) =>
+              setFilterMasteryState(
+                (e.target.value || null) as MasteryState | null,
+              )
+            }
+            className="studio-select"
+            style={{ padding: "4px 9px", fontSize: 12 }}
+          >
+            <option value="">All Mastery States</option>
+            {(Object.keys(MASTERY_LABELS) as MasteryState[]).map((ms) => (
+              <option key={ms} value={ms}>
+                {MASTERY_LABELS[ms]}
+              </option>
+            ))}
+          </select>
+        </div>
+
+        {/* Patch-Cable Legend + Workshop Experimental Vault Toggle */}
+        <div style={{ display: "flex", alignItems: "center", gap: 14, flexWrap: "wrap" }}>
+          <span
+            style={{
+              display: "inline-flex",
+              alignItems: "center",
+              gap: 6,
+              fontSize: 11.5,
+              color: "var(--accent-amber)",
+            }}
+          >
+            <span
+              style={{
+                borderTop: "2px dashed var(--accent-amber)",
+                width: 16,
+                display: "inline-block",
+              }}
+            />
+            Foundation
+          </span>
+          <span
+            style={{
+              display: "inline-flex",
+              alignItems: "center",
+              gap: 6,
+              fontSize: 11.5,
+              color: "var(--accent-teal)",
+            }}
+          >
+            <span
+              style={{
+                borderTop: "2px solid var(--accent-teal)",
+                width: 16,
+                display: "inline-block",
+              }}
+            />
+            Connects To
+          </span>
+
+          {/* Experimental Vault lives inside Workshop */}
+          {filterNodeType !== "Workshop" && skillTreeMode !== "full" && (
+            <button
+              type="button"
+              onClick={toggleExperimentalVault}
+              className="studio-btn"
+              title="Art-Rock & 21st-Century Workshop Expansions"
+              style={{
+                padding: "4px 9px",
+                fontSize: 11.5,
+                borderColor: showExperimentalVault
+                  ? "var(--accent-coral)"
+                  : "var(--border-etch)",
+                color: showExperimentalVault
+                  ? "var(--accent-coral)"
+                  : "var(--text-muted)",
+              }}
+            >
+              <Sparkles size={11.5} />
+              Workshop Vault ({showExperimentalVault ? "ON" : "4"})
+            </button>
+          )}
+        </div>
       </div>
 
-      {/* 2-Level Semantic Zoom Module Rack Grid */}
+      {/* Module Grid -> Collapsible Chapters (with Chapter Progress) -> Concepts */}
       <div
         style={{
           display: "grid",
@@ -187,242 +385,555 @@ export function SkillTreeView() {
         }}
       >
         {modules.map((mod) => {
-          const allSubs = mod.chapters.flatMap((c) => c.subchapters);
-          const matchingSubs = allSubs.filter((s) => {
-            const mState = masteryById[s.id] ?? s.masteryState;
-            if (filterNodeType && !s.nodeTypes.includes(filterNodeType)) return false;
-            if (filterMasteryState && mState !== filterMasteryState) return false;
-            return true;
-          });
+          const matchingConcepts = mod.chapters.flatMap((ch) =>
+            ch.subchapters.filter((c) => matchesFilters(c, mod, ch)),
+          );
 
-          if ((filterNodeType || filterMasteryState) && matchingSubs.length === 0) {
+          if (
+            (filterNodeType || filterMasteryState || exploreQuery.trim()) &&
+            matchingConcepts.length === 0
+          ) {
             return null;
           }
 
-          const isExpanded = expandedModuleId === mod.id;
-          const pct = computeModulePct(mod);
+          const isVaultMod = mod.id.includes("experimental-vault");
+          const isModuleExpanded = isFullTree || expandedModuleId === mod.id;
+          const modPct = computeModulePct(mod);
+          const modChapterIds = mod.chapters.map((c) => c.id);
+          const allChaptersOpen = modChapterIds.every(
+            (cid) => expandedChapterIds[cid],
+          );
 
           return (
             <div
               key={mod.id}
               className="glass-panel"
               style={{
-                gridColumn: isExpanded ? "1 / -1" : "auto",
-                borderColor: isExpanded
-                  ? "rgba(207, 166, 110, 0.48)"
+                gridColumn: isModuleExpanded ? "1 / -1" : "auto",
+                borderColor: isModuleExpanded
+                  ? isVaultMod
+                    ? "var(--accent-coral)"
+                    : "rgba(207, 166, 110, 0.52)"
                   : "var(--border-etch)",
                 overflow: "hidden",
                 transition: "border-color 150ms ease",
               }}
             >
-              {/* Module Cluster Header */}
-              <button
-                type="button"
-                onClick={() => setExpandedModuleId(isExpanded ? null : mod.id)}
+              {/* LEVEL 1: MODULE HEADER */}
+              <div
                 style={{
-                  width: "100%",
-                  textAlign: "left",
                   display: "flex",
                   alignItems: "center",
                   justifyContent: "space-between",
                   padding: "16px 20px",
-                  background: isExpanded ? "var(--bg-panel-elevated)" : "transparent",
-                  border: "none",
-                  borderBottom: isExpanded ? "1px solid var(--border-etch)" : "none",
-                  color: "var(--text-primary)",
-                  cursor: "pointer",
+                  background: isModuleExpanded
+                    ? "var(--bg-panel-elevated)"
+                    : "transparent",
+                  borderBottom: isModuleExpanded
+                    ? "1px solid var(--border-etch)"
+                    : "none",
+                  gap: 12,
                 }}
               >
-                <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
-                  {isExpanded ? (
-                    <ChevronDown size={18} color="var(--accent-teal)" />
+                <button
+                  type="button"
+                  onClick={() => {
+                    if (skillTreeMode === "full") {
+                      setSkillTreeMode("focused");
+                      setExpandedModuleId(mod.id);
+                    } else {
+                      setExpandedModuleId(isModuleExpanded ? null : mod.id);
+                    }
+                  }}
+                  style={{
+                    flex: 1,
+                    textAlign: "left",
+                    display: "flex",
+                    alignItems: "center",
+                    gap: 12,
+                    background: "transparent",
+                    border: "none",
+                    color: "var(--text-primary)",
+                    cursor: "pointer",
+                    padding: 0,
+                  }}
+                >
+                  {isModuleExpanded ? (
+                    <ChevronDown
+                      size={18}
+                      color={
+                        isVaultMod
+                          ? "var(--accent-coral)"
+                          : "var(--accent-teal)"
+                      }
+                    />
                   ) : (
                     <ChevronRight size={18} color="var(--text-muted)" />
                   )}
                   <div>
-                    <div className="studio-label" style={{ color: "var(--accent-teal)", marginBottom: 3 }}>
-                      {mod.tier}
+                    <div
+                      className="studio-label"
+                      style={{
+                        color: isVaultMod
+                          ? "var(--accent-coral)"
+                          : "var(--accent-teal)",
+                        marginBottom: 3,
+                      }}
+                    >
+                      {isVaultMod
+                        ? "WORKSHOP EXPANSION · ART-ROCK & 21ST-CENTURY VAULT"
+                        : mod.tier}
                     </div>
-                    <div style={{ fontSize: 17, fontWeight: 600 }}>{mod.title}</div>
-                    <div className="studio-mono" style={{ fontSize: 12, color: "var(--text-muted)", marginTop: 3 }}>
-                      {mod.chapters.length} Chapters · {matchingSubs.length} Subchapters
+                    <div style={{ fontSize: 17, fontWeight: 600 }}>
+                      {mod.title}
+                    </div>
+                    <div
+                      className="studio-mono"
+                      style={{
+                        fontSize: 12,
+                        color: "var(--text-muted)",
+                        marginTop: 3,
+                      }}
+                    >
+                      {mod.chapters.length} Chapters · {matchingConcepts.length}{" "}
+                      Concepts
                     </div>
                   </div>
-                </div>
-                <ModuleProgressRing pct={pct} />
-              </button>
+                </button>
 
-              {/* Expanded Chapters & Subchapters */}
-              {isExpanded && (
+                <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
+                  {isModuleExpanded && !isFullTree && (
+                    <button
+                      type="button"
+                      className="studio-btn"
+                      style={{ padding: "4px 10px", fontSize: 11.5 }}
+                      onClick={() =>
+                        setChaptersExpanded(modChapterIds, !allChaptersOpen)
+                      }
+                    >
+                      {allChaptersOpen
+                        ? "Collapse Chapters"
+                        : "Expand All Chapters"}
+                    </button>
+                  )}
+                  <ProgressRing
+                    pct={modPct}
+                    color={
+                      isVaultMod ? "var(--accent-coral)" : "var(--accent-amber)"
+                    }
+                  />
+                </div>
+              </div>
+
+              {/* LEVEL 2: COLLAPSIBLE CHAPTERS WITH VISIBLE CHAPTER PROGRESS */}
+              {isModuleExpanded && (
                 <div
                   style={{
-                    padding: "18px 20px",
-                    display: "grid",
-                    gridTemplateColumns: "repeat(2, minmax(0, 1fr))",
-                    gap: 16,
+                    padding: "16px 20px",
+                    display: "flex",
+                    flexDirection: "column",
+                    gap: 12,
                   }}
                 >
                   {mod.chapters.map((ch) => {
-                    const chSubs = ch.subchapters.filter((s) => {
-                      const mState = masteryById[s.id] ?? s.masteryState;
-                      if (filterNodeType && !s.nodeTypes.includes(filterNodeType)) return false;
-                      if (filterMasteryState && mState !== filterMasteryState) return false;
-                      return true;
-                    });
-                    if (chSubs.length === 0) return null;
+                    const chConcepts = ch.subchapters.filter((c) =>
+                      matchesFilters(c, mod, ch),
+                    );
+                    if (chConcepts.length === 0) return null;
+
+                    const chPct = computeConceptsPct(ch.subchapters);
+                    const startedCount = ch.subchapters.filter(
+                      (c) =>
+                        (masteryById[c.id] ?? c.masteryState) !== "not_started",
+                    ).length;
+                    const appliedCount = ch.subchapters.filter(
+                      (c) =>
+                        (masteryById[c.id] ?? c.masteryState) ===
+                        "applied_in_a_song",
+                    ).length;
+
+                    const isChapterOpen =
+                      isFullTree || Boolean(expandedChapterIds[ch.id]);
 
                     return (
                       <div
                         key={ch.id}
                         style={{
                           background: "var(--bg-chassis)",
-                          border: "1px solid var(--border-etch)",
+                          border: `1px solid ${
+                            isChapterOpen
+                              ? "var(--border-etch-strong)"
+                              : "var(--border-etch)"
+                          }`,
                           borderRadius: "var(--radius-sm)",
-                          padding: 14,
-                          display: "flex",
-                          flexDirection: "column",
-                          gap: 8,
+                          overflow: "hidden",
                         }}
                       >
-                        <div className="studio-label" style={{ color: "var(--text-secondary)" }}>
-                          {ch.title}
-                        </div>
+                        {/* Collapsible Chapter Header Bar */}
+                        <button
+                          type="button"
+                          onClick={() => toggleChapterExpanded(ch.id)}
+                          style={{
+                            width: "100%",
+                            textAlign: "left",
+                            display: "flex",
+                            alignItems: "center",
+                            justifyContent: "space-between",
+                            gap: 16,
+                            padding: "13px 16px",
+                            background: isChapterOpen
+                              ? "var(--bg-faceplate-muted)"
+                              : "transparent",
+                            border: "none",
+                            borderBottom: isChapterOpen
+                              ? "1px solid var(--border-etch)"
+                              : "none",
+                            color: "var(--text-primary)",
+                            cursor: "pointer",
+                          }}
+                        >
+                          <div
+                            style={{
+                              display: "flex",
+                              alignItems: "center",
+                              gap: 10,
+                            }}
+                          >
+                            {isChapterOpen ? (
+                              <ChevronDown
+                                size={16}
+                                color="var(--accent-amber)"
+                              />
+                            ) : (
+                              <ChevronRight
+                                size={16}
+                                color="var(--text-muted)"
+                              />
+                            )}
+                            <div>
+                              <div
+                                style={{
+                                  fontSize: 15,
+                                  fontWeight: 600,
+                                  color: "var(--text-primary)",
+                                }}
+                              >
+                                {ch.title}
+                              </div>
+                              <div
+                                className="studio-mono"
+                                style={{
+                                  fontSize: 11.5,
+                                  color: "var(--text-muted)",
+                                  marginTop: 2,
+                                }}
+                              >
+                                {chConcepts.length}{" "}
+                                {chConcepts.length === 1
+                                  ? "Concept"
+                                  : "Concepts"}{" "}
+                                · {startedCount}/{ch.subchapters.length} Active
+                                {appliedCount > 0 &&
+                                  ` · ${appliedCount} Applied`}
+                              </div>
+                            </div>
+                          </div>
 
-                        {chSubs.map((sub) => {
-                          const isSelected = selectedSubchapterId === sub.id;
-                          const isFoundation = cableTargets.foundations.has(sub.id);
-                          const isConnection = cableTargets.connections.has(sub.id);
-                          const primaryType = sub.nodeTypes[0] ?? "Map";
-                          const col = accentForNodeType(primaryType);
-                          const mState = masteryById[sub.id] ?? sub.masteryState;
-                          const filled = masteryScore(mState);
-
-                          const borderColor = isSelected
-                            ? col
-                            : isFoundation
-                              ? "var(--accent-amber)"
-                              : isConnection
-                                ? "var(--accent-teal)"
-                                : "var(--border-etch)";
-
-                          return (
+                          {/* Visible Chapter Mastery Progress Bar + Ring */}
+                          <div
+                            style={{
+                              display: "flex",
+                              alignItems: "center",
+                              gap: 12,
+                              minWidth: 175,
+                              justifyContent: "flex-end",
+                            }}
+                          >
                             <div
-                              key={sub.id}
-                              onMouseEnter={() => setHoveredSubId(sub.id)}
-                              onMouseLeave={() => setHoveredSubId(null)}
-                              onClick={() => openSubchapterTemplate(sub.id, primaryType, "theory")}
                               style={{
-                                padding: "11px 14px",
-                                borderRadius: 7,
-                                border: `${isFoundation ? "1px dashed" : "1px solid"} ${borderColor}`,
-                                background: isSelected
-                                  ? "rgba(255, 255, 255, 0.08)"
-                                  : "rgba(18, 20, 25, 0.65)",
-                                boxShadow: "inset 0 1px 0 rgba(255,255,255,0.05)",
-                                cursor: "pointer",
-                                transition: "all 140ms ease",
+                                width: 110,
+                                height: 6,
+                                borderRadius: 999,
+                                background: "var(--bg-control)",
+                                border: "1px solid var(--border-etch)",
+                                overflow: "hidden",
                               }}
                             >
                               <div
                                 style={{
-                                  display: "flex",
-                                  alignItems: "center",
-                                  justifyContent: "space-between",
-                                  gap: 10,
+                                  height: "100%",
+                                  width: `${Math.round(chPct)}%`,
+                                  background:
+                                    chPct >= 100
+                                      ? "var(--led-green)"
+                                      : "var(--accent-amber)",
+                                  transition: "width 180ms ease",
                                 }}
-                              >
-                                <span style={{ display: "inline-flex", alignItems: "center", gap: 9, fontSize: 14.5, fontWeight: 500, color: "var(--text-primary)" }}>
-                                  <span
-                                    style={{
-                                      width: 7,
-                                      height: 7,
-                                      borderRadius: "50%",
-                                      background: col,
-                                      boxShadow: `0 0 8px ${col}`,
-                                      flexShrink: 0,
-                                    }}
-                                  />
-                                  {sub.title}
-                                </span>
-                                <span className="studio-mono" style={{ fontSize: 11, color: filled > 0 ? "var(--accent-amber)" : "var(--text-muted)", whiteSpace: "nowrap" }}>
-                                  {filled}/4
-                                </span>
-                              </div>
+                              />
+                            </div>
+                            <span
+                              className="studio-mono"
+                              style={{
+                                fontSize: 11.5,
+                                width: 38,
+                                textAlign: "right",
+                                color:
+                                  chPct > 0
+                                    ? "var(--accent-amber)"
+                                    : "var(--text-muted)",
+                              }}
+                            >
+                              {Math.round(chPct)}%
+                            </span>
+                          </div>
+                        </button>
 
-                              {/* Inline Patch-Cable Quick Jumps when Selected */}
-                              {isSelected &&
-                                (sub.suggestedFoundation.length > 0 || sub.connectsTo.length > 0) && (
+                        {/* LEVEL 3: CONCEPTS INSIDE EXPANDED CHAPTER */}
+                        {isChapterOpen && (
+                          <div
+                            style={{
+                              padding: 14,
+                              display: "grid",
+                              gridTemplateColumns:
+                                "repeat(2, minmax(0, 1fr))",
+                              gap: 10,
+                            }}
+                          >
+                            {chConcepts.map((concept) => {
+                              const isSelected =
+                                selectedSubchapterId === concept.id;
+                              const isFoundation = cableTargets.foundations.has(
+                                concept.id,
+                              );
+                              const isConnection = cableTargets.connections.has(
+                                concept.id,
+                              );
+                              const primaryType =
+                                concept.nodeTypes[0] ?? "Map";
+                              const col = accentForNodeType(primaryType);
+                              const mState =
+                                masteryById[concept.id] ?? concept.masteryState;
+                              const filled = masteryScore(mState);
+
+                              const borderColor = isSelected
+                                ? col
+                                : isFoundation
+                                  ? "var(--accent-amber)"
+                                  : isConnection
+                                    ? "var(--accent-teal)"
+                                    : "var(--border-etch)";
+
+                              return (
+                                <div
+                                  key={concept.id}
+                                  onMouseEnter={() =>
+                                    setHoveredConceptId(concept.id)
+                                  }
+                                  onMouseLeave={() => setHoveredConceptId(null)}
+                                  onClick={() =>
+                                    openConceptTemplate(
+                                      concept.id,
+                                      primaryType,
+                                      "theory",
+                                    )
+                                  }
+                                  style={{
+                                    padding: "12px 14px",
+                                    borderRadius: 7,
+                                    border: `${
+                                      isFoundation ? "1px dashed" : "1px solid"
+                                    } ${borderColor}`,
+                                    background: isSelected
+                                      ? "var(--bg-panel-elevated)"
+                                      : "var(--bg-control)",
+                                    boxShadow: "var(--rim-highlight)",
+                                    cursor: "pointer",
+                                    transition: "all 140ms ease",
+                                    display: "flex",
+                                    flexDirection: "column",
+                                    gap: 6,
+                                  }}
+                                >
                                   <div
                                     style={{
-                                      marginTop: 8,
-                                      paddingTop: 8,
-                                      borderTop: "1px solid var(--border-etch)",
                                       display: "flex",
-                                      flexWrap: "wrap",
-                                      gap: 6,
+                                      alignItems: "flex-start",
+                                      justifyContent: "space-between",
+                                      gap: 10,
                                     }}
                                   >
-                                    {sub.suggestedFoundation.map((lbl) => {
-                                      const t = resolveLinkLabel(lbl);
-                                      return (
-                                        <button
-                                          key={`f-${lbl}`}
-                                          type="button"
-                                          onClick={(e) => {
-                                            e.stopPropagation();
-                                            if (t) jumpToSubchapter(t.subchapter.id);
-                                          }}
-                                          style={{
-                                            display: "inline-flex",
-                                            alignItems: "center",
-                                            gap: 4,
-                                            padding: "2px 7px",
-                                            fontSize: 11,
-                                            borderRadius: 4,
-                                            border: "1px dashed var(--accent-amber)",
-                                            background: "transparent",
-                                            color: "var(--accent-amber)",
-                                            cursor: t ? "pointer" : "default",
-                                          }}
-                                        >
-                                          <CornerDownRight size={11} />
-                                          {lbl}
-                                        </button>
-                                      );
-                                    })}
-                                    {sub.connectsTo.map((lbl) => {
-                                      const t = resolveLinkLabel(lbl);
-                                      return (
-                                        <button
-                                          key={`c-${lbl}`}
-                                          type="button"
-                                          onClick={(e) => {
-                                            e.stopPropagation();
-                                            if (t) jumpToSubchapter(t.subchapter.id);
-                                          }}
-                                          style={{
-                                            display: "inline-flex",
-                                            alignItems: "center",
-                                            gap: 4,
-                                            padding: "2px 7px",
-                                            fontSize: 11,
-                                            borderRadius: 4,
-                                            border: "1px solid var(--accent-teal)",
-                                            background: "transparent",
-                                            color: "var(--accent-teal)",
-                                            cursor: t ? "pointer" : "default",
-                                          }}
-                                        >
-                                          <ArrowRight size={11} />
-                                          {lbl}
-                                        </button>
-                                      );
-                                    })}
+                                    <span
+                                      style={{
+                                        display: "inline-flex",
+                                        alignItems: "center",
+                                        gap: 9,
+                                        fontSize: 14.5,
+                                        fontWeight: 600,
+                                        color: "var(--text-primary)",
+                                      }}
+                                    >
+                                      <span
+                                        style={{
+                                          width: 7.5,
+                                          height: 7.5,
+                                          borderRadius: "50%",
+                                          background: col,
+                                          boxShadow: `0 0 8px ${col}`,
+                                          flexShrink: 0,
+                                        }}
+                                      />
+                                      {concept.title}
+                                    </span>
+                                    <span
+                                      className="studio-mono"
+                                      style={{
+                                        fontSize: 11,
+                                        color:
+                                          filled > 0
+                                            ? "var(--accent-amber)"
+                                            : "var(--text-muted)",
+                                        whiteSpace: "nowrap",
+                                      }}
+                                    >
+                                      {filled}/4
+                                    </span>
                                   </div>
-                                )}
-                            </div>
-                          );
-                        })}
+
+                                  <div
+                                    style={{
+                                      fontSize: 12.5,
+                                      color: "var(--text-secondary)",
+                                      lineHeight: 1.4,
+                                      display: "-webkit-box",
+                                      WebkitLineClamp: 2,
+                                      WebkitBoxOrient: "vertical",
+                                      overflow: "hidden",
+                                    }}
+                                  >
+                                    {concept.highYieldFocus}
+                                  </div>
+
+                                  <div
+                                    style={{
+                                      display: "flex",
+                                      alignItems: "center",
+                                      justifyContent: "space-between",
+                                      marginTop: 2,
+                                    }}
+                                  >
+                                    <div style={{ display: "flex", gap: 5 }}>
+                                      {concept.nodeTypes.map((nt) => (
+                                        <span
+                                          key={nt}
+                                          className="studio-label"
+                                          style={{
+                                            fontSize: 10,
+                                            color: accentForNodeType(nt),
+                                          }}
+                                        >
+                                          {nt}
+                                        </span>
+                                      ))}
+                                    </div>
+                                    <span
+                                      className="studio-mono"
+                                      style={{
+                                        fontSize: 10.5,
+                                        color: "var(--text-muted)",
+                                      }}
+                                    >
+                                      {MASTERY_LABELS[mState]}
+                                    </span>
+                                  </div>
+
+                                  {/* Patch-Cable Quick Jumps */}
+                                  {isSelected &&
+                                    (concept.suggestedFoundation.length > 0 ||
+                                      concept.connectsTo.length > 0) && (
+                                      <div
+                                        style={{
+                                          marginTop: 6,
+                                          paddingTop: 7,
+                                          borderTop:
+                                            "1px solid var(--border-etch)",
+                                          display: "flex",
+                                          flexWrap: "wrap",
+                                          gap: 6,
+                                        }}
+                                      >
+                                        {concept.suggestedFoundation.map(
+                                          (lbl) => {
+                                            const t = resolveLinkLabel(lbl);
+                                            return (
+                                              <button
+                                                key={`f-${lbl}`}
+                                                type="button"
+                                                onClick={(e) => {
+                                                  e.stopPropagation();
+                                                  if (t)
+                                                    jumpToConcept(t.concept.id);
+                                                }}
+                                                style={{
+                                                  display: "inline-flex",
+                                                  alignItems: "center",
+                                                  gap: 4,
+                                                  padding: "2px 7px",
+                                                  fontSize: 11,
+                                                  borderRadius: 4,
+                                                  border:
+                                                    "1px dashed var(--accent-amber)",
+                                                  background: "transparent",
+                                                  color: "var(--accent-amber)",
+                                                  cursor: t
+                                                    ? "pointer"
+                                                    : "default",
+                                                }}
+                                              >
+                                                <CornerDownRight size={11} />
+                                                {lbl}
+                                              </button>
+                                            );
+                                          },
+                                        )}
+                                        {concept.connectsTo.map((lbl) => {
+                                          const t = resolveLinkLabel(lbl);
+                                          return (
+                                            <button
+                                              key={`c-${lbl}`}
+                                              type="button"
+                                              onClick={(e) => {
+                                                e.stopPropagation();
+                                                if (t)
+                                                  jumpToConcept(t.concept.id);
+                                              }}
+                                              style={{
+                                                display: "inline-flex",
+                                                alignItems: "center",
+                                                gap: 4,
+                                                padding: "2px 7px",
+                                                fontSize: 11,
+                                                borderRadius: 4,
+                                                border:
+                                                  "1px solid var(--accent-teal)",
+                                                background: "transparent",
+                                                color: "var(--accent-teal)",
+                                                cursor: t
+                                                  ? "pointer"
+                                                  : "default",
+                                              }}
+                                            >
+                                              <ArrowRight size={11} />
+                                              {lbl}
+                                            </button>
+                                          );
+                                        })}
+                                      </div>
+                                    )}
+                                </div>
+                              );
+                            })}
+                          </div>
+                        )}
                       </div>
                     );
                   })}

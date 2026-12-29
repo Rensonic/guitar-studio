@@ -23,7 +23,12 @@ export const MASTERY_LABELS: Record<MasteryState, string> = {
   applied_in_a_song: "Applied in a Song",
 };
 
-export interface Subchapter {
+/**
+ * Canonical v2 Taxonomy: Module -> Chapter -> Concept
+ * (Note: `app_index_v2.json` stores concepts under the JSON key `subchapters`;
+ * TypeScript aliases preserve full JSON compatibility while enforcing Concept taxonomy.)
+ */
+export interface Concept {
   id: string;
   title: string;
   nodeTypes: NodeType[];
@@ -35,10 +40,12 @@ export interface Subchapter {
   masteryState: MasteryState;
 }
 
+export type Subchapter = Concept;
+
 export interface Chapter {
   id: string;
   title: string;
-  subchapters: Subchapter[];
+  subchapters: Concept[];
 }
 
 export interface Module {
@@ -75,8 +82,10 @@ export interface AppIndex {
   analyticalIndex: AnalyticalEntry[];
 }
 
-export interface SubchapterRef {
-  subchapter: Subchapter;
+export interface ConceptRef {
+  concept: Concept;
+  /** Legacy alias pointing to `concept` for smooth interop */
+  subchapter: Concept;
   chapterId: string;
   chapterTitle: string;
   moduleId: string;
@@ -84,6 +93,8 @@ export interface SubchapterRef {
   moduleTier: string;
   isVault: boolean;
 }
+
+export type SubchapterRef = ConceptRef;
 
 export interface CurriculumFilters {
   tier?: string | null;

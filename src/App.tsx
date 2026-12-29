@@ -1,17 +1,21 @@
 import { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import {
   BookOpen,
   Compass,
   Disc3,
   Gamepad2,
+  Guitar,
   Image as ImageIcon,
   List,
+  Moon,
   Search,
-  Sparkles,
+  Settings,
+  Sun,
 } from "lucide-react";
 import {
   curriculum,
-  getSubchapterById,
+  getConceptById,
   resolveLinkLabel,
 } from "./data/curriculumLoader";
 import { getSubchapterContent } from "./data/contentLoader";
@@ -25,6 +29,7 @@ import { SourcesDrawer } from "./components/SourcesDrawer";
 import { BottomRackDock } from "./components/BottomRackDock";
 import { TemplateWorkspace } from "./components/TemplateWorkspace";
 import { SongVaultView } from "./components/SongVaultView";
+import { GlobalFretDrawer } from "./components/GlobalFretDrawer";
 import type { NodeType } from "./types/curriculum";
 
 const NODE_TYPES: NodeType[] = ["Map", "Ear / Voice", "Voicing", "Workshop"];
@@ -47,16 +52,23 @@ export default function App() {
     activeView,
     setActiveView,
     selectedSubchapterId,
-    selectSubchapter,
+    selectConcept,
     lastVisitedSubchapterId,
-    openSubchapterTemplate,
-    showExperimentalVault,
-    toggleExperimentalVault,
+    openConceptTemplate,
     filterNodeType,
     setFilterNodeType,
     setQuickJumpOpen,
     isSourcesDrawerOpen,
     setSourcesDrawerOpen,
+    isFretDrawerOpen,
+    toggleFretDrawer,
+    setFretDrawerOpen,
+    isSettingsOpen,
+    setSettingsOpen,
+    citationModal,
+    closeCitationModal,
+    themeMode,
+    setThemeMode,
     backdropBlurPx,
     setBackdropBlurPx,
     backdropDim,
@@ -69,7 +81,14 @@ export default function App() {
   } = useStudioStore();
 
   const [showRoomPopover, setShowRoomPopover] = useState(false);
+  const [roomAnchorRect, setRoomAnchorRect] = useState<DOMRect | null>(null);
+  const roomBtnRef = useRef<HTMLButtonElement>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
+
+  // Sync root HTML data-theme attribute for global portals and scrollbars
+  useEffect(() => {
+    document.documentElement.setAttribute("data-theme", themeMode);
+  }, [themeMode]);
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
@@ -78,6 +97,7 @@ export default function App() {
         target &&
         (target.tagName === "INPUT" ||
           target.tagName === "TEXTAREA" ||
+          target.tagName === "SELECT" ||
           target.isContentEditable);
 
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
@@ -85,25 +105,48 @@ export default function App() {
         setQuickJumpOpen(true);
         return;
       }
+      if ((e.metaKey || e.ctrlKey) && e.key === ",") {
+        e.preventDefault();
+        setSettingsOpen(!isSettingsOpen);
+        return;
+      }
       if (inInput) return;
 
       if (e.key === "Escape") {
-        if (isSourcesDrawerOpen) {
+        if (citationModal) {
+          closeCitationModal();
+        } else if (isSettingsOpen) {
+          setSettingsOpen(false);
+        } else if (isSourcesDrawerOpen) {
           setSourcesDrawerOpen(false);
         } else if (showRoomPopover) {
           setShowRoomPopover(false);
+        } else if (isFretDrawerOpen) {
+          setFretDrawerOpen(false);
         } else if (activeView === "template") {
           setActiveView("skill-tree");
         }
+      } else if (
+        !e.metaKey &&
+        !e.ctrlKey &&
+        !e.altKey &&
+        e.key.toLowerCase() === "f"
+      ) {
+        e.preventDefault();
+        toggleFretDrawer();
       } else if (e.key.toLowerCase() === "s" && selectedSubchapterId) {
         e.preventDefault();
         setSourcesDrawerOpen(!isSourcesDrawerOpen);
-      } else if (e.key === "Enter" && activeView !== "template" && selectedSubchapterId) {
-        const ref = getSubchapterById(selectedSubchapterId);
+      } else if (
+        e.key === "Enter" &&
+        activeView !== "template" &&
+        selectedSubchapterId
+      ) {
+        const ref = getConceptById(selectedSubchapterId);
         if (ref) {
-          openSubchapterTemplate(
-            ref.subchapter.id,
-            ref.subchapter.nodeTypes[0],
+          openConceptTemplate(
+            ref.concept.id,
+            ref.concept.nodeTypes[0],
             "theory",
           );
         }
@@ -115,11 +158,18 @@ export default function App() {
     activeView,
     selectedSubchapterId,
     isSourcesDrawerOpen,
+    isSettingsOpen,
+    isFretDrawerOpen,
+    citationModal,
     showRoomPopover,
     setActiveView,
     setQuickJumpOpen,
     setSourcesDrawerOpen,
-    openSubchapterTemplate,
+    setSettingsOpen,
+    setFretDrawerOpen,
+    toggleFretDrawer,
+    closeCitationModal,
+    openConceptTemplate,
   ]);
 
   const handlePhotoUpload = (file: File | undefined) => {
@@ -133,25 +183,42 @@ export default function App() {
     reader.readAsDataURL(file);
   };
 
+  const toggleRoomPopover = () => {
+    if (!showRoomPopover && roomBtnRef.current) {
+      setRoomAnchorRect(roomBtnRef.current.getBoundingClientRect());
+    }
+    setShowRoomPopover((v) => !v);
+  };
+
   const selectedRef = selectedSubchapterId
-    ? getSubchapterById(selectedSubchapterId)
+    ? getConceptById(selectedSubchapterId)
     : undefined;
   const lastVisitedRef = lastVisitedSubchapterId
-    ? getSubchapterById(lastVisitedSubchapterId)
+    ? getConceptById(lastVisitedSubchapterId)
     : undefined;
 
   const selectedMastery = selectedRef
-    ? masteryById[selectedRef.subchapter.id] ?? selectedRef.subchapter.masteryState
+    ? masteryById[selectedRef.concept.id] ?? selectedRef.concept.masteryState
     : "not_started";
   const selectedContent = selectedRef ? getSubchapterContent(selectedRef) : null;
 
-  const backdropSrc = customBackdropUrl || "/studio-bg.jpg";
+  const defaultBackdrop =
+    themeMode === "light" ? "/studio-bg-light.jpg" : "/studio-bg-dark.jpg";
+  const backdropSrc = customBackdropUrl || defaultBackdrop;
   const isFullWidthView = activeView === "template" || activeView === "arcade";
 
   return (
-    <div style={{ position: "relative", width: "100vw", height: "100vh", overflow: "hidden" }}>
+    <div
+      data-theme={themeMode}
+      style={{
+        position: "relative",
+        width: "100vw",
+        height: "100vh",
+        overflow: "hidden",
+      }}
+    >
       {/* ====================================================================
-          IMMERSIVE BLURRED HD STUDIO ROOM BACKDROP (Archetype: John Mayer X)
+          IMMERSIVE BLURRED HD STUDIO ROOM BACKDROP (Dark & Light Studio Modes)
          ==================================================================== */}
       <div
         aria-hidden
@@ -162,9 +229,9 @@ export default function App() {
           backgroundImage: `url("${backdropSrc}")`,
           backgroundSize: "cover",
           backgroundPosition: "center",
-          filter: `blur(${backdropBlurPx}px) saturate(112%)`,
+          filter: `blur(${backdropBlurPx}px) saturate(110%)`,
           transform: "scale(1.06)",
-          transition: "filter 220ms ease",
+          transition: "filter 220ms ease, background-image 280ms ease",
         }}
       />
       <div
@@ -173,15 +240,27 @@ export default function App() {
           position: "fixed",
           inset: 0,
           zIndex: 0,
-          background: `radial-gradient(circle at 50% 35%, rgba(16, 18, 23, ${Math.max(
-            0.25,
-            backdropDim - 0.18,
-          )}) 0%, rgba(10, 11, 14, ${Math.min(0.92, backdropDim + 0.18)}) 100%)`,
+          background:
+            themeMode === "light"
+              ? `radial-gradient(circle at 50% 35%, rgba(252, 250, 245, ${Math.max(
+                  0.12,
+                  backdropDim - 0.14,
+                )}) 0%, rgba(235, 230, 222, ${Math.min(
+                  0.86,
+                  backdropDim + 0.16,
+                )}) 100%)`
+              : `radial-gradient(circle at 50% 35%, rgba(16, 18, 23, ${Math.max(
+                  0.22,
+                  backdropDim - 0.18,
+                )}) 0%, rgba(10, 11, 14, ${Math.min(
+                  0.92,
+                  backdropDim + 0.18,
+                )}) 100%)`,
         }}
       />
 
       {/* ====================================================================
-          FOREGROUND TRANSLUCENT SMOKED-GLASS STUDIO SHELL
+          FOREGROUND TRANSLUCENT FROSTED-GLASS STUDIO SHELL
          ==================================================================== */}
       <div
         style={{
@@ -192,33 +271,33 @@ export default function App() {
           height: "100vh",
         }}
       >
-        {/* Top Studio Header Bar (Archetype X Precision Bar) */}
+        {/* Top Studio Header Bar */}
         <header
           style={{
             display: "flex",
             alignItems: "center",
             justifyContent: "space-between",
-            padding: "0 20px",
+            padding: "0 18px",
             borderBottom: "1px solid var(--border-etch)",
-            background: "rgba(15, 17, 21, 0.76)",
+            background: "var(--bg-header)",
             backdropFilter: "var(--blur-glass)",
             WebkitBackdropFilter: "var(--blur-glass)",
-            boxShadow: "inset 0 -1px 0 rgba(0,0,0,0.45)",
-            gap: 16,
+            gap: 12,
           }}
         >
-          <div style={{ display: "flex", alignItems: "center", gap: 20 }}>
-            <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
+          <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
+            <div style={{ display: "flex", alignItems: "center", gap: 9 }}>
               <span className="studio-led studio-led--amber" />
               <span
                 style={{
                   fontWeight: 600,
-                  fontSize: 14.5,
+                  fontSize: 14,
                   letterSpacing: "0.14em",
                   color: "var(--accent-silver)",
+                  whiteSpace: "nowrap",
                 }}
               >
-                ARCHETYPE · STUDIO
+                GUITAR · STUDIO
               </span>
             </div>
 
@@ -227,7 +306,7 @@ export default function App() {
                 display: "inline-flex",
                 padding: 3,
                 borderRadius: 7,
-                background: "rgba(0, 0, 0, 0.32)",
+                background: "var(--bg-control)",
                 border: "1px solid var(--border-etch)",
                 gap: 3,
               }}
@@ -238,7 +317,7 @@ export default function App() {
                 { id: "arcade", label: "Arcade", icon: Gamepad2 },
                 {
                   id: "song-vault",
-                  label: `Vault (${songVaultTakes.length})`,
+                  label: `Song Vault (${songVaultTakes.length})`,
                   icon: Disc3,
                 },
               ].map(({ id, label, icon: Icon }) => {
@@ -252,13 +331,13 @@ export default function App() {
                       display: "inline-flex",
                       alignItems: "center",
                       gap: 6,
-                      padding: "5px 13px",
+                      padding: "5px 12px",
                       borderRadius: 5,
                       border: active
-                        ? "1px solid rgba(255, 255, 255, 0.16)"
+                        ? "1px solid var(--border-etch-strong)"
                         : "1px solid transparent",
                       background: active
-                        ? "rgba(255, 255, 255, 0.1)"
+                        ? "var(--btn-primary-bg)"
                         : "transparent",
                       color: active ? "var(--text-primary)" : "var(--text-muted)",
                       fontSize: 12.5,
@@ -267,7 +346,10 @@ export default function App() {
                       transition: "all 130ms ease",
                     }}
                   >
-                    <Icon size={13.5} color={active ? "var(--accent-amber)" : "currentColor"} />
+                    <Icon
+                      size={13.5}
+                      color={active ? "var(--accent-amber)" : "currentColor"}
+                    />
                     {label}
                   </button>
                 );
@@ -275,8 +357,8 @@ export default function App() {
             </nav>
           </div>
 
-          <div style={{ display: "flex", alignItems: "center", gap: 8, position: "relative" }}>
-            {/* Node Type Filter Pills */}
+          <div style={{ display: "flex", alignItems: "center", gap: 7 }}>
+            {/* Node Type Filter Pills (Experimental Vault now lives cleanly inside Workshop) */}
             {(activeView === "skill-tree" || activeView === "index-list") && (
               <div style={{ display: "flex", gap: 4 }}>
                 {NODE_TYPES.map((nt) => {
@@ -299,34 +381,33 @@ export default function App() {
                     </button>
                   );
                 })}
-
-                <button
-                  type="button"
-                  onClick={toggleExperimentalVault}
-                  className="studio-btn"
-                  style={{
-                    padding: "4px 9px",
-                    fontSize: 11.5,
-                    borderColor: showExperimentalVault
-                      ? "var(--accent-amber)"
-                      : "var(--border-etch)",
-                    color: showExperimentalVault
-                      ? "var(--accent-amber)"
-                      : "var(--text-muted)",
-                  }}
-                >
-                  <Sparkles size={11.5} />
-                  Exp. Vault
-                </button>
               </div>
             )}
 
-            {/* Studio Room Ambience Control */}
+            {/* Persistent Global Reference Fretboard Drawer Toggle (`Fret ON/OFF`) */}
             <button
               type="button"
+              onClick={toggleFretDrawer}
+              className={`studio-btn ${isFretDrawerOpen ? "studio-btn--primary" : ""}`}
+              title="Slide up interactive reference fretboard from bottom (Shortcut: F)"
+              style={{ padding: "5px 11px", fontSize: 12 }}
+            >
+              <Guitar
+                size={13.5}
+                color={
+                  isFretDrawerOpen ? "var(--accent-amber)" : "var(--accent-teal)"
+                }
+              />
+              <span>Fret {isFretDrawerOpen ? "ON" : "OFF"}</span>
+            </button>
+
+            {/* Studio Room Ambience Popover Trigger (Rendered via Portal so never clipped) */}
+            <button
+              ref={roomBtnRef}
+              type="button"
               className="studio-btn"
-              onClick={() => setShowRoomPopover((v) => !v)}
-              title="Adjust studio room backdrop blur, dim, or load your own photo"
+              onClick={toggleRoomPopover}
+              title="Adjust studio lighting mode, room blur, dimmer, or custom photo"
               style={{ padding: "5px 10px", fontSize: 12 }}
             >
               <ImageIcon size={13} color="var(--accent-amber)" />
@@ -337,96 +418,25 @@ export default function App() {
               type="button"
               className="studio-btn"
               onClick={() => setQuickJumpOpen(true)}
-              style={{ padding: "5px 11px", fontSize: 12.5 }}
+              style={{ padding: "5px 10px", fontSize: 12 }}
             >
               <Search size={13} />
-              <span>Search</span>
               <span className="studio-mono" style={{ fontSize: 11, color: "var(--text-muted)" }}>
                 ⌘K
               </span>
             </button>
 
-            {/* Studio Room Backdrop Popover */}
-            {showRoomPopover && (
-              <div
-                className="faceplate-card"
-                style={{
-                  position: "absolute",
-                  top: 44,
-                  right: 0,
-                  width: 300,
-                  padding: 16,
-                  zIndex: 95,
-                  display: "flex",
-                  flexDirection: "column",
-                  gap: 12,
-                }}
-              >
-                <div className="studio-label" style={{ color: "var(--accent-amber)" }}>
-                  STUDIO ROOM AMBIENCE
-                </div>
-
-                <div style={{ display: "flex", flexDirection: "column", gap: 4 }}>
-                  <div style={{ display: "flex", justifyContent: "space-between", fontSize: 12.5 }}>
-                    <span>Depth Blur</span>
-                    <span className="studio-mono">{backdropBlurPx}px</span>
-                  </div>
-                  <input
-                    type="range"
-                    min={0}
-                    max={28}
-                    value={backdropBlurPx}
-                    onChange={(e) => setBackdropBlurPx(Number(e.target.value))}
-                    style={{ accentColor: "var(--accent-amber)" }}
-                  />
-                </div>
-
-                <div style={{ display: "flex", flexDirection: "column", gap: 4 }}>
-                  <div style={{ display: "flex", justifyContent: "space-between", fontSize: 12.5 }}>
-                    <span>Room Dimmer</span>
-                    <span className="studio-mono">{Math.round(backdropDim * 100)}%</span>
-                  </div>
-                  <input
-                    type="range"
-                    min={0.2}
-                    max={0.88}
-                    step={0.02}
-                    value={backdropDim}
-                    onChange={(e) => setBackdropDim(Number(e.target.value))}
-                    style={{ accentColor: "var(--accent-amber)" }}
-                  />
-                </div>
-
-                <input
-                  ref={fileInputRef}
-                  type="file"
-                  accept="image/*"
-                  style={{ display: "none" }}
-                  onChange={(e) => handlePhotoUpload(e.target.files?.[0])}
-                />
-
-                <div style={{ display: "flex", gap: 8 }}>
-                  <button
-                    type="button"
-                    className="studio-btn studio-btn--primary"
-                    style={{ flex: 1, fontSize: 12 }}
-                    onClick={() => fileInputRef.current?.click()}
-                  >
-                    Upload Room Photo
-                  </button>
-                  {customBackdropUrl && (
-                    <button
-                      type="button"
-                      className="studio-btn"
-                      style={{ fontSize: 12 }}
-                      onClick={() => setCustomBackdropUrl(null)}
-                    >
-                      Reset
-                    </button>
-                  )}
-                </div>
-              </div>
-            )}
+            {/* Studio Settings Modal Trigger */}
+            <button
+              type="button"
+              className="studio-btn"
+              onClick={() => setSettingsOpen(true)}
+              title="Audio I/O (Focusrite Ch 1/Ch 2), Appearance & Layout Settings (⌘,)"
+              style={{ padding: "5px 10px", fontSize: 12 }}
+            >
+              <Settings size={13.5} />
+              Settings
+            </button>
           </div>
         </header>
 
@@ -440,17 +450,38 @@ export default function App() {
             overflow: "hidden",
           }}
         >
-          <main style={{ padding: 24, overflowY: "auto" }}>
+          <main
+            style={{
+              padding: 24,
+              paddingBottom: isFretDrawerOpen ? 310 : 28,
+              overflowY: "auto",
+            }}
+          >
             {activeView !== "template" && (
-              <div style={{ marginBottom: 18 }}>
-                <div className="studio-label" style={{ color: "var(--accent-amber)", marginBottom: 4 }}>
-                  {curriculum.meta.moduleCount} MODULES · {curriculum.meta.subchapterCount} CONCEPTS · {curriculum.meta.bibliographyCount} CANONICAL BOOKS
+              <div style={{ marginBottom: 16 }}>
+                <div
+                  className="studio-label"
+                  style={{ color: "var(--accent-amber)", marginBottom: 4 }}
+                >
+                  {curriculum.meta.moduleCount} MODULES ·{" "}
+                  {curriculum.meta.chapterCount} CHAPTERS ·{" "}
+                  {curriculum.meta.subchapterCount} CONCEPTS ·{" "}
+                  {curriculum.meta.bibliographyCount} CANONICAL BOOKS
                 </div>
-                <h1 style={{ margin: 0, fontSize: "var(--text-h2)", fontWeight: 600, letterSpacing: "-0.01em" }}>
+                <h1
+                  style={{
+                    margin: 0,
+                    fontSize: "var(--text-h2)",
+                    fontWeight: 600,
+                    letterSpacing: "-0.01em",
+                  }}
+                >
                   {activeView === "skill-tree" && "Curriculum Skill Tree"}
                   {activeView === "index-list" && "Canonical Concept Directory"}
-                  {activeView === "arcade" && "Concept Arcade — Ear, Fretboard & Harmony"}
-                  {activeView === "song-vault" && "Song Vault — Recorded Chord Loops"}
+                  {activeView === "arcade" &&
+                    "Concept Arcade — Ear, Fretboard & Harmony"}
+                  {activeView === "song-vault" &&
+                    "Song Vault — Recorded Chord Loops"}
                 </h1>
               </div>
             )}
@@ -462,15 +493,15 @@ export default function App() {
             {activeView === "template" && <TemplateWorkspace />}
           </main>
 
-          {/* Right Smoked-Glass Inspector Drawer (Shown on Skill Tree / Index / Vault) */}
+          {/* Right Frosted-Glass Inspector Drawer */}
           {!isFullWidthView && (
             <aside
               style={{
                 padding: 18,
                 borderLeft: "1px solid var(--border-etch)",
-                background: "rgba(12, 14, 18, 0.42)",
-                backdropFilter: "blur(14px)",
-                WebkitBackdropFilter: "blur(14px)",
+                background: "var(--bg-inspector)",
+                backdropFilter: "blur(16px)",
+                WebkitBackdropFilter: "blur(16px)",
                 overflowY: "auto",
                 display: "flex",
                 flexDirection: "column",
@@ -479,49 +510,63 @@ export default function App() {
             >
               {lastVisitedRef && (
                 <div className="faceplate-card" style={{ padding: 16 }}>
-                  <div className="studio-label" style={{ color: "var(--accent-amber)", marginBottom: 6 }}>
+                  <div
+                    className="studio-label"
+                    style={{ color: "var(--accent-amber)", marginBottom: 6 }}
+                  >
                     PICK UP &amp; PLAY
                   </div>
-                  <div style={{ fontSize: 15.5, fontWeight: 600, marginBottom: 12 }}>
-                    {lastVisitedRef.subchapter.title}
+                  <div
+                    style={{ fontSize: 15.5, fontWeight: 600, marginBottom: 12 }}
+                  >
+                    {lastVisitedRef.concept.title}
                   </div>
                   <button
                     type="button"
                     className="studio-btn studio-btn--primary"
                     style={{ width: "100%" }}
                     onClick={() =>
-                      openSubchapterTemplate(
-                        lastVisitedRef.subchapter.id,
-                        lastVisitedRef.subchapter.nodeTypes[0],
+                      openConceptTemplate(
+                        lastVisitedRef.concept.id,
+                        lastVisitedRef.concept.nodeTypes[0],
                         "theory",
                       )
                     }
                   >
-                    Resume Lesson (Enter)
+                    Resume Concept (Enter)
                   </button>
                 </div>
               )}
 
               {selectedRef && selectedContent && (
-                <div className="glass-panel" style={{ padding: 18, flex: 1, display: "flex", flexDirection: "column", gap: 12 }}>
+                <div
+                  className="glass-panel"
+                  style={{
+                    padding: 18,
+                    flex: 1,
+                    display: "flex",
+                    flexDirection: "column",
+                    gap: 12,
+                  }}
+                >
                   <div>
                     <div className="studio-label" style={{ marginBottom: 4 }}>
-                      {selectedRef.moduleTitle}
+                      {selectedRef.moduleTitle} › {selectedRef.chapterTitle}
                     </div>
                     <div style={{ fontSize: 17, fontWeight: 600 }}>
-                      {selectedRef.subchapter.title}
+                      {selectedRef.concept.title}
                     </div>
                   </div>
 
                   <div style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
-                    {selectedRef.subchapter.nodeTypes.map((nt) => (
+                    {selectedRef.concept.nodeTypes.map((nt) => (
                       <span
                         key={nt}
                         className="studio-label"
                         style={{
                           color: accentForNodeType(nt),
                           border: "1px solid var(--border-etch-strong)",
-                          background: "rgba(255,255,255,0.03)",
+                          background: "var(--btn-bg)",
                           padding: "2px 8px",
                           borderRadius: 4,
                         }}
@@ -531,55 +576,91 @@ export default function App() {
                     ))}
                   </div>
 
-                  <p style={{ margin: 0, fontSize: 14, color: "var(--text-secondary)", lineHeight: 1.55 }}>
+                  <p
+                    style={{
+                      margin: 0,
+                      fontSize: 14,
+                      color: "var(--text-secondary)",
+                      lineHeight: 1.55,
+                    }}
+                  >
                     {selectedContent.coreTakeaway}
                   </p>
 
                   <div>
                     <div className="studio-label" style={{ marginBottom: 6 }}>
-                      MASTERY PROGRESS
+                      CONCEPT MASTERY
                     </div>
                     <MasteryRing
                       state={selectedMastery}
-                      onChange={(next) => setMasteryState(selectedRef.subchapter.id, next)}
+                      onChange={(next) =>
+                        setMasteryState(selectedRef.concept.id, next)
+                      }
                     />
                   </div>
 
-                  {selectedRef.subchapter.suggestedFoundation.length > 0 && (
+                  {selectedRef.concept.suggestedFoundation.length > 0 && (
                     <div>
                       <div className="studio-label" style={{ marginBottom: 5 }}>
                         SUGGESTED FOUNDATION
                       </div>
                       <div style={{ display: "flex", flexWrap: "wrap", gap: 5 }}>
-                        {selectedRef.subchapter.suggestedFoundation.map((label) => {
-                          const resolved = resolveLinkLabel(label);
-                          return (
-                            <button
-                              key={label}
-                              type="button"
-                              className="studio-btn"
-                              style={{ fontSize: 12, padding: "4px 8px", borderStyle: "dashed" }}
-                              onClick={() => resolved && selectSubchapter(resolved.subchapter.id)}
-                            >
-                              ← {label}
-                            </button>
-                          );
-                        })}
+                        {selectedRef.concept.suggestedFoundation.map(
+                          (label) => {
+                            const resolved = resolveLinkLabel(label);
+                            return (
+                              <button
+                                key={label}
+                                type="button"
+                                className="studio-btn"
+                                style={{
+                                  fontSize: 12,
+                                  padding: "4px 8px",
+                                  borderStyle: "dashed",
+                                }}
+                                onClick={() =>
+                                  resolved && selectConcept(resolved.concept.id)
+                                }
+                              >
+                                ← {label}
+                              </button>
+                            );
+                          },
+                        )}
                       </div>
                     </div>
                   )}
 
-                  <div style={{ marginTop: "auto", display: "flex", flexDirection: "column", gap: 8 }}>
+                  <div
+                    style={{
+                      marginTop: "auto",
+                      display: "flex",
+                      flexDirection: "column",
+                      gap: 8,
+                    }}
+                  >
                     <button
                       type="button"
                       className="studio-btn"
-                      style={{ width: "100%", justifyContent: "space-between" }}
+                      style={{
+                        width: "100%",
+                        justifyContent: "space-between",
+                      }}
                       onClick={() => setSourcesDrawerOpen(true)}
                     >
-                      <span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}>
+                      <span
+                        style={{
+                          display: "inline-flex",
+                          alignItems: "center",
+                          gap: 6,
+                        }}
+                      >
                         <BookOpen size={13.5} color="var(--accent-amber)" />
-                        <span className="studio-mono" style={{ fontSize: 12 }}>
-                          Sources ({selectedRef.subchapter.sources.length})
+                        <span
+                          className="studio-mono"
+                          style={{ fontSize: 12 }}
+                        >
+                          Sources ({selectedRef.concept.sources.length})
                         </span>
                       </span>
                       <span className="studio-label">OPEN (S)</span>
@@ -590,14 +671,14 @@ export default function App() {
                       className="studio-btn studio-btn--primary"
                       style={{ width: "100%", padding: "10px 14px" }}
                       onClick={() =>
-                        openSubchapterTemplate(
-                          selectedRef.subchapter.id,
-                          selectedRef.subchapter.nodeTypes[0],
+                        openConceptTemplate(
+                          selectedRef.concept.id,
+                          selectedRef.concept.nodeTypes[0],
                           "theory",
                         )
                       }
                     >
-                      Start 5-Step Lesson →
+                      Open 5-Step Concept →
                     </button>
                   </div>
                 </div>
@@ -606,12 +687,154 @@ export default function App() {
           )}
         </div>
 
+        {/* Persistent Global Bottom-Slide Reference Fretboard Drawer */}
+        <GlobalFretDrawer />
+
         {/* Persistent Bottom Studio Rack Dock */}
         <BottomRackDock />
 
         <QuickJumpModal />
         <SourcesDrawer />
       </div>
+
+      {/* ====================================================================
+          PORTAL ROOM AMBIENCE POPOVER (Never trapped behind main/header stacking)
+         ==================================================================== */}
+      {showRoomPopover &&
+        createPortal(
+          <>
+            <div
+              onClick={() => setShowRoomPopover(false)}
+              style={{
+                position: "fixed",
+                inset: 0,
+                zIndex: 9990,
+                background: "transparent",
+              }}
+            />
+            <div
+              className="portal-popover"
+              style={{
+                position: "fixed",
+                top: (roomAnchorRect?.bottom ?? 50) + 8,
+                right: Math.max(
+                  16,
+                  window.innerWidth - (roomAnchorRect?.right ?? window.innerWidth - 18),
+                ),
+                width: 316,
+                padding: 16,
+                zIndex: 9999,
+                display: "flex",
+                flexDirection: "column",
+                gap: 13,
+              }}
+            >
+              <div
+                className="studio-label"
+                style={{ color: "var(--accent-amber)" }}
+              >
+                STUDIO ROOM &amp; LIGHTING MODE
+              </div>
+
+              {/* Dark vs Light Studio Switcher */}
+              <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 6 }}>
+                <button
+                  type="button"
+                  onClick={() => setThemeMode("dark")}
+                  className={`studio-btn ${themeMode === "dark" ? "studio-btn--primary" : ""}`}
+                  style={{ fontSize: 12 }}
+                >
+                  <Moon size={13} />
+                  Dark Studio
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setThemeMode("light")}
+                  className={`studio-btn ${themeMode === "light" ? "studio-btn--primary" : ""}`}
+                  style={{ fontSize: 12 }}
+                >
+                  <Sun size={13} />
+                  Light Studio
+                </button>
+              </div>
+
+              <div style={{ display: "flex", flexDirection: "column", gap: 4 }}>
+                <div
+                  style={{
+                    display: "flex",
+                    justifyContent: "space-between",
+                    fontSize: 12.5,
+                  }}
+                >
+                  <span>Depth Blur</span>
+                  <span className="studio-mono">{backdropBlurPx}px</span>
+                </div>
+                <input
+                  type="range"
+                  min={0}
+                  max={28}
+                  value={backdropBlurPx}
+                  onChange={(e) => setBackdropBlurPx(Number(e.target.value))}
+                  style={{ accentColor: "var(--accent-amber)" }}
+                />
+              </div>
+
+              <div style={{ display: "flex", flexDirection: "column", gap: 4 }}>
+                <div
+                  style={{
+                    display: "flex",
+                    justifyContent: "space-between",
+                    fontSize: 12.5,
+                  }}
+                >
+                  <span>Room Dimmer</span>
+                  <span className="studio-mono">
+                    {Math.round(backdropDim * 100)}%
+                  </span>
+                </div>
+                <input
+                  type="range"
+                  min={0.12}
+                  max={0.88}
+                  step={0.02}
+                  value={backdropDim}
+                  onChange={(e) => setBackdropDim(Number(e.target.value))}
+                  style={{ accentColor: "var(--accent-amber)" }}
+                />
+              </div>
+
+              <input
+                ref={fileInputRef}
+                type="file"
+                accept="image/*"
+                style={{ display: "none" }}
+                onChange={(e) => handlePhotoUpload(e.target.files?.[0])}
+              />
+
+              <div style={{ display: "flex", gap: 8 }}>
+                <button
+                  type="button"
+                  className="studio-btn"
+                  style={{ flex: 1, fontSize: 12 }}
+                  onClick={() => fileInputRef.current?.click()}
+                >
+                  Custom Room Photo
+                </button>
+                {customBackdropUrl && (
+                  <button
+                    type="button"
+                    className="studio-btn"
+                    style={{ fontSize: 12 }}
+                    onClick={() => setCustomBackdropUrl(null)}
+                  >
+                    Reset
+                  </button>
+                )}
+              </div>
+            </div>
+          </>,
+          document.body,
+        )}
     </div>
   );
 }

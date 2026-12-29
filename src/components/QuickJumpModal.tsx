@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Search } from "lucide-react";
-import { filterSubchapters } from "../data/curriculumLoader";
+import { filterConcepts } from "../data/curriculumLoader";
 import { useStudioStore } from "../store/useStudioStore";
 import type { NodeType } from "../types/curriculum";
 
@@ -21,7 +21,7 @@ export function QuickJumpModal() {
   const isOpen = useStudioStore((s) => s.isQuickJumpOpen);
   const setOpen = useStudioStore((s) => s.setQuickJumpOpen);
   const masteryById = useStudioStore((s) => s.masteryById);
-  const openSubchapterTemplate = useStudioStore((s) => s.openSubchapterTemplate);
+  const openConceptTemplate = useStudioStore((s) => s.openConceptTemplate);
 
   const [query, setQuery] = useState("");
   const [cursor, setCursor] = useState(0);
@@ -29,7 +29,7 @@ export function QuickJumpModal() {
 
   const results = useMemo(
     () =>
-      filterSubchapters({ includeVault: true, query }, masteryById).slice(0, 14),
+      filterConcepts({ includeVault: true, query }, masteryById).slice(0, 14),
     [query, masteryById],
   );
 
@@ -49,8 +49,8 @@ export function QuickJumpModal() {
       style={{
         position: "fixed",
         inset: 0,
-        zIndex: 100,
-        background: "rgba(12, 14, 16, 0.72)",
+        zIndex: 9200,
+        background: "var(--bg-modal-backdrop)",
         display: "flex",
         alignItems: "flex-start",
         justifyContent: "center",
@@ -59,15 +59,13 @@ export function QuickJumpModal() {
     >
       <div
         onClick={(e) => e.stopPropagation()}
+        className="portal-popover"
         style={{
           width: 680,
           maxHeight: "70vh",
           display: "flex",
           flexDirection: "column",
-          background: "var(--bg-panel)",
-          border: "1px solid var(--border-etch)",
           borderRadius: "var(--radius-lg)",
-          boxShadow: "0 24px 60px rgba(0,0,0,0.55)",
           overflow: "hidden",
         }}
       >
@@ -98,15 +96,15 @@ export function QuickJumpModal() {
               } else if (e.key === "Enter" && results[cursor]) {
                 e.preventDefault();
                 const target = results[cursor];
-                openSubchapterTemplate(
-                  target.subchapter.id,
-                  target.subchapter.nodeTypes[0],
+                openConceptTemplate(
+                  target.concept.id,
+                  target.concept.nodeTypes[0],
                 );
               } else if (e.key === "Escape") {
                 setOpen(false);
               }
             }}
-            placeholder="Jump to any of the 78 subchapters, chapters, or concepts..."
+            placeholder="Jump to any of the 78 concepts, chapters, or modules..."
             style={{
               flex: 1,
               background: "transparent",
@@ -130,14 +128,14 @@ export function QuickJumpModal() {
           ) : (
             results.map((ref, idx) => {
               const active = idx === cursor;
-              const primaryType = ref.subchapter.nodeTypes[0] ?? "Map";
+              const primaryType = ref.concept.nodeTypes[0] ?? "Map";
               return (
                 <button
-                  key={ref.subchapter.id}
+                  key={ref.concept.id}
                   type="button"
                   onMouseEnter={() => setCursor(idx)}
                   onClick={() =>
-                    openSubchapterTemplate(ref.subchapter.id, primaryType)
+                    openConceptTemplate(ref.concept.id, primaryType)
                   }
                   style={{
                     width: "100%",
@@ -156,7 +154,7 @@ export function QuickJumpModal() {
                 >
                   <div>
                     <div style={{ fontSize: 15, fontWeight: 500 }}>
-                      {ref.subchapter.title}
+                      {ref.concept.title}
                     </div>
                     <div style={{ fontSize: 12, color: "var(--text-muted)", marginTop: 2 }}>
                       {ref.moduleTitle} › {ref.chapterTitle}
