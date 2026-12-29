@@ -2,7 +2,6 @@ import { useEffect } from "react";
 import { BookOpen, Compass, Disc3, List, Search, Sparkles } from "lucide-react";
 import {
   curriculum,
-  getAllModules,
   getSubchapterById,
   resolveLinkLabel,
 } from "./data/curriculumLoader";
@@ -10,6 +9,9 @@ import { getSubchapterContent } from "./data/contentLoader";
 import { useStudioStore } from "./store/useStudioStore";
 import { MasteryRing } from "./components/MasteryRing";
 import { QuickJumpModal } from "./components/QuickJumpModal";
+import { SkillTreeView } from "./components/SkillTreeView";
+import { IndexListView } from "./components/IndexListView";
+import { SourcesDrawer } from "./components/SourcesDrawer";
 import type { NodeType } from "./types/curriculum";
 
 const NODE_TYPES: NodeType[] = ["Map", "Ear / Voice", "Voicing", "Workshop"];
@@ -40,6 +42,8 @@ export default function App() {
     filterNodeType,
     setFilterNodeType,
     setQuickJumpOpen,
+    isSourcesDrawerOpen,
+    setSourcesDrawerOpen,
     masteryById,
     setMasteryState,
     songVaultTakes,
@@ -62,7 +66,14 @@ export default function App() {
       if (inInput) return;
 
       if (e.key === "Escape") {
-        if (activeView === "template") setActiveView("skill-tree");
+        if (isSourcesDrawerOpen) {
+          setSourcesDrawerOpen(false);
+        } else if (activeView === "template") {
+          setActiveView("skill-tree");
+        }
+      } else if (e.key.toLowerCase() === "s" && selectedSubchapterId) {
+        e.preventDefault();
+        setSourcesDrawerOpen(!isSourcesDrawerOpen);
       } else if (e.key === "Enter" && activeView !== "template" && selectedSubchapterId) {
         const ref = getSubchapterById(selectedSubchapterId);
         if (ref) {
@@ -72,9 +83,16 @@ export default function App() {
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [activeView, selectedSubchapterId, setActiveView, setQuickJumpOpen, openSubchapterTemplate]);
+  }, [
+    activeView,
+    selectedSubchapterId,
+    isSourcesDrawerOpen,
+    setActiveView,
+    setQuickJumpOpen,
+    setSourcesDrawerOpen,
+    openSubchapterTemplate,
+  ]);
 
-  const modules = getAllModules(showExperimentalVault);
   const selectedRef = selectedSubchapterId
     ? getSubchapterById(selectedSubchapterId)
     : undefined;
@@ -249,47 +267,45 @@ export default function App() {
             {activeView === "template" && (selectedRef?.subchapter.title ?? "Practice Workspace")}
           </h1>
 
-          {/* Module Rack Preview Grid (Upgraded to Interactive Graph in Milestone 2) */}
-          <div
-            style={{
-              display: "grid",
-              gridTemplateColumns: "repeat(2, minmax(0, 1fr))",
-              gap: 14,
-            }}
-          >
-            {modules.map((mod) => {
-              const subs = mod.chapters.flatMap((c) => c.subchapters);
-              const filteredSubs = filterNodeType
-                ? subs.filter((s) => s.nodeTypes.includes(filterNodeType))
-                : subs;
-              if (filterNodeType && filteredSubs.length === 0) return null;
-              const firstSub = filteredSubs[0];
-
-              return (
-                <div
-                  key={mod.id}
-                  onClick={() => firstSub && selectSubchapter(firstSub.id)}
-                  style={{
-                    background: "var(--bg-panel)",
-                    border: "1px solid var(--border-etch)",
-                    borderRadius: "var(--radius-md)",
-                    padding: "16px 18px",
-                    cursor: "pointer",
-                  }}
-                >
-                  <div className="studio-label" style={{ color: "var(--accent-teal)", marginBottom: 4 }}>
-                    {mod.tier}
-                  </div>
-                  <div style={{ fontSize: 17, fontWeight: 600, marginBottom: 8 }}>
-                    {mod.title}
-                  </div>
-                  <div className="studio-mono" style={{ fontSize: 12, color: "var(--text-muted)" }}>
-                    {mod.chapters.length} Chapters · {filteredSubs.length} Subchapters
-                  </div>
-                </div>
-              );
-            })}
-          </div>
+          {/* Active Main Workspace */}
+          {activeView === "skill-tree" && <SkillTreeView />}
+          {activeView === "index-list" && <IndexListView />}
+          {activeView === "song-vault" && (
+            <div style={{ color: "var(--text-muted)", fontSize: 15 }}>
+              Record chord loops in the bottom rack (Milestone 3) and pin takes to populate your Song Vault.
+            </div>
+          )}
+          {activeView === "template" && selectedRef && (
+            <div
+              style={{
+                padding: 24,
+                borderRadius: "var(--radius-md)",
+                background: "var(--bg-panel)",
+                border: "1px solid var(--border-etch)",
+              }}
+            >
+              <div className="studio-label" style={{ color: "var(--accent-teal)", marginBottom: 6 }}>
+                PRACTICE TEMPLATE PREVIEW (MILESTONE 4)
+              </div>
+              <p style={{ margin: "0 0 12px", fontSize: 15 }}>
+                {selectedContent?.guitarPrompt}
+              </p>
+              <button
+                type="button"
+                onClick={() => setActiveView("skill-tree")}
+                style={{
+                  padding: "7px 12px",
+                  borderRadius: "var(--radius-sm)",
+                  border: "1px solid var(--border-etch)",
+                  background: "var(--bg-chassis)",
+                  color: "var(--text-primary)",
+                  cursor: "pointer",
+                }}
+              >
+                ← Back to Skill Tree (Esc)
+              </button>
+            </div>
+          )}
         </main>
 
         {/* Right Cream Faceplate Inspector Drawer (340px) */}
@@ -427,23 +443,34 @@ export default function App() {
                 </div>
               )}
 
-              <div
+              <button
+                type="button"
+                onClick={() => setSourcesDrawerOpen(true)}
                 style={{
+                  width: "100%",
                   display: "flex",
                   alignItems: "center",
+                  justifyContent: "space-between",
                   gap: 6,
                   fontSize: 12,
-                  color: "var(--text-on-cream-muted)",
-                  borderTop: "1px solid var(--border-etch-light)",
-                  paddingTop: 10,
+                  color: "var(--text-on-cream)",
+                  background: "var(--bg-faceplate-muted)",
+                  border: "1px solid var(--border-etch-light)",
+                  borderRadius: "var(--radius-sm)",
+                  padding: "9px 12px",
+                  cursor: "pointer",
                 }}
               >
-                <BookOpen size={13} />
-                <span className="studio-mono">
-                  Sources ({selectedRef.subchapter.sources.length}) ·{" "}
-                  {selectedRef.subchapter.sources[0] ?? "Canonical"}
+                <span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}>
+                  <BookOpen size={14} color="var(--accent-teal)" />
+                  <span className="studio-mono">
+                    Sources ({selectedRef.subchapter.sources.length})
+                  </span>
                 </span>
-              </div>
+                <span className="studio-label" style={{ color: "var(--text-on-cream-muted)" }}>
+                  OPEN (S)
+                </span>
+              </button>
             </div>
           )}
         </aside>
@@ -477,6 +504,7 @@ export default function App() {
       </footer>
 
       <QuickJumpModal />
+      <SourcesDrawer />
     </div>
   );
 }
