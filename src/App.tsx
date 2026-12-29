@@ -1,19 +1,91 @@
-import appIndex from "./data/app_index_v2.json";
+import { useEffect } from "react";
+import { BookOpen, Compass, Disc3, List, Search, Sparkles } from "lucide-react";
+import {
+  curriculum,
+  getAllModules,
+  getSubchapterById,
+  resolveLinkLabel,
+} from "./data/curriculumLoader";
+import { getSubchapterContent } from "./data/contentLoader";
+import { useStudioStore } from "./store/useStudioStore";
+import { MasteryRing } from "./components/MasteryRing";
+import { QuickJumpModal } from "./components/QuickJumpModal";
+import type { NodeType } from "./types/curriculum";
 
-const NODE_BADGES = [
-  { label: "Map", color: "var(--accent-teal)", desc: "Fretboard visualization & navigation" },
-  { label: "Ear / Voice", color: "var(--accent-blue)", desc: "Aural recognition & singing first" },
-  { label: "Voicing", color: "var(--accent-amber)", desc: "6-string grips & voice leading" },
-  { label: "Workshop", color: "var(--accent-coral)", desc: "Songwriting & loop breaking" },
-];
+const NODE_TYPES: NodeType[] = ["Map", "Ear / Voice", "Voicing", "Workshop"];
+
+function accentForNodeType(type: NodeType): string {
+  switch (type) {
+    case "Map":
+      return "var(--accent-teal)";
+    case "Ear / Voice":
+      return "var(--accent-blue)";
+    case "Voicing":
+      return "var(--accent-amber)";
+    case "Workshop":
+      return "var(--accent-coral)";
+  }
+}
 
 export default function App() {
-  const modules = appIndex.modules ?? [];
-  const chapterCount = modules.reduce((acc, m) => acc + (m.chapters?.length ?? 0), 0);
-  const subchapterCount = modules.reduce(
-    (acc, m) => acc + m.chapters.reduce((cAcc, c) => cAcc + (c.subchapters?.length ?? 0), 0),
-    0,
-  );
+  const {
+    activeView,
+    setActiveView,
+    selectedSubchapterId,
+    selectSubchapter,
+    lastVisitedSubchapterId,
+    openSubchapterTemplate,
+    showExperimentalVault,
+    toggleExperimentalVault,
+    filterNodeType,
+    setFilterNodeType,
+    setQuickJumpOpen,
+    masteryById,
+    setMasteryState,
+    songVaultTakes,
+  } = useStudioStore();
+
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      const target = e.target as HTMLElement | null;
+      const inInput =
+        target &&
+        (target.tagName === "INPUT" ||
+          target.tagName === "TEXTAREA" ||
+          target.isContentEditable);
+
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        setQuickJumpOpen(true);
+        return;
+      }
+      if (inInput) return;
+
+      if (e.key === "Escape") {
+        if (activeView === "template") setActiveView("skill-tree");
+      } else if (e.key === "Enter" && activeView !== "template" && selectedSubchapterId) {
+        const ref = getSubchapterById(selectedSubchapterId);
+        if (ref) {
+          openSubchapterTemplate(ref.subchapter.id, ref.subchapter.nodeTypes[0]);
+        }
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [activeView, selectedSubchapterId, setActiveView, setQuickJumpOpen, openSubchapterTemplate]);
+
+  const modules = getAllModules(showExperimentalVault);
+  const selectedRef = selectedSubchapterId
+    ? getSubchapterById(selectedSubchapterId)
+    : undefined;
+  const lastVisitedRef = lastVisitedSubchapterId
+    ? getSubchapterById(lastVisitedSubchapterId)
+    : undefined;
+
+  const selectedMastery = selectedRef
+    ? masteryById[selectedRef.subchapter.id] ?? selectedRef.subchapter.masteryState
+    : "not_started";
+  const selectedContent = selectedRef ? getSubchapterContent(selectedRef) : null;
 
   return (
     <div
@@ -24,103 +96,360 @@ export default function App() {
         background: "var(--bg-chassis)",
       }}
     >
-      {/* Top Studio Header Bar */}
+      {/* Top Studio Header Bar (52px) */}
       <header
         style={{
           display: "flex",
           alignItems: "center",
           justifyContent: "space-between",
-          padding: "0 24px",
+          padding: "0 20px",
           borderBottom: "1px solid var(--border-etch)",
           background: "var(--bg-panel)",
+          gap: 16,
         }}
       >
-        <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
-          <span className="studio-led studio-led--green" />
-          <span style={{ fontWeight: 700, fontSize: 17, letterSpacing: "0.02em" }}>
-            GUITAR STUDIO
-          </span>
-          <span className="studio-label" style={{ marginLeft: 8 }}>
-            MILESTONE 0 · DESIGN SYSTEM READY
-          </span>
+        <div style={{ display: "flex", alignItems: "center", gap: 18 }}>
+          <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
+            <span className="studio-led studio-led--green" />
+            <span style={{ fontWeight: 700, fontSize: 16, letterSpacing: "0.04em" }}>
+              GUITAR STUDIO
+            </span>
+          </div>
+
+          <nav style={{ display: "flex", gap: 6 }}>
+            {[
+              { id: "skill-tree", label: "Skill Tree", icon: Compass },
+              { id: "index-list", label: "Index List", icon: List },
+              { id: "song-vault", label: `Song Vault (${songVaultTakes.length})`, icon: Disc3 },
+            ].map(({ id, label, icon: Icon }) => {
+              const active = activeView === id;
+              return (
+                <button
+                  key={id}
+                  type="button"
+                  onClick={() => setActiveView(id as typeof activeView)}
+                  style={{
+                    display: "inline-flex",
+                    alignItems: "center",
+                    gap: 7,
+                    padding: "6px 12px",
+                    borderRadius: "var(--radius-sm)",
+                    border: `1px solid ${active ? "var(--accent-teal)" : "transparent"}`,
+                    background: active ? "rgba(58, 161, 158, 0.14)" : "transparent",
+                    color: active ? "var(--text-primary)" : "var(--text-muted)",
+                    fontFamily: "var(--font-label)",
+                    fontSize: 13,
+                    letterSpacing: "0.1em",
+                    textTransform: "uppercase",
+                    cursor: "pointer",
+                  }}
+                >
+                  <Icon size={14} />
+                  {label}
+                </button>
+              );
+            })}
+          </nav>
         </div>
-        <span className="studio-mono" style={{ fontSize: 13, color: "var(--text-muted)" }}>
-          {modules.length} Modules · {chapterCount} Chapters · {subchapterCount} Subchapters
-        </span>
+
+        <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
+          {/* Node Type Filter Pills */}
+          <div style={{ display: "flex", gap: 4 }}>
+            {NODE_TYPES.map((nt) => {
+              const active = filterNodeType === nt;
+              const col = accentForNodeType(nt);
+              return (
+                <button
+                  key={nt}
+                  type="button"
+                  onClick={() => setFilterNodeType(active ? null : nt)}
+                  style={{
+                    padding: "4px 9px",
+                    borderRadius: 4,
+                    border: `1px solid ${active ? col : "var(--border-etch)"}`,
+                    background: active ? "var(--bg-panel-elevated)" : "transparent",
+                    color: active ? col : "var(--text-muted)",
+                    fontFamily: "var(--font-label)",
+                    fontSize: 11,
+                    letterSpacing: "0.1em",
+                    textTransform: "uppercase",
+                    cursor: "pointer",
+                  }}
+                >
+                  {nt}
+                </button>
+              );
+            })}
+          </div>
+
+          <button
+            type="button"
+            onClick={toggleExperimentalVault}
+            style={{
+              display: "inline-flex",
+              alignItems: "center",
+              gap: 6,
+              padding: "5px 10px",
+              borderRadius: 4,
+              border: `1px solid ${showExperimentalVault ? "var(--accent-amber)" : "var(--border-etch)"}`,
+              background: "transparent",
+              color: showExperimentalVault ? "var(--accent-amber)" : "var(--text-muted)",
+              fontFamily: "var(--font-label)",
+              fontSize: 11,
+              letterSpacing: "0.1em",
+              textTransform: "uppercase",
+              cursor: "pointer",
+            }}
+          >
+            <Sparkles size={12} />
+            Vault
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setQuickJumpOpen(true)}
+            style={{
+              display: "inline-flex",
+              alignItems: "center",
+              gap: 8,
+              padding: "5px 12px",
+              borderRadius: "var(--radius-sm)",
+              border: "1px solid var(--border-etch)",
+              background: "var(--bg-chassis)",
+              color: "var(--text-secondary)",
+              fontSize: 13,
+              cursor: "pointer",
+            }}
+          >
+            <Search size={13} />
+            <span>Jump</span>
+            <span className="studio-mono" style={{ fontSize: 11, color: "var(--text-muted)" }}>
+              ⌘K
+            </span>
+          </button>
+        </div>
       </header>
 
-      {/* Main Content Preview */}
-      <main
+      {/* Main Workspace + Right Inspector Drawer */}
+      <div
         style={{
           display: "grid",
           gridTemplateColumns: "1fr var(--inspector-width)",
           overflow: "hidden",
         }}
       >
-        <section style={{ padding: 32, overflowY: "auto" }}>
+        <main style={{ padding: 28, overflowY: "auto" }}>
           <div className="studio-label" style={{ marginBottom: 8 }}>
-            NEURAL DSP ARCHETYPE: CORY WONG · VINTAGE STUDIO PALETTE
+            NON-LINEAR SKILL TREE · {curriculum.meta.moduleCount} MODULES · {curriculum.meta.subchapterCount} SUBCHAPTERS · {curriculum.meta.bibliographyCount} BOOKS
           </div>
-          <h1 style={{ margin: "0 0 24px", fontSize: "var(--text-h1)", fontWeight: 600 }}>
-            Non-Linear Skill Tree &amp; 4 Standardized Templates
+          <h1 style={{ margin: "0 0 20px", fontSize: "var(--text-h2)", fontWeight: 600 }}>
+            {activeView === "skill-tree" && "Select Any Module to Explore"}
+            {activeView === "index-list" && "Canonical Index Directory"}
+            {activeView === "song-vault" && "Song Vault — Pinned Takes"}
+            {activeView === "template" && (selectedRef?.subchapter.title ?? "Practice Workspace")}
           </h1>
 
+          {/* Module Rack Preview Grid (Upgraded to Interactive Graph in Milestone 2) */}
           <div
             style={{
               display: "grid",
               gridTemplateColumns: "repeat(2, minmax(0, 1fr))",
-              gap: 16,
-              maxWidth: 780,
+              gap: 14,
             }}
           >
-            {NODE_BADGES.map((badge) => (
-              <div
-                key={badge.label}
-                style={{
-                  background: "var(--bg-panel)",
-                  border: "1px solid var(--border-etch)",
-                  borderLeft: `4px solid ${badge.color}`,
-                  borderRadius: "var(--radius-md)",
-                  padding: "18px 20px",
-                }}
-              >
-                <div className="studio-label" style={{ color: badge.color, marginBottom: 6 }}>
-                  [{badge.label}]
-                </div>
-                <div style={{ fontSize: "var(--text-body-lg)", color: "var(--text-primary)" }}>
-                  {badge.desc}
-                </div>
-              </div>
-            ))}
-          </div>
-        </section>
+            {modules.map((mod) => {
+              const subs = mod.chapters.flatMap((c) => c.subchapters);
+              const filteredSubs = filterNodeType
+                ? subs.filter((s) => s.nodeTypes.includes(filterNodeType))
+                : subs;
+              if (filterNodeType && filteredSubs.length === 0) return null;
+              const firstSub = filteredSubs[0];
 
-        {/* Right Cream Faceplate Preview */}
+              return (
+                <div
+                  key={mod.id}
+                  onClick={() => firstSub && selectSubchapter(firstSub.id)}
+                  style={{
+                    background: "var(--bg-panel)",
+                    border: "1px solid var(--border-etch)",
+                    borderRadius: "var(--radius-md)",
+                    padding: "16px 18px",
+                    cursor: "pointer",
+                  }}
+                >
+                  <div className="studio-label" style={{ color: "var(--accent-teal)", marginBottom: 4 }}>
+                    {mod.tier}
+                  </div>
+                  <div style={{ fontSize: 17, fontWeight: 600, marginBottom: 8 }}>
+                    {mod.title}
+                  </div>
+                  <div className="studio-mono" style={{ fontSize: 12, color: "var(--text-muted)" }}>
+                    {mod.chapters.length} Chapters · {filteredSubs.length} Subchapters
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </main>
+
+        {/* Right Cream Faceplate Inspector Drawer (340px) */}
         <aside
           style={{
-            padding: 20,
+            padding: 18,
             borderLeft: "1px solid var(--border-etch)",
             background: "var(--bg-chassis)",
+            overflowY: "auto",
+            display: "flex",
+            flexDirection: "column",
+            gap: 14,
           }}
         >
-          <div className="faceplate-card" style={{ padding: 20 }}>
-            <div className="studio-label" style={{ color: "var(--text-on-cream-muted)", marginBottom: 8 }}>
-              PICK UP &amp; PLAY · ZERO TIMERS · ZERO STREAKS
+          {/* Pick Up & Play Card (Zero Timers, Zero Streaks) */}
+          {lastVisitedRef && (
+            <div className="faceplate-card" style={{ padding: 16 }}>
+              <div className="studio-label" style={{ color: "var(--text-on-cream-muted)", marginBottom: 6 }}>
+                PICK UP &amp; PLAY
+              </div>
+              <div style={{ fontSize: 16, fontWeight: 600, marginBottom: 10 }}>
+                {lastVisitedRef.subchapter.title}
+              </div>
+              <button
+                type="button"
+                onClick={() =>
+                  openSubchapterTemplate(
+                    lastVisitedRef.subchapter.id,
+                    lastVisitedRef.subchapter.nodeTypes[0],
+                  )
+                }
+                style={{
+                  width: "100%",
+                  padding: "9px 12px",
+                  borderRadius: "var(--radius-sm)",
+                  border: "none",
+                  background: "var(--bg-chassis)",
+                  color: "var(--text-primary)",
+                  fontFamily: "var(--font-label)",
+                  fontSize: 13,
+                  letterSpacing: "0.12em",
+                  textTransform: "uppercase",
+                  cursor: "pointer",
+                }}
+              >
+                Resume (Enter)
+              </button>
             </div>
-            <div style={{ fontSize: "var(--text-h3)", fontWeight: 600, marginBottom: 8 }}>
-              Vintage Faceplate Card
-            </div>
-            <p style={{ margin: "0 0 16px", fontSize: "var(--text-body)", color: "var(--text-on-cream-muted)" }}>
-              High-contrast cream surface engineered for 3-foot guitar-in-lap legibility.
-            </p>
-            <div className="studio-mono" style={{ fontSize: 13, color: "var(--text-on-cream)" }}>
-              [Goodrick · Advancing, Single String]
-            </div>
-          </div>
-        </aside>
-      </main>
+          )}
 
-      {/* Bottom Studio Rack Dock */}
+          {/* Selected Node Inspector */}
+          {selectedRef && selectedContent && (
+            <div className="faceplate-card" style={{ padding: 16, flex: 1 }}>
+              <div className="studio-label" style={{ color: "var(--text-on-cream-muted)", marginBottom: 4 }}>
+                {selectedRef.moduleTitle}
+              </div>
+              <div style={{ fontSize: 17, fontWeight: 600, marginBottom: 10 }}>
+                {selectedRef.subchapter.title}
+              </div>
+
+              <div style={{ display: "flex", flexWrap: "wrap", gap: 6, marginBottom: 12 }}>
+                {selectedRef.subchapter.nodeTypes.map((nt) => (
+                  <span
+                    key={nt}
+                    className="studio-label"
+                    style={{
+                      color: "var(--text-on-cream)",
+                      background: "var(--bg-faceplate-muted)",
+                      borderLeft: `3px solid ${accentForNodeType(nt)}`,
+                      padding: "2px 8px",
+                      borderRadius: 3,
+                    }}
+                  >
+                    {nt}
+                  </span>
+                ))}
+                {selectedRef.subchapter.guitarAdaptation && (
+                  <span
+                    className="studio-label"
+                    style={{
+                      color: "var(--accent-coral)",
+                      border: "1px solid var(--accent-coral)",
+                      padding: "2px 7px",
+                      borderRadius: 3,
+                    }}
+                  >
+                    Guitar Adaptation
+                  </span>
+                )}
+              </div>
+
+              <p style={{ margin: "0 0 14px", fontSize: 14, color: "var(--text-on-cream-muted)" }}>
+                {selectedContent.coreTakeaway}
+              </p>
+
+              <div style={{ marginBottom: 14 }}>
+                <div className="studio-label" style={{ color: "var(--text-on-cream-muted)", marginBottom: 6 }}>
+                  MASTERY STATE
+                </div>
+                <MasteryRing
+                  state={selectedMastery}
+                  onLightSurface
+                  onChange={(next) => setMasteryState(selectedRef.subchapter.id, next)}
+                />
+              </div>
+
+              {selectedRef.subchapter.suggestedFoundation.length > 0 && (
+                <div style={{ marginBottom: 12 }}>
+                  <div className="studio-label" style={{ color: "var(--text-on-cream-muted)", marginBottom: 4 }}>
+                    SUGGESTED FOUNDATION
+                  </div>
+                  <div style={{ display: "flex", flexWrap: "wrap", gap: 5 }}>
+                    {selectedRef.subchapter.suggestedFoundation.map((label) => {
+                      const resolved = resolveLinkLabel(label);
+                      return (
+                        <button
+                          key={label}
+                          type="button"
+                          onClick={() => resolved && selectSubchapter(resolved.subchapter.id)}
+                          style={{
+                            padding: "3px 8px",
+                            fontSize: 12,
+                            borderRadius: 4,
+                            border: "1px dashed var(--accent-amber)",
+                            background: "transparent",
+                            color: "var(--text-on-cream)",
+                            cursor: resolved ? "pointer" : "default",
+                          }}
+                        >
+                          ← {label}
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+              )}
+
+              <div
+                style={{
+                  display: "flex",
+                  alignItems: "center",
+                  gap: 6,
+                  fontSize: 12,
+                  color: "var(--text-on-cream-muted)",
+                  borderTop: "1px solid var(--border-etch-light)",
+                  paddingTop: 10,
+                }}
+              >
+                <BookOpen size={13} />
+                <span className="studio-mono">
+                  Sources ({selectedRef.subchapter.sources.length}) ·{" "}
+                  {selectedRef.subchapter.sources[0] ?? "Canonical"}
+                </span>
+              </div>
+            </div>
+          )}
+        </aside>
+      </div>
+
+      {/* Persistent Bottom Studio Rack Dock (76px — Wired in Milestone 3) */}
       <footer
         className="hardware-grain"
         style={{
@@ -136,7 +465,7 @@ export default function App() {
         <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
           <span className="studio-led studio-led--amber" />
           <span className="studio-label" style={{ color: "var(--text-primary)" }}>
-            SIGNAL RIG: ARCHETYPE CORY WONG (COMPANION READY)
+            SIGNAL RIG · ARCHETYPE: CORY WONG (COMPANION MODE READY)
           </span>
         </div>
         <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
@@ -146,6 +475,8 @@ export default function App() {
           </span>
         </div>
       </footer>
+
+      <QuickJumpModal />
     </div>
   );
 }
