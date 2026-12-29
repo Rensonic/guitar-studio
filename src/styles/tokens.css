@@ -1,0 +1,144 @@
+/* ==========================================================================
+   Guitar Studio — Minimalist Vintage Music Studio Design Tokens
+   Visual Reference: Neural DSP Archetype: Cory Wong
+   Ergonomics: macOS Desktop Landscape · 3-Foot Guitar-in-Lap Legibility
+   ========================================================================== */
+
+:root {
+  /* Surfaces */
+  --bg-chassis: #1c1e21;        /* Matte charcoal hardware enclosure */
+  --bg-panel: #24272b;          /* Anodized dark aluminum sub-panel */
+  --bg-panel-elevated: #2c3036; /* Hover / active dark rack surface */
+  --bg-faceplate: #f3efe6;      /* Warm cream/ivory boutique amp faceplate */
+  --bg-faceplate-muted: #e6dfd1;/* Secondary cream recess */
+
+  /* Borders & Engravings */
+  --border-etch: #363a40;       /* Milled aluminum seam on dark */
+  --border-etch-light: #d4cbb9; /* Subtle border on cream faceplate */
+
+  /* Typography Colors */
+  --text-primary: #f4efe6;      /* Warm studio ivory on dark */
+  --text-secondary: #c4c9cf;    /* Readable secondary on dark */
+  --text-muted: #8e959e;        /* Silkscreened technical grey */
+  --text-on-cream: #1c1e21;     /* High-contrast charcoal on cream faceplate */
+  --text-on-cream-muted: #5e5a52;
+
+  /* Node Type & Studio Hardware Accents */
+  --accent-teal: #3aa19e;       /* [Map] — Cory Wong vintage seafoam/teal */
+  --accent-blue: #6b9ad0;       /* [Ear / Voice] — Pastel studio steel blue */
+  --accent-amber: #e09f3e;      /* [Voicing] & Mastery — Tube-amp amber glow */
+  --accent-coral: #d95d39;      /* [Workshop] & Record LED — Vintage coral */
+  --led-green: #4ec978;         /* Signal Active / Ready LED */
+
+  /* Typography Families */
+  --font-display: "Space Grotesk", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-label: "Barlow Condensed", "DIN Condensed", "Arial Narrow", sans-serif;
+  --font-mono: "JetBrains Mono", "SF Mono", ui-monospace, Menlo, monospace;
+
+  /* 3-Foot Legibility Scale (minimum 15px body text) */
+  --text-label: 12px;
+  --text-body: 15px;
+  --text-body-lg: 16px;
+  --text-h3: 18px;
+  --text-h2: 22px;
+  --text-h1: 28px;
+
+  /* Layout Dimensions (Landscape Desktop) */
+  --header-height: 52px;
+  --inspector-width: 340px;
+  --dock-height: 76px;
+
+  /* Radii & Shadows */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --shadow-rack: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 8px 24px rgba(0, 0, 0, 0.35);
+  --shadow-faceplate: 0 2px 10px rgba(0, 0, 0, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.65);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  background-color: var(--bg-chassis);
+  color: var(--text-primary);
+  font-family: var(--font-display);
+  font-size: var(--text-body);
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+  overflow: hidden;
+  user-select: none;
+}
+
+/* Engraved Hardware Label Utility */
+.studio-label {
+  font-family: var(--font-label);
+  font-size: var(--text-label);
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+/* Technical Mono Utility (Chord Formulas, Scale Degrees, Citations, BPM) */
+.studio-mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle 2–3% Analog Grain (Restricted to Bottom Rack Dock & Mastery Rings) */
+.hardware-grain {
+  position: relative;
+}
+
+.hardware-grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.03;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.85) 0.5px, transparent 0.5px);
+  background-size: 4px 4px;
+}
+
+/* Cream Vintage Amp Faceplate Surface */
+.faceplate-card {
+  background: var(--bg-faceplate);
+  color: var(--text-on-cream);
+  border: 1px solid var(--border-etch-light);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-faceplate);
+}
+
+/* Recessed Status LED */
+.studio-led {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.45);
+}
+
+.studio-led--green {
+  background: var(--led-green);
+  box-shadow: 0 0 8px rgba(78, 201, 120, 0.7), inset 0 1px 1px rgba(255, 255, 255, 0.5);
+}
+
+.studio-led--coral {
+  background: var(--accent-coral);
+  box-shadow: 0 0 8px rgba(217, 93, 57, 0.75), inset 0 1px 1px rgba(255, 255, 255, 0.4);
+}
+
+.studio-led--amber {
+  background: var(--accent-amber);
+  box-shadow: 0 0 8px rgba(224, 159, 62, 0.7), inset 0 1px 1px rgba(255, 255, 255, 0.4);
+}
