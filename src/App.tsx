@@ -12,6 +12,7 @@ import { QuickJumpModal } from "./components/QuickJumpModal";
 import { SkillTreeView } from "./components/SkillTreeView";
 import { IndexListView } from "./components/IndexListView";
 import { SourcesDrawer } from "./components/SourcesDrawer";
+import { BottomRackDock } from "./components/BottomRackDock";
 import type { NodeType } from "./types/curriculum";
 
 const NODE_TYPES: NodeType[] = ["Map", "Ear / Voice", "Voicing", "Workshop"];
@@ -476,32 +477,8 @@ export default function App() {
         </aside>
       </div>
 
-      {/* Persistent Bottom Studio Rack Dock (76px — Wired in Milestone 3) */}
-      <footer
-        className="hardware-grain"
-        style={{
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "space-between",
-          padding: "0 24px",
-          borderTop: "1px solid var(--border-etch)",
-          background: "var(--bg-panel)",
-          boxShadow: "var(--shadow-rack)",
-        }}
-      >
-        <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
-          <span className="studio-led studio-led--amber" />
-          <span className="studio-label" style={{ color: "var(--text-primary)" }}>
-            SIGNAL RIG · ARCHETYPE: CORY WONG (COMPANION MODE READY)
-          </span>
-        </div>
-        <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
-          <span className="studio-led studio-led--coral" />
-          <span className="studio-label" style={{ color: "var(--text-primary)" }}>
-            1-BUTTON PCM CHORD LOOPER (R / SPACE)
-          </span>
-        </div>
-      </footer>
+      {/* Persistent Bottom Studio Rack Dock (76px) */}
+      <BottomRackDock />
 
       <QuickJumpModal />
       <SourcesDrawer />
