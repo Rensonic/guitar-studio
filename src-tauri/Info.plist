@@ -3,6 +3,6 @@
 <plist version="1.0">
 <dict>
   <key>NSMicrophoneUsageDescription</key>
-  <string>Guitar Studio uses your audio input or loopback channel to record chord progressions in the 1-button looper.</string>
+  <string>Guitar Studio uses your audio interface (e.g. Focusrite Scarlett) for Direct Line monitoring, Audio Unit guitar rig hosting, chromatic tuning, and quantized loop recording.</string>
 </dict>
 </plist>

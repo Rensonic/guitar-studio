@@ -1,8 +1,11 @@
-import { useCallback, useEffect, useState } from "react";
-import { invoke } from "@tauri-apps/api/core";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import {
+  Activity,
+  AppWindow,
+  ChevronUp,
   Circle,
-  ExternalLink,
+  Gauge,
   Pin,
   Play,
   Sliders,
@@ -10,116 +13,248 @@ import {
   Trash2,
   Volume2,
 } from "lucide-react";
-import { referenceEngine } from "../audio/referenceEngine";
-import { pcmLooper } from "../audio/pcmLooperEngine";
-import type { LooperStatus } from "../audio/pcmLooperEngine";
+import {
+  dbToMeterRatio,
+  studioHost,
+} from "../audio/studioHostClient";
+import type {
+  CoreAudioDeviceInfo,
+  HostStatusTelemetry,
+  InstalledRigPlugin,
+  TunerReading,
+} from "../audio/studioHostClient";
+import { PITCH_CLASSES } from "../music/theoryEngine";
+import type { PitchClass } from "../music/theoryEngine";
 import { useStudioStore } from "../store/useStudioStore";
-import { getSubchapterById } from "../data/curriculumLoader";
-import { AudioSetupModal } from "./AudioSetupModal";
+import type {
+  InputChannelMode,
+  MetronomeSoundId,
+} from "../store/useStudioStore";
+import type { TimeSignatureId } from "../types/lesson";
+import { getConceptById } from "../data/curriculumLoader";
 
-const RIG_OPTIONS = [
-  "Archetype John Mayer X",
-  "Archetype Cory Wong",
-  "Console",
-  "Logic Pro",
-  "Ableton Live",
+const TIME_SIGNATURES: TimeSignatureId[] = ["4/4", "3/4", "6/8", "5/4"];
+const LOOP_TURN_OPTIONS: Array<{ value: 0 | 1 | 2 | 3 | 4 | 8; label: string }> = [
+  { value: 1, label: "1 Turn" },
+  { value: 2, label: "2 Turns" },
+  { value: 3, label: "3 Turns" },
+  { value: 4, label: "4 Turns" },
+  { value: 8, label: "8 Turns" },
+  { value: 0, label: "Free" },
+];
+const METRONOME_SOUNDS: Array<{ id: MetronomeSoundId; label: string }> = [
+  { id: "wood", label: "Wood" },
+  { id: "steel", label: "Steel" },
+  { id: "rim", label: "Rim" },
+  { id: "digital", label: "Digital" },
 ];
 
 export function BottomRackDock() {
-  const selectedSubchapterId = useStudioStore((s) => s.selectedSubchapterId);
-  const addPinnedTake = useStudioStore((s) => s.addPinnedTake);
+  const {
+    selectedSubchapterId,
+    addPinnedTake,
+    setSettingsOpen,
+    inputDeviceId,
+    setInputDeviceId,
+    outputDeviceId,
+    inputChannel,
+    setInputChannel,
+    inputGainDb,
+    directMonitorEnabled,
+    selectedRigId,
+    setSelectedRigId,
+    droneRoot,
+    setDroneRoot,
+    metronomeBpm,
+    setMetronomeBpm,
+    metronomeSound,
+    setMetronomeSound,
+    metronomeVolume,
+    setMetronomeVolume,
+    timeSignature,
+    setTimeSignature,
+    loopTurns,
+    setLoopTurns,
+  } = useStudioStore();
 
-  const [selectedRig, setSelectedRig] = useState(RIG_OPTIONS[0]);
-  const [rigStatus, setRigStatus] = useState<string | null>(null);
-  const [inputLabel, setInputLabel] = useState<string>("Unarmed");
-  const [vuLevel, setVuLevel] = useState(0);
-  const [isAudioSetupOpen, setAudioSetupOpen] = useState(false);
+  const [inputs, setInputs] = useState<CoreAudioDeviceInfo[]>([]);
+  const [rigs, setRigs] = useState<InstalledRigPlugin[]>([]);
+  const [rigLoading, setRigLoading] = useState(false);
+  const [rigWinVisible, setRigWinVisible] = useState(false);
 
-  const [refVol, setRefVol] = useState(referenceEngine.getVolume());
-  const [bpm, setBpm] = useState(92);
-  const [clickOn, setClickOn] = useState(false);
+  const [status, setStatus] = useState<HostStatusTelemetry>(
+    studioHost.getLatestStatus(),
+  );
+  const [tunerOn, setTunerOn] = useState(false);
+  const [tuner, setTuner] = useState<TunerReading>({ freq: 0 });
   const [droneOn, setDroneOn] = useState(false);
 
-  const [looperStatus, setLooperStatus] = useState<LooperStatus>("idle");
-  const [loopDuration, setLoopDuration] = useState(0);
+  const [showMetPopover, setShowMetPopover] = useState(false);
+  const [metAnchorRect, setMetAnchorRect] = useState<DOMRect | null>(null);
+  const metBtnRef = useRef<HTMLButtonElement>(null);
+
   const [showPinPrompt, setShowPinPrompt] = useState(false);
   const [conceptTag, setConceptTag] = useState("");
 
-  // Smooth VU meter polling when audio input is connected
+  // Initialize native Swift CoreAudio/AU host & push persisted preferences
   useEffect(() => {
-    const id = window.setInterval(() => {
-      setVuLevel(pcmLooper.getInputLevel());
-    }, 65);
-    return () => window.clearInterval(id);
+    let mounted = true;
+    void studioHost.init().then(async () => {
+      if (!mounted) return;
+      setInputs(studioHost.getInputs());
+      setRigs(studioHost.getRigs());
+      await studioHost.configureIo({
+        inputUID: inputDeviceId,
+        outputUID: outputDeviceId,
+        channel: inputChannel,
+        gainDb: inputGainDb,
+        monitor: directMonitorEnabled,
+      });
+      await studioHost.setMetronome({
+        bpm: metronomeBpm,
+        timeSignature,
+        sound: metronomeSound,
+        volume: metronomeVolume,
+      });
+    });
+
+    const unsubCat = studioHost.subscribeCatalog(() => {
+      setInputs(studioHost.getInputs());
+      setRigs(studioHost.getRigs());
+    });
+    const unsubStatus = studioHost.subscribeStatus(setStatus);
+    const unsubTuner = studioHost.subscribeTuner(setTuner);
+    const unsubRigWin = studioHost.subscribeRigWindow(setRigWinVisible);
+
+    return () => {
+      mounted = false;
+      unsubCat();
+      unsubStatus();
+      unsubTuner();
+      unsubRigWin();
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  const handleLaunchRig = async () => {
-    try {
-      await invoke("launch_external_rig", { appName: selectedRig });
-      setRigStatus(`Focused ${selectedRig}`);
-    } catch {
-      setRigStatus(`Desktop Tauri mode required to launch ${selectedRig}`);
-    }
-    setTimeout(() => setRigStatus(null), 3000);
+  const handleSelectInput = async (uid: string) => {
+    setInputDeviceId(uid);
+    await studioHost.configureIo({
+      inputUID: uid,
+      outputUID: outputDeviceId,
+      channel: inputChannel,
+      gainDb: inputGainDb,
+      monitor: directMonitorEnabled,
+    });
   };
 
-  const handleRecordToggle = useCallback(async () => {
-    const cur = pcmLooper.getStatus();
-    if (cur === "recording") {
-      const next = pcmLooper.stopRecordingAndLoop();
-      setLooperStatus(next);
-      setLoopDuration(pcmLooper.getLoopDurationSec());
+  const handleCycleChannel = async () => {
+    const next: InputChannelMode =
+      inputChannel === "ch1"
+        ? "ch2"
+        : inputChannel === "ch2"
+          ? "stereo"
+          : "ch1";
+    setInputChannel(next);
+    await studioHost.setChannel(next);
+  };
+
+  const handleToggleTuner = async () => {
+    const next = !tunerOn;
+    setTunerOn(next);
+    await studioHost.setTunerEnabled(next);
+  };
+
+  const handleRigChange = async (nextRigId: string) => {
+    setSelectedRigId(nextRigId);
+    setRigLoading(true);
+    try {
+      await studioHost.loadRig(nextRigId);
+    } finally {
+      setRigLoading(false);
+    }
+  };
+
+  const handleToggleRigWindow = async () => {
+    if (selectedRigId === "none") return;
+    if (rigWinVisible) {
+      await studioHost.hideRigWindow();
     } else {
-      try {
-        const next = await pcmLooper.startRecording();
-        setLooperStatus(next);
-        setInputLabel("Armed");
-      } catch {
-        setAudioSetupOpen(true);
-      }
+      await studioHost.showRigWindow();
     }
+  };
+
+  const handleToggleDrone = useCallback(async () => {
+    const next = !droneOn;
+    setDroneOn(next);
+    await studioHost.setDrone(next, droneRoot);
+  }, [droneOn, droneRoot]);
+
+  const handleDroneRootChange = async (root: PitchClass) => {
+    setDroneRoot(root);
+    if (droneOn) {
+      await studioHost.setDrone(true, root);
+    }
+  };
+
+  const handleToggleMetronome = useCallback(async () => {
+    const next = !status.metronome;
+    await studioHost.setMetronome({
+      enabled: next,
+      bpm: metronomeBpm,
+      timeSignature,
+      sound: metronomeSound,
+      volume: metronomeVolume,
+    });
+  }, [
+    status.metronome,
+    metronomeBpm,
+    timeSignature,
+    metronomeSound,
+    metronomeVolume,
+  ]);
+
+  const handleBpmChange = async (nextBpm: number) => {
+    const clamped = Math.max(40, Math.min(240, nextBpm || 92));
+    setMetronomeBpm(clamped);
+    await studioHost.setMetronome({ bpm: clamped });
+  };
+
+  const handleTimeSigChange = async (ts: TimeSignatureId) => {
+    setTimeSignature(ts);
+    await studioHost.setMetronome({ timeSignature: ts });
+  };
+
+  const handleSoundChange = async (sound: MetronomeSoundId) => {
+    setMetronomeSound(sound);
+    await studioHost.setMetronome({ sound });
+  };
+
+  const handleMetVolChange = async (vol: number) => {
+    setMetronomeVolume(vol);
+    await studioHost.setMetronome({ volume: vol });
+  };
+
+  // Locked Looper Transport Rules:
+  // R -> starts Recording Mode (1-bar count-in -> records on Beat 1 -> auto-closes at loopTurns)
+  // Space -> starts loop playback, or stops recording at closest sensible bar boundary
+  const handleRecordMode = useCallback(async () => {
+    if (status.phase === "recording" || status.phase === "countin") {
+      await studioHost.looperSpace();
+    } else {
+      await studioHost.looperRecord(loopTurns);
+    }
+  }, [status.phase, loopTurns]);
+
+  const handleSpaceTransport = useCallback(async () => {
+    await studioHost.looperSpace();
   }, []);
 
-  const handlePlayPause = useCallback(() => {
-    const cur = pcmLooper.getStatus();
-    if (cur === "recording") {
-      const next = pcmLooper.stopRecordingAndLoop();
-      setLooperStatus(next);
-      setLoopDuration(pcmLooper.getLoopDurationSec());
-    } else if (cur === "playing") {
-      setLooperStatus(pcmLooper.stopPlayback());
-    } else if (cur === "stopped") {
-      setLooperStatus(pcmLooper.startPlayback());
-    }
-  }, []);
-
-  const handleClear = useCallback(() => {
-    setLooperStatus(pcmLooper.clearLoop());
-    setLoopDuration(0);
+  const handleClearLoop = useCallback(async () => {
+    await studioHost.looperClear();
     setShowPinPrompt(false);
   }, []);
 
-  const handleToggleClick = useCallback(() => {
-    if (referenceEngine.isMetronomeRunning()) {
-      referenceEngine.stopMetronome();
-      setClickOn(false);
-    } else {
-      referenceEngine.startMetronome(bpm);
-      setClickOn(true);
-    }
-  }, [bpm]);
-
-  const handleToggleDrone = useCallback(() => {
-    if (referenceEngine.isDronePlaying()) {
-      referenceEngine.stopDrone();
-      setDroneOn(false);
-    } else {
-      referenceEngine.startDrone("A");
-      setDroneOn(true);
-    }
-  }, []);
-
-  // Global hands-free keyboard shortcuts (Space, R, Shift+R, M, D)
+  // Global Keyboard Shortcuts: R (Record Mode), Space (Start/Quantized Stop), Shift+R (Clear), M (Metronome), D (Drone)
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       const target = e.target as HTMLElement | null;
@@ -133,38 +268,58 @@ export function BottomRackDock() {
 
       if (e.code === "Space") {
         e.preventDefault();
-        handlePlayPause();
+        void handleSpaceTransport();
       } else if (e.key.toLowerCase() === "r" && e.shiftKey) {
         e.preventDefault();
-        handleClear();
+        void handleClearLoop();
       } else if (e.key.toLowerCase() === "r") {
         e.preventDefault();
-        void handleRecordToggle();
+        void handleRecordMode();
       } else if (e.key.toLowerCase() === "m") {
         e.preventDefault();
-        handleToggleClick();
+        void handleToggleMetronome();
       } else if (e.key.toLowerCase() === "d") {
         e.preventDefault();
-        handleToggleDrone();
+        void handleToggleDrone();
       }
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [handlePlayPause, handleClear, handleRecordToggle, handleToggleClick, handleToggleDrone]);
+  }, [
+    handleSpaceTransport,
+    handleClearLoop,
+    handleRecordMode,
+    handleToggleMetronome,
+    handleToggleDrone,
+  ]);
 
-  const handleSavePinnedTake = () => {
+  const handleSavePinnedTake = async () => {
     if (!selectedSubchapterId) return;
-    const ref = getSubchapterById(selectedSubchapterId);
-    const wavUrl = pcmLooper.exportLoopAsWavDataUrl();
+    const ref = getConceptById(selectedSubchapterId);
+    const exported = await studioHost.looperExportWav();
     addPinnedTake({
       subchapterId: selectedSubchapterId,
-      title: ref ? `${ref.subchapter.title} Loop` : "Chord Loop",
-      conceptTag: conceptTag.trim() || "Chord progression practice take",
-      audioFilePath: wavUrl ?? undefined,
+      title: ref
+        ? `${ref.concept.title} (${metronomeBpm} BPM ${timeSignature})`
+        : "Chord Loop",
+      conceptTag: conceptTag.trim() || "Chord progression loop take",
+      audioFilePath: exported?.dataUrl,
     });
     setConceptTag("");
     setShowPinPrompt(false);
   };
+
+  const inRatio = dbToMeterRatio(status.inDb);
+  const outRatio = dbToMeterRatio(status.outDb);
+  const hasRecordedLoop =
+    status.phase === "playing" || status.phase === "stopped";
+  const isCountingOrRecording =
+    status.phase === "countin" ||
+    status.phase === "armed" ||
+    status.phase === "recording";
+
+  const cents = tuner.cents ?? 0;
+  const inTune = tuner.freq > 0 && Math.abs(cents) <= 5;
 
   return (
     <>
@@ -174,399 +329,732 @@ export function BottomRackDock() {
           display: "flex",
           alignItems: "center",
           justifyContent: "space-between",
-          padding: "0 20px",
-          gap: 20,
+          padding: "0 14px",
+          gap: 10,
           borderTop: "1px solid var(--border-etch)",
-          background: "rgba(15, 17, 21, 0.82)",
+          background: "var(--bg-dock)",
           backdropFilter: "var(--blur-glass)",
           WebkitBackdropFilter: "var(--blur-glass)",
           boxShadow: "var(--shadow-rack)",
           position: "relative",
+          overflowX: "auto",
         }}
       >
-        {/* LEFT HALF: External Signal Rig (Companion Mode) + VU + Reference Trim */}
-        <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
+        {/* ==================================================================
+            ZONE 1 (FAR LEFT): FOCUSRITE DIRECT INPUT + IN/OUT HEALTHY METERS
+           ================================================================== */}
+        <div
+          style={{
+            display: "flex",
+            alignItems: "center",
+            gap: 8,
+            paddingRight: 10,
+            borderRight: "1px solid var(--border-etch)",
+            flexShrink: 0,
+          }}
+        >
           <span
             className={`studio-led ${
-              pcmLooper.isInputConnected() ? "studio-led--green" : "studio-led--amber"
+              status.running ? "studio-led--green" : "studio-led--amber"
             }`}
+            title={
+              selectedRigId === "none"
+                ? "Direct Line Active (Unprocessed Input)"
+                : "Audio Unit Rig Active"
+            }
           />
+
           <select
-            value={selectedRig}
-            onChange={(e) => setSelectedRig(e.target.value)}
-            style={{
-              background: "var(--bg-chassis)",
-              color: "var(--text-primary)",
-              border: "1px solid var(--border-etch)",
-              borderRadius: 5,
-              padding: "5px 8px",
-              fontSize: 13,
-              fontFamily: "var(--font-display)",
-            }}
+            value={inputDeviceId}
+            onChange={(e) => void handleSelectInput(e.target.value)}
+            className="studio-select"
+            title="Select Guitar Audio Input Interface (Default: Direct Line)"
+            style={{ width: 142, padding: "4px 6px", fontSize: 12 }}
           >
-            {RIG_OPTIONS.map((r) => (
-              <option key={r} value={r}>
-                {r}
+            <option value="default">Direct · Scarlett / Auto</option>
+            {inputs.map((d) => (
+              <option key={d.uid} value={d.uid}>
+                {d.name}
               </option>
             ))}
           </select>
 
           <button
             type="button"
-            onClick={handleLaunchRig}
-            title="Launch or focus external guitar rig on macOS"
-            style={{
-              display: "inline-flex",
-              alignItems: "center",
-              gap: 5,
-              padding: "6px 10px",
-              borderRadius: 5,
-              border: "1px solid var(--border-etch)",
-              background: "var(--bg-chassis)",
-              color: "var(--text-primary)",
-              fontFamily: "var(--font-label)",
-              fontSize: 11,
-              letterSpacing: "0.1em",
-              textTransform: "uppercase",
-              cursor: "pointer",
-            }}
+            onClick={() => void handleCycleChannel()}
+            className="studio-btn studio-mono"
+            title="Click to switch Focusrite Channel 1 (Left), Channel 2 (Right), or Stereo"
+            style={{ padding: "4px 7px", fontSize: 11 }}
           >
-            <ExternalLink size={12} />
-            Open Rig
+            {inputChannel === "ch1"
+              ? "CH 1 (L)"
+              : inputChannel === "ch2"
+                ? "CH 2 (R)"
+                : "CH 1+2"}
           </button>
 
           <button
             type="button"
-            onClick={() => setAudioSetupOpen(true)}
-            title="Configure audio interface / wet-tone loopback input"
-            style={{
-              display: "inline-flex",
-              alignItems: "center",
-              gap: 5,
-              padding: "6px 10px",
-              borderRadius: 5,
-              border: "1px solid var(--border-etch)",
-              background: "transparent",
-              color: "var(--text-secondary)",
-              fontFamily: "var(--font-label)",
-              fontSize: 11,
-              letterSpacing: "0.1em",
-              textTransform: "uppercase",
-              cursor: "pointer",
-            }}
+            onClick={() => setSettingsOpen(true)}
+            className="studio-btn"
+            title="Open Focusrite Input Gain & Audio I/O Settings"
+            style={{ padding: "4px 6px" }}
           >
-            <Sliders size={12} />
-            {inputLabel}
+            <Sliders size={12.5} />
           </button>
 
-          {/* Live Input VU Meter */}
-          <div style={{ display: "flex", flexDirection: "column", gap: 3, width: 76 }}>
-            <span className="studio-label" style={{ fontSize: 10 }}>
-              IN VU
-            </span>
-            <div
-              style={{
-                height: 7,
-                background: "var(--bg-chassis)",
-                border: "1px solid var(--border-etch)",
-                borderRadius: 3,
-                overflow: "hidden",
-              }}
-            >
+          {/* Dual Calibrated IN & OUT Healthy-Signal Meters */}
+          <div
+            style={{
+              display: "flex",
+              flexDirection: "column",
+              gap: 4,
+              width: 82,
+            }}
+            title={`IN: ${status.inDb <= -90 ? "-∞" : status.inDb.toFixed(1)} dB | OUT: ${status.outDb <= -90 ? "-∞" : status.outDb.toFixed(1)} dB`}
+          >
+            <div style={{ display: "flex", alignItems: "center", gap: 4 }}>
+              <span
+                className="studio-mono"
+                style={{ fontSize: 9.5, width: 22, color: "var(--text-muted)" }}
+              >
+                IN
+              </span>
               <div
                 style={{
-                  height: "100%",
-                  width: `${Math.round(vuLevel * 100)}%`,
-                  background:
-                    vuLevel > 0.82
-                      ? "var(--accent-coral)"
-                      : vuLevel > 0.55
-                        ? "var(--accent-amber)"
-                        : "var(--led-green)",
-                  transition: "width 60ms linear",
+                  flex: 1,
+                  height: 6,
+                  borderRadius: 3,
+                  background: "var(--bg-control)",
+                  border: "1px solid var(--border-etch)",
+                  overflow: "hidden",
                 }}
-              />
+              >
+                <div
+                  style={{
+                    height: "100%",
+                    width: `${Math.round(inRatio * 100)}%`,
+                    background:
+                      status.inDb > -1.5
+                        ? "var(--accent-coral)"
+                        : status.inDb > -6
+                          ? "var(--accent-amber)"
+                          : "var(--led-green)",
+                    transition: "width 45ms linear",
+                  }}
+                />
+              </div>
+            </div>
+
+            <div style={{ display: "flex", alignItems: "center", gap: 4 }}>
+              <span
+                className="studio-mono"
+                style={{ fontSize: 9.5, width: 22, color: "var(--text-muted)" }}
+              >
+                OUT
+              </span>
+              <div
+                style={{
+                  flex: 1,
+                  height: 6,
+                  borderRadius: 3,
+                  background: "var(--bg-control)",
+                  border: "1px solid var(--border-etch)",
+                  overflow: "hidden",
+                }}
+              >
+                <div
+                  style={{
+                    height: "100%",
+                    width: `${Math.round(outRatio * 100)}%`,
+                    background:
+                      status.outDb > -1.5
+                        ? "var(--accent-coral)"
+                        : status.outDb > -6
+                          ? "var(--accent-amber)"
+                          : "var(--led-green)",
+                    transition: "width 45ms linear",
+                  }}
+                />
+              </div>
             </div>
           </div>
+        </div>
 
-          {/* Reference Audio Trim + Quick Drone */}
-          <div style={{ display: "flex", alignItems: "center", gap: 6, marginLeft: 4 }}>
-            <Volume2 size={14} color="var(--text-muted)" />
-            <input
-              type="range"
-              min={0}
-              max={1}
-              step={0.05}
-              value={refVol}
-              onChange={(e) => {
-                const v = Number(e.target.value);
-                setRefVol(v);
-                referenceEngine.setVolume(v);
-              }}
-              title="Built-in Reference Synth / Drone / Click Level"
-              style={{ width: 64, accentColor: "var(--accent-teal)" }}
-            />
-            <button
-              type="button"
-              onClick={handleToggleDrone}
+        {/* ==================================================================
+            ZONE 2: SIMPLE CHROMATIC TUNER (READS FOCUSRITE GUITAR INPUT)
+           ================================================================== */}
+        <div
+          style={{
+            display: "flex",
+            alignItems: "center",
+            gap: 7,
+            paddingRight: 10,
+            borderRight: "1px solid var(--border-etch)",
+            flexShrink: 0,
+          }}
+        >
+          <button
+            type="button"
+            onClick={() => void handleToggleTuner()}
+            className={`studio-btn ${tunerOn ? "studio-btn--primary" : ""}`}
+            style={{ padding: "5px 9px", fontSize: 11.5 }}
+            title="Toggle live chromatic guitar tuner"
+          >
+            <Gauge size={13} />
+            Tuner
+          </button>
+
+          {tunerOn && (
+            <div
               style={{
-                padding: "4px 8px",
-                borderRadius: 4,
-                border: `1px solid ${droneOn ? "var(--accent-blue)" : "var(--border-etch)"}`,
-                background: droneOn ? "rgba(107, 154, 208, 0.2)" : "transparent",
-                color: droneOn ? "var(--accent-blue)" : "var(--text-muted)",
-                fontFamily: "var(--font-label)",
-                fontSize: 11,
-                letterSpacing: "0.08em",
-                cursor: "pointer",
+                display: "flex",
+                alignItems: "center",
+                gap: 7,
+                padding: "3px 9px",
+                borderRadius: 5,
+                background: "var(--bg-control)",
+                border: `1px solid ${
+                  inTune ? "var(--led-green)" : "var(--border-etch)"
+                }`,
+                minWidth: 126,
               }}
             >
-              DRONE (D)
-            </button>
-          </div>
+              <span
+                className="studio-mono"
+                style={{
+                  fontSize: 14,
+                  fontWeight: 700,
+                  width: 30,
+                  color:
+                    tuner.freq > 0
+                      ? inTune
+                        ? "var(--led-green)"
+                        : "var(--accent-amber)"
+                      : "var(--text-muted)",
+                }}
+              >
+                {tuner.freq > 0 && tuner.note
+                  ? `${tuner.note}${tuner.octave ?? ""}`
+                  : "--"}
+              </span>
 
-          {rigStatus && (
-            <span className="studio-mono" style={{ fontSize: 11, color: "var(--accent-teal)" }}>
-              {rigStatus}
-            </span>
+              {/* Visual Cent Meter (-50 .. 0 .. +50) */}
+              <div
+                style={{
+                  position: "relative",
+                  width: 54,
+                  height: 8,
+                  borderRadius: 4,
+                  background: "rgba(128,128,128,0.16)",
+                }}
+              >
+                <div
+                  style={{
+                    position: "absolute",
+                    left: "50%",
+                    top: 0,
+                    bottom: 0,
+                    width: 1.5,
+                    background: "var(--text-muted)",
+                  }}
+                />
+                {tuner.freq > 0 && (
+                  <div
+                    style={{
+                      position: "absolute",
+                      top: 1,
+                      width: 6,
+                      height: 6,
+                      borderRadius: "50%",
+                      left: `calc(${Math.max(
+                        6,
+                        Math.min(94, 50 + cents),
+                      )}% - 3px)`,
+                      background: inTune
+                        ? "var(--led-green)"
+                        : "var(--accent-amber)",
+                      transition: "left 60ms linear",
+                    }}
+                  />
+                )}
+              </div>
+
+              <span
+                className="studio-mono"
+                style={{ fontSize: 10.5, color: "var(--text-muted)", width: 28 }}
+              >
+                {tuner.freq > 0
+                  ? `${cents > 0 ? "+" : ""}${Math.round(cents)}c`
+                  : "Hz"}
+              </span>
+            </div>
           )}
         </div>
 
-        {/* RIGHT HALF: 1-Button Hardware PCM Chord Looper */}
-        <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-          {/* Metronome BPM + Click */}
-          <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
-            <input
-              type="number"
-              min={40}
-              max={220}
-              value={bpm}
-              onChange={(e) => {
-                const next = Number(e.target.value) || 92;
-                setBpm(next);
-                referenceEngine.setBpm(next);
-              }}
-              className="studio-mono"
-              style={{
-                width: 54,
-                padding: "4px 6px",
-                borderRadius: 4,
-                border: "1px solid var(--border-etch)",
-                background: "var(--bg-chassis)",
-                color: "var(--text-primary)",
-                fontSize: 12,
-                textAlign: "center",
-              }}
-            />
+        {/* ==================================================================
+            ZONE 3: SELECT RIG (IN-APP AUDIO UNIT HOST · NONE = DIRECT LINE)
+           ================================================================== */}
+        <div
+          style={{
+            display: "flex",
+            alignItems: "center",
+            gap: 6,
+            paddingRight: 10,
+            borderRight: "1px solid var(--border-etch)",
+            flexShrink: 0,
+          }}
+        >
+          <span className="studio-label" style={{ fontSize: 10.5 }}>
+            RIG
+          </span>
+          <select
+            value={selectedRigId}
+            disabled={rigLoading}
+            onChange={(e) => void handleRigChange(e.target.value)}
+            className="studio-select"
+            title="Host installed guitar Audio Units inside Guitar Studio. Choose 'None' to close plugin and return to Direct Line."
+            style={{ width: 178, padding: "4px 7px", fontSize: 12.5 }}
+          >
+            <option value="none">None (Direct Line)</option>
+            {rigs.map((r) => (
+              <option key={r.id} value={r.id}>
+                {r.name}
+              </option>
+            ))}
+          </select>
+
+          {selectedRigId !== "none" && (
             <button
               type="button"
-              onClick={handleToggleClick}
+              onClick={() => void handleToggleRigWindow()}
+              className={`studio-btn ${rigWinVisible ? "studio-btn--primary" : ""}`}
+              title={
+                rigWinVisible
+                  ? "Minimize plugin window (audio stays active)"
+                  : "Restore minimized plugin window"
+              }
+              style={{ padding: "4px 8px", fontSize: 11.5 }}
+            >
+              <AppWindow size={12.5} />
+              {rigLoading ? "..." : rigWinVisible ? "Hide" : "Show"}
+            </button>
+          )}
+        </div>
+
+        {/* ==================================================================
+            ZONE 4: SUSTAINED ROOT DRONE + NOTE SELECTOR (C–B)
+           ================================================================== */}
+        <div
+          style={{
+            display: "flex",
+            alignItems: "center",
+            gap: 5,
+            paddingRight: 10,
+            borderRight: "1px solid var(--border-etch)",
+            flexShrink: 0,
+          }}
+        >
+          <button
+            type="button"
+            onClick={() => void handleToggleDrone()}
+            className="studio-btn"
+            style={{
+              padding: "4px 8px",
+              fontSize: 11.5,
+              borderColor: droneOn ? "var(--accent-blue)" : "var(--border-etch)",
+              color: droneOn ? "var(--accent-blue)" : "var(--text-secondary)",
+            }}
+            title="Toggle sustained root drone (Shortcut: D)"
+          >
+            <Volume2 size={12.5} />
+            Drone
+          </button>
+
+          <select
+            value={droneRoot}
+            onChange={(e) =>
+              void handleDroneRootChange(e.target.value as PitchClass)
+            }
+            className="studio-select studio-mono"
+            title="Select Drone Root Note"
+            style={{ padding: "4px 6px", fontSize: 12, width: 54 }}
+          >
+            {PITCH_CLASSES.map((pc) => (
+              <option key={pc} value={pc}>
+                {pc}
+              </option>
+            ))}
+          </select>
+        </div>
+
+        {/* ==================================================================
+            ZONE 5 (FAR RIGHT): METRONOME + TIME SIG + TURNS + QUANTIZED LOOPER
+           ================================================================== */}
+        <div
+          style={{
+            display: "flex",
+            alignItems: "center",
+            gap: 6,
+            flexShrink: 0,
+          }}
+        >
+          {/* Metronome Toggle + BPM + Sound/Vol Popover */}
+          <div
+            style={{
+              display: "inline-flex",
+              alignItems: "center",
+              borderRadius: 6,
+              border: `1px solid ${
+                status.metronome ? "var(--accent-amber)" : "var(--border-etch)"
+              }`,
+              background: "var(--bg-control)",
+              overflow: "hidden",
+            }}
+          >
+            <button
+              type="button"
+              onClick={() => void handleToggleMetronome()}
+              title="Start/Stop Metronome (Shortcut: M)"
               style={{
+                display: "inline-flex",
+                alignItems: "center",
+                gap: 5,
                 padding: "5px 8px",
-                borderRadius: 4,
-                border: `1px solid ${clickOn ? "var(--accent-amber)" : "var(--border-etch)"}`,
-                background: clickOn ? "rgba(224, 159, 62, 0.18)" : "transparent",
-                color: clickOn ? "var(--accent-amber)" : "var(--text-muted)",
-                fontFamily: "var(--font-label)",
-                fontSize: 11,
-                letterSpacing: "0.08em",
+                border: "none",
+                background: status.metronome
+                  ? "var(--btn-primary-bg)"
+                  : "transparent",
+                color: status.metronome
+                  ? "var(--text-primary)"
+                  : "var(--text-secondary)",
+                fontSize: 11.5,
+                fontWeight: 600,
                 cursor: "pointer",
               }}
             >
-              CLICK (M)
+              <Activity
+                size={12.5}
+                color={
+                  status.metronome && status.beat === 0
+                    ? "var(--led-green)"
+                    : "var(--accent-amber)"
+                }
+              />
+              Metronome
+            </button>
+
+            <input
+              type="number"
+              min={40}
+              max={240}
+              value={metronomeBpm}
+              onChange={(e) => void handleBpmChange(Number(e.target.value))}
+              className="studio-mono"
+              title="Metronome & Looper Tempo (BPM)"
+              style={{
+                width: 46,
+                padding: "4px 4px",
+                border: "none",
+                borderLeft: "1px solid var(--border-etch)",
+                borderRight: "1px solid var(--border-etch)",
+                background: "transparent",
+                color: "var(--text-primary)",
+                fontSize: 12,
+                textAlign: "center",
+                outline: "none",
+              }}
+            />
+
+            <button
+              ref={metBtnRef}
+              type="button"
+              onClick={() => {
+                if (!showMetPopover && metBtnRef.current) {
+                  setMetAnchorRect(metBtnRef.current.getBoundingClientRect());
+                }
+                setShowMetPopover((v) => !v);
+              }}
+              title="Configure Metronome Sound (Wood, Steel, Rim, Digital) & Volume"
+              style={{
+                padding: "5px 6px",
+                border: "none",
+                background: "transparent",
+                color: "var(--text-muted)",
+                cursor: "pointer",
+                display: "inline-flex",
+                alignItems: "center",
+              }}
+            >
+              <ChevronUp size={12.5} />
             </button>
           </div>
 
-          {/* 1-Button Record / Loop Pedal */}
+          {/* Time Signature (4/4, 3/4, 6/8, 5/4) */}
+          <select
+            value={timeSignature}
+            onChange={(e) =>
+              void handleTimeSigChange(e.target.value as TimeSignatureId)
+            }
+            className="studio-select studio-mono"
+            title="Looper & Metronome Time Signature"
+            style={{ padding: "4px 6px", fontSize: 12, width: 58 }}
+          >
+            {TIME_SIGNATURES.map((ts) => (
+              <option key={ts} value={ts}>
+                {ts}
+              </option>
+            ))}
+          </select>
+
+          {/* Loop Turns (1, 2, 3, 4, 8 Turns or Free) */}
+          <select
+            value={loopTurns}
+            onChange={(e) =>
+              setLoopTurns(Number(e.target.value) as 0 | 1 | 2 | 3 | 4 | 8)
+            }
+            className="studio-select"
+            title="Auto-close recording after N bars/turns (or Free for manual quantized stop)"
+            style={{ padding: "4px 6px", fontSize: 12, width: 82 }}
+          >
+            {LOOP_TURN_OPTIONS.map((opt) => (
+              <option key={opt.value} value={opt.value}>
+                {opt.label}
+              </option>
+            ))}
+          </select>
+
+          {/* R: Enter Recording Mode (1-bar Count-In -> Quantized Record) */}
           <button
             type="button"
-            onClick={() => void handleRecordToggle()}
+            onClick={() => void handleRecordMode()}
+            className="studio-btn"
+            title="Press R for 1-bar count-in and bar-synced loop recording"
             style={{
-              display: "inline-flex",
-              alignItems: "center",
-              gap: 6,
-              padding: "7px 12px",
-              borderRadius: 6,
-              border: `1px solid ${
-                looperStatus === "recording" ? "var(--accent-coral)" : "var(--border-etch)"
-              }`,
-              background:
-                looperStatus === "recording"
-                  ? "rgba(217, 93, 57, 0.25)"
-                  : "var(--bg-chassis)",
-              color:
-                looperStatus === "recording"
-                  ? "var(--accent-coral)"
-                  : "var(--text-primary)",
-              fontFamily: "var(--font-label)",
-              fontSize: 12,
-              letterSpacing: "0.1em",
-              textTransform: "uppercase",
-              cursor: "pointer",
+              padding: "5px 10px",
+              fontSize: 11.5,
+              fontWeight: 600,
+              borderColor: isCountingOrRecording
+                ? "var(--accent-coral)"
+                : "var(--border-etch)",
+              background: isCountingOrRecording
+                ? "rgba(201, 100, 83, 0.24)"
+                : "var(--bg-control)",
+              color: isCountingOrRecording
+                ? "var(--accent-coral)"
+                : "var(--text-primary)",
             }}
           >
             <Circle
-              size={12}
-              fill={looperStatus === "recording" ? "var(--accent-coral)" : "none"}
+              size={11}
+              fill={isCountingOrRecording ? "var(--accent-coral)" : "none"}
             />
-            {looperStatus === "recording" ? "LOOP (R)" : "REC (R)"}
+            {status.phase === "countin" || status.phase === "armed"
+              ? `Count ${Math.max(1, status.countInBeat + 1)}`
+              : status.phase === "recording"
+                ? `Rec ${Math.floor(status.position) + 1}${
+                    status.targetBars > 0 ? `/${Math.round(status.targetBars)}` : ""
+                  }`
+                : "Rec (R)"}
           </button>
 
+          {/* SPACE: Start Loop / Quantized Stop */}
           <button
             type="button"
-            disabled={looperStatus === "idle"}
-            onClick={handlePlayPause}
+            disabled={status.phase === "idle"}
+            onClick={() => void handleSpaceTransport()}
+            className="studio-btn studio-mono"
+            title="Space: stop recording at nearest sensible bar boundary, or play/stop recorded loop"
             style={{
-              display: "inline-flex",
-              alignItems: "center",
-              gap: 5,
-              padding: "7px 10px",
-              borderRadius: 6,
-              border: `1px solid ${
-                looperStatus === "playing" ? "var(--led-green)" : "var(--border-etch)"
-              }`,
-              background: "var(--bg-chassis)",
-              color:
-                looperStatus === "idle"
-                  ? "var(--text-muted)"
-                  : looperStatus === "playing"
-                    ? "var(--led-green)"
-                    : "var(--text-primary)",
-              fontFamily: "var(--font-label)",
-              fontSize: 12,
-              letterSpacing: "0.08em",
-              cursor: looperStatus === "idle" ? "not-allowed" : "pointer",
-            }}
-          >
-            {looperStatus === "playing" ? <Square size={12} /> : <Play size={12} />}
-            {loopDuration > 0 ? `${loopDuration.toFixed(1)}s` : "SPACE"}
-          </button>
-
-          <button
-            type="button"
-            disabled={looperStatus === "idle"}
-            onClick={handleClear}
-            title="Clear current loop (Shift+R)"
-            style={{
-              padding: "7px 8px",
-              borderRadius: 6,
-              border: "1px solid var(--border-etch)",
-              background: "transparent",
-              color: looperStatus === "idle" ? "var(--text-muted)" : "var(--text-secondary)",
-              cursor: looperStatus === "idle" ? "not-allowed" : "pointer",
-            }}
-          >
-            <Trash2 size={13} />
-          </button>
-
-          <button
-            type="button"
-            disabled={looperStatus === "idle" || looperStatus === "recording"}
-            onClick={() => setShowPinPrompt((v) => !v)}
-            style={{
-              display: "inline-flex",
-              alignItems: "center",
-              gap: 5,
-              padding: "7px 11px",
-              borderRadius: 6,
-              border: "none",
-              background:
-                looperStatus === "playing" || looperStatus === "stopped"
-                  ? "var(--accent-teal)"
+              padding: "5px 9px",
+              fontSize: 11.5,
+              borderColor:
+                status.phase === "playing"
+                  ? "var(--led-green)"
                   : "var(--border-etch)",
-              color: "var(--bg-chassis)",
-              fontFamily: "var(--font-label)",
-              fontSize: 12,
-              fontWeight: 700,
-              letterSpacing: "0.1em",
-              textTransform: "uppercase",
-              cursor:
-                looperStatus === "playing" || looperStatus === "stopped"
-                  ? "pointer"
-                  : "not-allowed",
+              color:
+                status.phase === "playing"
+                  ? "var(--led-green)"
+                  : "var(--text-primary)",
             }}
+          >
+            {status.phase === "playing" || status.phase === "recording" ? (
+              <Square size={11} />
+            ) : (
+              <Play size={11} />
+            )}
+            {status.loopBars > 0
+              ? `${Math.round(status.loopBars)} Bar${
+                  Math.round(status.loopBars) === 1 ? "" : "s"
+                }`
+              : "Space"}
+          </button>
+
+          <button
+            type="button"
+            disabled={status.phase === "idle"}
+            onClick={() => void handleClearLoop()}
+            className="studio-btn"
+            title="Clear loop (Shift+R)"
+            style={{ padding: "5px 7px" }}
+          >
+            <Trash2 size={12.5} />
+          </button>
+
+          <button
+            type="button"
+            disabled={!hasRecordedLoop}
+            onClick={() => setShowPinPrompt((v) => !v)}
+            className={`studio-btn ${hasRecordedLoop ? "studio-btn--primary" : ""}`}
+            style={{ padding: "5px 10px", fontSize: 11.5 }}
+            title="Save loop WAV to Song Vault & mark concept Applied"
           >
             <Pin size={12} />
-            Pin Take
+            Pin
           </button>
         </div>
-
-        {/* Inline Reflection Popover for Pinning to Song Vault */}
-        {showPinPrompt && (
-          <div
-            className="faceplate-card"
-            style={{
-              position: "absolute",
-              right: 20,
-              bottom: 84,
-              width: 360,
-              padding: 16,
-              zIndex: 80,
-              display: "flex",
-              flexDirection: "column",
-              gap: 10,
-            }}
-          >
-            <div className="studio-label" style={{ color: "var(--text-on-cream)" }}>
-              PIN TO SONG VAULT · WHAT CONCEPT DID YOU USE?
-            </div>
-            <input
-              value={conceptTag}
-              onChange={(e) => setConceptTag(e.target.value)}
-              placeholder='e.g. "Open Triad 1st Inv. + Pedal A"'
-              onKeyDown={(e) => {
-                if (e.key === "Enter") handleSavePinnedTake();
-              }}
-              style={{
-                padding: "8px 10px",
-                borderRadius: 5,
-                border: "1px solid var(--border-etch-light)",
-                fontSize: 14,
-                fontFamily: "var(--font-display)",
-              }}
-            />
-            <div style={{ display: "flex", justifyContent: "flex-end", gap: 8 }}>
-              <button
-                type="button"
-                onClick={() => setShowPinPrompt(false)}
-                style={{
-                  padding: "6px 10px",
-                  borderRadius: 4,
-                  border: "1px solid var(--border-etch-light)",
-                  background: "transparent",
-                  cursor: "pointer",
-                }}
-              >
-                Cancel
-              </button>
-              <button
-                type="button"
-                onClick={handleSavePinnedTake}
-                style={{
-                  padding: "6px 12px",
-                  borderRadius: 4,
-                  border: "none",
-                  background: "var(--bg-chassis)",
-                  color: "var(--text-primary)",
-                  fontFamily: "var(--font-label)",
-                  fontSize: 12,
-                  letterSpacing: "0.1em",
-                  textTransform: "uppercase",
-                  cursor: "pointer",
-                }}
-              >
-                Save &amp; Mark Applied
-              </button>
-            </div>
-          </div>
-        )}
       </footer>
 
-      <AudioSetupModal
-        isOpen={isAudioSetupOpen}
-        onClose={() => setAudioSetupOpen(false)}
-        onInputConnected={(lbl) => setInputLabel(lbl.slice(0, 16))}
-      />
+      {/* Portal Metronome Sound & Volume Popover */}
+      {showMetPopover &&
+        createPortal(
+          <>
+            <div
+              onClick={() => setShowMetPopover(false)}
+              style={{ position: "fixed", inset: 0, zIndex: 9980 }}
+            />
+            <div
+              className="portal-popover"
+              style={{
+                position: "fixed",
+                bottom:
+                  window.innerHeight - (metAnchorRect?.top ?? window.innerHeight - 82) + 10,
+                right: Math.max(
+                  16,
+                  window.innerWidth - (metAnchorRect?.right ?? window.innerWidth - 180),
+                ),
+                width: 268,
+                padding: 15,
+                zIndex: 9995,
+                display: "flex",
+                flexDirection: "column",
+                gap: 12,
+              }}
+            >
+              <div
+                className="studio-label"
+                style={{ color: "var(--accent-amber)" }}
+              >
+                METRONOME SOUND &amp; LEVEL
+              </div>
+
+              <div
+                style={{
+                  display: "grid",
+                  gridTemplateColumns: "1fr 1fr",
+                  gap: 6,
+                }}
+              >
+                {METRONOME_SOUNDS.map((snd) => (
+                  <button
+                    key={snd.id}
+                    type="button"
+                    onClick={() => void handleSoundChange(snd.id)}
+                    className={`studio-btn ${
+                      metronomeSound === snd.id ? "studio-btn--primary" : ""
+                    }`}
+                    style={{ fontSize: 12, padding: "6px 10px" }}
+                  >
+                    {snd.label}
+                  </button>
+                ))}
+              </div>
+
+              <div style={{ display: "flex", flexDirection: "column", gap: 4 }}>
+                <div
+                  style={{
+                    display: "flex",
+                    justifyContent: "space-between",
+                    fontSize: 12.5,
+                  }}
+                >
+                  <span>Click Volume</span>
+                  <span className="studio-mono">
+                    {Math.round(metronomeVolume * 100)}%
+                  </span>
+                </div>
+                <input
+                  type="range"
+                  min={0.05}
+                  max={1}
+                  step={0.05}
+                  value={metronomeVolume}
+                  onChange={(e) => void handleMetVolChange(Number(e.target.value))}
+                  style={{ accentColor: "var(--accent-amber)" }}
+                />
+              </div>
+            </div>
+          </>,
+          document.body,
+        )}
+
+      {/* Portal Pin-to-Song-Vault Reflection Popover */}
+      {showPinPrompt &&
+        createPortal(
+          <>
+            <div
+              onClick={() => setShowPinPrompt(false)}
+              style={{ position: "fixed", inset: 0, zIndex: 9980 }}
+            />
+            <div
+              className="portal-popover"
+              style={{
+                position: "fixed",
+                right: 18,
+                bottom: "calc(var(--dock-height) + 10px)",
+                width: 360,
+                padding: 16,
+                zIndex: 9995,
+                display: "flex",
+                flexDirection: "column",
+                gap: 10,
+              }}
+            >
+              <div
+                className="studio-label"
+                style={{ color: "var(--accent-amber)" }}
+              >
+                PIN LOOP TO SONG VAULT · CONCEPT NOTE
+              </div>
+              <input
+                value={conceptTag}
+                onChange={(e) => setConceptTag(e.target.value)}
+                placeholder='e.g. "Open Triad 1st Inv. + A Pedal (92 BPM)"'
+                onKeyDown={(e) => {
+                  if (e.key === "Enter") void handleSavePinnedTake();
+                }}
+                className="studio-input"
+              />
+              <div style={{ display: "flex", justifyContent: "flex-end", gap: 8 }}>
+                <button
+                  type="button"
+                  className="studio-btn"
+                  onClick={() => setShowPinPrompt(false)}
+                >
+                  Cancel
+                </button>
+                <button
+                  type="button"
+                  className="studio-btn studio-btn--primary"
+                  onClick={() => void handleSavePinnedTake()}
+                >
+                  Save WAV &amp; Mark Applied
+                </button>
+              </div>
+            </div>
+          </>,
+          document.body,
+        )}
     </>
   );
 }

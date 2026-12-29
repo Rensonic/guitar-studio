@@ -30,6 +30,7 @@ import { BottomRackDock } from "./components/BottomRackDock";
 import { TemplateWorkspace } from "./components/TemplateWorkspace";
 import { SongVaultView } from "./components/SongVaultView";
 import { GlobalFretDrawer } from "./components/GlobalFretDrawer";
+import { SettingsModal } from "./components/SettingsModal";
 import type { NodeType } from "./types/curriculum";
 
 const NODE_TYPES: NodeType[] = ["Map", "Ear / Voice", "Voicing", "Workshop"];
@@ -695,6 +696,7 @@ export default function App() {
 
         <QuickJumpModal />
         <SourcesDrawer />
+        <SettingsModal />
       </div>
 
       {/* ====================================================================

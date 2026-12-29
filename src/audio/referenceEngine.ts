@@ -18,6 +18,9 @@ class ReferenceAudioEngine {
   // Metronome state
   private clickTimer: number | null = null;
   private bpm = 92;
+  private beatsPerBar = 4;
+  private clickSound: "wood" | "steel" | "rim" | "digital" = "wood";
+  private clickVolume = 0.65;
   private beatCounter = 0;
 
   private ensureContext(): AudioContext {
@@ -179,16 +182,43 @@ class ReferenceAudioEngine {
     return this.droneRoot;
   }
 
-  /** Optional woodblock-style metronome click */
+  setClickSound(sound: "wood" | "steel" | "rim" | "digital") {
+    this.clickSound = sound;
+  }
+
+  setClickVolume(vol: number) {
+    this.clickVolume = Math.max(0, Math.min(1, vol));
+  }
+
+  setBeatsPerBar(bpb: number) {
+    this.beatsPerBar = Math.max(1, bpb);
+  }
+
+  /** Studio metronome click supporting Wood, Steel, Rim, and Digital timbres */
   private triggerClick(accent: boolean) {
     const ctx = this.ensureContext();
     if (!this.masterGain) return;
     const now = ctx.currentTime;
     const osc = ctx.createOscillator();
     const env = ctx.createGain();
-    osc.type = "sine";
-    osc.frequency.setValueAtTime(accent ? 1180 : 820, now);
-    env.gain.setValueAtTime(accent ? 0.35 : 0.2, now);
+
+    const baseFreq =
+      this.clickSound === "steel"
+        ? 1950
+        : this.clickSound === "rim"
+          ? 1520
+          : this.clickSound === "digital"
+            ? 1000
+            : 880;
+    osc.type =
+      this.clickSound === "digital"
+        ? "square"
+        : this.clickSound === "rim"
+          ? "triangle"
+          : "sine";
+    osc.frequency.setValueAtTime(accent ? baseFreq * 1.42 : baseFreq, now);
+    const amp = (accent ? 0.42 : 0.24) * this.clickVolume;
+    env.gain.setValueAtTime(Math.max(0.0001, amp), now);
     env.gain.exponentialRampToValueAtTime(0.0008, now + 0.045);
     osc.connect(env);
     env.connect(this.masterGain);
@@ -198,13 +228,13 @@ class ReferenceAudioEngine {
 
   startMetronome(bpm = this.bpm) {
     this.stopMetronome();
-    this.bpm = Math.max(40, Math.min(220, bpm));
+    this.bpm = Math.max(40, Math.min(240, bpm));
     this.beatCounter = 0;
     const intervalMs = Math.round((60 / this.bpm) * 1000);
     this.triggerClick(true);
     this.beatCounter = 1;
     this.clickTimer = window.setInterval(() => {
-      this.triggerClick(this.beatCounter % 4 === 0);
+      this.triggerClick(this.beatCounter % this.beatsPerBar === 0);
       this.beatCounter += 1;
     }, intervalMs);
   }
