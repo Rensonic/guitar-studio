@@ -103,6 +103,28 @@ class ReferenceAudioEngine {
     this.playNote(targetMidi, 1.2, harmonic ? 0 : 0.45);
   }
 
+  /** Musical reward audio feedback for Arcade v2 */
+  playRewardSound(kind: "correct" | "milestone" | "wrong", streak = 1) {
+    if (kind === "wrong") {
+      this.playNote(45, 0.22, 0);
+      this.playNote(44, 0.26, 0.09);
+      return;
+    }
+    const lift = Math.min(7, Math.floor(streak / 2));
+    const base = 60 + lift;
+    if (kind === "milestone") {
+      // Shimmering Lydian / Maj9 fanfare
+      [0, 4, 7, 11, 14].forEach((semi, idx) => {
+        this.playNote(base + semi, 0.85, idx * 0.065);
+      });
+    } else {
+      // Warm major-add9 two-note chime
+      this.playNote(base, 0.48, 0);
+      this.playNote(base + 4, 0.52, 0.055);
+      this.playNote(base + 7, 0.62, 0.11);
+    }
+  }
+
   /** Warm low-passed Root + subtle 5th drone for `[Ear / Voice]` and `[Map]` */
   startDrone(root: PitchClass) {
     this.stopDrone();

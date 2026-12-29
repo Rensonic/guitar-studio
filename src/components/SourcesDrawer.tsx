@@ -1,31 +1,35 @@
 import { useState } from "react";
 import { invoke } from "@tauri-apps/api/core";
-import { BookOpen, ExternalLink, X } from "lucide-react";
+import { BookOpen, Eye, ExternalLink, X } from "lucide-react";
 import { resolveCitationToFilePath } from "../data/bibliographyMap";
-import { getSubchapterById } from "../data/curriculumLoader";
+import { getConceptById } from "../data/curriculumLoader";
 import { useStudioStore } from "../store/useStudioStore";
 
 export function SourcesDrawer() {
   const isOpen = useStudioStore((s) => s.isSourcesDrawerOpen);
   const setOpen = useStudioStore((s) => s.setSourcesDrawerOpen);
   const selectedId = useStudioStore((s) => s.selectedSubchapterId);
+  const openCitationModal = useStudioStore((s) => s.openCitationModal);
   const [statusMsg, setStatusMsg] = useState<string | null>(null);
 
   if (!isOpen || !selectedId) return null;
-  const ref = getSubchapterById(selectedId);
+  const ref = getConceptById(selectedId);
   if (!ref) return null;
 
-  const handleOpenBook = async (citation: string) => {
+  const handleOpenExternal = async (citation: string) => {
     const resolved = resolveCitationToFilePath(citation);
     if (!resolved) {
       setStatusMsg(`No local file mapped for: ${citation}`);
       return;
     }
     try {
-      await invoke("open_bibliography_file", { filePath: resolved.fullPath });
-      setStatusMsg(`Opened ${resolved.label}`);
+      await invoke("open_bibliography_file", {
+        filePath: resolved.fullPath,
+        page: resolved.pdfPage,
+      });
+      setStatusMsg(`Opened ${resolved.label} in macOS Preview`);
     } catch {
-      setStatusMsg(`Tauri native open requires desktop mode. Path: ${resolved.fullPath}`);
+      setStatusMsg(`Path: ${resolved.fullPath}`);
     }
   };
 
@@ -35,8 +39,8 @@ export function SourcesDrawer() {
       style={{
         position: "fixed",
         inset: 0,
-        zIndex: 90,
-        background: "rgba(12, 14, 16, 0.45)",
+        zIndex: 9100,
+        background: "var(--bg-modal-backdrop)",
         display: "flex",
         justifyContent: "flex-end",
       }}
@@ -45,7 +49,7 @@ export function SourcesDrawer() {
         onClick={(e) => e.stopPropagation()}
         className="faceplate-card"
         style={{
-          width: 420,
+          width: 440,
           height: "100%",
           borderRadius: 0,
           padding: 24,
@@ -55,79 +59,82 @@ export function SourcesDrawer() {
           overflowY: "auto",
         }}
       >
-        <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
+        <div
+          style={{
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "space-between",
+          }}
+        >
           <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
-            <BookOpen size={18} color="var(--accent-teal)" />
-            <span className="studio-label" style={{ color: "var(--text-on-cream)" }}>
-              SOURCES ({ref.subchapter.sources.length})
+            <BookOpen size={18} color="var(--accent-amber)" />
+            <span className="studio-label">
+              CANONICAL SOURCES ({ref.concept.sources.length})
             </span>
           </div>
           <button
             type="button"
+            className="studio-btn"
             onClick={() => setOpen(false)}
-            style={{
-              background: "transparent",
-              border: "none",
-              cursor: "pointer",
-              color: "var(--text-on-cream-muted)",
-            }}
+            style={{ padding: "5px 8px" }}
           >
-            <X size={18} />
+            <X size={16} />
           </button>
         </div>
 
         <div>
           <div style={{ fontSize: 18, fontWeight: 600, marginBottom: 4 }}>
-            {ref.subchapter.title}
+            {ref.concept.title}
           </div>
-          <div style={{ fontSize: 13, color: "var(--text-on-cream-muted)" }}>
+          <div style={{ fontSize: 13, color: "var(--text-muted)" }}>
             {ref.moduleTitle} › {ref.chapterTitle}
           </div>
         </div>
 
         <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
-          {ref.subchapter.sources.map((cite) => {
+          {ref.concept.sources.map((cite) => {
             const mapped = resolveCitationToFilePath(cite);
             return (
               <div
                 key={cite}
+                className="glass-panel"
                 style={{
-                  padding: "12px 14px",
-                  borderRadius: "var(--radius-sm)",
-                  background: "var(--bg-faceplate-muted)",
-                  border: "1px solid var(--border-etch-light)",
+                  padding: "13px 14px",
                   display: "flex",
                   flexDirection: "column",
-                  gap: 8,
+                  gap: 10,
                 }}
               >
-                <div className="studio-mono" style={{ fontSize: 13, fontWeight: 500 }}>
+                <div
+                  className="studio-mono"
+                  style={{ fontSize: 12.5, fontWeight: 500 }}
+                >
                   {cite}
                 </div>
                 {mapped && (
-                  <button
-                    type="button"
-                    onClick={() => handleOpenBook(cite)}
-                    style={{
-                      alignSelf: "flex-start",
-                      display: "inline-flex",
-                      alignItems: "center",
-                      gap: 6,
-                      padding: "5px 10px",
-                      borderRadius: 4,
-                      border: "none",
-                      background: "var(--bg-chassis)",
-                      color: "var(--text-primary)",
-                      fontFamily: "var(--font-label)",
-                      fontSize: 11,
-                      letterSpacing: "0.1em",
-                      textTransform: "uppercase",
-                      cursor: "pointer",
-                    }}
-                  >
-                    <ExternalLink size={12} />
-                    Open Local Book
-                  </button>
+                  <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
+                    <button
+                      type="button"
+                      className="studio-btn studio-btn--primary"
+                      style={{ fontSize: 11.5, padding: "5px 10px" }}
+                      onClick={() => {
+                        setOpen(false);
+                        openCitationModal(cite);
+                      }}
+                    >
+                      <Eye size={12.5} />
+                      Preview Inside App (p. {mapped.pdfPage})
+                    </button>
+                    <button
+                      type="button"
+                      className="studio-btn"
+                      style={{ fontSize: 11.5, padding: "5px 10px" }}
+                      onClick={() => void handleOpenExternal(cite)}
+                    >
+                      <ExternalLink size={12} />
+                      macOS Preview
+                    </button>
+                  </div>
                 )}
               </div>
             );
@@ -141,8 +148,8 @@ export function SourcesDrawer() {
               fontSize: 12,
               padding: "8px 10px",
               borderRadius: 4,
-              background: "rgba(28, 30, 33, 0.08)",
-              color: "var(--text-on-cream)",
+              background: "var(--bg-control)",
+              color: "var(--text-secondary)",
             }}
           >
             {statusMsg}

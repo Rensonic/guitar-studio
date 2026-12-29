@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
+import type { ReactNode } from "react";
 import {
   ArrowLeft,
   ArrowRight,
@@ -7,21 +8,27 @@ import {
   Compass,
   Dumbbell,
   Eye,
+  Guitar,
   HelpCircle,
   Sparkles,
+  Volume2,
+  ZoomIn,
 } from "lucide-react";
-import { getSubchapterById, resolveLinkLabel } from "../data/curriculumLoader";
+import { getConceptById, resolveLinkLabel } from "../data/curriculumLoader";
 import { getSubchapterContent } from "../data/contentLoader";
-import { buildSubchapterLesson } from "../data/lessonEngine";
+import { buildConceptLesson } from "../data/lessonEngine";
+import { resolveCitationToFilePath } from "../data/bibliographyMap";
+import { referenceEngine } from "../audio/referenceEngine";
+import { studioHost } from "../audio/studioHostClient";
 import { useStudioStore } from "../store/useStudioStore";
 import type { LessonStep } from "../store/useStudioStore";
 import { MasteryRing } from "./MasteryRing";
-import { FretboardSvg } from "./FretboardSvg";
 import { MapTemplate } from "./templates/MapTemplate";
 import { EarVoiceTemplate } from "./templates/EarVoiceTemplate";
 import { VoicingTemplate } from "./templates/VoicingTemplate";
 import { WorkshopTemplate } from "./templates/WorkshopTemplate";
 import type { NodeType } from "../types/curriculum";
+import type { BookFigureCapture, TheoryAudioExample } from "../types/lesson";
 
 const LESSON_STEPS: Array<{
   id: LessonStep;
@@ -49,6 +56,263 @@ function accentFor(type: NodeType): string {
   }
 }
 
+/**
+ * Renders bold highlights (`**term**`) and turns inline citations (`[Author · Book, p. X]`)
+ * into clickable pills that open the macOS Preview-style in-app PDF/EPUB modal at the exact page.
+ */
+function RichCitedText({
+  text,
+  onOpenCitation,
+}: {
+  text: string;
+  onOpenCitation: (citation: string) => void;
+}) {
+  // Split on `[... · ...]` citation tags first
+  const parts = text.split(/(\[[^[\]]+·[^[\]]+\])/g);
+
+  const renderBoldAndCode = (segment: string, keyPrefix: string): ReactNode[] => {
+    const tokens = segment.split(/(\*\*[^*]+\*\*|`[^`]+`)/g);
+    return tokens.map((tok, i) => {
+      if (tok.startsWith("**") && tok.endsWith("**") && tok.length > 4) {
+        return (
+          <strong
+            key={`${keyPrefix}-b-${i}`}
+            style={{
+              color: "var(--text-primary)",
+              fontWeight: 600,
+              background: "rgba(207, 166, 110, 0.13)",
+              padding: "0 5px",
+              borderRadius: 4,
+            }}
+          >
+            {tok.slice(2, -2)}
+          </strong>
+        );
+      }
+      if (tok.startsWith("`") && tok.endsWith("`") && tok.length > 2) {
+        return (
+          <code
+            key={`${keyPrefix}-c-${i}`}
+            className="studio-mono"
+            style={{
+              fontSize: "0.92em",
+              color: "var(--accent-teal)",
+              background: "var(--btn-bg)",
+              padding: "1px 5px",
+              borderRadius: 4,
+            }}
+          >
+            {tok.slice(1, -1)}
+          </code>
+        );
+      }
+      return <span key={`${keyPrefix}-t-${i}`}>{tok}</span>;
+    });
+  };
+
+  return (
+    <>
+      {parts.map((part, idx) => {
+        if (part.startsWith("[") && part.endsWith("]") && part.includes("·")) {
+          const clean = part.slice(1, -1).trim();
+          return (
+            <button
+              key={`cite-${idx}`}
+              type="button"
+              className="citation-pill"
+              onClick={() => onOpenCitation(clean)}
+              title={`Click to open ${clean} in the in-app PDF/Book Viewer`}
+            >
+              <BookOpen size={11} />
+              {clean}
+            </button>
+          );
+        }
+        return (
+          <span key={`seg-${idx}`}>
+            {renderBoldAndCode(part, `seg-${idx}`)}
+          </span>
+        );
+      })}
+    </>
+  );
+}
+
+function playTheoryExample(ex: TheoryAudioExample) {
+  if (ex.playback === "chord") {
+    const chord = ex.midiGroups[0] ?? [48, 52, 55, 59];
+    referenceEngine.strumChord(chord, false);
+  } else if (ex.playback === "melodic") {
+    const notes = ex.midiGroups.flat();
+    notes.forEach((m, idx) => {
+      referenceEngine.playNote(m, 0.65, idx * 0.34);
+    });
+  } else {
+    // sequence of chords / dyads
+    ex.midiGroups.forEach((grp, idx) => {
+      setTimeout(() => {
+        if (grp.length === 1) referenceEngine.playNote(grp[0], 0.85, 0);
+        else referenceEngine.strumChord(grp, false);
+      }, idx * 920);
+    });
+  }
+}
+
+function BookFigureCard({
+  figure,
+  onOpenFullPage,
+}: {
+  figure: BookFigureCapture;
+  onOpenFullPage: (citation: string, page: number) => void;
+}) {
+  const [imgSrc, setImgSrc] = useState<string | null>(
+    figure.staticImageUrl ?? null,
+  );
+  const [loading, setLoading] = useState(!figure.staticImageUrl);
+
+  const resolved = useMemo(
+    () => resolveCitationToFilePath(figure.bookMatch, figure.pdfPage),
+    [figure.bookMatch, figure.pdfPage],
+  );
+
+  useEffect(() => {
+    if (figure.staticImageUrl) {
+      setImgSrc(figure.staticImageUrl);
+      setLoading(false);
+      return;
+    }
+    if (!resolved || resolved.format !== "pdf") {
+      setLoading(false);
+      return;
+    }
+    let cancelled = false;
+    setLoading(true);
+    void studioHost
+      .renderPdfPage({
+        path: resolved.fullPath,
+        page: figure.pdfPage,
+        width: 1150,
+        cropBox: figure.cropBox,
+      })
+      .then((res) => {
+        if (cancelled) return;
+        setLoading(false);
+        if (res?.dataUrl) {
+          setImgSrc(res.dataUrl);
+        }
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [figure.staticImageUrl, figure.pdfPage, figure.cropBox, resolved]);
+
+  return (
+    <div
+      className="faceplate-card"
+      style={{
+        padding: 18,
+        display: "flex",
+        flexDirection: "column",
+        gap: 12,
+      }}
+    >
+      <div
+        style={{
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "space-between",
+          gap: 10,
+          flexWrap: "wrap",
+        }}
+      >
+        <div>
+          <div
+            className="studio-label"
+            style={{ color: "var(--accent-teal)", marginBottom: 2 }}
+          >
+            CANONICAL BOOK FIGURE CAPTURE
+          </div>
+          <div className="studio-mono" style={{ fontSize: 12.5, fontWeight: 600 }}>
+            {figure.citationLabel} (PDF p. {figure.pdfPage})
+          </div>
+        </div>
+
+        <button
+          type="button"
+          className="studio-btn studio-btn--primary"
+          style={{ fontSize: 12, padding: "5px 11px" }}
+          onClick={() =>
+            onOpenFullPage(figure.citationLabel || figure.bookMatch, figure.pdfPage)
+          }
+        >
+          <ZoomIn size={13} />
+          Inspect Full Page in Reader
+        </button>
+      </div>
+
+      <div
+        onClick={() =>
+          onOpenFullPage(figure.citationLabel || figure.bookMatch, figure.pdfPage)
+        }
+        style={{
+          borderRadius: 8,
+          overflow: "hidden",
+          border: "1px solid var(--border-etch-strong)",
+          background: "rgba(10, 12, 16, 0.45)",
+          maxHeight: 440,
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "center",
+          cursor: "zoom-in",
+        }}
+      >
+        {loading ? (
+          <div
+            className="studio-mono"
+            style={{ padding: 36, fontSize: 12.5, color: "var(--text-muted)" }}
+          >
+            Extracting figure from {figure.bookMatch} (p. {figure.pdfPage})...
+          </div>
+        ) : imgSrc ? (
+          <img
+            src={imgSrc}
+            alt={figure.caption}
+            style={{
+              width: "100%",
+              maxHeight: 430,
+              objectFit: "contain",
+              background: "#fff",
+              display: "block",
+            }}
+          />
+        ) : (
+          <div
+            style={{
+              padding: 28,
+              fontSize: 13,
+              color: "var(--text-secondary)",
+              textAlign: "center",
+            }}
+          >
+            Click <strong>Inspect Full Page in Reader</strong> to open{" "}
+            {figure.citationLabel} at page {figure.pdfPage}.
+          </div>
+        )}
+      </div>
+
+      <div
+        style={{
+          fontSize: 13.5,
+          color: "var(--text-secondary)",
+          lineHeight: 1.5,
+        }}
+      >
+        {figure.caption}
+      </div>
+    </div>
+  );
+}
+
 export function TemplateWorkspace() {
   const {
     selectedSubchapterId,
@@ -56,9 +320,12 @@ export function TemplateWorkspace() {
     setActiveLessonStep,
     activeTemplateType,
     setActiveTemplateType,
-    openSubchapterTemplate,
+    openConceptTemplate,
     setActiveView,
     setSourcesDrawerOpen,
+    openCitationModal,
+    isFretDrawerOpen,
+    toggleFretDrawer,
     masteryById,
     quizPassedById,
     setMasteryState,
@@ -68,49 +335,78 @@ export function TemplateWorkspace() {
   } = useStudioStore();
 
   const ref = selectedSubchapterId
-    ? getSubchapterById(selectedSubchapterId)
+    ? getConceptById(selectedSubchapterId)
     : undefined;
 
   const [quizAnswers, setQuizAnswers] = useState<Record<string, number>>({});
   const [checkedSteps, setCheckedSteps] = useState<Record<number, boolean>>({});
+  const [activeHighlightIdx, setActiveHighlightIdx] = useState<number>(0);
 
   useEffect(() => {
     setQuizAnswers({});
     setCheckedSteps({});
+    setActiveHighlightIdx(0);
   }, [selectedSubchapterId]);
 
-  const content = useMemo(
+  const baseContent = useMemo(
     () => (ref ? getSubchapterContent(ref) : null),
     [ref],
   );
   const lesson = useMemo(
-    () => (ref ? buildSubchapterLesson(ref) : null),
+    () => (ref ? buildConceptLesson(ref) : null),
     [ref],
   );
 
-  if (!ref || !content || !lesson) {
+  // Merge book-exercise preset into the interactive template content
+  const exerciseContent = useMemo(() => {
+    if (!baseContent || !lesson) return baseContent;
+    const exPreset = lesson.guidedExercise.preset;
+    return {
+      ...baseContent,
+      guitarPrompt: `${lesson.guidedExercise.title} (${lesson.guidedExercise.sourceCitation}): ${lesson.guidedExercise.setup}`,
+      chapterMilestoneCue: lesson.application.milestoneCue,
+      defaultPreset: {
+        ...baseContent.defaultPreset,
+        ...(exPreset ?? {}),
+      },
+    };
+  }, [baseContent, lesson]);
+
+  if (!ref || !baseContent || !exerciseContent || !lesson) {
     return (
       <div style={{ color: "var(--text-muted)" }}>
-        Select a subchapter from the Skill Tree to begin.
+        Select a concept from the Skill Tree to begin.
       </div>
     );
   }
 
-  const currentType: NodeType = ref.subchapter.nodeTypes.includes(activeTemplateType)
+  const currentType: NodeType = ref.concept.nodeTypes.includes(
+    activeTemplateType,
+  )
     ? activeTemplateType
-    : ref.subchapter.nodeTypes[0] ?? "Map";
-  const mastery = masteryById[ref.subchapter.id] ?? ref.subchapter.masteryState;
-  const isQuizPassed = quizPassedById[ref.subchapter.id] ?? false;
-  const note = notesById[ref.subchapter.id] ?? "";
+    : ref.concept.nodeTypes[0] ?? "Map";
+  const mastery = masteryById[ref.concept.id] ?? ref.concept.masteryState;
+  const isQuizPassed = quizPassedById[ref.concept.id] ?? false;
+  const note = notesById[ref.concept.id] ?? "";
 
-  const allQuizAnswered = lesson.quiz.every((q) => quizAnswers[q.id] !== undefined);
+  const allQuizAnswered = lesson.quiz.every(
+    (q) => quizAnswers[q.id] !== undefined,
+  );
   const correctQuizCount = lesson.quiz.filter(
     (q) => quizAnswers[q.id] === q.correctIndex,
   ).length;
 
   return (
-    <div style={{ display: "flex", flexDirection: "column", gap: 18, maxWidth: 1220, margin: "0 auto" }}>
-      {/* Top Subchapter Header Bar */}
+    <div
+      style={{
+        display: "flex",
+        flexDirection: "column",
+        gap: 18,
+        maxWidth: 1220,
+        margin: "0 auto",
+      }}
+    >
+      {/* Top Concept Breadcrumb & Controls Bar */}
       <div
         className="glass-panel"
         style={{
@@ -133,20 +429,37 @@ export function TemplateWorkspace() {
           </button>
 
           <div>
-            <div className="studio-label" style={{ color: accentFor(currentType) }}>
-              {ref.moduleTitle} · {ref.chapterTitle}
+            <div
+              className="studio-label"
+              style={{ color: accentFor(currentType) }}
+            >
+              {ref.moduleTitle} › {ref.chapterTitle}
             </div>
-            <h1 style={{ margin: "2px 0 0", fontSize: 21, fontWeight: 600, letterSpacing: "-0.01em" }}>
-              {ref.subchapter.title}
+            <h1
+              style={{
+                margin: "2px 0 0",
+                fontSize: 21,
+                fontWeight: 600,
+                letterSpacing: "-0.01em",
+              }}
+            >
+              {ref.concept.title}
             </h1>
           </div>
         </div>
 
-        <div style={{ display: "flex", alignItems: "center", gap: 12, flexWrap: "wrap" }}>
+        <div
+          style={{
+            display: "flex",
+            alignItems: "center",
+            gap: 10,
+            flexWrap: "wrap",
+          }}
+        >
           <MasteryRing
             state={mastery}
             size={40}
-            onChange={(next) => setMasteryState(ref.subchapter.id, next)}
+            onChange={(next) => setMasteryState(ref.concept.id, next)}
           />
           <button
             type="button"
@@ -155,13 +468,13 @@ export function TemplateWorkspace() {
           >
             <BookOpen size={14} color="var(--accent-amber)" />
             <span className="studio-mono" style={{ fontSize: 12 }}>
-              Sources ({ref.subchapter.sources.length})
+              Sources ({ref.concept.sources.length})
             </span>
           </button>
         </div>
       </div>
 
-      {/* 5-Step Pedagogical Sequence Bar (Archetype X Segmented Hardware Rail) */}
+      {/* 5-Step Pedagogical Sequence Rail */}
       <div
         className="glass-panel"
         style={{
@@ -177,7 +490,8 @@ export function TemplateWorkspace() {
           const completed =
             (st.id === "quiz" && isQuizPassed) ||
             (st.id === "exercise" &&
-              (mastery === "on_the_fretboard" || mastery === "applied_in_a_song")) ||
+              (mastery === "on_the_fretboard" ||
+                mastery === "applied_in_a_song")) ||
             (st.id === "application" && mastery === "applied_in_a_song");
 
           return (
@@ -193,11 +507,9 @@ export function TemplateWorkspace() {
                 padding: "10px 12px",
                 borderRadius: "var(--radius-sm)",
                 border: active
-                  ? "1px solid rgba(207, 166, 110, 0.55)"
+                  ? "1px solid var(--accent-amber)"
                   : "1px solid transparent",
-                background: active
-                  ? "linear-gradient(180deg, rgba(207,166,110,0.22) 0%, rgba(207,166,110,0.08) 100%)"
-                  : "transparent",
+                background: active ? "var(--btn-primary-bg)" : "transparent",
                 color: active ? "var(--text-primary)" : "var(--text-muted)",
                 cursor: "pointer",
                 transition: "all 140ms ease",
@@ -216,7 +528,10 @@ export function TemplateWorkspace() {
               >
                 {completed ? "✓" : st.num}
               </span>
-              <Icon size={14} color={active ? "var(--accent-amber)" : "currentColor"} />
+              <Icon
+                size={14}
+                color={active ? "var(--accent-amber)" : "currentColor"}
+              />
               <span style={{ fontSize: 13.5, fontWeight: active ? 600 : 500 }}>
                 {st.label}
               </span>
@@ -226,63 +541,212 @@ export function TemplateWorkspace() {
       </div>
 
       {/* ====================================================================
-          STEP 1 · THEORETICAL INTRODUCTION (From the Bibliography)
+          STEP 1 · INTERACTIVE CANONICAL THEORY + INLINE PAGE CITATIONS
          ==================================================================== */}
       {activeLessonStep === "theory" && (
-        <div className="faceplate-card" style={{ padding: 28, display: "flex", flexDirection: "column", gap: 20 }}>
-          <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
-            <span className="studio-label" style={{ color: "var(--accent-amber)" }}>
-              STEP 01 · THEORETICAL INTRODUCTION
+        <div
+          className="faceplate-card"
+          style={{
+            padding: 28,
+            display: "flex",
+            flexDirection: "column",
+            gap: 22,
+          }}
+        >
+          <div
+            style={{
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "space-between",
+              flexWrap: "wrap",
+              gap: 10,
+            }}
+          >
+            <span
+              className="studio-label"
+              style={{ color: "var(--accent-amber)" }}
+            >
+              STEP 01 · INTERACTIVE THEORETICAL FOUNDATION (CLICK ANY CITATION TO OPEN BOOK PAGE)
             </span>
-            <span className="studio-mono" style={{ fontSize: 12, color: "var(--text-muted)" }}>
-              Canonical Reference Synthesis
+            <span
+              className="studio-mono"
+              style={{ fontSize: 11.5, color: "var(--text-muted)" }}
+            >
+              Press F anytime for Reference Fretboard
             </span>
           </div>
 
-          <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
+          {/* Rich Cited Theory Paragraphs */}
+          <div style={{ display: "flex", flexDirection: "column", gap: 15 }}>
             {lesson.theoryParagraphs.map((para, idx) => (
               <p
                 key={idx}
                 style={{
                   margin: 0,
-                  fontSize: idx === 0 ? 17 : 15.5,
-                  fontWeight: idx === 0 ? 500 : 400,
-                  lineHeight: 1.65,
-                  color: idx === 0 ? "var(--text-primary)" : "var(--text-secondary)",
+                  fontSize: idx === 0 ? 16.5 : 15.5,
+                  lineHeight: 1.72,
+                  color:
+                    idx === 0
+                      ? "var(--text-primary)"
+                      : "var(--text-secondary)",
                 }}
               >
-                {para}
+                <RichCitedText
+                  text={para}
+                  onOpenCitation={(cite) => openCitationModal(cite)}
+                />
               </p>
             ))}
           </div>
 
-          {/* Structural Rules & Context Cards */}
-          <div
-            style={{
-              display: "grid",
-              gridTemplateColumns: "repeat(3, minmax(0, 1fr))",
-              gap: 12,
-              paddingTop: 6,
-            }}
-          >
-            {lesson.keyRules.map((rule, i) => (
+          {/* Interactive Audio Demonstrations */}
+          {lesson.audioExamples.length > 0 && (
+            <div
+              className="glass-panel"
+              style={{
+                padding: 16,
+                display: "flex",
+                flexDirection: "column",
+                gap: 10,
+              }}
+            >
               <div
-                key={i}
+                className="studio-label"
+                style={{ color: "var(--accent-teal)" }}
+              >
+                INTERACTIVE EAR &amp; SOUND DEMONSTRATIONS
+              </div>
+              <div
                 style={{
-                  padding: "12px 14px",
-                  borderRadius: "var(--radius-sm)",
-                  background: "var(--bg-control)",
-                  border: "1px solid var(--border-etch)",
-                  fontSize: 13.5,
-                  color: "var(--text-secondary)",
+                  display: "grid",
+                  gridTemplateColumns: `repeat(${Math.min(
+                    3,
+                    lesson.audioExamples.length,
+                  )}, minmax(0, 1fr))`,
+                  gap: 10,
                 }}
               >
-                {rule}
+                {lesson.audioExamples.map((ex, idx) => (
+                  <div
+                    key={idx}
+                    style={{
+                      padding: "12px 14px",
+                      borderRadius: 7,
+                      background: "var(--bg-control)",
+                      border: "1px solid var(--border-etch)",
+                      display: "flex",
+                      flexDirection: "column",
+                      justifyContent: "space-between",
+                      gap: 10,
+                    }}
+                  >
+                    <div
+                      style={{
+                        fontSize: 13,
+                        color: "var(--text-secondary)",
+                        lineHeight: 1.45,
+                      }}
+                    >
+                      {ex.caption}
+                    </div>
+                    <button
+                      type="button"
+                      className="studio-btn studio-btn--primary"
+                      style={{ alignSelf: "flex-start", fontSize: 12 }}
+                      onClick={() => playTheoryExample(ex)}
+                    >
+                      <Volume2 size={13} />
+                      {ex.label}
+                    </button>
+                  </div>
+                ))}
               </div>
-            ))}
-          </div>
+            </div>
+          )}
 
-          {/* Soft Graph Connections + Book Citations */}
+          {/* Interactive Concept Highlights Explorer */}
+          {lesson.highlights.length > 0 && (
+            <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
+              <div className="studio-label">
+                KEY CONCEPT HIGHLIGHTS (CLICK TO INSPECT)
+              </div>
+              <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
+                {lesson.highlights.map((hl, idx) => {
+                  const active = activeHighlightIdx === idx;
+                  return (
+                    <button
+                      key={idx}
+                      type="button"
+                      onClick={() => setActiveHighlightIdx(idx)}
+                      className={`studio-btn ${
+                        active ? "studio-btn--primary" : ""
+                      }`}
+                      style={{ fontSize: 12.5 }}
+                    >
+                      {hl.term}
+                    </button>
+                  );
+                })}
+              </div>
+
+              {lesson.highlights[activeHighlightIdx] && (
+                <div
+                  style={{
+                    padding: "14px 16px",
+                    borderRadius: 8,
+                    background: "var(--bg-control)",
+                    border: "1px solid var(--border-etch-strong)",
+                    display: "flex",
+                    alignItems: "flex-start",
+                    justifyContent: "space-between",
+                    gap: 16,
+                    flexWrap: "wrap",
+                  }}
+                >
+                  <div style={{ flex: 1, minWidth: 260 }}>
+                    <div
+                      style={{
+                        fontSize: 14.5,
+                        fontWeight: 600,
+                        color: "var(--accent-amber)",
+                        marginBottom: 4,
+                      }}
+                    >
+                      {lesson.highlights[activeHighlightIdx].term}
+                    </div>
+                    <div
+                      style={{
+                        fontSize: 14,
+                        color: "var(--text-secondary)",
+                        lineHeight: 1.55,
+                      }}
+                    >
+                      {lesson.highlights[activeHighlightIdx].explanation}
+                    </div>
+                  </div>
+
+                  <button
+                    type="button"
+                    className="citation-pill"
+                    style={{ padding: "5px 10px", fontSize: 12 }}
+                    onClick={() =>
+                      openCitationModal(
+                        lesson.highlights[activeHighlightIdx].citation,
+                      )
+                    }
+                  >
+                    <BookOpen size={12} />
+                    {lesson.highlights[activeHighlightIdx].citation.replace(
+                      /^\[|\]$/g,
+                      "",
+                    )}
+                  </button>
+                </div>
+              )}
+            </div>
+          )}
+
+          {/* Footer: All Canonical Book Citations + Continue */}
           <div
             style={{
               display: "flex",
@@ -295,13 +759,13 @@ export function TemplateWorkspace() {
             }}
           >
             <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
-              {ref.subchapter.sources.map((src) => (
+              {ref.concept.sources.map((src) => (
                 <button
                   key={src}
                   type="button"
                   className="studio-btn studio-mono"
                   style={{ fontSize: 12, padding: "5px 10px" }}
-                  onClick={() => setSourcesDrawerOpen(true)}
+                  onClick={() => openCitationModal(src)}
                 >
                   <BookOpen size={12} color="var(--accent-amber)" />
                   {src}
@@ -319,10 +783,9 @@ export function TemplateWorkspace() {
             </button>
           </div>
 
-          {(ref.subchapter.suggestedFoundation.length > 0 ||
-            ref.subchapter.connectsTo.length > 0) && (
+          {ref.concept.suggestedFoundation.length > 0 && (
             <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
-              {ref.subchapter.suggestedFoundation.map((lbl) => {
+              {ref.concept.suggestedFoundation.map((lbl) => {
                 const target = resolveLinkLabel(lbl);
                 return (
                   <button
@@ -332,9 +795,9 @@ export function TemplateWorkspace() {
                     style={{ fontSize: 12, borderStyle: "dashed" }}
                     onClick={() =>
                       target &&
-                      openSubchapterTemplate(
-                        target.subchapter.id,
-                        target.subchapter.nodeTypes[0],
+                      openConceptTemplate(
+                        target.concept.id,
+                        target.concept.nodeTypes[0],
                         "theory",
                       )
                     }
@@ -350,20 +813,66 @@ export function TemplateWorkspace() {
       )}
 
       {/* ====================================================================
-          STEP 2 · VISUAL AID (Nomenclature, Formulas, Tables & Diagram)
+          STEP 2 · VISUAL AID (Reviewed Concept-Specific Table + Real Book Figures)
          ==================================================================== */}
       {activeLessonStep === "visual" && (
         <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
-          <div className="faceplate-card" style={{ padding: 24, display: "flex", flexDirection: "column", gap: 16 }}>
-            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline" }}>
+          <div
+            className="faceplate-card"
+            style={{
+              padding: 24,
+              display: "flex",
+              flexDirection: "column",
+              gap: 16,
+            }}
+          >
+            <div
+              style={{
+                display: "flex",
+                justifyContent: "space-between",
+                alignItems: "flex-start",
+                flexWrap: "wrap",
+                gap: 12,
+              }}
+            >
               <div>
-                <div className="studio-label" style={{ color: "var(--accent-amber)", marginBottom: 4 }}>
-                  STEP 02 · NOMENCLATURE &amp; STRUCTURAL TABLE
+                <div
+                  className="studio-label"
+                  style={{ color: "var(--accent-amber)", marginBottom: 4 }}
+                >
+                  STEP 02 · VISUAL REFERENCE TABLE
                 </div>
-                <div style={{ fontSize: 19, fontWeight: 600 }}>{lesson.visualAidTitle}</div>
-                <div style={{ fontSize: 14, color: "var(--text-secondary)", marginTop: 2 }}>
-                  {lesson.visualAidCaption}
+                <div style={{ fontSize: 19, fontWeight: 600 }}>
+                  {lesson.visualTable.title}
                 </div>
+                <div
+                  style={{
+                    fontSize: 14,
+                    color: "var(--text-secondary)",
+                    marginTop: 2,
+                  }}
+                >
+                  {lesson.visualTable.caption}
+                </div>
+              </div>
+
+              <div style={{ display: "flex", gap: 8 }}>
+                <button
+                  type="button"
+                  className="studio-btn"
+                  onClick={toggleFretDrawer}
+                >
+                  <Guitar size={13.5} color="var(--accent-teal)" />
+                  {isFretDrawerOpen ? "Hide Fret Drawer" : "Open Fret Drawer (F)"}
+                </button>
+                <button
+                  type="button"
+                  className="studio-btn studio-btn--primary"
+                  onClick={() => setActiveLessonStep("quiz")}
+                >
+                  Continue to Concept Quiz
+                  <ArrowRight size={15} />
+                </button>
               </div>
             </div>
 
@@ -376,32 +885,51 @@ export function TemplateWorkspace() {
                 }}
               >
                 <thead>
-                  <tr style={{ borderBottom: "1px solid var(--border-etch-strong)", textAlign: "left" }}>
-                    <th className="studio-label" style={{ padding: "10px 12px" }}>Concept / Term</th>
-                    <th className="studio-label" style={{ padding: "10px 12px" }}>Formula / Symbol</th>
-                    <th className="studio-label" style={{ padding: "10px 12px" }}>Musical Function</th>
-                    <th className="studio-label" style={{ padding: "10px 12px" }}>6-String Mapping</th>
+                  <tr
+                    style={{
+                      borderBottom: "1px solid var(--border-etch-strong)",
+                      textAlign: "left",
+                    }}
+                  >
+                    {lesson.visualTable.columns.map((colName, cIdx) => (
+                      <th
+                        key={cIdx}
+                        className="studio-label"
+                        style={{ padding: "10px 12px" }}
+                      >
+                        {colName}
+                      </th>
+                    ))}
                   </tr>
                 </thead>
                 <tbody>
-                  {lesson.nomenclatureTable.map((row, idx) => (
+                  {lesson.visualTable.rows.map((row, rIdx) => (
                     <tr
-                      key={idx}
+                      key={rIdx}
                       style={{
                         borderBottom: "1px solid var(--border-etch)",
-                        background: idx % 2 === 0 ? "rgba(255,255,255,0.02)" : "transparent",
+                        background:
+                          rIdx % 2 === 0 ? "var(--table-stripe)" : "transparent",
                       }}
                     >
-                      <td style={{ padding: "11px 12px", fontWeight: 600 }}>{row.term}</td>
-                      <td className="studio-mono" style={{ padding: "11px 12px", color: "var(--accent-amber)" }}>
-                        {row.formulaOrSymbol}
-                      </td>
-                      <td style={{ padding: "11px 12px", color: "var(--text-secondary)" }}>
-                        {row.musicalFunction}
-                      </td>
-                      <td style={{ padding: "11px 12px", color: "var(--text-primary)" }}>
-                        {row.guitarMapping}
-                      </td>
+                      {row.map((cell, cIdx) => (
+                        <td
+                          key={cIdx}
+                          className={cIdx === 1 ? "studio-mono" : undefined}
+                          style={{
+                            padding: "11px 12px",
+                            fontWeight: cIdx === 0 ? 600 : 400,
+                            color:
+                              cIdx === 0
+                                ? "var(--text-primary)"
+                                : cIdx === 1
+                                  ? "var(--accent-amber)"
+                                  : "var(--text-secondary)",
+                          }}
+                        >
+                          {cell}
+                        </td>
+                      ))}
                     </tr>
                   ))}
                 </tbody>
@@ -409,43 +937,62 @@ export function TemplateWorkspace() {
             </div>
           </div>
 
-          {/* Interactive Fretboard Reference Diagram (Click any dot to hear pitch) */}
-          <div className="glass-panel" style={{ padding: 18, display: "flex", flexDirection: "column", gap: 10 }}>
-            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-              <span className="studio-label" style={{ color: "var(--accent-teal)" }}>
-                INTERACTIVE REFERENCE DIAGRAM · KEY OF {content.defaultPreset.key} (CLICK ANY DOT TO AUDITION)
-              </span>
-              <button
-                type="button"
-                className="studio-btn studio-btn--primary"
-                onClick={() => setActiveLessonStep("quiz")}
-              >
-                Continue to Concept Quiz
-                <ArrowRight size={15} />
-              </button>
+          {/* Real Book Captures / Diagrams from Local Bibliography */}
+          {lesson.bookFigures.length > 0 && (
+            <div
+              style={{
+                display: "grid",
+                gridTemplateColumns:
+                  lesson.bookFigures.length > 1
+                    ? "repeat(2, minmax(0, 1fr))"
+                    : "1fr",
+                gap: 16,
+              }}
+            >
+              {lesson.bookFigures.map((fig, idx) => (
+                <BookFigureCard
+                  key={`${fig.bookMatch}-${fig.pdfPage}-${idx}`}
+                  figure={fig}
+                  onOpenFullPage={(cite, pg) => openCitationModal(cite, pg)}
+                />
+              ))}
             </div>
-            <FretboardSvg
-              root={content.defaultPreset.key}
-              scaleId={content.defaultPreset.scaleId ?? "ionian"}
-              maxFret={12}
-              labelMode="degrees"
-            />
-          </div>
+          )}
         </div>
       )}
 
       {/* ====================================================================
-          STEP 3 · CONCEPT CHECK QUIZ (Confirms 'Understood' Mastery)
+          STEP 3 · CONCEPT CHECK QUIZ (Unlocks 'Understood')
          ==================================================================== */}
       {activeLessonStep === "quiz" && (
-        <div className="faceplate-card" style={{ padding: 26, display: "flex", flexDirection: "column", gap: 20 }}>
-          <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
+        <div
+          className="faceplate-card"
+          style={{
+            padding: 26,
+            display: "flex",
+            flexDirection: "column",
+            gap: 20,
+          }}
+        >
+          <div
+            style={{
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "space-between",
+              flexWrap: "wrap",
+              gap: 10,
+            }}
+          >
             <div>
-              <div className="studio-label" style={{ color: "var(--accent-amber)", marginBottom: 4 }}>
+              <div
+                className="studio-label"
+                style={{ color: "var(--accent-amber)", marginBottom: 4 }}
+              >
                 STEP 03 · CONCEPT CHECK QUIZ
               </div>
               <div style={{ fontSize: 18, fontWeight: 600 }}>
-                Confirm Your Theoretical Understanding (3/3 to Unlock &lsquo;Understood&rsquo;)
+                Confirm Your Musical Understanding ({lesson.quiz.length}/
+                {lesson.quiz.length} to Unlock &lsquo;Understood&rsquo;)
               </div>
             </div>
             {isQuizPassed && (
@@ -495,11 +1042,11 @@ export function TemplateWorkspace() {
                   {q.options.map((opt, optIdx) => {
                     const selected = picked === optIdx;
                     let borderCol = "var(--border-etch)";
-                    let bg = "rgba(255,255,255,0.02)";
+                    let bg = "var(--btn-bg)";
                     if (answered) {
                       if (optIdx === q.correctIndex) {
                         borderCol = "var(--led-green)";
-                        bg = "rgba(99, 190, 140, 0.14)";
+                        bg = "rgba(99, 190, 140, 0.16)";
                       } else if (selected) {
                         borderCol = "var(--accent-coral)";
                         bg = "rgba(201, 100, 83, 0.16)";
@@ -517,7 +1064,7 @@ export function TemplateWorkspace() {
                             (item) => next[item.id] === item.correctIndex,
                           );
                           if (allRight) {
-                            markQuizPassed(ref.subchapter.id);
+                            markQuizPassed(ref.concept.id);
                           }
                         }}
                         style={{
@@ -543,18 +1090,30 @@ export function TemplateWorkspace() {
                     style={{
                       marginTop: 4,
                       fontSize: 13.5,
-                      color: isCorrect ? "var(--led-green)" : "var(--text-secondary)",
+                      color: isCorrect
+                        ? "var(--led-green)"
+                        : "var(--text-secondary)",
                     }}
                   >
-                    <strong>{isCorrect ? "Correct:" : "Explanation:"}</strong> {q.explanation}
+                    <strong>{isCorrect ? "Correct:" : "Explanation:"}</strong>{" "}
+                    {q.explanation}
                   </div>
                 )}
               </div>
             );
           })}
 
-          <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
-            <div className="studio-mono" style={{ fontSize: 13, color: "var(--text-secondary)" }}>
+          <div
+            style={{
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "space-between",
+            }}
+          >
+            <div
+              className="studio-mono"
+              style={{ fontSize: 13, color: "var(--text-secondary)" }}
+            >
               Score: {correctQuizCount} / {lesson.quiz.length}
               {allQuizAnswered && correctQuizCount < lesson.quiz.length && (
                 <button
@@ -581,36 +1140,92 @@ export function TemplateWorkspace() {
       )}
 
       {/* ====================================================================
-          STEP 4 · GUIDED EXERCISE (Interactive Fretboard / Ear / Voicing Drill)
+          STEP 4 · BOOK-SOURCED GUIDED EXERCISE
          ==================================================================== */}
       {activeLessonStep === "exercise" && (
         <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
-          <div className="faceplate-card" style={{ padding: 20, display: "flex", flexDirection: "column", gap: 12 }}>
-            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 10 }}>
+          <div
+            className="faceplate-card"
+            style={{
+              padding: 20,
+              display: "flex",
+              flexDirection: "column",
+              gap: 14,
+            }}
+          >
+            <div
+              style={{
+                display: "flex",
+                justifyContent: "space-between",
+                alignItems: "flex-start",
+                flexWrap: "wrap",
+                gap: 12,
+              }}
+            >
               <div>
-                <div className="studio-label" style={{ color: "var(--accent-amber)" }}>
-                  STEP 04 · GUIDED HANDS-ON EXERCISE
+                <div
+                  className="studio-label"
+                  style={{ color: "var(--accent-amber)" }}
+                >
+                  STEP 04 · CANONICAL BOOK-SOURCED EXERCISE
                 </div>
-                <div style={{ fontSize: 17, fontWeight: 600, marginTop: 2 }}>
-                  Complete All 3 Drill Steps With Your Guitar
+                <div style={{ fontSize: 18, fontWeight: 600, marginTop: 2 }}>
+                  {lesson.guidedExercise.title}
+                </div>
+                <div
+                  style={{
+                    fontSize: 13.5,
+                    color: "var(--text-secondary)",
+                    marginTop: 4,
+                    display: "flex",
+                    alignItems: "center",
+                    flexWrap: "wrap",
+                    gap: 8,
+                  }}
+                >
+                  <span>{lesson.guidedExercise.setup}</span>
+                  <button
+                    type="button"
+                    className="citation-pill"
+                    onClick={() =>
+                      openCitationModal(
+                        lesson.guidedExercise.sourceCitation.replace(
+                          /^\[|\]$/g,
+                          "",
+                        ),
+                        lesson.guidedExercise.pdfPage,
+                      )
+                    }
+                  >
+                    <BookOpen size={11} />
+                    {lesson.guidedExercise.sourceCitation.replace(
+                      /^\[|\]$/g,
+                      "",
+                    )}
+                  </button>
                 </div>
               </div>
 
-              <div style={{ display: "flex", gap: 8 }}>
-                {ref.subchapter.nodeTypes.length > 1 &&
-                  ref.subchapter.nodeTypes.map((nt) => (
+              <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
+                {ref.concept.nodeTypes.length > 1 &&
+                  ref.concept.nodeTypes.map((nt) => (
                     <button
                       key={nt}
                       type="button"
                       className="studio-btn"
                       style={{
                         borderColor:
-                          currentType === nt ? accentFor(nt) : "var(--border-etch)",
-                        color: currentType === nt ? accentFor(nt) : "var(--text-secondary)",
+                          currentType === nt
+                            ? accentFor(nt)
+                            : "var(--border-etch)",
+                        color:
+                          currentType === nt
+                            ? accentFor(nt)
+                            : "var(--text-secondary)",
                       }}
                       onClick={() => setActiveTemplateType(nt)}
                     >
-                      {nt} Tool
+                      {nt} Bench
                     </button>
                   ))}
 
@@ -619,8 +1234,10 @@ export function TemplateWorkspace() {
                   className="studio-btn studio-btn--primary"
                   onClick={() => {
                     setMasteryState(
-                      ref.subchapter.id,
-                      currentType === "Ear / Voice" ? "heard" : "on_the_fretboard",
+                      ref.concept.id,
+                      currentType === "Ear / Voice"
+                        ? "heard"
+                        : "on_the_fretboard",
                     );
                     setActiveLessonStep("application");
                   }}
@@ -631,8 +1248,17 @@ export function TemplateWorkspace() {
               </div>
             </div>
 
-            <div style={{ display: "grid", gridTemplateColumns: "repeat(3, minmax(0, 1fr))", gap: 10 }}>
-              {lesson.exerciseSteps.map((stepText, idx) => {
+            <div
+              style={{
+                display: "grid",
+                gridTemplateColumns: `repeat(${Math.min(
+                  4,
+                  lesson.guidedExercise.steps.length,
+                )}, minmax(0, 1fr))`,
+                gap: 10,
+              }}
+            >
+              {lesson.guidedExercise.steps.map((stepText, idx) => {
                 const done = checkedSteps[idx] ?? false;
                 return (
                   <button
@@ -645,15 +1271,28 @@ export function TemplateWorkspace() {
                       textAlign: "left",
                       padding: "12px 14px",
                       borderRadius: 6,
-                      border: `1px solid ${done ? "var(--led-green)" : "var(--border-etch)"}`,
-                      background: done ? "rgba(99,190,140,0.12)" : "var(--bg-control)",
+                      border: `1px solid ${
+                        done ? "var(--led-green)" : "var(--border-etch)"
+                      }`,
+                      background: done
+                        ? "rgba(99,190,140,0.13)"
+                        : "var(--bg-control)",
                       color: "var(--text-primary)",
                       fontSize: 13.5,
+                      lineHeight: 1.45,
                       cursor: "pointer",
                     }}
                   >
-                    <div className="studio-label" style={{ color: done ? "var(--led-green)" : "var(--accent-amber)", marginBottom: 4 }}>
-                      {done ? "✓ COMPLETED" : `DRILL STEP 0${idx + 1}`}
+                    <div
+                      className="studio-label"
+                      style={{
+                        color: done
+                          ? "var(--led-green)"
+                          : "var(--accent-amber)",
+                        marginBottom: 4,
+                      }}
+                    >
+                      {done ? "✓ COMPLETED" : `EXERCISE STEP 0${idx + 1}`}
                     </div>
                     {stepText}
                   </button>
@@ -662,44 +1301,98 @@ export function TemplateWorkspace() {
             </div>
           </div>
 
-          {/* Interactive Tool Matching Subchapter NodeType */}
-          {currentType === "Map" && <MapTemplate content={content} />}
-          {currentType === "Ear / Voice" && <EarVoiceTemplate content={content} />}
-          {currentType === "Voicing" && <VoicingTemplate content={content} />}
-          {currentType === "Workshop" && <MapTemplate content={content} />}
+          {currentType === "Map" && <MapTemplate content={exerciseContent} />}
+          {currentType === "Ear / Voice" && (
+            <EarVoiceTemplate content={exerciseContent} />
+          )}
+          {currentType === "Voicing" && (
+            <VoicingTemplate content={exerciseContent} />
+          )}
+          {currentType === "Workshop" && (
+            <MapTemplate content={exerciseContent} />
+          )}
         </div>
       )}
 
       {/* ====================================================================
-          STEP 5 · MUSICAL APPLICATION (Songwriting Sandbox + Looper + Notes)
+          STEP 5 · MUSICAL APPLICATION (Tempo-Synced Loop Audition + Song Vault)
          ==================================================================== */}
       {activeLessonStep === "application" && (
         <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
-          <div className="faceplate-card" style={{ padding: 22, display: "flex", flexDirection: "column", gap: 10 }}>
-            <div className="studio-label" style={{ color: "var(--accent-amber)" }}>
-              STEP 05 · CREATIVE APPLICATION &amp; SONG VAULT CAPTURE
+          <div
+            className="faceplate-card"
+            style={{
+              padding: 22,
+              display: "flex",
+              flexDirection: "column",
+              gap: 10,
+            }}
+          >
+            <div
+              style={{
+                display: "flex",
+                justifyContent: "space-between",
+                alignItems: "center",
+                flexWrap: "wrap",
+                gap: 10,
+              }}
+            >
+              <span
+                className="studio-label"
+                style={{ color: "var(--accent-amber)" }}
+              >
+                STEP 05 · CREATIVE APPLICATION &amp; TEMPO-SYNCED LOOP AUDITION
+              </span>
+              <span
+                className="studio-mono"
+                style={{ fontSize: 12, color: "var(--text-muted)" }}
+              >
+                Suggested: {lesson.application.recommendedBpm} BPM ·{" "}
+                {lesson.application.timeSignature}
+              </span>
             </div>
             <div style={{ fontSize: 17, fontWeight: 600 }}>
-              {lesson.applicationChallenge}
+              {lesson.application.challenge}
             </div>
             <div style={{ fontSize: 14, color: "var(--text-secondary)" }}>
-              Milestone Goal: {content.chapterMilestoneCue} — Record your guitar loop below with{" "}
-              <strong>R</strong> and click <strong>Pin Take</strong> to unlock{" "}
-              <strong>Applied in a Song</strong>.
+              <strong>Milestone:</strong> {lesson.application.milestoneCue}{" "}
+              Press <strong>Audition Loop</strong> below to loop the chords at
+              your Metronome BPM, or press <strong>R</strong> in the Bottom
+              Studio Rack to count in and record your live guitar take.
             </div>
           </div>
 
-          <WorkshopTemplate content={content} />
+          <WorkshopTemplate
+            content={exerciseContent}
+            initialProgression={lesson.application.progression}
+            initialTimeSignature={lesson.application.timeSignature}
+            recommendedBpm={lesson.application.recommendedBpm}
+          />
 
-          <div className="glass-panel" style={{ padding: 18, display: "flex", flexDirection: "column", gap: 8 }}>
-            <label className="studio-label">PERSONAL SONGWRITING SKETCHPAD (PERSISTED)</label>
+          <div
+            className="glass-panel"
+            style={{
+              padding: 18,
+              display: "flex",
+              flexDirection: "column",
+              gap: 8,
+            }}
+          >
+            <label className="studio-label">
+              PERSONAL SONGWRITING SKETCHPAD (PERSISTED PER CONCEPT)
+            </label>
             <textarea
               rows={3}
               value={note}
-              onChange={(e) => setNote(ref.subchapter.id, e.target.value)}
-              placeholder="Write down chord voicings, vocal melody contours, lyrics, or takeaways from your session..."
+              onChange={(e) => setNote(ref.concept.id, e.target.value)}
+              placeholder="Write down chord voicings, vocal melody contours, lyrics, or phrasing ideas from your session..."
               className="studio-input"
-              style={{ width: "100%", resize: "vertical", fontSize: 14.5 }}
+              style={{
+                width: "100%",
+                resize: "vertical",
+                fontSize: 14.5,
+                userSelect: "text",
+              }}
             />
           </div>
         </div>
