@@ -107,15 +107,7 @@ export function AudioSetupModal({
           <select
             value={selectedId}
             onChange={(e) => setSelectedId(e.target.value)}
-            style={{
-              padding: "10px 12px",
-              borderRadius: "var(--radius-sm)",
-              border: "1px solid var(--border-etch-light)",
-              background: "#fff",
-              color: "var(--text-on-cream)",
-              fontSize: 14,
-              fontFamily: "var(--font-display)",
-            }}
+            className="studio-select"
           >
             {devices.length === 0 && <option value="">System Default Input</option>}
             {devices.map((d) => (

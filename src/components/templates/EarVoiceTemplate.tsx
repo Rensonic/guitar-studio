@@ -190,19 +190,8 @@ export function EarVoiceTemplate({ content }: { content: SubchapterContent }) {
         <div style={{ display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap" }}>
           <button
             type="button"
+            className="studio-btn"
             onClick={() => referenceEngine.playNote(rootMidi, 1.1)}
-            style={{
-              display: "inline-flex",
-              alignItems: "center",
-              gap: 6,
-              padding: "9px 14px",
-              borderRadius: 6,
-              border: "1px solid var(--border-etch-light)",
-              background: "#fff",
-              color: "var(--text-on-cream)",
-              fontWeight: 600,
-              cursor: "pointer",
-            }}
           >
             <Play size={14} />
             Play Root ({root})

@@ -45,7 +45,7 @@ export function MasteryRing({
   const gap = 4;
   const segLen = circumference / 4 - gap;
 
-  const emptyStroke = onLightSurface ? "#d4cbb9" : "#363a40";
+  const emptyStroke = "rgba(255, 255, 255, 0.14)";
 
   return (
     <div style={{ display: "inline-flex", alignItems: "center", gap: 10 }}>

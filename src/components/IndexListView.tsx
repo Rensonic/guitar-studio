@@ -27,7 +27,6 @@ export function IndexListView() {
     filterNodeType,
     filterMasteryState,
     selectedSubchapterId,
-    selectSubchapter,
     openSubchapterTemplate,
     masteryById,
   } = useStudioStore();
@@ -136,18 +135,15 @@ export function IndexListView() {
             return (
               <div
                 key={ref.subchapter.id}
-                onClick={() => selectSubchapter(ref.subchapter.id)}
-                onDoubleClick={() => openSubchapterTemplate(ref.subchapter.id, primaryType)}
+                className="glass-panel"
+                onClick={() => openSubchapterTemplate(ref.subchapter.id, primaryType, "theory")}
                 style={{
                   display: "flex",
                   alignItems: "center",
                   justifyContent: "space-between",
                   gap: 16,
-                  padding: "12px 16px",
-                  borderRadius: "var(--radius-sm)",
-                  background: isSelected ? "var(--bg-panel-elevated)" : "var(--bg-panel)",
-                  border: `1px solid ${isSelected ? col : "var(--border-etch)"}`,
-                  borderLeft: `4px solid ${col}`,
+                  padding: "13px 18px",
+                  borderColor: isSelected ? "rgba(207,166,110,0.55)" : "var(--border-etch)",
                   cursor: "pointer",
                 }}
               >

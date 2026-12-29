@@ -18,6 +18,7 @@ import { getSubchapterById } from "../data/curriculumLoader";
 import { AudioSetupModal } from "./AudioSetupModal";
 
 const RIG_OPTIONS = [
+  "Archetype John Mayer X",
   "Archetype Cory Wong",
   "Console",
   "Logic Pro",
@@ -176,7 +177,9 @@ export function BottomRackDock() {
           padding: "0 20px",
           gap: 20,
           borderTop: "1px solid var(--border-etch)",
-          background: "var(--bg-panel)",
+          background: "rgba(15, 17, 21, 0.82)",
+          backdropFilter: "var(--blur-glass)",
+          WebkitBackdropFilter: "var(--blur-glass)",
           boxShadow: "var(--shadow-rack)",
           position: "relative",
         }}

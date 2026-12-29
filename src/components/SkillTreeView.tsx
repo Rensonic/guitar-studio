@@ -135,14 +135,12 @@ export function SkillTreeView() {
     <div style={{ display: "flex", flexDirection: "column", gap: 18 }}>
       {/* Patch-Cable Legend Bar */}
       <div
+        className="glass-panel"
         style={{
           display: "flex",
           alignItems: "center",
           justifyContent: "space-between",
-          padding: "10px 14px",
-          borderRadius: "var(--radius-sm)",
-          background: "var(--bg-panel)",
-          border: "1px solid var(--border-etch)",
+          padding: "10px 16px",
         }}
       >
         <div style={{ display: "flex", alignItems: "center", gap: 18 }}>
@@ -207,11 +205,12 @@ export function SkillTreeView() {
           return (
             <div
               key={mod.id}
+              className="glass-panel"
               style={{
                 gridColumn: isExpanded ? "1 / -1" : "auto",
-                background: "var(--bg-panel)",
-                border: `1px solid ${isExpanded ? "var(--accent-teal)" : "var(--border-etch)"}`,
-                borderRadius: "var(--radius-md)",
+                borderColor: isExpanded
+                  ? "rgba(207, 166, 110, 0.48)"
+                  : "var(--border-etch)",
                 overflow: "hidden",
                 transition: "border-color 150ms ease",
               }}
@@ -311,18 +310,17 @@ export function SkillTreeView() {
                               key={sub.id}
                               onMouseEnter={() => setHoveredSubId(sub.id)}
                               onMouseLeave={() => setHoveredSubId(null)}
-                              onClick={() => selectSubchapter(sub.id)}
-                              onDoubleClick={() => openSubchapterTemplate(sub.id, primaryType)}
+                              onClick={() => openSubchapterTemplate(sub.id, primaryType, "theory")}
                               style={{
-                                padding: "10px 12px",
-                                borderRadius: 6,
+                                padding: "11px 14px",
+                                borderRadius: 7,
                                 border: `${isFoundation ? "1px dashed" : "1px solid"} ${borderColor}`,
-                                borderLeft: `4px solid ${col}`,
                                 background: isSelected
-                                  ? "var(--bg-panel-elevated)"
-                                  : "var(--bg-panel)",
+                                  ? "rgba(255, 255, 255, 0.08)"
+                                  : "rgba(18, 20, 25, 0.65)",
+                                boxShadow: "inset 0 1px 0 rgba(255,255,255,0.05)",
                                 cursor: "pointer",
-                                transition: "border-color 140ms ease, background 140ms ease",
+                                transition: "all 140ms ease",
                               }}
                             >
                               <div
@@ -330,10 +328,20 @@ export function SkillTreeView() {
                                   display: "flex",
                                   alignItems: "center",
                                   justifyContent: "space-between",
-                                  gap: 8,
+                                  gap: 10,
                                 }}
                               >
-                                <span style={{ fontSize: 15, fontWeight: 500, color: "var(--text-primary)" }}>
+                                <span style={{ display: "inline-flex", alignItems: "center", gap: 9, fontSize: 14.5, fontWeight: 500, color: "var(--text-primary)" }}>
+                                  <span
+                                    style={{
+                                      width: 7,
+                                      height: 7,
+                                      borderRadius: "50%",
+                                      background: col,
+                                      boxShadow: `0 0 8px ${col}`,
+                                      flexShrink: 0,
+                                    }}
+                                  />
                                   {sub.title}
                                 </span>
                                 <span className="studio-mono" style={{ fontSize: 11, color: filled > 0 ? "var(--accent-amber)" : "var(--text-muted)", whiteSpace: "nowrap" }}>

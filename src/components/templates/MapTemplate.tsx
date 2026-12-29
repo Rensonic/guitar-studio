@@ -111,14 +111,7 @@ export function MapTemplate({ content }: { content: SubchapterContent }) {
           <select
             value={scaleId}
             onChange={(e) => setScaleId(e.target.value)}
-            style={{
-              padding: "6px 10px",
-              borderRadius: 5,
-              border: "1px solid var(--border-etch-light)",
-              background: "#fff",
-              fontSize: 14,
-              fontFamily: "var(--font-display)",
-            }}
+            className="studio-select"
           >
             {Object.values(SCALES).map((s) => (
               <option key={s.id} value={s.id}>

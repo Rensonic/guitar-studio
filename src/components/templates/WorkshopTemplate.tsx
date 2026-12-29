@@ -226,15 +226,10 @@ export function WorkshopTemplate({ content }: { content: SubchapterContent }) {
             <input
               value={b.chord}
               onChange={(e) => updateBar(idx, { chord: e.target.value })}
-              className="studio-mono"
+              className="studio-input studio-mono"
               style={{
-                fontSize: 20,
+                fontSize: 19,
                 fontWeight: 700,
-                border: "1px solid var(--border-etch-light)",
-                borderRadius: 4,
-                padding: "4px 8px",
-                background: "#fff",
-                color: "var(--text-on-cream)",
               }}
             />
             <input
