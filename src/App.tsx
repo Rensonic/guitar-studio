@@ -13,6 +13,8 @@ import { SkillTreeView } from "./components/SkillTreeView";
 import { IndexListView } from "./components/IndexListView";
 import { SourcesDrawer } from "./components/SourcesDrawer";
 import { BottomRackDock } from "./components/BottomRackDock";
+import { TemplateWorkspace } from "./components/TemplateWorkspace";
+import { SongVaultView } from "./components/SongVaultView";
 import type { NodeType } from "./types/curriculum";
 
 const NODE_TYPES: NodeType[] = ["Map", "Ear / Voice", "Voicing", "Workshop"];
@@ -249,67 +251,40 @@ export default function App() {
         </div>
       </header>
 
-      {/* Main Workspace + Right Inspector Drawer */}
+      {/* Main Workspace + Right Inspector Drawer (Full Widescreen in Template Mode) */}
       <div
         style={{
           display: "grid",
-          gridTemplateColumns: "1fr var(--inspector-width)",
+          gridTemplateColumns:
+            activeView === "template" ? "1fr" : "1fr var(--inspector-width)",
           overflow: "hidden",
         }}
       >
-        <main style={{ padding: 28, overflowY: "auto" }}>
-          <div className="studio-label" style={{ marginBottom: 8 }}>
-            NON-LINEAR SKILL TREE · {curriculum.meta.moduleCount} MODULES · {curriculum.meta.subchapterCount} SUBCHAPTERS · {curriculum.meta.bibliographyCount} BOOKS
-          </div>
-          <h1 style={{ margin: "0 0 20px", fontSize: "var(--text-h2)", fontWeight: 600 }}>
-            {activeView === "skill-tree" && "Select Any Module to Explore"}
-            {activeView === "index-list" && "Canonical Index Directory"}
-            {activeView === "song-vault" && "Song Vault — Pinned Takes"}
-            {activeView === "template" && (selectedRef?.subchapter.title ?? "Practice Workspace")}
-          </h1>
+        <main style={{ padding: 24, overflowY: "auto" }}>
+          {activeView !== "template" && (
+            <>
+              <div className="studio-label" style={{ marginBottom: 8 }}>
+                NON-LINEAR SKILL TREE · {curriculum.meta.moduleCount} MODULES ·{" "}
+                {curriculum.meta.subchapterCount} SUBCHAPTERS ·{" "}
+                {curriculum.meta.bibliographyCount} BOOKS
+              </div>
+              <h1 style={{ margin: "0 0 20px", fontSize: "var(--text-h2)", fontWeight: 600 }}>
+                {activeView === "skill-tree" && "Select Any Module to Explore"}
+                {activeView === "index-list" && "Canonical Index Directory"}
+                {activeView === "song-vault" && "Song Vault — Pinned Takes"}
+              </h1>
+            </>
+          )}
 
           {/* Active Main Workspace */}
           {activeView === "skill-tree" && <SkillTreeView />}
           {activeView === "index-list" && <IndexListView />}
-          {activeView === "song-vault" && (
-            <div style={{ color: "var(--text-muted)", fontSize: 15 }}>
-              Record chord loops in the bottom rack (Milestone 3) and pin takes to populate your Song Vault.
-            </div>
-          )}
-          {activeView === "template" && selectedRef && (
-            <div
-              style={{
-                padding: 24,
-                borderRadius: "var(--radius-md)",
-                background: "var(--bg-panel)",
-                border: "1px solid var(--border-etch)",
-              }}
-            >
-              <div className="studio-label" style={{ color: "var(--accent-teal)", marginBottom: 6 }}>
-                PRACTICE TEMPLATE PREVIEW (MILESTONE 4)
-              </div>
-              <p style={{ margin: "0 0 12px", fontSize: 15 }}>
-                {selectedContent?.guitarPrompt}
-              </p>
-              <button
-                type="button"
-                onClick={() => setActiveView("skill-tree")}
-                style={{
-                  padding: "7px 12px",
-                  borderRadius: "var(--radius-sm)",
-                  border: "1px solid var(--border-etch)",
-                  background: "var(--bg-chassis)",
-                  color: "var(--text-primary)",
-                  cursor: "pointer",
-                }}
-              >
-                ← Back to Skill Tree (Esc)
-              </button>
-            </div>
-          )}
+          {activeView === "song-vault" && <SongVaultView />}
+          {activeView === "template" && <TemplateWorkspace />}
         </main>
 
-        {/* Right Cream Faceplate Inspector Drawer (340px) */}
+        {/* Right Cream Faceplate Inspector Drawer (340px, shown on Home/Index/Vault) */}
+        {activeView !== "template" && (
         <aside
           style={{
             padding: 18,
@@ -472,9 +447,36 @@ export default function App() {
                   OPEN (S)
                 </span>
               </button>
+              <button
+                type="button"
+                onClick={() =>
+                  openSubchapterTemplate(
+                    selectedRef.subchapter.id,
+                    selectedRef.subchapter.nodeTypes[0],
+                  )
+                }
+                style={{
+                  width: "100%",
+                  marginTop: 10,
+                  padding: "9px 12px",
+                  borderRadius: "var(--radius-sm)",
+                  border: "none",
+                  background: "var(--accent-teal)",
+                  color: "#1c1e21",
+                  fontFamily: "var(--font-label)",
+                  fontSize: 13,
+                  fontWeight: 700,
+                  letterSpacing: "0.12em",
+                  textTransform: "uppercase",
+                  cursor: "pointer",
+                }}
+              >
+                Open [{selectedRef.subchapter.nodeTypes[0] ?? "Map"}] Template
+              </button>
             </div>
           )}
         </aside>
+        )}
       </div>
 
       {/* Persistent Bottom Studio Rack Dock (76px) */}
