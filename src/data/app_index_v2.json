@@ -1,0 +1,2480 @@
+{
+  "schemaVersion": "2.0.0",
+  "meta": {
+    "title": "Guitar App Master Curriculum Index v2",
+    "nonLinear": true,
+    "numbered": false,
+    "bibliographyCount": 18,
+    "moduleCount": 9,
+    "chapterCount": 32,
+    "subchapterCount": 78,
+    "analyticalIndexCount": 58,
+    "tiers": [
+      "Foundation",
+      "Exploration",
+      "Expression",
+      "Songwriting",
+      "Advanced Harmony",
+      "Experimental Vault"
+    ],
+    "nodeTypes": [
+      "Map",
+      "Ear / Voice",
+      "Voicing",
+      "Workshop"
+    ],
+    "masteryStates": [
+      "not_started",
+      "understood",
+      "heard",
+      "on_the_fretboard",
+      "applied_in_a_song"
+    ]
+  },
+  "modules": [
+    {
+      "id": "fretboard-architecture-navigation",
+      "title": "Fretboard Architecture & Navigation",
+      "tier": "Foundation / Exploration",
+      "chapters": [
+        {
+          "id": "the-guitar-interface-visualization",
+          "title": "The Guitar Interface & Visualization",
+          "subchapters": [
+            {
+              "id": "standard-tuning-the-2d-fretboard-matrix-the-g-b-string-shift",
+              "title": "Standard Tuning, the 2D Fretboard Matrix & the G–B String Shift",
+              "nodeTypes": [
+                "Map"
+              ],
+              "guitarAdaptation": false,
+              "highYieldFocus": "Understand why EADGBE tuning creates a two-dimensional matrix with one asymmetric major-third interval between strings 3 and 2, and why every movable pattern shifts by one fret across that pair.",
+              "suggestedFoundation": [],
+              "connectsTo": [
+                "Five Basic Chord Forms",
+                "Interval Shapes on the Fretboard"
+              ],
+              "sources": [
+                "[Edwards · Fretboard Logic, pp. ix–xii, 34]",
+                "[Kolb · Theory, Ch. 1, pp. 5–6]",
+                "[George · Color Theory, Lesson 16, p. 23]"
+              ],
+              "masteryState": "not_started"
+            },
+            {
+              "id": "form-vs-chord-pattern-identity-vs-musical-identity",
+              "title": "Form vs. Chord (Pattern Identity vs. Musical Identity)",
+              "nodeTypes": [
+                "Map"
+              ],
+              "guitarAdaptation": false,
+              "highYieldFocus": "Separate what the hand sees and plays (*form/position*) from what the ear hears (*chord/scale/mode*), preventing guitar-shape lock-in.",
+              "suggestedFoundation": [
+                "Standard Tuning & Matrix"
+              ],
+              "connectsTo": [
+                "CAGED System",
+                "Scale vs. Pattern vs. Mode"
+              ],
+              "sources": [
+                "[Edwards · Fretboard Logic, pp. x, 1, 4, 7, 13, 27]"
+              ],
+              "masteryState": "not_started"
+            },
+            {
+              "id": "the-draw-describe-play-method",
+              "title": "The Draw / Describe / Play Method",
+              "nodeTypes": [
+                "Map"
+              ],
+              "guitarAdaptation": false,
+              "highYieldFocus": "Build a durable mental map by diagramming and verbally describing locations before executing them physically, avoiding trial-and-error maze memorization.",
+              "suggestedFoundation": [],
+              "connectsTo": [
+                "Five Root Shapes",
+                "CAGED System"
+              ],
+              "sources": [
+                "[Tagliarino · Workbook, Intro, p. 4]"
+              ],
+              "masteryState": "not_started"
+            },
+            {
+              "id": "five-root-shapes-octaves-note-location",
+              "title": "Five Root Shapes, Octaves & Note Location",
+              "nodeTypes": [
+                "Map"
+              ],
+              "guitarAdaptation": false,
+              "highYieldFocus": "Locate any pitch instantly across all six strings using octave shapes and the five root patterns, reinforced with color/degree labeling.",
+              "suggestedFoundation": [
+                "Draw / Describe / Play"
+              ],
+              "connectsTo": [
+                "CAGED System",
+                "Interval Shapes on the Fretboard"
+              ],
+              "sources": [
+                "[Tagliarino · Workbook, Ch. 1–5, pp. 1–17]",
+                "[Shipway · Complete, Vol. 2 Ch. 1]",
+                "[George · Color Theory, Lessons 1 & 4, pp. 4, 7]"
+              ],
+              "masteryState": "not_started"
+            }
+          ]
+        },
+        {
+          "id": "the-caged-system",
+          "title": "The CAGED System",
+          "subchapters": [
+            {
+              "id": "five-basic-chord-forms-contiguous-caged-sequence",
+              "title": "Five Basic Chord Forms & Contiguous CAGED Sequence",
+              "nodeTypes": [
+                "Map",
+                "Voicing"
+              ],
+              "guitarAdaptation": false,
+              "highYieldFocus": "Map the same chord continuously up the neck using the interlocking C–A–G–E–D sequence so the entire fretboard functions as one connected system.",
+              "suggestedFoundation": [
+                "Form vs. Chord"
+              ],
+              "connectsTo": [
+                "The 1–3–5 Nucleus",
+                "Triads Across the Fretboard"
+              ],
+              "sources": [
+                "[Edwards · Fretboard Logic, pp. 1–12]",
+                "[Shipway · Complete, Vol. 3 Ch. 1]",
+                "[George · Color Theory, Lesson 17, p. 24]"
+              ],
+              "masteryState": "not_started"
+            },
+            {
+              "id": "the-1-3-5-nucleus-inside-each-form",
+              "title": "The 1–3–5 Nucleus Inside Each Form",
+              "nodeTypes": [
+                "Map",
+                "Voicing"
+              ],
+              "guitarAdaptation": false,
+              "highYieldFocus": "Isolate the three-note core inside each movable chord form to derive minor, diminished, augmented, suspended, and seventh chords directly by altering degrees.",
+              "suggestedFoundation": [
+                "Five Basic Chord Forms"
+              ],
+              "connectsTo": [
+                "Triads",
+                "Seventh Chords"
+              ],
+              "sources": [
+                "[Edwards · Fretboard Logic, pp. 45–50]"
+              ],
+              "masteryState": "not_started"
+            },
+            {
+              "id": "five-basic-scale-forms-pentatonic-diatonic-extensions",
+              "title": "Five Basic Scale Forms (Pentatonic & Diatonic Extensions)",
+              "nodeTypes": [
+                "Map"
+              ],
+              "guitarAdaptation": false,
+              "highYieldFocus": "Connect pentatonic and seven-note diatonic scale patterns directly around their parent CAGED chord forms so scales and harmony share one unified map.",
+              "suggestedFoundation": [
+                "Five Basic Chord Forms"
+              ],
+              "connectsTo": [
+                "Lead Patterns",
+                "Modes"
+              ],
+              "sources": [
+                "[Edwards · Fretboard Logic, pp. 13–21, 57–60]",
+                "[Tagliarino · Workbook, Ch. 7, p. 23]"
+              ],
+              "masteryState": "not_started"
+            }
+          ]
+        },
+        {
+          "id": "lengthwise-fretboard-flow",
+          "title": "Lengthwise Fretboard Flow",
+          "subchapters": [
+            {
+              "id": "pentatonic-lead-patterns-moving-along-the-neck",
+              "title": "Pentatonic Lead Patterns (Moving Along the Neck)",
+              "nodeTypes": [
+                "Map"
+              ],
+              "guitarAdaptation": false,
+              "highYieldFocus": "Escape single-position vertical boxes by using the two symmetrical diagonal patterns that run lengthwise across multiple positions.",
+              "suggestedFoundation": [
+                "Five Basic Scale Forms"
+              ],
+              "connectsTo": [
+                "Diatonic Lead Patterns"
+              ],
+              "sources": [
+                "[Edwards · Fretboard Logic, pp. 22–27]"
+              ],
+              "masteryState": "not_started"
+            },
+            {
+              "id": "diatonic-lead-patterns-dlp-i-ii-crossover-technique",
+              "title": "Diatonic Lead Patterns (DLP I & II) & Crossover Technique",
+              "nodeTypes": [
+                "Map"
+              ],
+              "guitarAdaptation": false,
+              "highYieldFocus": "Traverse three octaves diatonically along the neck using symmetrical sub-groups and smooth position shifts (*crossovers*) across the fretboard.",
+              "suggestedFoundation": [
+                "Pentatonic Lead Patterns"
+              ],
+              "connectsTo": [
+                "Target Notes",
+                "Modes"
+              ],
+              "sources": [
+                "[Edwards · Fretboard Logic, pp. 61–67]"
+              ],
+              "masteryState": "not_started"
+            },
+            {
+              "id": "three-notes-per-string-3nps-cross-stringing-scales",
+              "title": "Three-Notes-Per-String (3NPS) & Cross-Stringing Scales",
+              "nodeTypes": [
+                "Map"
+              ],
+              "guitarAdaptation": false,
+              "highYieldFocus": "Alternative symmetrical fingerings enabling fluid scalar phrasing, legato sequences, and open-string/cross-string resonance.",
+              "suggestedFoundation": [
+                "Five Basic Scale Forms"
+              ],
+              "connectsTo": [
+                "Articulation Techniques"
+              ],
+              "sources": [
+                "[Vogl · Scales, pp. 18–19, 34–35, 87–88]"
+              ],
+              "masteryState": "not_started"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "intervals-ear-training-time",
+      "title": "Intervals, Ear Training & Time",
+      "tier": "Foundation / Exploration",
+      "chapters": [
+        {
+          "id": "intervals-on-the-fretboard-by-ear",
+          "title": "Intervals on the Fretboard & by Ear",
+          "subchapters": [
+            {
+              "id": "diatonic-chromatic-compound-intervals",
+              "title": "Diatonic, Chromatic & Compound Intervals",
+              "nodeTypes": [
+                "Map",
+                "Ear / Voice"
+              ],
+              "guitarAdaptation": false,
+              "highYieldFocus": "Measure pitch distance both visually on the neck (accounting for G–B tuning) and aurally, including compound intervals (`9`, `11`, `13`) essential to modern chord colors.",
+              "suggestedFoundation": [
+                "Standard Tuning & Matrix"
+              ],
+              "connectsTo": [
+                "Triads",
+                "Extended Chords"
+              ],
+              "sources": [
+                "[Kolb · Theory, Ch. 4, pp. 24–27]",
+                "[Vogl · Theory, Sec. 2, pp. 5–16]",
+                "[Harrison · CMT 1, Ch. 2, p. 53]",
+                "[Hutchinson · 21st-Century, pp. 43–48]",
+                "[Tagliarino · Workbook, Ch. 10–12, pp. 37–41]",
+                "[Shipway · Complete, Vol. 1 Ch. 5–6; Vol. 2 Ch. 4]"
+              ],
+              "masteryState": "not_started"
+            },
+            {
+              "id": "interval-inversion-consonance-vs-dissonance",
+              "title": "Interval Inversion & Consonance vs. Dissonance",
+              "nodeTypes": [
+                "Ear / Voice"
+              ],
+              "guitarAdaptation": false,
+              "highYieldFocus": "Hear how inverting intervals flips stability and color (e.g., 3rds ↔ 6ths, 2nds ↔ 7ths) and use consonance/dissonance gradients to shape melodic tension.",
+              "suggestedFoundation": [
+                "Diatonic & Chromatic Intervals"
+              ],
+              "connectsTo": [
+                "Triad Inversions",
+                "Non-Chord Tones"
+              ],
+              "sources": [
+                "[Hutchinson · 21st-Century, p. 46]",
+                "[Harrison · CMT 1, Ch. 2]"
+              ],
+              "masteryState": "not_started"
+            },
+            {
+              "id": "relative-ear-training-via-song-association",
+              "title": "Relative Ear Training via Song Association",
+              "nodeTypes": [
+                "Ear / Voice"
+              ],
+              "guitarAdaptation": false,
+              "highYieldFocus": "Anchor every ascending and descending interval to familiar melodies so intervals can be recognized instantly by ear and reproduced directly on the guitar.",
+              "suggestedFoundation": [
+                "Diatonic & Chromatic Intervals"
+              ],
+              "connectsTo": [
+                "Determining Key Centers",
+                "Melodic Contours"
+              ],
+              "sources": [
+                "[Kolb · Theory, Ch. 4 pp. 28–29; Ear Training Drills #1–#7]"
+              ],
+              "masteryState": "not_started"
+            }
+          ]
+        },
+        {
+          "id": "key-centers-functional-hearing",
+          "title": "Key Centers & Functional Hearing",
+          "subchapters": [
+            {
+              "id": "determining-key-centers-tonic-gravity",
+              "title": "Determining Key Centers & Tonic Gravity",
+              "nodeTypes": [
+                "Ear / Voice"
+              ],
+              "guitarAdaptation": false,
+              "highYieldFocus": "Identify the tonal home of any progression or melody by analyzing resolution tendencies, cadences, and ear-based tonic pull.",
+              "suggestedFoundation": [
+                "Major & Minor Scales"
+              ],
+              "connectsTo": [
+                "Harmonic Function",
+                "Modal Interchange"
+              ],
+              "sources": [
+                "[Kolb · Theory, Ch. 9, pp. 53–56]",
+                "[Edwards · Fretboard Logic, pp. 65, 68, 74, 76]"
+              ],
+              "masteryState": "not_started"
+            },
+            {
+              "id": "stability-change-tension-leading-tone-harmonic-pull",
+              "title": "Stability, Change & Tension (Leading Tone & Harmonic Pull)",
+              "nodeTypes": [
+                "Ear / Voice"
+              ],
+              "guitarAdaptation": false,
+              "highYieldFocus": "Experience chords and scale degrees as energetic states—Stability (Tonic), Change (Subdominant), and Tension (Dominant)—rather than static labels.",
+              "suggestedFoundation": [
+                "Determining Key Centers"
+              ],
+              "connectsTo": [
+                "Cadences",
+                "Chord Families"
+              ],
+              "sources": [
+                "[George · Color Theory, Lessons 7–8, pp. 11–12]",
+                "[Vogl · Theory, Sec. 6, pp. 70–75]",
+                "[Hutchinson · 21st-Century, p. 86]"
+              ],
+              "masteryState": "not_started"
+            }
+          ]
+        },
+        {
+          "id": "rhythm-meter-groove",
+          "title": "Rhythm, Meter & Groove",
+          "subchapters": [
+            {
+              "id": "music-space-time-meter-subdivisions-dots-ties-tuplets",
+              "title": "Music = Space + Time (Meter, Subdivisions, Dots, Ties & Tuplets)",
+              "nodeTypes": [
+                "Ear / Voice"
+              ],
+              "guitarAdaptation": false,
+              "highYieldFocus": "Treat pitch as space and rhythm as time; master subdivisions, syncopation, ties, and tuplets to break predictable phrasing.",
+              "suggestedFoundation": [],
+              "connectsTo": [
+                "Generating a Groove",
+                "Harmonic Rhythm"
+              ],
+              "sources": [
+                "[Hutchinson · 21st-Century, pp. 33–42]",
+                "[George · Color Theory, Lessons 9–10, pp. 14–15]",
+                "[Kolb · Theory, Ch. 2, pp. 8–15]"
+              ],
+              "masteryState": "not_started"
+            },
+            {
+              "id": "generating-a-groove-tempo-feel-repetition",
+              "title": "Generating a Groove (Tempo, Feel & Repetition)",
+              "nodeTypes": [
+                "Workshop"
+              ],
+              "guitarAdaptation": false,
+              "highYieldFocus": "Build a compelling rhythmic core where even a single sustained chord feels alive through tempo, feel, accent placement, and rhythmic interplay.",
+              "suggestedFoundation": [
+                "Music = Space + Time"
+              ],
+              "connectsTo": [
+                "Accompanimental Textures",
+                "Harmonic Rhythm"
+              ],
+              "sources": [
+                "[Kachulis · Harmony, Unit I Lessons 1–2, pp. 3–6]",
+                "[Berklee · Songwriting, Kachulis, p. 14]"
+              ],
+              "masteryState": "not_started"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chord-vocabulary-voicings-voice-leading",
+      "title": "Chord Vocabulary, Voicings & Voice Leading",
+      "tier": "Exploration / Expression",
+      "chapters": [
+        {
+          "id": "triads-inversions-slash-chords",
+          "title": "Triads, Inversions & Slash Chords",
+          "subchapters": [
+            {
+              "id": "major-minor-diminished-augmented-triads-across-string-sets",
+              "title": "Major, Minor, Diminished & Augmented Triads Across String Sets",
+              "nodeTypes": [
+                "Voicing",
+                "Map"
+              ],
+              "guitarAdaptation": false,
+              "highYieldFocus": "Master the four foundational chord qualities across adjacent string sets—the most versatile building blocks for clarity and economy on guitar.",
+              "suggestedFoundation": [
+                "The 1–3–5 Nucleus"
+              ],
+              "connectsTo": [
+                "Open Triads",
+                "Triad Arpeggios"
+              ],
+              "sources": [
+                "[Kolb · Theory, Ch. 5, pp. 30–34]",
+                "[Edwards · Fretboard Logic, pp. 45–50]",
+                "[Harrison · CMT 1, Ch. 3, p. 73]",
+                "[Hutchinson · 21st-Century, pp. 49–55]",
+                "[Tagliarino · Workbook, Ch. 14, p. 48]"
+              ],
+              "masteryState": "not_started"
+            },
+            {
+              "id": "closed-vs-open-triads",
+              "title": "Closed vs. Open Triads",
+              "nodeTypes": [
+                "Voicing"
+              ],
+              "guitarAdaptation": false,
+              "highYieldFocus": "Spread triad tones beyond an octave (*open/spread voicings*) to achieve wide, airy, modern guitar textures without sonic muddiness.",
+              "suggestedFoundation": [
+                "Major/Minor/Dim/Aug Triads"
+              ],
+              "connectsTo": [
+                "Voice Leading",
+                "Accompanimental Textures"
+              ],
+              "sources": [
+                "[Kolb · Theory, Ch. 5, pp. 33–34]"
+              ],
+              "masteryState": "not_started"
+            },
+            {
+              "id": "triad-inversions-1st-2nd-inversion-six-four-chord-functions",
+              "title": "Triad Inversions (1st & 2nd Inversion) & Six-Four Chord Functions",
+              "nodeTypes": [
+                "Voicing"
+              ],
+              "guitarAdaptation": false,
+              "highYieldFocus": "Choose bass notes intentionally (`3rd` or `5th` in the bass) to create smooth melodic bass motion and understand passing, pedal, and cadential `6/4` uses.",
+              "suggestedFoundation": [
+                "Closed vs. Open Triads"
+              ],
+              "connectsTo": [
+                "Slash Chords",
+                "Voice Leading"
+              ],
+              "sources": [
+                "[Kolb · Theory, Ch. 5, p. 32]",
+                "[Shipway · Complete, Vol. 2 Ch. 5]",
+                "[Hutchinson · 21st-Century, pp. 51, 379–380]",
+                "[George · Color Theory, Lesson 17, p. 24]"
+              ],
+              "masteryState": "not_started"
+            },
+            {
+              "id": "slash-chords-polychords",
+              "title": "Slash Chords & Polychords",
+              "nodeTypes": [
+                "Voicing"
+              ],
+              "guitarAdaptation": true,
+              "highYieldFocus": "Use slash notation both for inversions and hybrid chords (e.g., `Bb/C`, `D/C`) to access rich harmonic colors with simple, playable grips.",
+              "suggestedFoundation": [
+                "Triad Inversions"
+              ],
+              "connectsTo": [
+                "Upper Structure Chords",
+                "Pedal Points"
+              ],
+              "sources": [
+                "[Kolb · Theory, Ch. 7, pp. 47–48]",
+                "[Hutchinson · 21st-Century, p. 458]"
+              ],
+              "masteryState": "not_started"
+            }
+          ]
+        },
+        {
+          "id": "suspended-added-tone-color-chords",
+          "title": "Suspended, Added-Tone & Color Chords",
+          "subchapters": [
+            {
+              "id": "suspended-chords-sus2-sus4-7sus4-iv-5",
+              "title": "Suspended Chords (`sus2`, `sus4`, `7sus4`, `IV/5`)",
+              "nodeTypes": [
+                "Voicing"
+              ],
+              "guitarAdaptation": false,
+              "highYieldFocus": "Replace the 3rd with a 2nd or 4th to create open, ambiguous tension that floats or resolves cleanly into major/minor triads.",
+              "suggestedFoundation": [
+                "Triads"
+              ],
+              "connectsTo": [
+                "Chord Colors",
+                "Non-Chord Tones"
+              ],
+              "sources": [
+                "[Edwards · Fretboard Logic, pp. 84–85]",
+                "[Shipway · Complete, Vol. 2 Ch. 2]",
+                "[Kolb · Theory, Ch. 7, pp. 42–43]",
+                "[Harrison · CMT 1, Ch. 9, p. 223]",
+                "[Hutchinson · 21st-Century, pp. 53, 70]"
+              ],
+              "masteryState": "not_started"
+            },
+            {
+              "id": "added-tone-sixth-chords-add9-add4-6-6-9",
+              "title": "Added-Tone & Sixth Chords (`add9`, `add4`, `6`, `6/9`)",
+              "nodeTypes": [
+                "Voicing"
+              ],
+              "guitarAdaptation": false,
+              "highYieldFocus": "Color basic triads with a single extra tone (`9`, `4`, `6`) to add emotional nuance without shifting to full jazz harmony.",
+              "suggestedFoundation": [
+                "Triads"
+              ],
+              "connectsTo": [
+                "Extended Chords",
+                "Coloring a Word / Phrase"
+              ],
+              "sources": [
+                "[Shipway · Complete, Vol. 2 Ch. 6]",
+                "[Kolb · Theory, Ch. 7, pp. 42–43]",
+                "[George · Color Theory, Lesson 18, p. 25]"
+              ],
+              "masteryState": "not_started"
+            },
+            {
+              "id": "chord-colors-major-minor-power-seventh-strategic-omission-of-the-5th",
+              "title": "Chord Colors (Major, Minor, Power, Seventh) & Strategic Omission of the 5th",
+              "nodeTypes": [
+                "Voicing",
+                "Ear / Voice"
+              ],
+              "guitarAdaptation": false,
+              "highYieldFocus": "Pair basic chord qualities with emotional intent and drop the non-essential 5th to free fingers for expressive voicings and clean voice leading.",
+              "suggestedFoundation": [
+                "Triads"
+              ],
+              "connectsTo": [
+                "Coloring a Word / Phrase"
+              ],
+              "sources": [
+                "[Kachulis · Harmony, Unit II Lessons 3–8, pp. 11–30]",
+                "[Edwards · Fretboard Logic, p. 55]",
+                "[Berklee · Songwriting, Kachulis, p. 14]"
+              ],
+              "masteryState": "not_started"
+            }
+          ]
+        },
+        {
+          "id": "seventh-chords-extensions-upper-structures",
+          "title": "Seventh Chords, Extensions & Upper Structures",
+          "subchapters": [
+            {
+              "id": "diatonic-seventh-chords-six-primary-qualities",
+              "title": "Diatonic Seventh Chords & Six Primary Qualities",
+              "nodeTypes": [
+                "Voicing"
+              ],
+              "guitarAdaptation": false,
+              "highYieldFocus": "Construct `maj7`, `m7`, `7`, `m7b5`, `dim7`, and `aug7` from the 1–3–5–7 stack to unlock lush, resonant harmonic vocabularies.",
+              "suggestedFoundation": [
+                "Triads"
+              ],
+              "connectsTo": [
+                "Extended Chords",
+                "Minor Key Harmony"
+              ],
+              "sources": [
+                "[Edwards · Fretboard Logic, pp. 51–56]",
+                "[Kolb · Theory, Ch. 6–7, pp. 37–41]",
+                "[Shipway · Complete, Vol. 2 Ch. 8–9]",
+                "[Harrison · CMT 1, Ch. 6–7, pp. 155–199]",
+                "[Hutchinson · 21st-Century, pp. 69–72]",
+                "[Tagliarino · Workbook, Ch. 16, p. 54]"
+              ],
+              "masteryState": "not_started"
+            },
+            {
+              "id": "extended-9-11-11-13-altered-b5-5-b9-9-five-part-chords",
+              "title": "Extended (`9`, `11`, `#11`, `13`), Altered (`b5`, `#5`, `b9`, `#9`) & Five-Part Chords",
+              "nodeTypes": [
+                "Voicing"
+              ],
+              "guitarAdaptation": true,
+              "highYieldFocus": "Stack upper tensions and alterations beyond the 7th, focusing on practical 3- and 4-note guitar voicings (*guide tones + color tone*).",
+              "suggestedFoundation": [
+                "Diatonic Seventh Chords"
+              ],
+              "connectsTo": [
+                "Upper Structures",
+                "Secondary Dominants"
+              ],
+              "sources": [
+                "[Kolb · Theory, Ch. 7, pp. 43–46]",
+                "[Harrison · CMT 2, Ch. 2 & 4, pp. 19, 99]",
+                "[Shipway · Complete, Vol. 3 Ch. 2 & Appendices 1–3]",
+                "[Hutchinson · 21st-Century, pp. 431–438]",
+                "[Tagliarino · Workbook, Ch. 17–18, pp. 58–59]"
+              ],
+              "masteryState": "not_started"
+            },
+            {
+              "id": "triad-four-part-upper-structure-chords",
+              "title": "Triad & Four-Part Upper Structure Chords",
+              "nodeTypes": [
+                "Voicing"
+              ],
+              "guitarAdaptation": true,
+              "highYieldFocus": "Superimpose a simple triad or 7th shape over an alternate bass note/tritone to yield sophisticated extended harmonies instantly on guitar.",
+              "suggestedFoundation": [
+                "Slash Chords",
+                "Extended Chords"
+              ],
+              "connectsTo": [
+                "Reharmonization"
+              ],
+              "sources": [
+                "[Harrison · CMT 2, Ch. 7–8, pp. 207–276; Appendix 4, p. 317]"
+              ],
+              "masteryState": "not_started"
+            }
+          ]
+        },
+        {
+          "id": "voice-leading",
+          "title": "Voice Leading",
+          "subchapters": [
+            {
+              "id": "common-tone-retention-types-of-motion-stepwise-voice-leading",
+              "title": "Common-Tone Retention, Types of Motion & Stepwise Voice Leading",
+              "nodeTypes": [
+                "Voicing"
+              ],
+              "guitarAdaptation": true,
+              "highYieldFocus": "Connect chords with minimum finger movement by keeping shared notes and moving remaining voices by step; understand parallel, similar, oblique, and contrary motion.",
+              "suggestedFoundation": [
+                "Triad Inversions"
+              ],
+              "connectsTo": [
+                "Voice Leading Around the Circle of Fifths"
+              ],
+              "sources": [
+                "[Harrison · CMT 2, Ch. 6, p. 177]",
+                "[Hutchinson · 21st-Century, pp. 371–381]"
+              ],
+              "masteryState": "not_started"
+            },
+            {
+              "id": "voice-leading-triads-seventh-chords-chromatic-harmonies",
+              "title": "Voice Leading Triads, Seventh Chords & Chromatic Harmonies",
+              "nodeTypes": [
+                "Voicing"
+              ],
+              "guitarAdaptation": true,
+              "highYieldFocus": "Apply smooth voice leading through the Circle of Fifths/Fourths, `V7–I` resolutions, `viiø7` resolutions, secondary dominants, and borrowed chords.",
+              "suggestedFoundation": [
+                "Common-Tone Retention"
+              ],
+              "connectsTo": [
+                "II–V–I Progressions",
+                "Modal Interchange"
+              ],
+              "sources": [
+                "[Harrison · CMT 2, Appendix 3, p. 311]",
+                "[Hutchinson · 21st-Century, pp. 385–404]"
+              ],
+              "masteryState": "not_started"
+            }
+          ]
+        },
+        {
+          "id": "diatonic-harmony-major-minor",
+          "title": "Diatonic Harmony (Major & Minor)",
+          "subchapters": [
+            {
+              "id": "harmonizing-the-major-scale-roman-numerals-nashville-number-system",
+              "title": "Harmonizing the Major Scale, Roman Numerals & Nashville Number System",
+              "nodeTypes": [
+                "Voicing",
+                "Map"
+              ],
+              "guitarAdaptation": false,
+              "highYieldFocus": "Think in movable functional numbers rather than fixed letter names so any progression or melody transposes instantaneously to all 12 keys.",
+              "suggestedFoundation": [
+                "Triads",
+                "Diatonic Seventh Chords"
+              ],
+              "connectsTo": [
+                "Harmonic Function",
+                "Power Progressions"
+              ],
+              "sources": [
+                "[Kolb · Theory, Ch. 6, pp. 35–39]",
+                "[Vogl · Theory, Sec. 5 & 7, pp. 56–61, 81–84]",
+                "[Shipway · Complete, Vol. 1 Ch. 7–8; Vol. 2 Ch. 10]",
+                "[Alexander · Practical, pp. 15–22]",
+                "[Hutchinson · 21st-Century, pp. 57–58]"
+              ],
+              "masteryState": "not_started"
+            },
+            {
+              "id": "harmonizing-natural-harmonic-melodic-minor-scales",
+              "title": "Harmonizing Natural, Harmonic & Melodic Minor Scales",
+              "nodeTypes": [
+                "Voicing"
+              ],
+              "guitarAdaptation": false,
+              "highYieldFocus": "Understand the distinct harmonic palette of natural minor (`bIII`, `bVI`, `bVII`), why `V7` is borrowed from harmonic minor for strong resolution, and melodic minor color chords.",
+              "suggestedFoundation": [
+                "Harmonizing the Major Scale"
+              ],
+              "connectsTo": [
+                "Modal Interchange",
+                "Secondary Dominants"
+              ],
+              "sources": [
+                "[Kolb · Theory, Ch. 8, pp. 49–52]",
+                "[Vogl · Theory, Sec. 5, pp. 62–64]",
+                "[Shipway · Complete, Vol. 3 Ch. 6–7]",
+                "[Harrison · CMT 1, Ch. 8, p. 201]",
+                "[Hutchinson · 21st-Century, p. 58]"
+              ],
+              "masteryState": "not_started"
+            },
+            {
+              "id": "harmonic-function-chord-families-tonic-subdominant-dominant",
+              "title": "Harmonic Function & Chord Families (Tonic, Subdominant, Dominant)",
+              "nodeTypes": [
+                "Ear / Voice",
+                "Voicing"
+              ],
+              "guitarAdaptation": false,
+              "highYieldFocus": "Group chords by functional role—Tonic (`I, iii, vi`), Subdominant (`ii, IV`), Dominant (`V, vii°`)—including the popular subtonic `bVII` chord and common rock cadences.",
+              "suggestedFoundation": [
+                "Harmonizing the Major Scale"
+              ],
+              "connectsTo": [
+                "Chord Substitution",
+                "Cadences"
+              ],
+              "sources": [
+                "[Kolb · Theory, Ch. 13, pp. 88–89]",
+                "[Hutchinson · 21st-Century, pp. 86–98]",
+                "[George · Color Theory, Lesson 7, p. 11]",
+                "[Vogl · Theory, Sec. 6, pp. 70–75]"
+              ],
+              "masteryState": "not_started"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "scales-modes-tonal-color",
+      "title": "Scales, Modes & Tonal Color",
+      "tier": "Exploration / Expression",
+      "chapters": [
+        {
+          "id": "modal-theory-tonal-orientation",
+          "title": "Modal Theory & Tonal Orientation",
+          "subchapters": [
+            {
+              "id": "scale-vs-pattern-vs-mode",
+              "title": "Scale vs. Pattern vs. Mode",
+              "nodeTypes": [
+                "Map",
+                "Ear / Voice"
+              ],
+              "guitarAdaptation": false,
+              "highYieldFocus": "Distinguish a guitar fingering pattern from a musical mode; a mode exists only when a specific tonal center is *established harmonically*, not assumed by starting fret.",
+              "suggestedFoundation": [
+                "Form vs. Chord",
+                "Five Basic Scale Forms"
+              ],
+              "connectsTo": [
+                "Differentiating Scale Degrees"
+              ],
+              "sources": [
+                "[Edwards · Fretboard Logic, pp. 57, 65, 68, 74, 76]",
+                "[Kolb · Theory, Ch. 11, pp. 67–71]",
+                "[Alexander · Practical, pp. 35–38]"
+              ],
+              "masteryState": "not_started"
+            },
+            {
+              "id": "relative-vs-parallel-mode-comparison-differentiating-scale-degrees",
+              "title": "Relative vs. Parallel Mode Comparison & Differentiating Scale Degrees",
+              "nodeTypes": [
+                "Ear / Voice",
+                "Map"
+              ],
+              "guitarAdaptation": false,
+              "highYieldFocus": "Hear every mode from bright (Lydian `#4`) to dark (Locrian `b2, b5`) by isolating the single degree that separates it from parallel Major or Minor.",
+              "suggestedFoundation": [
+                "Scale vs. Pattern vs. Mode"
+              ],
+              "connectsTo": [
+                "Major-Family & Minor-Family Modes"
+              ],
+              "sources": [
+                "[Kolb · Theory, Ch. 11, pp. 71–77]",
+                "[Alexander · Practical, pp. 39–104]",
+                "[Shipway · Complete, Vol. 2 Ch. 11–12; Vol. 3 Ch. 3]",
+                "[Harrison · CMT 1, Ch. 5, p. 127]",
+                "[George · Color Theory, Lesson 18, p. 25]"
+              ],
+              "masteryState": "not_started"
+            }
+          ]
+        },
+        {
+          "id": "the-seven-modes-in-practice",
+          "title": "The Seven Modes in Practice",
+          "subchapters": [
+            {
+              "id": "major-family-modes-lydian-4-ionian-mixolydian-b7",
+              "title": "Major-Family Modes: Lydian (`#4`), Ionian & Mixolydian (`b7`)",
+              "nodeTypes": [
+                "Map",
+                "Ear / Voice"
+              ],
+              "guitarAdaptation": false,
+              "highYieldFocus": "Apply Lydian's floating brightness, Ionian's resolution, and Mixolydian's open rock gravity over matching chord vamps and melodies.",
+              "suggestedFoundation": [
+                "Differentiating Scale Degrees"
+              ],
+              "connectsTo": [
+                "Five Common Key Colors"
+              ],
+              "sources": [
+                "[Kolb · Theory, Ch. 11, pp. 72–76]",
+                "[Alexander · Practical, pp. 62–83]",
+                "[Edwards · Fretboard Logic, pp. 68, 74–75]",
+                "[Vogl · Scales, pp. 68–69]"
+              ],
+              "masteryState": "not_started"
+            },
+            {
+              "id": "minor-family-modes-dorian-nat-6-aeolian-b6-phrygian-b2-locrian-b2-b5",
+              "title": "Minor-Family Modes: Dorian (`nat 6`), Aeolian (`b6`), Phrygian (`b2`) & Locrian (`b2, b5`)",
+              "nodeTypes": [
+                "Map",
+                "Ear / Voice"
+              ],
+              "guitarAdaptation": false,
+              "highYieldFocus": "Harness Dorian's moody lift, Aeolian's classic melancholy, Phrygian's dark tension, and Locrian's instability in riffs and progressions.",
+              "suggestedFoundation": [
+                "Differentiating Scale Degrees"
+              ],
+              "connectsTo": [
+                "Five Common Key Colors"
+              ],
+              "sources": [
+                "[Kolb · Theory, Ch. 11, pp. 71–77]",
+                "[Alexander · Practical, pp. 39–61, 84–104]",
+                "[Edwards · Fretboard Logic, pp. 69, 72–73, 76]",
+                "[Vogl · Scales, pp. 67, 70–71]"
+              ],
+              "masteryState": "not_started"
+            },
+            {
+              "id": "five-common-key-colors-modal-progressions-major-minor-mixolydian-dorian-blues",
+              "title": "Five Common Key Colors & Modal Progressions (Major, Minor, Mixolydian, Dorian, Blues)",
+              "nodeTypes": [
+                "Workshop",
+                "Voicing"
+              ],
+              "guitarAdaptation": false,
+              "highYieldFocus": "Write short chord progressions that lock in a modal color (e.g., `i–IV` Dorian, `I–bVII` Mixolydian, `I–II` Lydian) without drifting back to the relative major.",
+              "suggestedFoundation": [
+                "Major & Minor-Family Modes"
+              ],
+              "connectsTo": [
+                "Power Progressions",
+                "Modal Interchange"
+              ],
+              "sources": [
+                "[Kachulis · Harmony, Unit III Lessons 9–14, pp. 34–50]",
+                "[Kolb · Theory, Ch. 11, pp. 70–77]"
+              ],
+              "masteryState": "not_started"
+            }
+          ]
+        },
+        {
+          "id": "pentatonic-blues-hybrid-scales",
+          "title": "Pentatonic, Blues & Hybrid Scales",
+          "subchapters": [
+            {
+              "id": "major-minor-pentatonics-parallel-pentatonic-mixing",
+              "title": "Major & Minor Pentatonics & Parallel Pentatonic Mixing",
+              "nodeTypes": [
+                "Map",
+                "Ear / Voice"
+              ],
+              "guitarAdaptation": false,
+              "highYieldFocus": "Use 5-note scales free of harsh semitone clashes, and blend parallel Major and Minor pentatonics over the same tonal center for expressive vocal phrasing.",
+              "suggestedFoundation": [
+                "Five Basic Scale Forms"
+              ],
+              "connectsTo": [
+                "Blues Harmony",
+                "Hexatonic Scale"
+              ],
+              "sources": [
+                "[Kolb · Theory, Ch. 10, pp. 63–66]",
+                "[Vogl · Scales, pp. 40–64]",
+                "[Vogl · Theory, Sec. 3, pp. 33–40]",
+                "[Edwards · Fretboard Logic, pp. 13–27]",
+                "[Harrison · CMT 2, Ch. 9, p. 277]",
+                "[Tagliarino · Workbook, Ch. 9, p. 29]"
+              ],
+              "masteryState": "not_started"
+            },
+            {
+              "id": "blues-scales-major-minor-12-bar-blues-harmony",
+              "title": "Blues Scales (Major & Minor) & 12-Bar Blues Harmony",
+              "nodeTypes": [
+                "Map",
+                "Voicing"
+              ],
+              "guitarAdaptation": false,
+              "highYieldFocus": "Apply chromatic passing tones (`b3` in major, `b5` in minor) and dominant-7th harmony (`I7–IV7–V7`) as foundational expressive rock language.",
+              "suggestedFoundation": [
+                "Major & Minor Pentatonics"
+              ],
+              "connectsTo": [
+                "Power Progressions"
+              ],
+              "sources": [
+                "[Kolb · Theory, Ch. 10, pp. 61–66]",
+                "[Edwards · Fretboard Logic, pp. 86–87]",
+                "[Kachulis · Harmony, Lessons 13 & 21, pp. 43, 71]",
+                "[Hutchinson · 21st-Century, p. 146]",
+                "[Vogl · Scales, p. 78]"
+              ],
+              "masteryState": "not_started"
+            },
+            {
+              "id": "dorian-pentatonic-dominant-pentatonic-hexatonic-scale",
+              "title": "Dorian Pentatonic, Dominant Pentatonic & Hexatonic Scale",
+              "nodeTypes": [
+                "Map"
+              ],
+              "guitarAdaptation": false,
+              "highYieldFocus": "Bridge the gap between safe pentatonics and 7-note diatonic scales by adding only one targeted color tone (`6`, `b7`, or `4`).",
+              "suggestedFoundation": [
+                "Major & Minor Pentatonics",
+                "Modes"
+              ],
+              "connectsTo": [
+                "Target Notes & Phrasing"
+              ],
+              "sources": [
+                "[Vogl · Scales, pp. 65–66]",
+                "[Edwards · Fretboard Logic, p. 90]"
+              ],
+              "masteryState": "not_started"
+            }
+          ]
+        },
+        {
+          "id": "chord-scale-relationships-symmetrical-scales",
+          "title": "Chord-Scale Relationships & Symmetrical Scales",
+          "subchapters": [
+            {
+              "id": "harmonic-minor-melodic-minor-chord-scale-relationships",
+              "title": "Harmonic Minor, Melodic Minor & Chord-Scale Relationships",
+              "nodeTypes": [
+                "Map",
+                "Ear / Voice"
+              ],
+              "guitarAdaptation": false,
+              "highYieldFocus": "Match scales directly to chord qualities and harmonic contexts (e.g., Lydian Dominant, Altered, Bebop) to target expressive tensions rather than generic key noodling.",
+              "suggestedFoundation": [
+                "Minor Key Harmony",
+                "Extended Chords"
+              ],
+              "connectsTo": [
+                "Secondary Dominants",
+                "Altered Chords"
+              ],
+              "sources": [
+                "[Kolb · Theory, Ch. 12, pp. 79–84]",
+                "[Hutchinson · 21st-Century, pp. 442–446]",
+                "[Vogl · Scales, pp. 79–86]",
+                "[Edwards · Fretboard Logic, pp. 88–89]",
+                "[Tagliarino · Workbook, Ch. 20, p. 63]"
+              ],
+              "masteryState": "not_started"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "phrasing-melody-articulation",
+      "title": "Phrasing, Melody & Articulation",
+      "tier": "Expression",
+      "chapters": [
+        {
+          "id": "phrasing-technical-control",
+          "title": "Phrasing & Technical Control",
+          "subchapters": [
+            {
+              "id": "phrasing-vs-scale-playing-musical-statements-breathing",
+              "title": "Phrasing vs. Scale Playing (Musical Statements & Breathing)",
+              "nodeTypes": [
+                "Ear / Voice",
+                "Workshop"
+              ],
+              "guitarAdaptation": false,
+              "highYieldFocus": "Turn notes into memorable musical sentences separated by silence (\"breathing\"); prioritize intention and memorability over note density.",
+              "suggestedFoundation": [
+                "Pentatonic / Diatonic Lead Patterns"
+              ],
+              "connectsTo": [
+                "Motive & Phrase",
+                "Articulation"
+              ],
+              "sources": [
+                "[Edwards · Fretboard Logic, p. 98]",
+                "[Berklee · Songwriting, Kachulis, p. 10]"
+              ],
+              "masteryState": "not_started"
+            },
+            {
+              "id": "control-over-speed-tension-free-execution",
+              "title": "Control Over Speed & Tension-Free Execution",
+              "nodeTypes": [
+                "Map"
+              ],
+              "guitarAdaptation": false,
+              "highYieldFocus": "Practice slowly and error-free so first impressions build clean muscle memory; develop relaxation and consistency before tempo.",
+              "suggestedFoundation": [],
+              "connectsTo": [
+                "Articulation Techniques"
+              ],
+              "sources": [
+                "[Edwards · Fretboard Logic, pp. 95–96]"
+              ],
+              "masteryState": "not_started"
+            }
+          ]
+        },
+        {
+          "id": "melodic-construction-phrases-in-combination",
+          "title": "Melodic Construction & Phrases in Combination",
+          "subchapters": [
+            {
+              "id": "motive-fragment-phrase-subphrase",
+              "title": "Motive, Fragment, Phrase & Subphrase",
+              "nodeTypes": [
+                "Workshop",
+                "Ear / Voice"
+              ],
+              "guitarAdaptation": false,
+              "highYieldFocus": "Craft catchy, unforgettable melodic hooks by building from a compact *motive* rather than meandering step-by-step across a scale.",
+              "suggestedFoundation": [
+                "Phrasing vs. Scale Playing"
+              ],
+              "connectsTo": [
+                "Melodic Alteration",
+                "Sentence & Period"
+              ],
+              "sources": [
+                "[Hutchinson · 21st-Century, pp. 7, 125–138]"
+              ],
+              "masteryState": "not_started"
+            },
+            {
+              "id": "melodic-alteration-inversion-intervallic-change-augmentation-diminution-ornament",
+              "title": "Melodic Alteration (Inversion, Intervallic Change, Augmentation, Diminution, Ornamentation)",
+              "nodeTypes": [
+                "Workshop"
+              ],
+              "guitarAdaptation": true,
+              "highYieldFocus": "Stretch one simple melodic idea across an entire verse or solo by mutating its rhythm, intervals, or contour while preserving listener recognition.",
+              "suggestedFoundation": [
+                "Motive & Fragment"
+              ],
+              "connectsTo": [
+                "Sentence & Period",
+                "Creating Contrast"
+              ],
+              "sources": [
+                "[Hutchinson · 21st-Century, pp. 128–132]"
+              ],
+              "masteryState": "not_started"
+            },
+            {
+              "id": "melodic-contours-note-length-surprising-phrase-lengths",
+              "title": "Melodic Contours, Note Length & Surprising Phrase Lengths",
+              "nodeTypes": [
+                "Workshop"
+              ],
+              "guitarAdaptation": false,
+              "highYieldFocus": "Shape emotional arc using 6 core contours (*Stationary, Zig-zag, Ascending, Descending, Arch, Inverted Arch*) and mix standard (2/4-bar) vs. surprising (odd-bar) phrase lengths.",
+              "suggestedFoundation": [
+                "Motive & Fragment"
+              ],
+              "connectsTo": [
+                "Verse vs. Chorus Contrast"
+              ],
+              "sources": [
+                "[Berklee · Songwriting, Kachulis, pp. 10–11]"
+              ],
+              "masteryState": "not_started"
+            },
+            {
+              "id": "the-sentence-the-period-asymmetrical-period-phrase-elision",
+              "title": "The Sentence, The Period, Asymmetrical Period & Phrase Elision",
+              "nodeTypes": [
+                "Workshop"
+              ],
+              "guitarAdaptation": true,
+              "highYieldFocus": "Structure two-part musical thoughts—statement/response (*Sentence*), question/answer (*Period*), or overlapping phrases (*Elision*)—so riffs and vocal melodies propel forward naturally.",
+              "suggestedFoundation": [
+                "Motive",
+                "Fragment & Phrase"
+              ],
+              "connectsTo": [
+                "Song Form & Cadences"
+              ],
+              "sources": [
+                "[Hutchinson · 21st-Century, Phrases in Combination, pp. 149–167]"
+              ],
+              "masteryState": "not_started"
+            }
+          ]
+        },
+        {
+          "id": "target-notes-non-chord-tones-arpeggios",
+          "title": "Target Notes, Non-Chord Tones & Arpeggios",
+          "subchapters": [
+            {
+              "id": "target-notes-over-chord-changes",
+              "title": "Target Notes Over Chord Changes",
+              "nodeTypes": [
+                "Map",
+                "Ear / Voice"
+              ],
+              "guitarAdaptation": false,
+              "highYieldFocus": "Aim melodic phrases to land on strong chord tones (`1`, `3`, `5`, `7`) as chords change, grounding lines harmonically even with very few notes.",
+              "suggestedFoundation": [
+                "Diatonic Lead Patterns",
+                "Triads"
+              ],
+              "connectsTo": [
+                "Non-Chord Tones",
+                "Arpeggios"
+              ],
+              "sources": [
+                "[Edwards · Fretboard Logic, pp. 67–68]"
+              ],
+              "masteryState": "not_started"
+            },
+            {
+              "id": "complete-non-chord-tones-passing-neighbor-double-neighbor-appoggiatura-escape-to",
+              "title": "Complete Non-Chord Tones (Passing, Neighbor, Double Neighbor, Appoggiatura, Escape Tone, Suspension, Retardation, Anticipation, Pedal Point)",
+              "nodeTypes": [
+                "Ear / Voice",
+                "Workshop"
+              ],
+              "guitarAdaptation": false,
+              "highYieldFocus": "Create emotional pull and release by ornamenting chord progressions with deliberate tensions—especially *suspensions* (resolve down), *retardations* (resolve up), *appoggiaturas*, and *pedal points*.",
+              "suggestedFoundation": [
+                "Target Notes"
+              ],
+              "connectsTo": [
+                "Adding Non-Chord Tones to a Progression"
+              ],
+              "sources": [
+                "[Hutchinson · 21st-Century, Non-Chord Tones, pp. 107–121]"
+              ],
+              "masteryState": "not_started"
+            },
+            {
+              "id": "triad-seventh-arpeggios-as-melodic-skeleton-incl-diatonic-arpeggio-substitution",
+              "title": "Triad & Seventh Arpeggios as Melodic Skeleton (incl. Diatonic Arpeggio Substitution)",
+              "nodeTypes": [
+                "Map",
+                "Voicing"
+              ],
+              "guitarAdaptation": false,
+              "highYieldFocus": "Play chord tones melodically to outline harmony with 3–4 notes, and superimpose related diatonic arpeggios (e.g., `Em7` over `Cmaj7`) for instant `9th`/`11th` melodic color.",
+              "suggestedFoundation": [
+                "Triads",
+                "Seventh Chords"
+              ],
+              "connectsTo": [
+                "Target Notes",
+                "Chord Substitution"
+              ],
+              "sources": [
+                "[Edwards · Fretboard Logic, pp. 77–83, 91]",
+                "[Kolb · Theory, Ch. 12 pp. 85–86; Ch. 13 p. 90]",
+                "[Tagliarino · Workbook, Ch. 13 & 15, pp. 44, 51]"
+              ],
+              "masteryState": "not_started"
+            }
+          ]
+        },
+        {
+          "id": "guitar-articulation",
+          "title": "Guitar Articulation",
+          "subchapters": [
+            {
+              "id": "expressive-left-right-hand-articulation",
+              "title": "Expressive Left- & Right-Hand Articulation",
+              "nodeTypes": [
+                "Map",
+                "Ear / Voice"
+              ],
+              "guitarAdaptation": false,
+              "highYieldFocus": "Use bends, pre-bends, slides, hammer-ons, pull-offs, vibrato, ghost notes, staccato, harmonics, and dynamics as pitch/volume inflections unique to guitar.",
+              "suggestedFoundation": [
+                "Control Over Speed"
+              ],
+              "connectsTo": [
+                "Phrasing vs. Scale Playing"
+              ],
+              "sources": [
+                "[Edwards · Fretboard Logic, p. 96]",
+                "[Kolb · Theory, Notation Legend, pp. 103–104]"
+              ],
+              "masteryState": "not_started"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "songwriting-melody-lyrics-harmony",
+      "title": "Songwriting: Melody, Lyrics & Harmony",
+      "tier": "Songwriting",
+      "chapters": [
+        {
+          "id": "the-four-layers-of-a-song",
+          "title": "The Four Layers of a Song",
+          "subchapters": [
+            {
+              "id": "lyrics-melody-horizontal-harmony-vertical-rhythm",
+              "title": "Lyrics, Melody (Horizontal), Harmony (Vertical) & Rhythm",
+              "nodeTypes": [
+                "Workshop"
+              ],
+              "guitarAdaptation": false,
+              "highYieldFocus": "Balance all four layers cohesively; understand how a single melody note transforms emotionally depending on its underlying harmonic function.",
+              "suggestedFoundation": [
+                "Harmonic Function",
+                "Motive & Phrase"
+              ],
+              "connectsTo": [
+                "Coloring a Word / Phrase"
+              ],
+              "sources": [
+                "[Edwards · Fretboard Logic, p. 91]",
+                "[George · Color Theory, Lesson 12, p. 18]"
+              ],
+              "masteryState": "not_started"
+            },
+            {
+              "id": "three-melodic-approaches-on-chords-over-chords-against-a-bass-line",
+              "title": "Three Melodic Approaches: On Chords, Over Chords & Against a Bass Line",
+              "nodeTypes": [
+                "Workshop"
+              ],
+              "guitarAdaptation": false,
+              "highYieldFocus": "Deliberately choose whether your vocal/guitar melody hugs chord tones, floats across the key, or creates tension directly against a moving bass line.",
+              "suggestedFoundation": [
+                "Target Notes",
+                "Triad Inversions"
+              ],
+              "connectsTo": [
+                "Practical Counterpoint"
+              ],
+              "sources": [
+                "[Berklee · Songwriting, Kachulis, p. 11]"
+              ],
+              "masteryState": "not_started"
+            },
+            {
+              "id": "practical-counterpoint-parallel-similar-oblique-contrary-melody-vs-bass",
+              "title": "Practical Counterpoint (Parallel, Similar, Oblique, Contrary — Melody vs. Bass)",
+              "nodeTypes": [
+                "Workshop"
+              ],
+              "guitarAdaptation": true,
+              "highYieldFocus": "Make a simple two-voice idea (guitar bass/ostinato + vocal line) sound rich and independent using oblique pedals and contrary motion.",
+              "suggestedFoundation": [
+                "Three Melodic Approaches"
+              ],
+              "connectsTo": [
+                "Voice Leading",
+                "Accompanimental Textures"
+              ],
+              "sources": [
+                "[Berklee · Songwriting, Kachulis, p. 11]",
+                "[Hutchinson · 21st-Century, p. 407]"
+              ],
+              "masteryState": "not_started"
+            }
+          ]
+        },
+        {
+          "id": "harmonizing-melody-notes",
+          "title": "Harmonizing Melody Notes",
+          "subchapters": [
+            {
+              "id": "coloring-a-word",
+              "title": "Coloring a Word",
+              "nodeTypes": [
+                "Workshop",
+                "Ear / Voice"
+              ],
+              "guitarAdaptation": false,
+              "highYieldFocus": "Reharmonize one single sung note/word with multiple diatonic and modal chords to experience how harmony steers emotional subtext.",
+              "suggestedFoundation": [
+                "Chord Colors",
+                "Harmonizing the Major Scale"
+              ],
+              "connectsTo": [
+                "Coloring a Phrase"
+              ],
+              "sources": [
+                "[Kachulis · Harmony, Unit VII Lesson 36, pp. 129–131]"
+              ],
+              "masteryState": "not_started"
+            },
+            {
+              "id": "coloring-a-phrase-lyric-section",
+              "title": "Coloring a Phrase & Lyric Section",
+              "nodeTypes": [
+                "Workshop",
+                "Ear / Voice"
+              ],
+              "guitarAdaptation": false,
+              "highYieldFocus": "Take a complete vocal phrase or verse melody and generate contrasting chord progressions underneath it to serve the lyric's emotional arc.",
+              "suggestedFoundation": [
+                "Coloring a Word"
+              ],
+              "connectsTo": [
+                "Cadences (Home and Away)"
+              ],
+              "sources": [
+                "[Kachulis · Harmony, Unit VII Lessons 37–38, pp. 132–140]"
+              ],
+              "masteryState": "not_started"
+            }
+          ]
+        },
+        {
+          "id": "lyric-craft-prosody",
+          "title": "Lyric Craft & Prosody",
+          "subchapters": [
+            {
+              "id": "destination-writing-six-sensory-keys-internal-external-toggling",
+              "title": "Destination Writing, Six Sensory Keys & Internal/External Toggling",
+              "nodeTypes": [
+                "Workshop"
+              ],
+              "guitarAdaptation": false,
+              "highYieldFocus": "Ground abstract ideas in concrete sensory detail (touch, taste, smell, sight, sound, movement), balancing outward imagery with inward emotion.",
+              "suggestedFoundation": [],
+              "connectsTo": [
+                "Prosody"
+              ],
+              "sources": [
+                "[Berklee · Songwriting, Stolpe, pp. 3–5]"
+              ],
+              "masteryState": "not_started"
+            },
+            {
+              "id": "prosody-beat-strength-anticipations-rest-isolation-title-focus",
+              "title": "Prosody: Beat Strength, Anticipations, Rest Isolation & Title Focus",
+              "nodeTypes": [
+                "Workshop",
+                "Ear / Voice"
+              ],
+              "guitarAdaptation": false,
+              "highYieldFocus": "Match natural spoken syllable stress to strong beats (`1, 3`) and syncopated anticipations; use balanced vs. unbalanced line counts to mirror stability vs. tension.",
+              "suggestedFoundation": [
+                "Music = Space + Time"
+              ],
+              "connectsTo": [
+                "Song Form & Contrast"
+              ],
+              "sources": [
+                "[Berklee · Songwriting, Pattison, pp. 12–13, 16–18]"
+              ],
+              "masteryState": "not_started"
+            }
+          ]
+        },
+        {
+          "id": "accompanimental-textures-arrangement",
+          "title": "Accompanimental Textures & Arrangement",
+          "subchapters": [
+            {
+              "id": "guitar-accompanimental-textures-chorale-arpeggiated-block-offbeats-3-2-clav-dist",
+              "title": "Guitar Accompanimental Textures (Chorale, Arpeggiated, Block, Offbeats, 3–2 Clavé, Distinctive Bass Lines)",
+              "nodeTypes": [
+                "Workshop",
+                "Voicing"
+              ],
+              "guitarAdaptation": false,
+              "highYieldFocus": "Replace generic strumming with deliberate textures that leave sonic space for the vocal line and define a song's rhythmic fingerprint.",
+              "suggestedFoundation": [
+                "Generating a Groove",
+                "Open Triads"
+              ],
+              "connectsTo": [
+                "Incremental Complexity"
+              ],
+              "sources": [
+                "[Hutchinson · 21st-Century, pp. 171–205]",
+                "[Kachulis · Harmony, Unit I, pp. 3–6]"
+              ],
+              "masteryState": "not_started"
+            },
+            {
+              "id": "incremental-complexity-layering-over-time",
+              "title": "Incremental Complexity (Layering Over Time)",
+              "nodeTypes": [
+                "Workshop"
+              ],
+              "guitarAdaptation": false,
+              "highYieldFocus": "Maintain momentum across a song by introducing harmony, melody, and countermelody one layer at a time instead of revealing every texture at once.",
+              "suggestedFoundation": [
+                "Accompanimental Textures"
+              ],
+              "connectsTo": [
+                "Creating Contrast Between Sections"
+              ],
+              "sources": [
+                "[Berklee · Songwriting, Newhouse, p. 20]"
+              ],
+              "masteryState": "not_started"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "progressions-cadences-song-structure",
+      "title": "Progressions, Cadences & Song Structure",
+      "tier": "Songwriting",
+      "chapters": [
+        {
+          "id": "progressions-harmonic-rhythm",
+          "title": "Progressions & Harmonic Rhythm",
+          "subchapters": [
+            {
+              "id": "power-progressions-across-five-key-colors-popular-rock-loops-i-v-vi-iv-i-bvii-bv",
+              "title": "Power Progressions Across Five Key Colors & Popular Rock Loops (`I–V–vi–IV`, `i–bVII–bVI–bVII`)",
+              "nodeTypes": [
+                "Workshop",
+                "Voicing"
+              ],
+              "guitarAdaptation": false,
+              "highYieldFocus": "Master the high-impact progression archetypes in Major, Minor, Mixolydian, Dorian, and Blues as flexible starting points—not rigid clichés.",
+              "suggestedFoundation": [
+                "Five Common Key Colors"
+              ],
+              "connectsTo": [
+                "Rhythm & Pitch Variations"
+              ],
+              "sources": [
+                "[Kachulis · Harmony, Unit IV Lessons 17–23, pp. 60–78]",
+                "[Hutchinson · 21st-Century, pp. 97–103]",
+                "[Berklee · Songwriting, Kachulis, p. 15]"
+              ],
+              "masteryState": "not_started"
+            },
+            {
+              "id": "circle-of-fifths-progressions-shorter-derivations",
+              "title": "Circle of Fifths Progressions & Shorter Derivations",
+              "nodeTypes": [
+                "Voicing",
+                "Map"
+              ],
+              "guitarAdaptation": false,
+              "highYieldFocus": "Leverage the strongest root-motion engine in Western harmony to move smoothly through 2-, 3-, 4-, and 6-chord sequences.",
+              "suggestedFoundation": [
+                "Harmonic Function"
+              ],
+              "connectsTo": [
+                "II–V–I Progressions",
+                "Secondary Dominants"
+              ],
+              "sources": [
+                "[Hutchinson · 21st-Century, pp. 73–85]",
+                "[George · Color Theory, Lessons 2, 7 & 19]",
+                "[Harrison · CMT 2, Ch. 1 p. 2]"
+              ],
+              "masteryState": "not_started"
+            },
+            {
+              "id": "harmonic-rhythm-progression-length-chord-order",
+              "title": "Harmonic Rhythm, Progression Length & Chord Order",
+              "nodeTypes": [
+                "Workshop"
+              ],
+              "guitarAdaptation": false,
+              "highYieldFocus": "Transform the feel of the exact same chords solely by shifting how long each chord lasts, changing bar counts, or reordering chords.",
+              "suggestedFoundation": [
+                "Power Progressions"
+              ],
+              "connectsTo": [
+                "Contrasting Sections"
+              ],
+              "sources": [
+                "[Kachulis · Harmony, Unit V Lessons 24–26, pp. 82–90]",
+                "[Hutchinson · 21st-Century, p. 78]"
+              ],
+              "masteryState": "not_started"
+            },
+            {
+              "id": "harmonic-heat-maps-split-screen-song-analysis",
+              "title": "Harmonic Heat Maps & Split-Screen Song Analysis",
+              "nodeTypes": [
+                "Map",
+                "Workshop"
+              ],
+              "guitarAdaptation": false,
+              "highYieldFocus": "Reverse-engineer real songs from two simultaneous lenses: zoomed-in chord/melody mechanics and zoomed-out full-song energy arc.",
+              "suggestedFoundation": [
+                "Harmonic Function"
+              ],
+              "connectsTo": [
+                "Song Form & Contrast"
+              ],
+              "sources": [
+                "[George · Color Theory, Lessons 7–8, 13 & 15, pp. 11–12, 19, 21]",
+                "[Edwards · Fretboard Logic, p. 99]"
+              ],
+              "masteryState": "not_started"
+            }
+          ]
+        },
+        {
+          "id": "pitch-variations-breaking-out-of-a-loop",
+          "title": "Pitch Variations (Breaking Out of a Loop)",
+          "subchapters": [
+            {
+              "id": "subtract-add-replace-add-a-pedal-point",
+              "title": "Subtract, Add, Replace & Add a Pedal Point",
+              "nodeTypes": [
+                "Workshop",
+                "Voicing"
+              ],
+              "guitarAdaptation": false,
+              "highYieldFocus": "Four surgical operations to turn one 4-chord loop into evolving verses, pre-choruses, choruses, and bridges without losing song unity.",
+              "suggestedFoundation": [
+                "Power Progressions",
+                "Slash Chords"
+              ],
+              "connectsTo": [
+                "Contrasting Sections from One Progression"
+              ],
+              "sources": [
+                "[Kachulis · Harmony, Unit VI Lessons 30–35, pp. 102–126]"
+              ],
+              "masteryState": "not_started"
+            }
+          ]
+        },
+        {
+          "id": "home-and-away-cadences",
+          "title": "Home and Away (Cadences)",
+          "subchapters": [
+            {
+              "id": "full-authentic-half-deceptive-incl-bvi-plagal-mixed-cadences",
+              "title": "Full (Authentic), Half, Deceptive (incl. `bVI`), Plagal & Mixed Cadences",
+              "nodeTypes": [
+                "Ear / Voice",
+                "Workshop"
+              ],
+              "guitarAdaptation": false,
+              "highYieldFocus": "Treat cadences as punctuation marks: full stop (Authentic), open question (Half), emotional twist (Deceptive / `bVI`), warm exhale (Plagal), and blended motion (Mixed).",
+              "suggestedFoundation": [
+                "Harmonic Function"
+              ],
+              "connectsTo": [
+                "Harmonically Closed vs. Open Sections"
+              ],
+              "sources": [
+                "[Kachulis · Harmony, Unit VIII Lessons 39–43, pp. 142–154]",
+                "[Hutchinson · 21st-Century, pp. 59–66, 254]"
+              ],
+              "masteryState": "not_started"
+            }
+          ]
+        },
+        {
+          "id": "song-form-section-contrast",
+          "title": "Song Form & Section Contrast",
+          "subchapters": [
+            {
+              "id": "harmonically-closed-vs-open-sections",
+              "title": "Harmonically Closed vs. Open Sections",
+              "nodeTypes": [
+                "Workshop"
+              ],
+              "guitarAdaptation": false,
+              "highYieldFocus": "Deliberately leave verses open (avoiding tonic cadences) so tension pulls listeners straight into a harmonically closed chorus.",
+              "suggestedFoundation": [
+                "Full & Half Cadences"
+              ],
+              "connectsTo": [
+                "Verse",
+                "Pre-Chorus",
+                "Chorus & Bridge"
+              ],
+              "sources": [
+                "[Hutchinson · 21st-Century, p. 146]",
+                "[Berklee · Songwriting, Kachulis, p. 7]"
+              ],
+              "masteryState": "not_started"
+            },
+            {
+              "id": "verse-pre-chorus-chorus-seven-chorus-types-bridge",
+              "title": "Verse, Pre-Chorus, Chorus (Seven Chorus Types) & Bridge",
+              "nodeTypes": [
+                "Workshop"
+              ],
+              "guitarAdaptation": false,
+              "highYieldFocus": "Design contrast in register, note density, rhythm, chord motion, and bar symmetry across Verse–Chorus, AABA, and ABAC song forms.",
+              "suggestedFoundation": [
+                "Harmonically Closed vs. Open Sections"
+              ],
+              "connectsTo": [
+                "Building Contrasting Sections"
+              ],
+              "sources": [
+                "[Berklee · Songwriting, Kachulis, pp. 6–7]",
+                "[Kachulis · Harmony, Lessons 27–29, 34–35, 44–48]",
+                "[Hutchinson · 21st-Century, pp. 143–145, 209–215]",
+                "[George · Color Theory, Lesson 14, p. 20]"
+              ],
+              "masteryState": "not_started"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "advanced-harmony-reharmonization-modulation",
+      "title": "Advanced Harmony, Reharmonization & Modulation",
+      "tier": "Advanced Harmony",
+      "chapters": [
+        {
+          "id": "chord-substitution-reharmonization",
+          "title": "Chord Substitution & Reharmonization",
+          "subchapters": [
+            {
+              "id": "diatonic-chord-family-substitution-stand-in-chords",
+              "title": "Diatonic Chord-Family Substitution (\"Stand-In\" Chords)",
+              "nodeTypes": [
+                "Voicing",
+                "Workshop"
+              ],
+              "guitarAdaptation": false,
+              "highYieldFocus": "Swap chords sharing the same functional family (and common tones) to refresh predictable progressions while keeping melodies intact.",
+              "suggestedFoundation": [
+                "Chord Families"
+              ],
+              "connectsTo": [
+                "Plural Substitutes"
+              ],
+              "sources": [
+                "[Kolb · Theory, Ch. 13, pp. 88–89]",
+                "[Shipway · Complete, Vol. 3 Ch. 4]"
+              ],
+              "masteryState": "not_started"
+            },
+            {
+              "id": "ii-v-i-progressions-plural-substitutes-tritone-substitution-bii7",
+              "title": "`II–V–I` Progressions, Plural Substitutes & Tritone Substitution (`bII7`)",
+              "nodeTypes": [
+                "Voicing"
+              ],
+              "guitarAdaptation": true,
+              "highYieldFocus": "Reharmonize cadential movement using plural substitute chords, extended `II–V–I` templates, and chromatic bass motion via tritone substitution.",
+              "suggestedFoundation": [
+                "Diatonic Seventh Chords",
+                "Voice Leading"
+              ],
+              "connectsTo": [
+                "Secondary Dominants"
+              ],
+              "sources": [
+                "[Harrison · CMT 2, Ch. 2–5, pp. 19–176; Appendices 1–2]",
+                "[Kolb · Theory, Ch. 13, pp. 90–92]",
+                "[Vogl · Theory, pp. 77–78]"
+              ],
+              "masteryState": "not_started"
+            }
+          ]
+        },
+        {
+          "id": "chromatic-harmony-mode-mixture",
+          "title": "Chromatic Harmony & Mode Mixture",
+          "subchapters": [
+            {
+              "id": "modal-interchange-mode-mixture-borrowed-chords-picardy-third",
+              "title": "Modal Interchange / Mode Mixture, Borrowed Chords & Picardy Third",
+              "nodeTypes": [
+                "Voicing",
+                "Ear / Voice"
+              ],
+              "guitarAdaptation": false,
+              "highYieldFocus": "Borrow chords from the parallel minor/major (`iv`, `bVI`, `bVII`, `bIII`, or ending a minor phrase on a bright major `I` — the Picardy 3rd) for instant cinematic warmth or heartbreak.",
+              "suggestedFoundation": [
+                "Parallel Mode Comparison",
+                "Minor Key Harmony"
+              ],
+              "connectsTo": [
+                "Parallel-Key Modulation"
+              ],
+              "sources": [
+                "[Hutchinson · 21st-Century, pp. 245–257]",
+                "[Kolb · Theory, Ch. 9, pp. 58–60]",
+                "[Shipway · Complete, Vol. 3 Ch. 9]",
+                "[Kachulis · Harmony, Lesson 14, p. 46]",
+                "[Alexander · Practical, p. 26]",
+                "[George · Color Theory, Lesson 19, p. 26]"
+              ],
+              "masteryState": "not_started"
+            },
+            {
+              "id": "tonicization-vs-modulation-secondary-dominants-v7-x-passing-diminished-chords",
+              "title": "Tonicization vs. Modulation, Secondary Dominants (`V7/x`) & Passing Diminished Chords",
+              "nodeTypes": [
+                "Voicing"
+              ],
+              "guitarAdaptation": false,
+              "highYieldFocus": "Temporarily pull toward any diatonic chord using a secondary dominant or diminished connector (*tonicization*) without leaving the home key permanently.",
+              "suggestedFoundation": [
+                "Harmonic Function",
+                "Diminished Chords"
+              ],
+              "connectsTo": [
+                "Pivot-Chord Modulation"
+              ],
+              "sources": [
+                "[Hutchinson · 21st-Century, pp. 225–244, 283]",
+                "[Shipway · Complete, Vol. 3 Ch. 5 & 8]",
+                "[Kolb · Theory, Ch. 13, p. 90]",
+                "[Kachulis · Harmony, Lesson 14, p. 46]"
+              ],
+              "masteryState": "not_started"
+            }
+          ]
+        },
+        {
+          "id": "modulation",
+          "title": "Modulation",
+          "subchapters": [
+            {
+              "id": "direct-diatonic-chromatic-pivot-chord-enharmonic-modulation",
+              "title": "Direct, Diatonic/Chromatic Pivot-Chord & Enharmonic Modulation",
+              "nodeTypes": [
+                "Workshop",
+                "Voicing"
+              ],
+              "guitarAdaptation": false,
+              "highYieldFocus": "Move permanently to a new key either abruptly (direct energy shift) or seamlessly through shared diatonic, chromatic, or enharmonic pivot chords (`V7`/`°7`).",
+              "suggestedFoundation": [
+                "Tonicization vs. Modulation"
+              ],
+              "connectsTo": [
+                "Modulation Within vs. Between Sections"
+              ],
+              "sources": [
+                "[Hutchinson · 21st-Century, pp. 281–319]",
+                "[Kolb · Theory, Ch. 9, pp. 57–58]",
+                "[Shipway · Complete, Vol. 3 Ch. 10]"
+              ],
+              "masteryState": "not_started"
+            },
+            {
+              "id": "parallel-key-relative-key-surprising-key-modulation-within-between-sections",
+              "title": "Parallel-Key, Relative-Key & Surprising-Key Modulation (Within & Between Sections)",
+              "nodeTypes": [
+                "Workshop"
+              ],
+              "guitarAdaptation": false,
+              "highYieldFocus": "Apply key changes structurally inside a verse/bridge or between sections to elevate emotional impact and escape static song loops.",
+              "suggestedFoundation": [
+                "Modal Interchange",
+                "Song Form"
+              ],
+              "connectsTo": [
+                "Extended Tonality"
+              ],
+              "sources": [
+                "[Kachulis · Harmony, Unit IX Lessons 49–53, pp. 178–192]",
+                "[George · Color Theory, Lesson 8, p. 12]"
+              ],
+              "masteryState": "not_started"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "experimental-vault-optional-art-rock-21st-century-expansions",
+      "title": "Experimental Vault (Optional / Art-Rock & 21st-Century Expansions)",
+      "tier": "Experimental Vault",
+      "chapters": [
+        {
+          "id": "extended-tonality-minimalism",
+          "title": "Extended Tonality & Minimalism",
+          "subchapters": [
+            {
+              "id": "impressionism-pandiatonicism-quartal-quintal-secundal-harmony",
+              "title": "Impressionism, Pandiatonicism & Quartal/Quintal/Secundal Harmony",
+              "nodeTypes": [
+                "Voicing"
+              ],
+              "guitarAdaptation": true,
+              "highYieldFocus": "Stack chords in 4ths, 5ths, or 2nds and float freely across diatonic collections (*pandiatonicism* / *planing*) for ambient, modern art-rock guitar textures.",
+              "suggestedFoundation": [
+                "Modal Interchange",
+                "Open Triads"
+              ],
+              "connectsTo": [
+                "Minimalism"
+              ],
+              "sources": [
+                "[Hutchinson · 21st-Century, pp. 451–458]"
+              ],
+              "masteryState": "not_started"
+            },
+            {
+              "id": "additive-minimalism-phase-shifting",
+              "title": "Additive Minimalism & Phase Shifting",
+              "nodeTypes": [
+                "Workshop"
+              ],
+              "guitarAdaptation": false,
+              "highYieldFocus": "Build hypnotic, evolving guitar riffs by adding/subtracting single beats or notes (*additive minimalism*) or offsetting two repeating patterns (*phase shifting*).",
+              "suggestedFoundation": [
+                "Generating a Groove",
+                "Pitch Variations"
+              ],
+              "connectsTo": [
+                "Accompanimental Textures"
+              ],
+              "sources": [
+                "[Hutchinson · 21st-Century, pp. 491–495]"
+              ],
+              "masteryState": "not_started"
+            }
+          ]
+        },
+        {
+          "id": "classical-chromaticism-analytical-extensions",
+          "title": "Classical Chromaticism & Analytical Extensions",
+          "subchapters": [
+            {
+              "id": "neapolitan-bii-augmented-sixth-chords",
+              "title": "Neapolitan (`bII`) & Augmented Sixth Chords",
+              "nodeTypes": [
+                "Voicing"
+              ],
+              "guitarAdaptation": true,
+              "highYieldFocus": "Dramatic pre-dominant chromatic chords for rare cinematic turns or classical-influenced art-rock bridges.",
+              "suggestedFoundation": [
+                "Mode Mixture",
+                "Voice Leading"
+              ],
+              "connectsTo": [
+                "Enharmonic Modulation"
+              ],
+              "sources": [
+                "[Hutchinson · 21st-Century, pp. 261–268]"
+              ],
+              "masteryState": "not_started"
+            },
+            {
+              "id": "binary-ternary-sonata-rondo-forms-set-theory-serialism",
+              "title": "Binary, Ternary, Sonata & Rondo Forms · Set Theory & Serialism",
+              "nodeTypes": [
+                "Workshop"
+              ],
+              "guitarAdaptation": true,
+              "highYieldFocus": "Large-scale historical forms and post-tonal pitch-class analysis for deep composition exploration outside standard pop/rock templates.",
+              "suggestedFoundation": [
+                "Song Form",
+                "Chromatic Intervals"
+              ],
+              "connectsTo": [],
+              "sources": [
+                "[Hutchinson · 21st-Century, pp. 323–370, 463–490]"
+              ],
+              "masteryState": "not_started"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "analyticalIndex": [
+    {
+      "id": "accompanimental-textures-chorale-arpeggiated-block-offbeats-3-2-clav-bass-lines",
+      "term": "Accompanimental Textures (Chorale, Arpeggiated, Block, Offbeats, 3–2 Clavé, Bass Lines)",
+      "citations": [
+        "[Hutchinson · 21st-Century, pp. 171–205]",
+        "[Kachulis · Harmony, Unit I, pp. 3–6]"
+      ]
+    },
+    {
+      "id": "added-tone-sixth-chords-add9-add4-6-6-9",
+      "term": "Added-Tone & Sixth Chords (`add9`, `add4`, `6`, `6/9`)",
+      "citations": [
+        "[Shipway · Complete, Vol. 2 Ch. 6]",
+        "[Kolb · Theory, Ch. 7, pp. 42–43]",
+        "[George · Color Theory, p. 25]"
+      ]
+    },
+    {
+      "id": "additive-minimalism-phase-shifting",
+      "term": "Additive Minimalism & Phase Shifting",
+      "citations": [
+        "[Hutchinson · 21st-Century, pp. 491–495]"
+      ]
+    },
+    {
+      "id": "altered-chords-b5-5-b9-9",
+      "term": "Altered Chords (`b5`, `#5`, `b9`, `#9`)",
+      "citations": [
+        "[Kolb · Theory, Ch. 7, pp. 45–46]",
+        "[Harrison · CMT 1, Ch. 9, p. 223]",
+        "[Shipway · Complete, Vol. 3 Appendix 3]",
+        "[Tagliarino · Workbook, Ch. 18, p. 59]"
+      ]
+    },
+    {
+      "id": "arpeggios-diatonic-arpeggio-substitution",
+      "term": "Arpeggios & Diatonic Arpeggio Substitution",
+      "citations": [
+        "[Edwards · Fretboard Logic, pp. 77–83, 91]",
+        "[Kolb · Theory, Ch. 12 pp. 85–86; Ch. 13 p. 90]",
+        "[Tagliarino · Workbook, Ch. 13 & 15, pp. 44, 51]",
+        "[Vogl · Theory, p. 55]"
+      ]
+    },
+    {
+      "id": "articulation-techniques-bends-slides-hammer-ons-pull-offs-vibrato-dynamics",
+      "term": "Articulation Techniques (Bends, Slides, Hammer-Ons, Pull-Offs, Vibrato, Dynamics)",
+      "citations": [
+        "[Edwards · Fretboard Logic, p. 96]",
+        "[Kolb · Theory, pp. 103–104]"
+      ]
+    },
+    {
+      "id": "blues-harmony-blues-scales",
+      "term": "Blues Harmony & Blues Scales",
+      "citations": [
+        "[Kolb · Theory, Ch. 10, pp. 61–66]",
+        "[Edwards · Fretboard Logic, pp. 86–87]",
+        "[Kachulis · Harmony, pp. 43, 71]",
+        "[Hutchinson · 21st-Century, p. 146]",
+        "[Harrison · CMT 2, Ch. 9, p. 277]",
+        "[Vogl · Scales, p. 78]"
+      ]
+    },
+    {
+      "id": "cadences-authentic-half-deceptive-bvi-plagal-mixed",
+      "term": "Cadences (Authentic, Half, Deceptive/bVI, Plagal, Mixed)",
+      "citations": [
+        "[Kachulis · Harmony, Unit VIII, pp. 142–176]",
+        "[Hutchinson · 21st-Century, pp. 59–66, 254]",
+        "[Berklee · Songwriting, Kachulis, pp. 6–7]"
+      ]
+    },
+    {
+      "id": "caged-system-1-3-5-nucleus",
+      "term": "CAGED System & 1–3–5 Nucleus",
+      "citations": [
+        "[Edwards · Fretboard Logic, pp. 1–21, 45–60]",
+        "[Shipway · Complete, Vol. 3 Ch. 1]",
+        "[George · Color Theory, p. 24]",
+        "[Tagliarino · Workbook, Ch. 2 & 7, pp. 8, 23]"
+      ]
+    },
+    {
+      "id": "chord-colors-omission-of-the-5th",
+      "term": "Chord Colors & Omission of the 5th",
+      "citations": [
+        "[Kachulis · Harmony, Unit II, pp. 11–30]",
+        "[Edwards · Fretboard Logic, p. 55]",
+        "[Berklee · Songwriting, Kachulis, p. 14]"
+      ]
+    },
+    {
+      "id": "chord-families-harmonic-function",
+      "term": "Chord Families & Harmonic Function",
+      "citations": [
+        "[Kolb · Theory, Ch. 13, pp. 88–89]",
+        "[Hutchinson · 21st-Century, pp. 86–98]",
+        "[George · Color Theory, p. 11]",
+        "[Vogl · Theory, pp. 70–75]"
+      ]
+    },
+    {
+      "id": "chord-scale-relationships",
+      "term": "Chord-Scale Relationships",
+      "citations": [
+        "[Kolb · Theory, Ch. 12, pp. 79–84]",
+        "[Hutchinson · 21st-Century, pp. 442–446]"
+      ]
+    },
+    {
+      "id": "chord-substitution-reharmonization-ii-v-i-plural-stand-in-tritone",
+      "term": "Chord Substitution & Reharmonization (`II–V–I`, Plural, Stand-In, Tritone)",
+      "citations": [
+        "[Harrison · CMT 2, Ch. 2–5, pp. 19–176]",
+        "[Kolb · Theory, Ch. 13, pp. 88–92]",
+        "[Shipway · Complete, Vol. 3 Ch. 4]",
+        "[Vogl · Theory, pp. 77–78]"
+      ]
+    },
+    {
+      "id": "circle-of-fifths-fourths",
+      "term": "Circle of Fifths / Fourths",
+      "citations": [
+        "[Hutchinson · 21st-Century, pp. 73–85]",
+        "[Harrison · CMT 2, Ch. 1 p. 2; Appendix 3 p. 311]",
+        "[George · Color Theory, pp. 5, 11, 26]",
+        "[Shipway · Complete, Vol. 2 Ch. 7]",
+        "[Alexander · Practical, p. 9]"
+      ]
+    },
+    {
+      "id": "coloring-a-word-phrase-lyric-section",
+      "term": "Coloring a Word / Phrase / Lyric Section",
+      "citations": [
+        "[Kachulis · Harmony, Unit VII, pp. 128–140]"
+      ]
+    },
+    {
+      "id": "counterpoint-parallel-similar-oblique-contrary",
+      "term": "Counterpoint (Parallel, Similar, Oblique, Contrary)",
+      "citations": [
+        "[Berklee · Songwriting, Kachulis, p. 11]",
+        "[Hutchinson · 21st-Century, p. 407]"
+      ]
+    },
+    {
+      "id": "destination-writing-sensory-keys",
+      "term": "Destination Writing & Sensory Keys",
+      "citations": [
+        "[Berklee · Songwriting, Stolpe, pp. 3–5]"
+      ]
+    },
+    {
+      "id": "determining-key-centers",
+      "term": "Determining Key Centers",
+      "citations": [
+        "[Kolb · Theory, Ch. 9, pp. 53–56]",
+        "[Edwards · Fretboard Logic, pp. 65, 68, 74, 76]"
+      ]
+    },
+    {
+      "id": "draw-describe-play",
+      "term": "Draw / Describe / Play",
+      "citations": [
+        "[Tagliarino · Workbook, Intro, p. 4]"
+      ]
+    },
+    {
+      "id": "ear-training-song-association",
+      "term": "Ear Training & Song Association",
+      "citations": [
+        "[Kolb · Theory, Ch. 4, pp. 28–29]"
+      ]
+    },
+    {
+      "id": "extended-five-part-chords-9-11-11-13",
+      "term": "Extended & Five-Part Chords (`9`, `11`, `#11`, `13`)",
+      "citations": [
+        "[Kolb · Theory, Ch. 7, pp. 43–45]",
+        "[Harrison · CMT 2, Ch. 2 & 4]",
+        "[Shipway · Complete, Vol. 3 Ch. 2]",
+        "[Hutchinson · 21st-Century, pp. 431–438]",
+        "[Tagliarino · Workbook, Ch. 17]"
+      ]
+    },
+    {
+      "id": "form-vs-chord-2d-fretboard-matrix-g-b-shift",
+      "term": "Form vs. Chord & 2D Fretboard Matrix (G–B Shift)",
+      "citations": [
+        "[Edwards · Fretboard Logic, pp. ix–xii, 4, 7, 13, 34]",
+        "[George · Color Theory, p. 23]",
+        "[Kolb · Theory, pp. 5–6]"
+      ]
+    },
+    {
+      "id": "groove-tempo-feel-repetition",
+      "term": "Groove (Tempo, Feel & Repetition)",
+      "citations": [
+        "[Kachulis · Harmony, Unit I, pp. 3–6]",
+        "[Berklee · Songwriting, Kachulis, p. 14]"
+      ]
+    },
+    {
+      "id": "harmonic-heat-maps-split-screen-analysis",
+      "term": "Harmonic Heat Maps & Split-Screen Analysis",
+      "citations": [
+        "[George · Color Theory, pp. 11–12, 19, 21]",
+        "[Edwards · Fretboard Logic, p. 99]"
+      ]
+    },
+    {
+      "id": "harmonic-rhythm-progression-length-order",
+      "term": "Harmonic Rhythm, Progression Length & Order",
+      "citations": [
+        "[Kachulis · Harmony, Unit V, pp. 82–90]",
+        "[Hutchinson · 21st-Century, p. 78]"
+      ]
+    },
+    {
+      "id": "harmonically-closed-vs-open-sections",
+      "term": "Harmonically Closed vs. Open Sections",
+      "citations": [
+        "[Hutchinson · 21st-Century, p. 146]",
+        "[Berklee · Songwriting, Kachulis, p. 7]"
+      ]
+    },
+    {
+      "id": "hexatonic-scale",
+      "term": "Hexatonic Scale",
+      "citations": [
+        "[Edwards · Fretboard Logic, p. 90]"
+      ]
+    },
+    {
+      "id": "impressionism-pandiatonicism-quartal-quintal-secundal-harmony",
+      "term": "Impressionism, Pandiatonicism & Quartal/Quintal/Secundal Harmony",
+      "citations": [
+        "[Hutchinson · 21st-Century, pp. 451–458]"
+      ]
+    },
+    {
+      "id": "incremental-complexity",
+      "term": "Incremental Complexity",
+      "citations": [
+        "[Berklee · Songwriting, Newhouse, p. 20]"
+      ]
+    },
+    {
+      "id": "intervals-diatonic-chromatic-compound-inversions",
+      "term": "Intervals (Diatonic, Chromatic, Compound, Inversions)",
+      "citations": [
+        "[Kolb · Theory, Ch. 4, pp. 24–29]",
+        "[Hutchinson · 21st-Century, pp. 43–48]",
+        "[Vogl · Theory, pp. 5–16]",
+        "[Harrison · CMT 1, Ch. 2, p. 53]",
+        "[Tagliarino · Workbook, Ch. 10–12]",
+        "[Shipway · Complete, Vol. 1 Ch. 5–6; Vol. 2 Ch. 4]"
+      ]
+    },
+    {
+      "id": "inversions-six-four-chords-slash-chords",
+      "term": "Inversions, Six-Four Chords & Slash Chords",
+      "citations": [
+        "[Kolb · Theory, Ch. 5 p. 32; Ch. 7 p. 47]",
+        "[Hutchinson · 21st-Century, pp. 51, 379–380]",
+        "[Shipway · Complete, Vol. 2 Ch. 5]",
+        "[Harrison · CMT 1, Ch. 3 & 6]"
+      ]
+    },
+    {
+      "id": "lead-patterns-pentatonic-dlp-i-ii-crossover-3nps-cross-stringing",
+      "term": "Lead Patterns (Pentatonic, DLP I/II, Crossover, 3NPS, Cross-Stringing)",
+      "citations": [
+        "[Edwards · Fretboard Logic, pp. 22–27, 61–67]",
+        "[Vogl · Scales, pp. 18–19, 34–35, 87–88]"
+      ]
+    },
+    {
+      "id": "melodic-analysis-alteration-motive-fragment-phrase-subphrase",
+      "term": "Melodic Analysis & Alteration (Motive, Fragment, Phrase, Subphrase)",
+      "citations": [
+        "[Hutchinson · 21st-Century, pp. 7, 125–138]"
+      ]
+    },
+    {
+      "id": "melodic-construction-contours-note-phrase-length-on-over-against-bass",
+      "term": "Melodic Construction (Contours, Note/Phrase Length, On/Over/Against Bass)",
+      "citations": [
+        "[Berklee · Songwriting, Kachulis, pp. 10–11]",
+        "[Edwards · Fretboard Logic, p. 91]"
+      ]
+    },
+    {
+      "id": "minor-scale-harmony-natural-harmonic-melodic",
+      "term": "Minor Scale Harmony (Natural, Harmonic, Melodic)",
+      "citations": [
+        "[Kolb · Theory, Ch. 8, pp. 49–52]",
+        "[Shipway · Complete, Vol. 3 Ch. 6–7]",
+        "[Harrison · CMT 1, Ch. 8, p. 201]",
+        "[Hutchinson · 21st-Century, p. 58]",
+        "[Vogl · Theory, pp. 62–64]"
+      ]
+    },
+    {
+      "id": "modal-interchange-mode-mixture-picardy-third",
+      "term": "Modal Interchange / Mode Mixture & Picardy Third",
+      "citations": [
+        "[Hutchinson · 21st-Century, pp. 245–257]",
+        "[Kolb · Theory, Ch. 9, pp. 58–60]",
+        "[Shipway · Complete, Vol. 3 Ch. 9]",
+        "[Kachulis · Harmony, p. 46]",
+        "[Alexander · Practical, p. 26]",
+        "[George · Color Theory, p. 26]"
+      ]
+    },
+    {
+      "id": "modes-differentiating-scale-degrees",
+      "term": "Modes & Differentiating Scale Degrees",
+      "citations": [
+        "[Kolb · Theory, Ch. 11, pp. 67–78]",
+        "[Alexander · Practical, pp. 35–104]",
+        "[Edwards · Fretboard Logic, pp. 68–76]",
+        "[Kachulis · Harmony, Unit III, pp. 34–45]",
+        "[Shipway · Complete, Vol. 2 Ch. 11–12; Vol. 3 Ch. 3]",
+        "[Harrison · CMT 1, Ch. 5, p. 127]",
+        "[Vogl · Scales, pp. 67–77]"
+      ]
+    },
+    {
+      "id": "modulation-direct-pivot-enharmonic-parallel-relative-surprising-tonicization",
+      "term": "Modulation (Direct, Pivot, Enharmonic, Parallel, Relative, Surprising) & Tonicization",
+      "citations": [
+        "[Hutchinson · 21st-Century, pp. 281–319]",
+        "[Kachulis · Harmony, Unit IX, pp. 178–192]",
+        "[Kolb · Theory, Ch. 9, pp. 57–58]",
+        "[Shipway · Complete, Vol. 3 Ch. 10]"
+      ]
+    },
+    {
+      "id": "neapolitan-bii-augmented-sixth-chords",
+      "term": "Neapolitan (`bII`) & Augmented Sixth Chords",
+      "citations": [
+        "[Hutchinson · 21st-Century, pp. 261–268]"
+      ]
+    },
+    {
+      "id": "non-chord-tones-full-set-incl-escape-double-neighbor-retardation-pedal",
+      "term": "Non-Chord Tones (Full Set incl. Escape, Double Neighbor, Retardation, Pedal)",
+      "citations": [
+        "[Hutchinson · 21st-Century, pp. 107–121]"
+      ]
+    },
+    {
+      "id": "open-triads",
+      "term": "Open Triads",
+      "citations": [
+        "[Kolb · Theory, Ch. 5, pp. 33–34]"
+      ]
+    },
+    {
+      "id": "pentatonic-scales-major-minor-parallel-mixing-dorian-dominant",
+      "term": "Pentatonic Scales (Major, Minor, Parallel Mixing, Dorian, Dominant)",
+      "citations": [
+        "[Kolb · Theory, Ch. 10, pp. 63–66]",
+        "[Vogl · Scales, pp. 40–66]",
+        "[Edwards · Fretboard Logic, pp. 13–27]",
+        "[Harrison · CMT 2, Ch. 9, p. 277]",
+        "[Tagliarino · Workbook, Ch. 9]"
+      ]
+    },
+    {
+      "id": "phrases-in-combination-sentence-period-asymmetrical-period-elision",
+      "term": "Phrases in Combination (Sentence, Period, Asymmetrical Period, Elision)",
+      "citations": [
+        "[Hutchinson · 21st-Century, pp. 149–167]"
+      ]
+    },
+    {
+      "id": "phrasing-vs-scale-playing-control-over-speed",
+      "term": "Phrasing vs. Scale Playing & Control Over Speed",
+      "citations": [
+        "[Edwards · Fretboard Logic, pp. 95, 98]",
+        "[Berklee · Songwriting, Kachulis, p. 10]"
+      ]
+    },
+    {
+      "id": "pitch-variations-subtract-add-replace-pedal-point",
+      "term": "Pitch Variations (Subtract, Add, Replace, Pedal Point)",
+      "citations": [
+        "[Kachulis · Harmony, Unit VI, pp. 102–126]"
+      ]
+    },
+    {
+      "id": "polychords",
+      "term": "Polychords",
+      "citations": [
+        "[Kolb · Theory, Ch. 7, p. 48]",
+        "[Hutchinson · 21st-Century, p. 458]"
+      ]
+    },
+    {
+      "id": "power-progressions-subtonic-bvii-i-bvii-bvi-bvii",
+      "term": "Power Progressions & Subtonic `bVII` / `i–bVII–bVI–bVII`",
+      "citations": [
+        "[Kachulis · Harmony, Unit IV, pp. 60–78]",
+        "[Hutchinson · 21st-Century, pp. 97–103]"
+      ]
+    },
+    {
+      "id": "prosody-beat-strength-anticipations-balance-title",
+      "term": "Prosody (Beat Strength, Anticipations, Balance & Title)",
+      "citations": [
+        "[Berklee · Songwriting, Pattison, pp. 12–13, 16–18]"
+      ]
+    },
+    {
+      "id": "rhythm-meter-space-time",
+      "term": "Rhythm, Meter & Space + Time",
+      "citations": [
+        "[Hutchinson · 21st-Century, pp. 33–42]",
+        "[George · Color Theory, pp. 14–15]",
+        "[Kolb · Theory, Ch. 2, pp. 8–15]"
+      ]
+    },
+    {
+      "id": "roman-numerals-nashville-number-system",
+      "term": "Roman Numerals & Nashville Number System",
+      "citations": [
+        "[Vogl · Theory, Sec. 7, pp. 81–84]",
+        "[Shipway · Complete, Vol. 2 Ch. 10]",
+        "[Hutchinson · 21st-Century, pp. 57–58]",
+        "[Alexander · Practical, p. 19]"
+      ]
+    },
+    {
+      "id": "secondary-dominants-secondary-diminished-chords",
+      "term": "Secondary Dominants & Secondary Diminished Chords",
+      "citations": [
+        "[Hutchinson · 21st-Century, pp. 225–244]",
+        "[Shipway · Complete, Vol. 3 Ch. 5 & 8]",
+        "[Kolb · Theory, Ch. 13, p. 90]",
+        "[Kachulis · Harmony, p. 46]"
+      ]
+    },
+    {
+      "id": "seventh-chords-six-primary-qualities",
+      "term": "Seventh Chords (Six Primary Qualities)",
+      "citations": [
+        "[Edwards · Fretboard Logic, pp. 51–56]",
+        "[Kolb · Theory, Ch. 6–7]",
+        "[Shipway · Complete, Vol. 2 Ch. 8–9]",
+        "[Harrison · CMT 1, Ch. 6–7]",
+        "[Hutchinson · 21st-Century, pp. 69–72]"
+      ]
+    },
+    {
+      "id": "song-form-verse-chorus-7-chorus-types-aaba-abac-binary-ternary-sonata-rondo",
+      "term": "Song Form (Verse/Chorus, 7 Chorus Types, AABA, ABAC, Binary/Ternary/Sonata/Rondo)",
+      "citations": [
+        "[Berklee · Songwriting, Kachulis, pp. 6–7]",
+        "[Hutchinson · 21st-Century, pp. 143–146, 323–370]",
+        "[George · Color Theory, p. 20]"
+      ]
+    },
+    {
+      "id": "suspended-chords-sus2-sus4-7sus4-iv-5",
+      "term": "Suspended Chords (`sus2`, `sus4`, `7sus4`, `IV/5`)",
+      "citations": [
+        "[Edwards · Fretboard Logic, pp. 84–85]",
+        "[Shipway · Complete, Vol. 2 Ch. 2]",
+        "[Kolb · Theory, pp. 42–43]",
+        "[Hutchinson · 21st-Century, pp. 53, 70]"
+      ]
+    },
+    {
+      "id": "target-notes",
+      "term": "Target Notes",
+      "citations": [
+        "[Edwards · Fretboard Logic, pp. 67–68]"
+      ]
+    },
+    {
+      "id": "triads-major-minor-diminished-augmented",
+      "term": "Triads (Major, Minor, Diminished, Augmented)",
+      "citations": [
+        "[Kolb · Theory, Ch. 5]",
+        "[Edwards · Fretboard Logic, pp. 45–50]",
+        "[Harrison · CMT 1, Ch. 3]",
+        "[Vogl · Theory, pp. 44–53]",
+        "[Hutchinson · 21st-Century, pp. 49–55]"
+      ]
+    },
+    {
+      "id": "upper-structure-chords",
+      "term": "Upper Structure Chords",
+      "citations": [
+        "[Harrison · CMT 2, Ch. 7–8, pp. 207–276; Appendix 4, p. 317]"
+      ]
+    },
+    {
+      "id": "voice-leading",
+      "term": "Voice Leading",
+      "citations": [
+        "[Harrison · CMT 2, Ch. 6, p. 177; Appendix 3, p. 311]",
+        "[Hutchinson · 21st-Century, pp. 371–404]"
+      ]
+    }
+  ]
+}
