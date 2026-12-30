@@ -1,0 +1,1153 @@
+{
+  "moduleId": "songwriting-melody-lyrics-harmony",
+  "schemaVersion": "2.0.0",
+  "lessons": {
+    "lyrics-melody-horizontal-harmony-vertical-rhythm": {
+      "conceptId": "lyrics-melody-horizontal-harmony-vertical-rhythm",
+      "theoryParagraphs": [
+        "Every great song weaves **four interdependent dimensions**: **Lyrics** (what is said), **Melody** (the horizontal pitch contour sung or played over time), **Harmony** (the vertical chord stack coloring each moment), and **Rhythm** (the groove and metric pulse propelling everything forward) [George · Color Theory, p. 18]. On guitar, it is easy to become obsessed with chords alone—yet listeners walk away singing the **horizontal marriage of lyric, melody, and rhythm**, while **vertical harmony acts as the emotional subtext** beneath those words [Edwards · Fretboard Logic, p. 91].",
+        "Notice the magic of **horizontal-vertical interaction**: a single sung pitch—say **`E4`**—has no fixed emotional meaning in isolation [Kachulis · Harmony, p. 129]. Placed vertically over **`C Major`**, `E` is the warm, assured **`3rd`**; over **`A Minor`**, that exact same `E` becomes a hollow, grounded **`5th`**; over **`Fmaj7`**, `E` transforms into a fragile, yearning **`Major 7th`**; and over **`Dm9`**, `E` shimmers as a suspended, wistful **`9th`**!",
+        "Balancing density across the four layers prevents arrangement gridlock [Berklee · Songwriting, p. 20]: when your **lyric and vocal rhythm are dense and conversational** (rapid verse storytelling), keep the **guitar harmony and harmonic rhythm spacious** (1 chord per bar or a steady two-note ostinato); when the **lyric slows down to a single held chorus word**, let the **vertical chords move more richly underneath** to illuminate that word from shifting angles!"
+      ],
+      "highlights": [
+        {
+          "term": "Horizontal (Melody) vs. Vertical (Harmony)",
+          "explanation": "Melody tells the linear foreground story through intervals in time; harmony supplies the vertical psychological lighting behind every word.",
+          "citation": "[Edwards · Fretboard Logic, p. 91]"
+        },
+        {
+          "term": "Relativity of a Single Pitch",
+          "explanation": "Holding one vocal pitch stationary while changing the guitar chord underneath alters its chord-degree identity (Root → 3rd → 5th → 7th → 9th) and emotional ache.",
+          "citation": "[George · Color Theory, p. 18]"
+        },
+        {
+          "term": "Inverse Density Law",
+          "explanation": "Busy conversational lyrics thrive over simple, spacious guitar beds; sustained one-word hooks thrive over moving vertical harmony.",
+          "citation": "[Berklee · Songwriting, p. 15]"
+        }
+      ],
+      "audioExamples": [
+        {
+          "label": "Hear One Constant Note `E4` Transform Across Cmaj7 → Am7 → Fmaj7 → Dm9",
+          "caption": "The top pitch E (MIDI 64) never moves—yet harmony turns it from 3rd → 5th → maj7 → 9th!",
+          "playback": "sequence",
+          "midiGroups": [
+            [48, 55, 64],
+            [45, 52, 60, 64],
+            [41, 48, 57, 64],
+            [50, 53, 60, 64]
+          ]
+        },
+        {
+          "label": "Hear Same Melody Over Bright Major vs. Dark Relative Minor Chords",
+          "caption": "Identical G–A–E contour shifted from C–F to Am–Dm.",
+          "playback": "sequence",
+          "midiGroups": [[48, 55, 67], [41, 53, 69], [45, 52, 67], [50, 57, 69]]
+        }
+      ],
+      "visualTable": {
+        "title": "The Four Songwriting Layers & Mutual Balance Rules",
+        "caption": "How Lyrics, Melody, Harmony, and Rhythm share sonic bandwidth when writing with guitar and voice.",
+        "columns": ["Layer", "Axis", "Primary Responsibility", "When This Layer Is Busy..."],
+        "rows": [
+          ["Lyrics", "Narrative / Semantic", "Concrete imagery, emotional truth & title hook", "Simplify chord changes & leave guitar register open"],
+          ["Melody", "Horizontal Pitch", "Memorable contour, target degrees & singability", "Use 3-note guitar shells/triads that stay out of vocal pitch"],
+          ["Harmony", "Vertical Stack", "Emotional subtext, tension/release & section color", "Hold long sustained vocal notes so chord shifts shine"],
+          ["Rhythm", "Temporal Groove", "Syllable stress (prosody), pocket & momentum", "Lock guitar strumming/picking to kick-snare or vocal pauses"]
+        ]
+      },
+      "bookFigures": [
+        {
+          "bookMatch": "George · Color Theory",
+          "pdfPage": 18,
+          "citationLabel": "George · Color Theory, Lesson 12, p. 18",
+          "caption": "Visual map of horizontal melody interacting with vertical chord progressions."
+        }
+      ],
+      "quiz": [
+        {
+          "id": "m6-c1-q1",
+          "question": "If you sing and hold the note `B4` across the chord progression `G Major → E Minor → Cmaj7 → Aadd9`, what chord degrees does that single `B` become sequentially?",
+          "options": [
+            "Root on all four chords",
+            "3rd of G → 5th of Em → Major 7th of Cmaj7 → 9th of Aadd9",
+            "b5 on every chord",
+            "4th on every chord"
+          ],
+          "correctIndex": 1,
+          "explanation": "B is the major 3rd of G, perfect 5th of Em, major 7th of Cmaj7, and major 9th (2nd) of Aadd9—shifting emotional color four times without moving pitch!"
+        },
+        {
+          "id": "m6-c1-q2",
+          "question": "When writing a fast, word-dense storytelling Verse vocal, what guitar accompaniment adjustment prevents sonic clutter?",
+          "options": [
+            "Change complex altered chords on every beat",
+            "Slow the harmonic rhythm (1 chord per 1–2 bars) and use compact 2- or 3-note voicings below the vocal register",
+            "Play continuous 16th-note lead fills in the same octave as your voice",
+            "Double the tempo"
+          ],
+          "correctIndex": 1,
+          "explanation": "Giving a busy lyric a spacious, understated harmonic bed keeps the words intelligible and saves harmonic density for the Chorus."
+        },
+        {
+          "id": "m6-c1-q3",
+          "question": "In songwriting terminology, why is Melody called the **horizontal** dimension and Harmony the **vertical** dimension?",
+          "options": [
+            "Because guitar necks are held horizontally",
+            "Melody unfolds note-after-note linearly across time (left-to-right on a score), whereas Harmony stacks simultaneous pitches at a single moment (bottom-to-top)",
+            "Because chords have no duration",
+            "Because lyrics have no rhythm"
+          ],
+          "correctIndex": 1,
+          "explanation": "Linear succession in time is horizontal; simultaneous pitch stacking is vertical."
+        }
+      ],
+      "guidedExercise": {
+        "title": "Single-Vocal-Note 4-Chord Subtext Experiment",
+        "sourceCitation": "[Kachulis · Harmony, Unit VII, p. 129]",
+        "pdfPage": 143,
+        "setup": "Sing (or drone) one comfortable midrange note—`E4` (String 1 open / String 2 fret 5)—at 78 BPM.",
+        "steps": [
+          "While singing a continuous `E` ('Stay...' or 'Home...'), play `C Major` (`x–3–2–0–1–0`), feeling `E` sit calmly as the `3rd`.",
+          "Keep singing `E` without breathing-pitch shift while switching your guitar to `Am7` (`5th`), then `Fmaj7` (`maj7` ache!), then `Dm9` (`x–5–3–5–5–x`, wistful `9th`!).",
+          "Now reverse the order (`Dm9 → Fmaj7 → Am7 → C`) while singing the same `E` to feel tension gradually clarify into rest."
+        ],
+        "preset": {
+          "key": "C",
+          "scaleId": "ionian"
+        }
+      },
+      "application": {
+        "challenge": "Write a 4-bar chorus hook around a 1- or 2-word lyric title sung on a single repeated pitch while 4 distinct chords re-color that word underneath.",
+        "milestoneCue": "Record the 4 chords in the Looper (R), sing your 1-note hook over the loop, and Pin to Song Vault.",
+        "timeSignature": "4/4",
+        "recommendedBpm": 82,
+        "progression": [
+          { "chord": "Fmaj7", "roman": "IVmaj7 (Vocal E = 7)", "beats": 4, "lyric": "" },
+          { "chord": "Dm9", "roman": "iim9 (Vocal E = 9)", "beats": 4, "lyric": "" },
+          { "chord": "Am7", "roman": "vim7 (Vocal E = 5)", "beats": 4, "lyric": "" },
+          { "chord": "Cadd9", "roman": "Iadd9 (Vocal E = 3)", "beats": 4, "lyric": "" }
+        ]
+      }
+    },
+    "three-melodic-approaches-on-chords-over-chords-against-a-bass-line": {
+      "conceptId": "three-melodic-approaches-on-chords-over-chords-against-a-bass-line",
+      "theoryParagraphs": [
+        "Across *The Songwriter's Workshop: Melody*, Jimmy Kachulis organizes all popular vocal and guitar melody writing into **three distinct structural approaches** based on how tightly the melody obeys each passing chord [Berklee · Songwriting, p. 11]: **1) Melody ON Chords**, **2) Melody OVER Chords**, and **3) Melody AGAINST a Bass Line (or Riff)** [Kachulis · Melody, p. 89]!",
+        "In **Melody ON Chords**, the melody tracks every individual chord change closely—shifting its anchor tones bar-by-bar to outline the exact chord tones (`1, 3, 5, 7`) of each harmony (classic in Beatles, jazz-pop, and Elliott Smith songs) [Kachulis · Melody, p. 35]. In **Melody OVER Chords**, the melody floats freely in **one unified pentatonic, blues, Mixolydian, or Dorian collection** across the entire progression without micromanaging every chord change—letting a gritty minor-pentatonic or major-pentatonic vocal hook rub expressively against shifting major chords underneath (classic in rock, soul, Oasis, and blues-rock) [Kachulis · Melody, p. 90]!",
+        "In **Melody AGAINST a Bass Line (or Guitar Riff)**, you strip away big strummed chords altogether and treat the **low guitar bass/riff and your vocal line as an exposed two-voice duet** (think *Radiohead*, *The Police*, *Fleetwood Mac's 'Dreams'*, or *Pixies*) [Kachulis · Melody, p. 123]! Switching from *Against a Bass Riff* in the Verse to *On Chords* in the Chorus creates massive arrangement drama."
+      ],
+      "highlights": [
+        {
+          "term": "Approach 1: Melody ON Chords",
+          "explanation": "Melody adapts bar-by-bar to hug each incoming chord's specific triad/7th tones—lyrical, tailored, and harmonically transparent.",
+          "citation": "[Kachulis · Melody, p. 35]"
+        },
+        {
+          "term": "Approach 2: Melody OVER Chords",
+          "explanation": "Melody stays anchored in one overarching pentatonic or modal scale while chords shift independently underneath—creating earthy rock/soul friction.",
+          "citation": "[Kachulis · Melody, p. 89]"
+        },
+        {
+          "term": "Approach 3: Melody AGAINST a Bass Line / Riff",
+          "explanation": "Two-voice counterpoint between a single-note guitar bass ostinato and your vocal topline—maximizing space and modern art-rock tension.",
+          "citation": "[Berklee · Songwriting, p. 11]"
+        }
+      ],
+      "audioExamples": [
+        {
+          "label": "Compare 'Melody ON Chords' vs. 'Blues/Pentatonic OVER Chords'",
+          "caption": "First a tailored line tracking C → F → G chord tones; then an A-minor/C-blues pentatonic hook riding freely OVER C → F → G.",
+          "playback": "sequence",
+          "midiGroups": [
+            [48, 55, 64],
+            [41, 53, 65],
+            [43, 55, 62],
+            [48, 55, 63],
+            [41, 53, 60],
+            [43, 55, 60]
+          ]
+        },
+        {
+          "label": "Hear 'Melody AGAINST a Bass Line' (Sparse 2-Voice Guitar Bass + High Vocal)",
+          "caption": "Single low bass notes F → G → A walking beneath a clean high E–D–C vocal line.",
+          "playback": "sequence",
+          "midiGroups": [[41, 64], [43, 62], [45, 60]]
+        }
+      ],
+      "visualTable": {
+        "title": "Kachulis's Three Songwriting Melody Approaches",
+        "caption": "Choosing the right melodic relationship to guitar harmony for each section of your song.",
+        "columns": ["Melodic Approach", "Pitch Behavior", "Guitar Accompaniment", "Genre / Artist Archetypes", "Ideal Section Role"],
+        "rows": [
+          ["1. Melody ON Chords", "Follows each chord's 1–3–5–7 bar by bar", "Voice-led triads, shells, or arpeggios", "Paul McCartney, Radiohead ('No Surprises'), Jeff Buckley", "Intricate Pre-Chorus or soaring Chorus"],
+          ["2. Melody OVER Chords", "Stays in 1 Pentatonic / Blues / Modal pool", "Strummed or rhythmic groove loop", "John Mayer, Led Zeppelin, Oasis, Alabama Shakes", "Swaggering Rock Chorus or Blues Hook"],
+          ["3. Melody AGAINST Bass/Riff", "Independent 2-voice duet with bass riff", "Single-note bass ostinato or 2-note riff", "The Police, Arctic Monkeys, St. Vincent, Talking Heads", "Sparse, high-tension Art-Rock Verse"]
+        ]
+      },
+      "bookFigures": [
+        {
+          "bookMatch": "Berklee · Songwriting",
+          "pdfPage": 11,
+          "citationLabel": "Berklee · Songwriting, Kachulis, p. 11",
+          "caption": "Overview of Melody On Chords, Melody Over Chords, and Melody Against a Bass Line."
+        }
+      ],
+      "quiz": [
+        {
+          "id": "m6-c2-q1",
+          "question": "Singing an `A Minor Pentatonic` vocal hook continuously across an `A Major – D Major – E Major` rock chorus is an example of which Kachulis approach?",
+          "options": [
+            "Melody ON Chords",
+            "Melody OVER Chords (superimposing one unified pentatonic/blues collection freely across changing chords)",
+            "12-Tone Serialism",
+            "Chorale four-part homophony"
+          ],
+          "correctIndex": 1,
+          "explanation": "Melody OVER Chords keeps the vocal in a single overarching scale/pentatonic pool rather than adjusting every note to each chord's diatonic 3rd."
+        },
+        {
+          "id": "m6-c2-q2",
+          "question": "Why is **Melody AGAINST a Bass Line** such an effective arrangement choice for Verse 1 when singing and playing guitar?",
+          "options": [
+            "Playing a single-note muted bass riff on Strings 6–5 leaves huge midrange space so every whispered lyric syllable stands out clearly—and saves full chords for the Chorus explosion",
+            "Because verses are not allowed to have harmony",
+            "Because bass lines have no pitch",
+            "Because guitar chords cannot be played quietly"
+          ],
+          "correctIndex": 0,
+          "explanation": "Stripping Verse 1 down to bass-riff + voice creates magnetic intimacy and makes the arrival of full chords in the Chorus feel monumental."
+        },
+        {
+          "id": "m6-c2-q3",
+          "question": "When a chord progression uses chromatic borrowed chords (like `Cmaj7 → Cm7 → Fmaj7 → Bb7`), which melodic approach avoids clashing wrong notes?",
+          "options": [
+            "Sticking blindly to C Major diatonic notes",
+            "Melody ON Chords—tracking the shifting chord tones (like `E → Eb` across `Cmaj7 → Cm7`) directly",
+            "Ignoring the chords completely",
+            "Playing only F#"
+          ],
+          "correctIndex": 1,
+          "explanation": "Non-diatonic progressions change pitch collections mid-phrase, so Melody ON Chords locks cleanly onto the shifting 3rds and 7ths."
+        }
+      ],
+      "guidedExercise": {
+        "title": "3-Pass Melodic Approach Comparison Over One Progression",
+        "sourceCitation": "[Kachulis · Melody, Unit V, p. 124]",
+        "pdfPage": 134,
+        "setup": "Use the key of A (`A – D – F#m – E` or `Am – F – C – G`) at 90 BPM.",
+        "steps": [
+          "**Pass 1 (AGAINST Bass):** Play ONLY single palm-muted eighth-note root bass notes on Strings 6 & 5 (`A → F → C → G`) while singing a clean vocal melody on top.",
+          "**Pass 2 (ON Chords):** Play 3-note triads and sing a melody that explicitly hits the `3rd` of every single chord (`C` on Am, `A` on F, `E` on C, `B` on G).",
+          "**Pass 3 (OVER Chords):** Strum `A Major – D Major – E Major` while singing a pure `A Minor Pentatonic` (`A–C–D–E–G`) blues-rock hook over the major triads!"
+        ],
+        "preset": {
+          "key": "A",
+          "scaleId": "minor_pentatonic"
+        }
+      },
+      "application": {
+        "challenge": "Write an 8-bar transition where Bars 1–4 use **Melody AGAINST a Bass Riff** (palm-muted single notes) and Bars 5–8 bloom into **Melody ON Chords** (open spread triads).",
+        "milestoneCue": "Record your dynamic bass-riff-to-full-chord loop (4 or 8 Turns) with R and Pin to Song Vault.",
+        "timeSignature": "4/4",
+        "recommendedBpm": 92,
+        "progression": [
+          { "chord": "Am", "roman": "i (Bass Riff → Triad)", "beats": 4, "lyric": "" },
+          { "chord": "Fmaj7", "roman": "bVI", "beats": 4, "lyric": "" },
+          { "chord": "C", "roman": "bIII", "beats": 4, "lyric": "" },
+          { "chord": "G", "roman": "bVII", "beats": 4, "lyric": "" }
+        ]
+      }
+    },
+    "practical-counterpoint-parallel-similar-oblique-contrary-melody-vs-bass": {
+      "conceptId": "practical-counterpoint-parallel-similar-oblique-contrary-melody-vs-bass",
+      "theoryParagraphs": [
+        "When you sing while playing guitar, your **vocal melody** and your **guitar's lowest bass voice** form the **outer two-voice frame** of the entire song [Kachulis · Melody, p. 124]. Beginning singer-guitarists subconsciously trap themselves in **Parallel Motion**—singing up whenever their left hand slides up the neck and singing down whenever their hand slides down—which glues the vocal to the guitar and flattens three-dimensional depth [Berklee · Songwriting, p. 11].",
+        "Unlocking **Practical Two-Voice Counterpoint** between voice and guitar bass immediately makes one person with a guitar sound like a full arrangement [Hutchinson · 21st-Century, p. 407]: **1) Oblique Motion** keeps either the vocal stationary over a moving bass line (`Vocal holds E` while `Bass walks A → G → F# → F`) OR holds a hypnotic guitar bass pedal while the vocal climbs; and **2) Contrary Motion** moves your voice **upward** as your guitar bass walks **downward** (or vice versa), widening the emotional horizon at every barline [Kachulis · Melody, p. 130]!",
+        "**Similar Motion** (both moving the same direction by different interval sizes, like bass leaping up a 4th while vocal steps up a 2nd) and **Parallel 3rds / 6ths / 10ths** remain wonderful colors when chosen intentionally—especially **parallel tenths** (`bass + high 3rd` plucked together on Acoustic/Clean electric like *'Blackbird'* or John Mayer's *'Stop This Train'*)!"
+      ],
+      "highlights": [
+        {
+          "term": "Breaking the Parallel-Hand Reflex",
+          "explanation": "Training your voice to stay put (Oblique) or ascend while your fretting hand descends the bass strings (Contrary) separates vocal identity from guitar shapes.",
+          "citation": "[Kachulis · Melody, p. 130]"
+        },
+        {
+          "term": "Contrary Motion Wedge",
+          "explanation": "Walking the guitar bass downward (Am → G/B? No: Am → Am/G → D/F# → F) while your vocal melody climbs A → B → C → D creates goosebump-inducing harmonic expansion.",
+          "citation": "[Berklee · Songwriting, p. 11]"
+        },
+        {
+          "term": "Parallel Tenths (1 + Compound 3rd)",
+          "explanation": "Plucking String 6 or 5 bass notes simultaneously with diatonic 3rds on String 2 creates lush, self-sufficient singer-songwriter counterpoint.",
+          "citation": "[Kolb · Theory, p. 28]"
+        }
+      ],
+      "audioExamples": [
+        {
+          "label": "Hear Contrary-Motion Expanding Wedge (Bass Descends A→G→F#→F While Melody Ascends A→B→C→D)",
+          "caption": "Notice how two single notes moving in opposite directions sound wide and orchestral!",
+          "playback": "sequence",
+          "midiGroups": [[45, 57], [43, 59], [42, 60], [41, 62]]
+        },
+        {
+          "label": "Hear Acoustic-Style Parallel Tenths Along the Neck (G → Am → G/B → C)",
+          "caption": "Bass + 10th dyads on Strings 6 and 2.",
+          "playback": "sequence",
+          "midiGroups": [[43, 59], [45, 60], [47, 62], [48, 64]]
+        }
+      ],
+      "visualTable": {
+        "title": "Four Vocal-vs.-Guitar-Bass Counterpoint Motions",
+        "caption": "How to coordinate singing and bass-note movement for rich two-voice independence.",
+        "columns": ["Counterpoint Type", "Guitar Bass Trajectory", "Vocal Melody Trajectory", "Example in A Minor", "Arrangement Impact"],
+        "rows": [
+          ["Oblique (Moving Bass)", "Walks A → G → F → E", "Chants steady E4", "Am → G → F → E under E4 vocal", "Hypnotic subtext shifts under calm vocal"],
+          ["Oblique (Bass Pedal)", "Drones steady A2", "Climbs A4 → C5 → D5 → E5", "A pedal under rising chorus hook", "Coiled spring tension before release"],
+          ["Contrary Motion", "Descends A → G → F# → F", "Ascends A4 → B4 → C5 → D5", "Expanding 2-voice wedge", "Maximum drama & independence"],
+          ["Parallel 10ths", "Ascends G → A → B → C", "Ascends B → C → D → E", "Str 6/5 + Str 2 plucked together", "Warm Mayer / Beatles fingerstyle intimacy"]
+        ]
+      },
+      "bookFigures": [
+        {
+          "bookMatch": "Kachulis · Melody",
+          "pdfPage": 134,
+          "citationLabel": "Kachulis · Melody, Unit V, p. 124",
+          "caption": "Melody against bass lines: Parallel, Similar, Oblique, and Contrary motion in songwriting."
+        }
+      ],
+      "quiz": [
+        {
+          "id": "m6-c3-q1",
+          "question": "While your guitar bass walks steadily **downward** `C → B → Bb → A`, you sing a vocal phrase that climbs **upward** `E → F → G → A`. Which contrapuntal motion are you creating?",
+          "options": [
+            "Parallel motion",
+            "Contrary motion",
+            "Oblique motion",
+            "Unison doubling"
+          ],
+          "correctIndex": 1,
+          "explanation": "Moving two voices in opposite pitch directions (bass down, melody up) is Contrary Motion."
+        },
+        {
+          "id": "m6-c3-q2",
+          "question": "Why do singer-guitarists frequently fall into unintentional Parallel Motion unless they practice counterpoint?",
+          "options": [
+            "Physical motor coupling makes the voice subconsciously follow the direction of the fretting hand sliding up and down the neck",
+            "Because guitar strings prevent contrary motion",
+            "Because microphones reject oblique notes",
+            "Because parallel fifths are mandatory in pop"
+          ],
+          "correctIndex": 0,
+          "explanation": "Without conscious separation, vocal pitch tends to mirror left-hand position shifts."
+        },
+        {
+          "id": "m6-c3-q3",
+          "question": "Which two-string interval pairing creates the classic fingerstyle singer-songwriter sound of *'Blackbird'* and *'Stop This Train'*?",
+          "options": [
+            "Minor 2nds on Strings 6 and 5",
+            "Diatonic Tenths (Bass root on String 6 or 5 + the 3rd an octave higher on String 2 or 3)",
+            "Unisons on adjacent strings",
+            "Tritones on every beat"
+          ],
+          "correctIndex": 1,
+          "explanation": "Tenths (an octave plus a 3rd) imply full major/minor harmony with just two fingers while leaving spacious room for a vocal."
+        }
+      ],
+      "guidedExercise": {
+        "title": "Sing-While-Playing Contrary Wedge & Tenth-Walk Drill",
+        "sourceCitation": "[Kachulis · Melody, Unit V, p. 132]",
+        "pdfPage": 142,
+        "setup": "Clean tone at 74 BPM; use thumb + middle finger (or hybrid pick).",
+        "steps": [
+          "**Diatonic 10ths Walk (C Major):** Pluck String 5 + String 2 simultaneously up the scale: `C+E` (`x–3–x–x–5–x` or open `x–3–x–x–1?` No: `x–3–x–0–5` = C+E!) → `D+F` (`x–5–x–x–6–x`) → `E+G` (`x–7–x–x–8–x`) → `F+A` (`x–8–x–x–10–x`) → `G+B` (`x–10–x–x–12–x`).",
+          "**Oblique Singing Drill:** Sing a steady `C4` or `E4` out loud while playing the descending bass line `C (Str 5 fret 3) → B (fret 2) → A (open) → G (Str 6 fret 3) → F (fret 1)`.",
+          "**Contrary Wedge Drill:** Play descending bass `A → G → F# → F` (`x–0`, `3`, `2`, `1`) while singing ascending notes `A → B → C → D`!"
+        ],
+        "preset": {
+          "key": "C",
+          "scaleId": "ionian"
+        }
+      },
+      "application": {
+        "challenge": "Compose a 4-bar verse or bridge built on **Contrary Motion**: a descending chromatic or stepwise guitar bass line paired with an ascending vocal or upper-string guitar melody.",
+        "milestoneCue": "Record the contrary-motion duet into the Looper (R) and Pin to Song Vault.",
+        "timeSignature": "4/4",
+        "recommendedBpm": 78,
+        "progression": [
+          { "chord": "Am", "roman": "i (Bass A / Mel A)", "beats": 4, "lyric": "" },
+          { "chord": "G", "roman": "bVII (Bass G / Mel B)", "beats": 4, "lyric": "" },
+          { "chord": "D/F#", "roman": "IV6 (Bass F# / Mel C)", "beats": 4, "lyric": "" },
+          { "chord": "Fmaj7", "roman": "bVI (Bass F / Mel D–E)", "beats": 4, "lyric": "" }
+        ]
+      }
+    },
+    "coloring-a-word": {
+      "conceptId": "coloring-a-word",
+      "theoryParagraphs": [
+        "In *The Songwriter's Workshop: Harmony*, Jimmy Kachulis demonstrates **Coloring a Word**: taking **one single focal lyric word** (such as your title word, a name, or an emotionally loaded verb) sung on a **single pitch**, and testing every diatonic and borrowed chord that can harmonize that pitch to discover radically different psychological shades [Kachulis · Harmony, p. 129]!",
+        "Think about the math of harmonic choice: **any single pitch belongs as a chord tone (`1`, `3`, `5`, or `7`) or lush extension (`6`, `9`, `11`, `#11`) to at least EIGHT different chords** [Kachulis · Harmony, p. 130]! Suppose you sing the word *'Alone'* on the note **`C`**. Harmonized with **`C Major`** (`Root`), *'Alone'* sounds self-reliant and peaceful; harmonized with **`A Minor`** (`b3`), it sounds lonely and introspective; harmonized with **`Fmaj7`** (`5th`), it feels nostalgic; harmonized with **`Dm7`** (`b7`), it feels unsettled; harmonized with **`Ab Major`** (borrowed `bVI`, where `C` is the `3rd`!), it hits with sudden cinematic wonder; and harmonized with **`Fm6`** (borrowed `iv6`), it aches with heartbreak!",
+        "Instead of accepting the very first chord your hand lands on when humming a title hook, **auditioning 5 to 6 harmonic colors under your key lyric word** is one of the fastest ways to elevate a good song into an unforgettable one [Kachulis · Harmony, p. 131]."
+      ],
+      "highlights": [
+        {
+          "term": "8+ Chords Per Sung Note",
+          "explanation": "Every single melody pitch can serve as 1, 3/b3, 5, b7/7, 9, or 6/#11 over different roots—each rewriting the emotional subtext of the lyric word.",
+          "citation": "[Kachulis · Harmony, p. 129]"
+        },
+        {
+          "term": "Consonant (1, 3, 5) vs. Yearning (7, 9, #11) Word Colors",
+          "explanation": "Harmonizing a word as a Root or 5th sounds settled and factual; harmonizing it as a maj7, 9th, or #11 makes the word sound fragile, questioning, or luminous.",
+          "citation": "[Kachulis · Harmony, p. 130]"
+        },
+        {
+          "term": "Borrowed-Chord Word Twist",
+          "explanation": "Placing a borrowed parallel-minor chord (like Abmaj7 or Fm under a sung C in C Major) creates an instant goosebump spotlight on a pivotal lyric word.",
+          "citation": "[Kachulis · Harmony, p. 131]"
+        }
+      ],
+      "audioExamples": [
+        {
+          "label": "Hear One Sung Pitch `C5` Colored 6 Different Ways!",
+          "caption": "C Major (settled) → Am7 (lonely) → Dm9 (searching) → Bbadd9 (9th float) → Abmaj7 (cinematic lift!) → Fm6 (heartbreak).",
+          "playback": "sequence",
+          "midiGroups": [
+            [48, 55, 64, 72],
+            [45, 52, 60, 72],
+            [50, 57, 65, 72],
+            [46, 53, 62, 72],
+            [44, 51, 60, 67, 72],
+            [41, 48, 56, 62, 72]
+          ]
+        },
+        {
+          "label": "Hear Title Word Reharmonized Between Chorus 1 (C Major) & Chorus 2 (Abmaj7)",
+          "caption": "Changing only the chord under the final title note transforms triumph into awe.",
+          "playback": "sequence",
+          "midiGroups": [[43, 55, 59, 67], [48, 55, 64, 72], [43, 55, 59, 67], [44, 51, 60, 67, 72]]
+        }
+      ],
+      "visualTable": {
+        "title": "Coloring a Single Sung Note (`C`) — Psychological Subtext Dictionary",
+        "caption": "How changing the guitar chord beneath a sustained C vocal note transforms lyric emotion.",
+        "columns": ["Guitar Chord", "Role of Note `C`", "Harmonic Source", "Emotional Subtext on the Lyric Word"],
+        "rows": [
+          ["C Major", "Root (1)", "Diatonic I", "Certainty, honesty, arrival home"],
+          ["Am7", "Minor 3rd (b3)", "Diatonic vi7", "Intimacy, vulnerability, quiet reflection"],
+          ["Dm7", "Minor 7th (b7)", "Diatonic ii7", "Unfinished question, forward motion"],
+          ["Bbmaj9", "Major 9th (9)", "Borrowed bVIImaj9", "Floating, weightless dreaminess"],
+          ["Abmaj7", "Major 3rd (3)", "Borrowed bVImaj7", "Sudden widescreen warmth & surprise"],
+          ["F#m7b5 / D7", "#11 / b7", "Chromatic / Dorian", "Bittersweet tension demanding release"]
+        ]
+      },
+      "bookFigures": [
+        {
+          "bookMatch": "Kachulis · Harmony",
+          "pdfPage": 143,
+          "citationLabel": "Kachulis · Harmony, Unit VII Lesson 36, p. 129",
+          "caption": "Jimmy Kachulis's Lesson 36 chart demonstrating multiple harmonic colorings of a single lyric word."
+        }
+      ],
+      "quiz": [
+        {
+          "id": "m6-c4-q1",
+          "question": "In the key of G Major, your chorus ends on the sustained lyric word *'Stay'* sung on the note `G`. If you replace the expected `G Major` chord underneath with `Eb Major 7` (`bVImaj7`), what degree of `Ebmaj7` does your sung `G` become?",
+          "options": [
+            "An out-of-key avoid note",
+            "The sweet Major 3rd (`Eb–G–Bb–D`), producing a sudden cinematic deceptive lift without changing a single vocal pitch!",
+            "The flat-5th",
+            "The root note"
+          ],
+          "correctIndex": 1,
+          "explanation": "Ebmaj7 (bVImaj7 borrowed from G Minor) has notes Eb–G–Bb–D, making the tonic pitch G its luminous Major 3rd!"
+        },
+        {
+          "id": "m6-c4-q2",
+          "question": "If you want a lyric word like *'Floating'* or *'Unsure'* to sound fragile and unresolved rather than declarative, which chord-degree placement of the sung note works best?",
+          "options": [
+            "Root of a root-position Major triad",
+            "Upper color tension (`maj7`, `9th`, or `#11th`, e.g., singing `E` over `Fmaj7` or `Dm9`)",
+            "Unison octave power chord",
+            "Muted rest"
+          ],
+          "correctIndex": 1,
+          "explanation": "Color degrees (7ths, 9ths, #11ths) suspend acoustic finality, physically mirroring emotional uncertainty or wonder."
+        },
+        {
+          "id": "m6-c4-q3",
+          "question": "When reharmonizing a focal word in Chorus 2 or the Final Chorus, why is keeping the vocal melody pitch **unchanged** so effective?",
+          "options": [
+            "The listener recognizes the familiar hook instantly while feeling an unexpected emotional plot twist from the new harmony underneath",
+            "Singers cannot learn two melodies",
+            "Changing chords automatically mutes the voice",
+            "It shortens the song"
+          ],
+          "correctIndex": 0,
+          "explanation": "Preserving the melodic hook maintains sing-along familiarity while the reharmonized chord deepens the lyric's meaning."
+        }
+      ],
+      "guidedExercise": {
+        "title": "6-Chord Palette Audition Under One Spoken/Sung Word",
+        "sourceCitation": "[Kachulis · Harmony, Lesson 36, p. 130]",
+        "pdfPage": 144,
+        "setup": "Pick one evocative word (e.g., 'Light', 'Gone', 'Wait') and sing it on `D4` (String 2 fret 3).",
+        "steps": [
+          "Test 3 Diatonic G-Major colorings under your sung `D`: `G` (`5th` = open), `Em7` (`b7` = searching), `Cmaj9` (`x–3–2–4–3–x`, `9th` = dreamy shimmer!).",
+          "Now test 3 Borrowed/Modal colorings under that exact same `D`: `Bbmaj7` (`x–1–3–2–3–x`, `3rd` = dramatic cinema!), `Gm6` (`3–x–2–3–3–x`, `5th` noir), and `Bm7` (`b3` = tender melancholy).",
+          "Pick your favorite two contrasting chords to bookend Bar 1 and Bar 4 of a lyric hook."
+        ],
+        "preset": {
+          "key": "G",
+          "scaleId": "ionian"
+        }
+      },
+      "application": {
+        "challenge": "Write a 2-chord-pair hook where the exact same lyric word and melody note land in Bar 2 over a warm diatonic chord and return in Bar 4 over a surprising borrowed or `maj9` chord!",
+        "milestoneCue": "Record the 4-bar reharmonized word loop with R and Pin to Song Vault.",
+        "timeSignature": "4/4",
+        "recommendedBpm": 80,
+        "progression": [
+          { "chord": "G", "roman": "I", "beats": 4, "lyric": "" },
+          { "chord": "Em7", "roman": "vi7 (Word = D/b7)", "beats": 4, "lyric": "" },
+          { "chord": "Cmaj9", "roman": "IVmaj9 (Word = D/9)", "beats": 4, "lyric": "" },
+          { "chord": "Bbmaj7", "roman": "bIIImaj7 (Word = D/3!)", "beats": 4, "lyric": "" }
+        ]
+      }
+    },
+    "coloring-a-phrase-lyric-section": {
+      "conceptId": "coloring-a-phrase-lyric-section",
+      "theoryParagraphs": [
+        "Scaling **Coloring a Word** up to an entire 4- or 8-bar vocal line yields **Coloring a Phrase & Lyric Section** [Kachulis · Harmony, p. 132]. Most guitarists write backwards—locking down a 4-chord loop first and forcing their vocal melody to obey those four chords forever. Jimmy Kachulis flips the workflow: **keep a complete vocal melody 100% intact and compose two or three radically different 4-bar chord progressions underneath it** [Kachulis · Harmony, p. 135]!",
+        "Suppose you have written an 4-bar vocal melody centering on `C Major / A Minor` pentatonic notes (`A–C–D–E–G`). Underneath that **exact same sung melody**, **Progression A (`C – G – Am – F`)** makes the lyric sound optimistic and anthemic; **Progression B (`Am – Em – F – Dm`)** turns the very same melody dark, intimate, and confessional; and **Progression C (`Fmaj7 – G6 – Em7 – Am9`)** makes it float with bittersweet, unresolved momentum [Kachulis · Harmony, p. 138]!",
+        "This technique solves the dreaded **'Same-Loop Verse & Chorus' trap** in songwriting: even if your chorus or post-chorus reuses a motif from earlier, re-flooring the entire section with a contrasting harmonic trajectory (e.g., starting the Verse on `vi` and starting the Chorus on `IVmaj7` or `I`) transforms the emotional landscape completely!"
+      ],
+      "highlights": [
+        {
+          "term": "Melody-First Re-Flooring",
+          "explanation": "Treat your vocal melody as the fixed ceiling and audition Major-centric, Minor-centric, and Subdominant-led chord progressions as interchangeable floors.",
+          "citation": "[Kachulis · Harmony, p. 132]"
+        },
+        {
+          "term": "Starting-Chord Polarity Shift (I vs. vi vs. IV)",
+          "explanation": "Starting a progression on I feels bright/declarative; starting on vi feels introspective; starting on IV feels instantly airborne and searching.",
+          "citation": "[Kachulis · Harmony, p. 136]"
+        },
+        {
+          "term": "Final-Chorus Harmonic Elevation",
+          "explanation": "Saving an alternate, deeper chord progression for Chorus 3 gives the final vocal repeat goosebump emotional payoff without writing new lyrics.",
+          "citation": "[Kachulis · Harmony, p. 140]"
+        }
+      ],
+      "audioExamples": [
+        {
+          "label": "Hear Identical Melody Over Bright Major (`C – G`) vs. Wistful IV-Led (`Fmaj7 – Em7`)",
+          "caption": "Top melody G → E → D → C stays identical while the harmonic floor shifts mood.",
+          "playback": "sequence",
+          "midiGroups": [
+            [48, 55, 67],
+            [43, 55, 62],
+            [41, 53, 67],
+            [40, 52, 62]
+          ]
+        },
+        {
+          "label": "Hear Dark Aeolian Re-Flooring (`Am7 – Dm9`) Under the Same Top Notes",
+          "caption": "G becomes b7 of Am7 and D becomes root/5th over Dm9.",
+          "playback": "sequence",
+          "midiGroups": [[45, 52, 60, 67], [50, 53, 60, 62]]
+        }
+      ],
+      "visualTable": {
+        "title": "Three Contrasting Harmonic Floors Under One Pentatonic Vocal Phrase (C–D–E–G–A)",
+        "caption": "How starting chord and key center reshape an entire 4-bar lyric section without altering a single vocal note.",
+        "columns": ["Harmonic Strategy", "4-Bar Progression", "Opening Gravity", "Emotional Arc Across Lyric"],
+        "rows": [
+          ["Bright Ionian (I-Led)", "C – G/B – Am7 – Fmaj7", "Grounded Major Home", "Assured, open, classic storytelling"],
+          ["Wistful IV-Led (Art-Pop)", "Fmaj7 – G6 – Em7 – Am9", "Airborne Subdominant", "Yearning, modern, never touches C root!"],
+          ["Dark Aeolian (vi-Led)", "Am7 – Gm7/C? → Dm9 – Fm6", "Intimate Minor + Mixture", "brooding, cinematic heartbreak"]
+        ]
+      },
+      "bookFigures": [
+        {
+          "bookMatch": "Kachulis · Harmony",
+          "pdfPage": 148,
+          "citationLabel": "Kachulis · Harmony, Unit VII Lesson 37, p. 134",
+          "caption": "Reharmonizing a complete vocal phrase across Major, Minor, and Modal progressions."
+        }
+      ],
+      "quiz": [
+        {
+          "id": "m6-c5-q1",
+          "question": "Why does a vocal melody built primarily from Pentatonic pitches (`C–D–E–G–A`) accept so many different 4-bar chord progressions underneath it?",
+          "options": [
+            "Pentatonic scales omit the key's sharp semitone tendency tones (`F` and `B`), so all five notes sit consonantly as chord tones or 6th/9th/11th extensions across C, Am, F, Dm, G, and Em!",
+            "Pentatonic notes have no pitch",
+            "Because guitarists mute the 3rd string",
+            "It only works in 3/4 meter"
+          ],
+          "correctIndex": 0,
+          "explanation": "Free of the key's B–F tritone, C Major / A Minor Pentatonic harmonizes seamlessly as 1/3/5/6/7/9/11 over nearly every chord in the key."
+        },
+        {
+          "id": "m6-c5-q2",
+          "question": "What immediate psychological effect comes from starting a Chorus progression on **`IVmaj7`** (`Fmaj7` in C Major) instead of **`I`** (`C Major`)?",
+          "options": [
+            "The section feels finished on Beat 1",
+            "Starting 'away from home' on IV creates immediate forward lift and yearning because tonic stability is withheld",
+            "It changes the song to Locrian",
+            "It forces a tempo drop"
+          ],
+          "correctIndex": 1,
+          "explanation": "Opening on IV launches the chorus already in motion, keeping harmonic momentum suspended across the hook."
+        },
+        {
+          "id": "m6-c5-q3",
+          "question": "How do songwriters often elevate the **Final Chorus** after a quiet breakdown without rewriting the vocal hook?",
+          "options": [
+            "By re-coloring the entire chorus phrase with a deeper substitute chord progression (such as starting on `vi` or `bVI` instead of `I`)",
+            "By singing in a random different key than the band",
+            "By cutting the chorus to 1 beat",
+            "By removing the drums and bass permanently"
+          ],
+          "correctIndex": 0,
+          "explanation": "Reharmonizing the final chorus repeat delivers fresh emotional catharsis while preserving the listener's favorite vocal hook."
+        }
+      ],
+      "guidedExercise": {
+        "title": "One Vocal Line, Three Harmonic Worlds",
+        "sourceCitation": "[Kachulis · Harmony, Lesson 37, p. 136]",
+        "pdfPage": 150,
+        "setup": "Memorize one simple 2-bar sung phrase: `E – G – A – G` (Bar 1) → `E – D – C` (Bar 2) at 86 BPM.",
+        "steps": [
+          "**Floor 1 (Bright I-Led):** Sing your phrase over `C – G/B – Am7 – Fmaj7`.",
+          "**Floor 2 (Airborne IV-Led):** Sing the EXACT same notes over `Fmaj7 – Em7 – Dm9 – G13` (notice C never even appears as a chord!).",
+          "**Floor 3 (Cinematic Mixture):** Sing the EXACT same notes over `Am9 – Fmaj7 – Abmaj7 – G7sus4`!"
+        ],
+        "preset": {
+          "key": "C",
+          "scaleId": "major_pentatonic"
+        }
+      },
+      "application": {
+        "challenge": "Use Version A and the Loop-Breaker / custom chord edits in the Application bench below to create two contrasting 4-bar progressions that both support the exact same sung vocal phrase.",
+        "milestoneCue": "Record your favorite re-colored progression in the Looper (R), sing your phrase over it, and Pin to Song Vault.",
+        "timeSignature": "4/4",
+        "recommendedBpm": 86,
+        "progression": [
+          { "chord": "Fmaj7", "roman": "IVmaj7 (IV-led lift)", "beats": 4, "lyric": "" },
+          { "chord": "Em7", "roman": "iiim7", "beats": 4, "lyric": "" },
+          { "chord": "Dm9", "roman": "iim9", "beats": 4, "lyric": "" },
+          { "chord": "Am9", "roman": "vim9", "beats": 4, "lyric": "" }
+        ]
+      }
+    },
+    "destination-writing-six-sensory-keys-internal-external-toggling": {
+      "conceptId": "destination-writing-six-sensory-keys-internal-external-toggling",
+      "theoryParagraphs": [
+        "When guitarists sit down to write lyrics over a new riff, the #1 trap is writing purely in **abstract emotional clichés** (*'I feel so lost inside my broken mind...'*) that bounce off the listener without painting a picture [Berklee · Songwriting, p. 3]. Berklee professor Andrea Stolpe teaches **Destination Writing**: anchor every verse in a **specific physical place and moment in time** (*a rain-streaked laundromat window at 2 a.m.*, *an unplugged Fender amp on a dusty cedar floor*) using the **Six Sensory Keys**: **Sight, Sound, Touch, Taste, Smell, and Movement (Kinesthetic)** [Berklee · Songwriting, p. 4]!",
+        "Once concrete imagery pulls the listener into the room, Stolpe introduces **Internal / External Toggling**—the heartbeat of gripping lyric structure [Berklee · Songwriting, p. 5]. **External lines** show physical camera-lens details outside the singer (objects, actions, weather, physical motion); **Internal lines** reveal inner thought, judgment, or emotional confession. Too much External becomes a dry grocery list; too much Internal becomes vague melodrama; **alternating External → Internal** makes every emotional confession feel earned and cinematic!",
+        "Map that toggle directly onto your **song sections and guitar dynamics**: let **Verses lean 70% External / Sensory** over an intimate, spacious guitar riff (putting the listener inside the scene), and let the **Chorus pivot to Internal / Universal Truth** over wide, open chord voicings!"
+      ],
+      "highlights": [
+        {
+          "term": "Destination Writing (Who, Where, When)",
+          "explanation": "Free-writing for 3–5 minutes inside a concrete physical setting before worrying about rhyme generates vivid, original lines no cliché dictionary could invent.",
+          "citation": "[Berklee · Songwriting, p. 3]"
+        },
+        {
+          "term": "The Six Sensory Keys",
+          "explanation": "Sight, Sound, Touch (temperature/texture), Taste, Smell, and Movement (bodily verbs) trigger immediate visceral memory in the listener.",
+          "citation": "[Berklee · Songwriting, p. 4]"
+        },
+        {
+          "term": "External ↔ Internal Toggling",
+          "explanation": "Pairing a physical camera detail ('Coffee gone cold on the dashboard') with an inward meaning ('Neither of us wants to say goodbye first') creates instant emotional resonance.",
+          "citation": "[Berklee · Songwriting, p. 5]"
+        }
+      ],
+      "audioExamples": [
+        {
+          "label": "Hear Intimate External Verse Riff Opening Into Wide Internal Chorus Voicings",
+          "caption": "Close midrange two-voice pulse opening into wide open-triad tenth voicings.",
+          "playback": "sequence",
+          "midiGroups": [[45, 52, 60], [45, 53, 60], [41, 48, 57, 65], [43, 50, 59, 67]]
+        },
+        {
+          "label": "Hear Kinesthetic 'Movement' Harmonic Shift (Static Pedal → Sudden Bass Step)",
+          "caption": "Mirroring physical motion in a lyric by breaking off a held pedal bass.",
+          "playback": "sequence",
+          "midiGroups": [[50, 57, 66], [50, 59, 67], [47, 54, 62]]
+        }
+      ],
+      "visualTable": {
+        "title": "Stolpe's Six Sensory Keys & External/Internal Section Blueprint",
+        "caption": "Translating concrete sensory language into matched lyric-and-guitar section contrast.",
+        "columns": ["Sensory / Structural Key", "Lyric Craft Prompt", "Avoid (Abstract Cliché)", "Matched Guitar Texture"],
+        "rows": [
+          ["Touch & Temperature", "Cold glass, buzzing strings, velvet static", "'I feel so cold inside'", "Close-miked fingerpicked shell voicings"],
+          ["Sound & Movement", "Hum of neon, footsteps down the hall", "'Everything is quiet now'", "Steady palm-muted 8th-note ostinato pulse"],
+          ["Sight & Smell", "Amber streetlight, burnt espresso, cedar", "'I remember that night'", "Shimmering add9 / open-string chord chime"],
+          ["External → Internal Toggle", "Line 1: Camera action · Line 2: Inner truth", "4 straight lines of vague feelings", "Shift from tonic vamp to IVmaj7 lift on Internal line"]
+        ]
+      },
+      "bookFigures": [
+        {
+          "bookMatch": "Berklee · Songwriting",
+          "pdfPage": 4,
+          "citationLabel": "Berklee · Songwriting, Stolpe, p. 4",
+          "caption": "Andrea Stolpe's 10-Step Songwriting Process: Destination Writing, Six Sensory Keys, and Internal/External Toggling."
+        }
+      ],
+      "quiz": [
+        {
+          "id": "m6-c6-q1",
+          "question": "Which lyric couplet best demonstrates Andrea Stolpe's **External → Internal Toggling**?",
+          "options": [
+            "'I am sad and broken / My heart is full of pain'",
+            "'Your spare key's still rusting under the porch mat (External) / Guess I'm still leaving the door unlocked for a ghost (Internal)'",
+            "'Blue table, wooden chair / Red rug, white ceiling'",
+            "'Love is forever / Time never stops'"
+          ],
+          "correctIndex": 1,
+          "explanation": "Line 1 anchors the listener in a concrete sensory camera image (External), and Line 2 reveals its emotional subtext (Internal)."
+        },
+        {
+          "id": "m6-c6-q2",
+          "question": "In Stolpe's **Six Sensory Keys**, which sixth sense is added alongside Sight, Sound, Touch, Taste, and Smell to give lyrics dynamic energy?",
+          "options": [
+            "Movement (kinesthetic verbs of bodily motion, weight, leaning, turning, falling)",
+            "Telepathy",
+            "Abstract philosophy",
+            "Rhyme schemes"
+          ],
+          "correctIndex": 0,
+          "explanation": "Kinesthetic Movement engages physical verbs and spatial motion, keeping verses active rather than static."
+        },
+        {
+          "id": "m6-c6-q3",
+          "question": "How do External vs. Internal lyrics typically distribute across a Verse → Chorus song structure?",
+          "options": [
+            "Chorus has all street addresses; Verse has only one repeated word",
+            "Verses lean heavily External (concrete setting, sensory story) while the Chorus pivots to Internal (the zoomed-out emotional thesis/title)",
+            "External details are forbidden in songwriting",
+            "Internal lines can only appear in an instrumental solo"
+          ],
+          "correctIndex": 1,
+          "explanation": "Concrete sensory Verses earn the right to deliver the big emotional Internal truth in the Chorus."
+        }
+      ],
+      "guidedExercise": {
+        "title": "4-Bar External/Internal Lyric + Guitar Sketch",
+        "sourceCitation": "[Berklee · Songwriting, Stolpe, p. 5]",
+        "pdfPage": 5,
+        "setup": "Engage the D Root Drone (D) or loop a gentle 2-chord vamp (`Dadd9 – Gmaj7`) at 80 BPM.",
+        "steps": [
+          "Pick ONE real room or street corner you saw this week and jot down 3 sensory words in the Personal Sketchpad (1 Touch/Temp, 1 Sound, 1 Movement).",
+          "Sing Bars 1–2 as a concrete **External** camera image over `Dadd9`.",
+          "On Bars 3–4, shift harmony to `Gmaj7` (or `Bm7`) and answer with an **Internal** line revealing why that image matters."
+        ],
+        "preset": {
+          "key": "D",
+          "scaleId": "ionian"
+        }
+      },
+      "application": {
+        "challenge": "Type 4 short lyric cues (`External → External → Internal → Internal Title`) directly into the 4 chord cards below and sing them while looping your guitar part!",
+        "milestoneCue": "Record your guitar + sung External/Internal verse sketch into the Looper (R) and Pin to Song Vault.",
+        "timeSignature": "4/4",
+        "recommendedBpm": 80,
+        "progression": [
+          { "chord": "Dadd9", "roman": "Iadd9", "beats": 4, "lyric": "External sensory detail..." },
+          { "chord": "Bm7", "roman": "vim7", "beats": 4, "lyric": "Kinesthetic movement..." },
+          { "chord": "Gmaj7", "roman": "IVmaj7", "beats": 4, "lyric": "Internal emotional turn..." },
+          { "chord": "Asus2", "roman": "Vsus2", "beats": 4, "lyric": "Unresolved hook cue..." }
+        ]
+      }
+    },
+    "prosody-beat-strength-anticipations-rest-isolation-title-focus": {
+      "conceptId": "prosody-beat-strength-anticipations-rest-isolation-title-focus",
+      "theoryParagraphs": [
+        "Pat Pattison defines **Prosody** as the seamless alignment of every musical element—metric stress, pitch height, chord motion, and phrase length—with the **natural spoken rhythm and meaning of your words** [Berklee · Songwriting, p. 12]. Nothing makes an original song sound amateurish faster than landing an unimportant preposition (*'of'*, *'the'*, *'to'*) on **Beat 1** while burying the stressed syllable of a key noun on a weak sixteenth note!",
+        "In `4/4` meter, beats carry a clear **metric stress hierarchy**: **`Beat 1` (Strongest) > `Beat 3` (Secondary Strong) > `Beats 2 & 4` (Weak) > `'&'` offbeats** [Berklee · Songwriting, p. 13]. Say your lyric line aloud in normal conversation first, mark its naturally stressed syllables, and place those stressed syllables either squarely on **Beats `1` and `3`** OR on an **eighth-note upbeat anticipation (`'&'` of `4` or `'&'` of `2` tied across the beat)**—which is how modern rock, pop, and soul vocals sound conversational rather than stiff and nursery-rhyme-like [Kachulis · Melody, p. 13]!",
+        "Pattison and Kachulis also teach **Title Focus through Rest Isolation**: spotlighting your song's **title phrase** by surrounding it with **silent rests before and after**, placing its final stressed syllable on a **downbeat + highest/lowest pitch peak**, and using **number of lines (even 4-line stability vs. unbalanced 3- or 5-line tension)** to mirror emotional balance or instability [Berklee · Songwriting, p. 17]!"
+      ],
+      "highlights": [
+        {
+          "term": "Spoken-Stress Alignment",
+          "explanation": "Never force a word's unstressed syllable onto Beat 1; align natural spoken accents with Beats 1 & 3 (or upbeat anticipations into them).",
+          "citation": "[Berklee · Songwriting, p. 13]"
+        },
+        {
+          "term": "Upbeat Anticipation ('&' of 4)",
+          "explanation": "Attacking a stressed word an eighth note early (on the '&' of 4 before Beat 1's chord lands, or right with an anticipated guitar strum) injects natural speech flow.",
+          "citation": "[Kachulis · Melody, p. 14]"
+        },
+        {
+          "term": "Rest Isolation for Title Spotlight",
+          "explanation": "Leaving 2–4 beats of total vocal silence right before and right after your song title frames it like a spotlight on a dark stage.",
+          "citation": "[Berklee · Songwriting, p. 17]"
+        }
+      ],
+      "audioExamples": [
+        {
+          "label": "Compare Square Downbeat Placement vs. Conversational Upbeat Anticipation",
+          "caption": "Hear how hitting the target chord/note on the '&' of 4 gives effortless modern rhythmic lift.",
+          "playback": "sequence",
+          "midiGroups": [[48, 55, 64], [41, 53, 65], [48, 55, 64], [41, 53, 69]]
+        },
+        {
+          "label": "Hear Title Spotlight: Rising Pickup → Downbeat Peak → Open Rest",
+          "caption": "Three pickup notes landing firmly on Beat 1 followed by spacious silence.",
+          "playback": "melodic",
+          "midiGroups": [[60, 62, 64, 67]]
+        }
+      ],
+      "visualTable": {
+        "title": "Prosody & Title-Framing Toolkit (4/4 Songwriting Mechanics)",
+        "caption": "Aligning syllable stress, phrase count, and rests with lyrical meaning.",
+        "columns": ["Prosody Device", "Metric / Structural Placement", "Conversational Effect", "When to Deploy"],
+        "rows": [
+          ["Beat 1 / Beat 3 Anchor", "Stressed nouns/verbs on 1 & 3", "Grounded, clear, anthemic", "Chorus title arrival ('LET it BE')"],
+          ["Upbeat Anticipation", "Stressed syllable on '&' of 4 or '&' of 2", "Natural, syncopated human speech", "Conversational verses & soul/art-rock hooks"],
+          ["Rest Isolation", "2–4 beats of rest before & after phrase", "Dramatic spotlight & memorability", "Right before and after the Song Title"],
+          ["Even Line Count (4 lines)", "Balanced 2+2 or 4-bar symmetry", "Emotional resolution & poise", "Settled Chorus or resolved story"],
+          ["Odd Line Count (3 or 5 lines)", "Added 5th line or cut 3rd line", "Emotional unease, longing, or twist", "Conflicted Pre-Chorus or cliffhanger Bridge"]
+        ]
+      },
+      "bookFigures": [
+        {
+          "bookMatch": "Berklee · Songwriting",
+          "pdfPage": 13,
+          "citationLabel": "Berklee · Songwriting, Pattison, p. 13",
+          "caption": "Pat Pattison's beat-strength hierarchy, prosody stress mapping, and unbalanced line-length architecture."
+        }
+      ],
+      "quiz": [
+        {
+          "id": "m6-c7-q1",
+          "question": "In the English phrase *'under the WIRE'*, where should the syllable *'WIRE'* land in a `4/4` bar to achieve strong prosody?",
+          "options": [
+            "Put 'the' on Beat 1 and 'wire' on the 4th sixteenth of Beat 1",
+            "Place 'under the' as pickup notes in the preceding bar so the stressed noun 'WIRE' lands squarely on Beat 1 (or its '&' of 4 anticipation)",
+            "Accent 'un-' and 'the' equally on Beats 1 and 3",
+            "Whisper 'wire' off-mic"
+          ],
+          "correctIndex": 1,
+          "explanation": "Treating unstressed function words ('under the') as upbeat pickups lets the primary stressed content word ('WIRE') hit Beat 1 naturally."
+        },
+        {
+          "id": "m6-c7-q2",
+          "question": "According to Pat Pattison, if a character in your Pre-Chorus lyric feels **off-balance, anxious, or unresolved**, how can your line structure physically reinforce that emotion (prosody)?",
+          "options": [
+            "Use an odd/unbalanced number of lines or bars (such as a 3-line or 5-bar Pre-Chorus) ending on an open chord",
+            "Use strictly symmetric 4-bar nursery-rhyme couplets ending on tonic I",
+            "Remove all verbs",
+            "Sing in monotone quarter notes"
+          ],
+          "correctIndex": 0,
+          "explanation": "Asymmetric 3- or 5-line sections create structural imbalance that viscerally mirrors lyrical instability."
+        },
+        {
+          "id": "m6-c7-q3",
+          "question": "How does **Rest Isolation** make a song's title hook 2x more memorable without singing louder?",
+          "options": [
+            "Surrounding the title phrase with beats of silence removes competing words so the listener's ear frames and retains the title effortlessly",
+            "It cuts the chorus out of the song",
+            "It doubles the guitar distortion",
+            "It hides the title in Verse 1"
+          ],
+          "correctIndex": 0,
+          "explanation": "Acoustic whitespace before and after a title acts like white space around a headline on a poster."
+        }
+      ],
+      "guidedExercise": {
+        "title": "Spoken-Stress Pickup & Title-Isolation Drill",
+        "sourceCitation": "[Berklee · Songwriting, Pattison, p. 16]",
+        "pdfPage": 16,
+        "setup": "Turn on Metronome at 88 BPM (`4/4` Wood click) before touching the guitar.",
+        "steps": [
+          "Speak a 4-to-6 word title phrase out loud over the click (e.g., *'out of the STATIC'*)—clap on Beats 1 and 3 and adjust your entrance pickup until the big stressed word hits **Beat 1** cleanly!",
+          "Now shift that stressed syllable 1 eighth-note early onto the **`'&'` of `4`**, anticipating Beat 1 together with your guitar chord strum!",
+          "Frame it with **Rest Isolation**: leave Beats 2–3–4 of Bar 1 completely silent after the title word while your guitar chord rings out."
+        ],
+        "preset": {
+          "key": "E",
+          "scaleId": "ionian"
+        }
+      },
+      "application": {
+        "challenge": "Craft a 4-bar chorus opening where Bar 1 spotlights a 2-to-4 word title via pickup + Beat-1/anticipation + 3 beats of Rest Isolation.",
+        "milestoneCue": "Record the anticipated guitar groove in the Looper (R), sing the prosody-locked title over it, and Pin to Song Vault.",
+        "timeSignature": "4/4",
+        "recommendedBpm": 90,
+        "progression": [
+          { "chord": "Eadd9", "roman": "Iadd9 (Title + Rest!)", "beats": 4, "lyric": "[Title] + 3-beat space" },
+          { "chord": "C#m7", "roman": "vim7", "beats": 4, "lyric": "" },
+          { "chord": "Amaj7", "roman": "IVmaj7 (Title Repeat)", "beats": 4, "lyric": "" },
+          { "chord": "Bsus4", "roman": "Vsus4", "beats": 4, "lyric": "" }
+        ]
+      }
+    },
+    "guitar-accompanimental-textures-chorale-arpeggiated-block-offbeats-3-2-clav-dist": {
+      "conceptId": "guitar-accompanimental-textures-chorale-arpeggiated-block-offbeats-3-2-clav-dist",
+      "theoryParagraphs": [
+        "Defaulting to the exact same campfire up-down strumming pattern on every song flattens dynamics and crowds your vocal range [Kachulis · Harmony, p. 3]. Robert Hutchinson analyzes **six distinct accompanimental textures** that define iconic pop, rock, and art-rock recordings—each playable cleanly on a single electric or acoustic guitar [Hutchinson · 21st-Century, p. 171]!",
+        "**1) Chorale Texture** strikes sustained four-note chords quietly once per bar/half-bar with smooth voice leading (intimate ballads, *Jeff Buckley*, *Radiohead's 'Exit Music'*); **2) Arpeggiated Texture** breaks chords into steady rolling eighth/sixteenth patterns (*R.E.M.*, *The Smiths*, *'House of the Rising Sun'*); **3) Block-Chord Pulse** drives steady quarter- or eighth-note rhythmic piano-style stabs (*The Strokes*, *Beatles*); and **4) Offbeat / Skank Texture** silences Beats `1` and `3` completely, snapping crisp staccato triads on Beats `2 & 4` or `'&'` upbeats (*The Police*, funk/soul, Cory Wong) [Hutchinson · 21st-Century, p. 175]!",
+        "Adding rhythmic clave architecture unlocks **5) The `3–2` (or `2–3`) Clavé / Tresillo Groove** (`3 + 3 + 2` eighth-note subdivisions: hitting Beat `1`, the `'&'` of `2`, and Beat `4`, plus `2 & 3` in Bar 2—heard across everything from Bo Diddley to U2, Coldplay, and modern indie rock!) and **6) Distinctive Melodic Bass/Ostinato Texture**, where a thumb-driven riff carries both groove and harmony simultaneously [Hutchinson · 21st-Century, p. 192]!"
+      ],
+      "highlights": [
+        {
+          "term": "Tresillo (3 + 3 + 2) & 3–2 Clavé",
+          "explanation": "Accenting eighth-note slots [1, 4, 7] in a 4/4 bar (Beat 1, '&' of 2, Beat 4) creates infectious forward propulsion without busy strumming.",
+          "citation": "[Hutchinson · 21st-Century, p. 192]"
+        },
+        {
+          "term": "Offbeat & Staccato Space (Cory Wong / Andy Summers)",
+          "explanation": "Placing short, crisp 3-string triad stabs on offbeats leaves Beats 1 & 3 wide open for kick drum, bass, and vocal downbeats.",
+          "citation": "[Hutchinson · 21st-Century, p. 184]"
+        },
+        {
+          "term": "Section-by-Section Texture Shifting",
+          "explanation": "Keeping the exact same chords while shifting texture from Chorale (Intro) → Distinctive Bass Ostinato (Verse) → Arpeggio (Pre-Chorus) → Driving Tresillo/Block (Chorus) builds a full arrangement on one guitar!",
+          "citation": "[Kachulis · Harmony, p. 5]"
+        }
+      ],
+      "audioExamples": [
+        {
+          "label": "Compare Sustained Chorale vs. Rolling Arpeggio on Same Am9 – Fmaj7",
+          "caption": "First a spacious held chorale pad, then an interlocking broken arpeggio pattern.",
+          "playback": "sequence",
+          "midiGroups": [
+            [45, 52, 60, 64],
+            [41, 52, 57, 60],
+            [45], [52], [60], [64],
+            [41], [52], [57], [60]
+          ]
+        },
+        {
+          "label": "Hear `3 + 3 + 2` Tresillo Chord Groove Accent Pattern",
+          "caption": "Punchy syncopated chord hits on Beat 1, '&' of 2, and Beat 4.",
+          "playback": "sequence",
+          "midiGroups": [[48, 55, 64], [48, 55, 64], [43, 55, 62]]
+        }
+      ],
+      "visualTable": {
+        "title": "Six Canonical Guitar Accompanimental Textures",
+        "caption": "Rhythmic mechanics, sonic footprint, and where each texture shines in an arrangement.",
+        "columns": ["Texture Type", "Rhythmic Grid (4/4)", "Right-Hand Execution", "Vocal Pocket Created"],
+        "rows": [
+          ["1. Chorale", "Whole / Half-note swells", "Finger-plucked simultaneous 3–4 voices", "Maximum intimacy & rubato freedom"],
+          ["2. Arpeggiated", "Continuous 8th / 16th broken chord", "Cross-string pick or fingerstyle roll", "Shimmering harmonic carpet"],
+          ["3. Block Pulse", "Steady 1–2–3–4 or 8th downstrokes", "Consistent dynamics + palm-control", "Driving indie-rock / piano-like momentum"],
+          ["4. Offbeat Skank", "Rests on 1 & 3; crisp stabs on '&' or 2/4", "Left-hand pressure release immediately after attack", "Bouncy pocket; zero clash with Beat-1 vocals"],
+          ["5. 3–2 Clavé / Tresillo", "Bar 1: 1, &2, 4 · Bar 2: 2, 3 (or 3+3+2)", "Accented down-up-down syncopation", "Hypnotic dance/art-rock propulsion"],
+          ["6. Bass / Riff Ostinato", "Low-string motif + sparse upper dyads", "Thumb/pick bass + finger snaps", "Cool contrapuntal Verse groove"]
+        ]
+      },
+      "bookFigures": [
+        {
+          "bookMatch": "Hutchinson · 21st-Century",
+          "pdfPage": 182,
+          "citationLabel": "Hutchinson · 21st-Century, Ch. 14, p. 172",
+          "caption": "Accompanimental textures in popular music: Chorale, Arpeggiated, Block, Offbeat, and 3–2 Clavé patterns."
+        }
+      ],
+      "quiz": [
+        {
+          "id": "m6-c8-q1",
+          "question": "In a `4/4` bar divided into 8 eighth notes (`1 & 2 & 3 & 4 &`), which three eighth-note positions form the universal **`3 + 3 + 2` Tresillo** half of a `3–2` Clavé groove?",
+          "options": [
+            "Beats 1, 2, and 3",
+            "Beat `1`, the `'&'` of `2`, and Beat `4` (3 eighths + 3 eighths + 2 eighths = 8 eighths)",
+            "Only the four '&' offbeats",
+            "Beat 1 only"
+          ],
+          "correctIndex": 1,
+          "explanation": "Counting eighth notes [1-2-3] [4-5-6] [7-8] places attacks on slot 1 (Beat 1), slot 4 ('&' of 2), and slot 7 (Beat 4)."
+        },
+        {
+          "id": "m6-c8-q2",
+          "question": "Why does an **Offbeat Triad** guitar texture (muting Beat 1 and snapping crisp triads on Strings 4–3–2 on Beats 2 & 4 or the `'&'` upbeats) sit so cleanly behind a lead vocal?",
+          "options": [
+            "Because it occupies empty rhythmic slots between vocal downbeats and narrow upper-mid frequencies above the bass",
+            "Because offbeats cancel out the vocal microphone",
+            "Because offbeats have no pitch",
+            "Because it removes the time signature"
+          ],
+          "correctIndex": 0,
+          "explanation": "Complementary rhythmic and frequency placement keeps the guitar punchy without stepping on Beat-1 vocal consonants."
+        },
+        {
+          "id": "m6-c8-q3",
+          "question": "If your Verse and Chorus happen to share the same 4 chords, how can accompanimental texture alone make the Chorus sound like a brand-new section?",
+          "options": [
+            "Play the exact same strumming pattern slightly faster",
+            "Contrast a sparse Chorale or Palm-Muted Bass Ostinato in the Verse against a wide Arpeggiated or Driving Tresillo/Block texture in a higher register for the Chorus",
+            "Turn the tuner on during the chorus",
+            "Omit all chords in the chorus"
+          ],
+          "correctIndex": 1,
+          "explanation": "Shifting rhythmic texture and register transforms perceived energy and density even when the underlying harmonic loop stays constant."
+        }
+      ],
+      "guidedExercise": {
+        "title": "One 2-Chord Vamp Played Across 4 Studio Textures",
+        "sourceCitation": "[Hutchinson · 21st-Century, Ch. 14, p. 192]",
+        "pdfPage": 202,
+        "setup": "Set Metronome to 96 BPM (`4/4`) and load `Archetype Cory Wong X` or clean Direct Line over `Dm9 – G13` (or `Am7 – D7`).",
+        "steps": [
+          "**Bars 1–2 (Chorale):** Pluck `Am7` (`5–x–5–5–5–x`) and `D9` (`x–5–4–5–5–x`) once per bar, letting voices bloom smoothly.",
+          "**Bars 3–4 (Offbeat Skank):** Fret compact triads on Strings 4–3–2 (`7–5–5` → `7–7–7`) and snap crisp, muted staccato hits ONLY on the `'&'` of each beat!",
+          "**Bars 5–8 (`3–2` Clavé + Arpeggio):** Hit `Am7` with the `3–2` Clavé (`1`, `'&'` of `2`, `4` | `2`, `3`), then roll a cross-picked 8th-note arpeggio."
+        ],
+        "preset": {
+          "key": "A",
+          "scaleId": "dorian",
+          "voicingA": { "root": "A", "templateId": "shell-min7-6" },
+          "voicingB": { "root": "D", "templateId": "shell-dom7-5" }
+        }
+      },
+      "application": {
+        "challenge": "Record a 4-bar groove using a **`3–2` Clavé** or **Arpeggiated** texture (NO generic campfire strumming!) that leaves crystal-clear pocket for a vocal topline.",
+        "milestoneCue": "Record your textured accompaniment in the Looper (R) and Pin to Song Vault.",
+        "timeSignature": "4/4",
+        "recommendedBpm": 96,
+        "progression": [
+          { "chord": "Am9", "roman": "im9 (3-side Clavé)", "beats": 4, "lyric": "" },
+          { "chord": "D13", "roman": "IV13 (2-side Clavé)", "beats": 4, "lyric": "" },
+          { "chord": "Fmaj7", "roman": "bVImaj7 (3-side)", "beats": 4, "lyric": "" },
+          { "chord": "E7", "roman": "V7#9 (2-side)", "beats": 4, "lyric": "" }
+        ]
+      }
+    },
+    "incremental-complexity-layering-over-time": {
+      "conceptId": "incremental-complexity-layering-over-time",
+      "theoryParagraphs": [
+        "Why do some 4-minute art-rock and indie songs (*Radiohead's 'Weird Fishes'*, *U2's 'With or Without You'*, *Bon Iver*, *Pink Floyd*) hold listeners spellbound even over a minimal harmonic loop? Berklee professor Sarah Brindell / Kari Newhouse calls the secret **Incremental Complexity (Layering Over Time)**: resisting the urge to show every harmonic, rhythmic, and melodic card in Bar 1, and instead **unveiling one new musical layer every 4 or 8 bars** [Berklee · Songwriting, p. 20]!",
+        "When every guitar register, vocal harmony, and extension chord blasts at 100% from the opening downbeat, the listener's ear adapts within 15 seconds and the song has **nowhere left to grow**. By contrast, starting with a **single bare thread**—such as a lone 2-note low guitar pulse (`Layer 1`)—then introducing a conversational low vocal (`Layer 2`), then adding an interlocking high-register 2-note triad/countermelody (`Layer 3`), and finally opening full spread chords + sustained high vocal (`Layer 4`), you create hypnotic architectural inevitability [Berklee · Songwriting, p. 20]!",
+        "Crucially, **subtractive drops** are part of Incremental Complexity too: suddenly stripping all upper layers back down to bare bass + voice right after Chorus 1 makes Verse 2 feel intimate and makes Chorus 2 hit twice as hard!"
+      ],
+      "highlights": [
+        {
+          "term": "The 4-to-8 Bar New-Event Rule",
+          "explanation": "Introduce (or subtract) one distinct timbral, register, or contrapuntal element every 4–8 bars so momentum never stagnates.",
+          "citation": "[Berklee · Songwriting, p. 20]"
+        },
+        {
+          "term": "Register Separation Across Layers",
+          "explanation": "Design each guitar/vocal layer in its own non-overlapping octave pocket (e.g., Frets 2–5 wound strings vs. Frets 9–12 plain strings) so layers interlock like puzzle pieces.",
+          "citation": "[Govan · Creative 2, p. 115]"
+        },
+        {
+          "term": "Subtractive Contrast Drop",
+          "explanation": "Pulling 3 layers away at once after a peak resets dynamic headroom better than endlessly adding louder distortion.",
+          "citation": "[Berklee · Songwriting, p. 20]"
+        }
+      ],
+      "audioExamples": [
+        {
+          "label": "Hear 4-Stage Incremental Build Over One Static E-Minor Center",
+          "caption": "Stage 1: bare bass E → Stage 2: + fifth/9th pulse → Stage 3: + high G–F# counter-motif → Stage 4: full Em9/Cmaj9 bloom!",
+          "playback": "sequence",
+          "midiGroups": [
+            [40],
+            [40, 47, 54],
+            [40, 47, 54, 67],
+            [36, 48, 55, 59, 62, 67]
+          ]
+        },
+        {
+          "label": "Hear Subtractive Drop: Full Chord Peak → Sudden Bare High Harmonic Dyad",
+          "caption": "Dropping low end suddenly creates breathtaking spotlight intimacy.",
+          "playback": "sequence",
+          "midiGroups": [[40, 47, 55, 59, 64], [64, 71]]
+        }
+      ],
+      "visualTable": {
+        "title": "Incremental Layering Blueprint for Guitar-Driven Song Arrangements",
+        "caption": "A 5-stage architectural timeline showing how to build an unforgettable song arc without overplaying.",
+        "columns": ["Stage (8-Bar Window)", "Active Elements", "Guitar Register / Grip", "Listener Experience"],
+        "rows": [
+          ["1. Intro Seed", "Single pulse or 2-note dyad", "Strings 5–4, Frets 2–5 (palm-damped)", "Curiosity & rhythmic lock"],
+          ["2. Verse 1 Entry", "+ Intimate lead vocal", "Same sparse pulse (leave midrange empty)", "Focus 100% on lyric imagery"],
+          ["3. Verse 1B / Pre", "+ High 2-note counter-ostinato", "Add Strings 2–1, Frets 7–10 chime", "Rising stereo width & anticipation"],
+          ["4. Chorus Peak", "+ Full Open Triads / Bass drop + High Vocal", "Wide 6-to-1 spread or open-triad tenth", "Cathartic harmonic release"],
+          ["5. Verse 2 Drop", "Subtract chords → Bass + high harmonic only", "Extreme low + high frame, hollow center", "Fresh headroom for second build"]
+        ]
+      },
+      "bookFigures": [
+        {
+          "bookMatch": "Berklee · Songwriting",
+          "pdfPage": 20,
+          "citationLabel": "Berklee · Songwriting, Newhouse, p. 20",
+          "caption": "Incremental Complexity diagram showing staggered introduction of bass, harmony, melody, and countermelody layers over time."
+        }
+      ],
+      "quiz": [
+        {
+          "id": "m6-c9-q1",
+          "question": "Why does revealing your fullest 6-string chord voicings, highest vocal register, and busiest rhythmic strumming all in Bar 1 of Intro/Verse 1 weaken a song's arrangement?",
+          "options": [
+            "It leaves zero dynamic, register, or textural headroom for the Pre-Chorus and Chorus to expand into",
+            "Because intros must be silent",
+            "Because compressors mute Bar 1",
+            "Because listeners dislike chords"
+          ],
+          "correctIndex": 0,
+          "explanation": "Contrast creates impact: starting focused and compact gives subsequent layers room to bloom dramatically."
+        },
+        {
+          "id": "m6-c9-q2",
+          "question": "When layering two guitar parts (such as a looped rhythm progression + a live countermelody on top), what prevents the two parts from turning into muddy midrange soup?",
+          "options": [
+            "Playing both parts on the exact same frets and strings",
+            "Register and rhythmic separation—placing Layer 1 in a lower/mid fret zone with sustained notes and Layer 2 at least a 5th/octave higher in complementary rhythmic gaps",
+            "Adding maximum reverb to both",
+            "Using only open strings for everything"
+          ],
+          "correctIndex": 1,
+          "explanation": "Assigning each layer its own pitch octave and rhythmic pocket lets every note remain crystal-clear."
+        },
+        {
+          "id": "m6-c9-q3",
+          "question": "What is a **Subtractive Drop** in arrangement layering?",
+          "options": [
+            "Lowering the tuning of String 6 to D",
+            "Suddenly removing several active layers right after a climax (e.g., dropping back to bare bass/riff + voice at Verse 2) to refresh listener attention and rebuild headroom",
+            "Deleting the chorus",
+            "Slowing the BPM by half"
+          ],
+          "correctIndex": 1,
+          "explanation": "Strategic subtraction creates dramatic negative space and renews the power of the next chorus build."
+        }
+      ],
+      "guidedExercise": {
+        "title": "3-Layer Register-Separated Guitar Arrangement Study",
+        "sourceCitation": "[Berklee · Songwriting, Newhouse, p. 20]",
+        "pdfPage": 20,
+        "setup": "Set Bottom Looper to `4 Turns` at 88 BPM in E Minor / G Major.",
+        "steps": [
+          "**Layer 1 (Record Into Looper with R):** Play a sparse, warm low-register 2-note tenth/shell bed on Strings 6 & 4 (`Em: 0–x–5` → `C: 8–x–9` → `G: 3–x–4` → `D: x–5–4`).",
+          "**Layer 2 (Play Live Over Loop — Midrange Rhythm):** Add a delicate 2-note rhythmic `3–2` clavé chime on Strings 3 & 2 around Frets 7–8 (`B` + `G`).",
+          "**Layer 3 (Sing + High Counter-Hook):** Sing a low conversational phrase for 2 turns, then leap up to a sustained Chorus melody while answering on String 1 Fret 10–12!"
+        ],
+        "preset": {
+          "key": "G",
+          "scaleId": "ionian"
+        }
+      },
+      "application": {
+        "challenge": "Design a sparse, hypnotic 4-bar base layer in the Looper (`R`) deliberately leaving 60% sonic space so both your sung vocal and a high-register guitar counter-hook sit cleanly on top.",
+        "milestoneCue": "Pin your foundational arrangement loop to Song Vault with notes on Layers 2 & 3 in your Sketchpad.",
+        "timeSignature": "4/4",
+        "recommendedBpm": 88,
+        "progression": [
+          { "chord": "Em7", "roman": "vim7 (Low 10th)", "beats": 4, "lyric": "" },
+          { "chord": "Cmaj7", "roman": "IVmaj7", "beats": 4, "lyric": "" },
+          { "chord": "G", "roman": "I", "beats": 4, "lyric": "" },
+          { "chord": "Dsus4", "roman": "Vsus4", "beats": 4, "lyric": "" }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,1407 @@
+{
+  "moduleId": "intervals-ear-training-time",
+  "schemaVersion": "2.0.0",
+  "lessons": {
+    "diatonic-chromatic-compound-intervals": {
+      "conceptId": "diatonic-chromatic-compound-intervals",
+      "theoryParagraphs": [
+        "An **interval** measures the exact musical distance between two pitches—sounded either successively as a **melodic interval** or simultaneously as a **harmonic interval** `[Kolb · Theory, p. 28]`. Every interval name consists of two inseparable coordinates: a **numeric size** (`2nd`, `3rd`, `4th`, `5th`, `6th`, `7th`, `8ve`) counting alphabetical letter steps inclusively, and a **quality** governing exact semitone width `[Harrison · CMT 1, p. 53]`. Within a major scale starting from its tonic (`1`), intervals divide into two quality families: **Perfect intervals** (`P1`, `P4`, `P5`, `P8`) and **Major intervals** (`M2`, `M3`, `M6`, `M7`) `[Kolb · Theory, p. 25]`.",
+        "**Chromatic alteration** modifies those diatonic benchmarks systematically `[Tagliarino · Workbook, p. 37]`. Lowering any **Major** interval by one semitone (`1` fret) makes it **Minor** (`m2`, `m3`, `m6`, `m7`), and lowering a Minor interval by one additional semitone makes it **Diminished** `[Tagliarino · Workbook, p. 37]`. By contrast, **Perfect** intervals never become minor: shrinking a `P4`, `P5`, or `P8` by one semitone makes it **Diminished** (`d5` = `6` semitones, the tritone), while widening any Major or Perfect interval by one semitone makes it **Augmented** (`A4` = `6` semitones; `A5` = `8` semitones) `[Hutchinson · 21st-Century, p. 47]`.",
+        "On the guitar fretboard, Tom Kolb emphasizes memorizing **movable two-string visual interval shapes** from a root on Strings 6 or 5—while remembering that any interval crossing or straddling **String 3 (`G`) to String 2 (`B`) widens by `+1` fret toward the bridge** `[Kolb · Theory, p. 27]`. Seeing `m3` (`-2` frets on adjacent string), `M3` (`-1` fret), `P4` (`0` fret), `d5` (`+1` fret), and `P5` (`+2` frets) directly under your hand turns theoretical distances into instant physical reflexes `[Vogl · Theory, p. 11]`.",
+        "Intervals spanning wider than one octave (`12` semitones) are **compound intervals**, computed by adding **`+7`** to their simple diatonic counterparts: a `2nd` plus an octave becomes a **`9th`** (`b9`, `9`, `#9`), a `4th` plus an octave becomes an **`11th`** (`11`, `#11`), and a `6th` plus an octave becomes a **`13th`** (`b13`, `13`) `[Tagliarino · Workbook, p. 39]`. Because guitar voicings naturally skip strings, placing a `2nd` or `4th` an octave above the bass transforms cramped close-register cluster rubs into luminous `add9`, `maj9`, `m11`, and `13` chord colors `[Kolb · Theory, p. 26]`."
+      ],
+      "highlights": [
+        {
+          "term": "Perfect vs. Major Quality Paths",
+          "explanation": "Unisons, 4ths, 5ths, and octaves are Perfect (shrinking directly to Diminished, widening to Augmented); 2nds, 3rds, 6ths, and 7ths are Major (shrinking first to Minor, then Diminished).",
+          "citation": "[Tagliarino · Workbook, p. 37]"
+        },
+        {
+          "term": "Compound Interval Rule (+7)",
+          "explanation": "Adding an octave (+12 semitones) adds 7 to the simple interval number while preserving its exact quality: M2 → M9 (14 semitones), P4 → P11 (17), M6 → M13 (21).",
+          "citation": "[Tagliarino · Workbook, p. 39]"
+        },
+        {
+          "term": "Fretboard Interval Geometry",
+          "explanation": "On any P4-tuned string pair, P4 sits at the same fret (0), M3 at -1 fret, m3 at -2 frets, tritone at +1 fret, and P5 at +2 frets; add +1 fret whenever crossing G→B.",
+          "citation": "[Kolb · Theory, p. 27]"
+        }
+      ],
+      "audioExamples": [
+        {
+          "label": "Hear Simple 2nd Cluster (C–D) vs. Open Compound 9th (C–D +8ve)",
+          "caption": "Listen to the tight 2-semitone rub of a simple Major 2nd (C3–D3) open up into a spacious, shimmering Major 9th (C3–D4).",
+          "playback": "sequence",
+          "midiGroups": [
+            [48, 50],
+            [48, 62]
+          ]
+        },
+        {
+          "label": "Hear Chromatic Alteration Ladder Above C: m3 → M3 → P4 → #4/b5 → P5 → #5",
+          "caption": "Anchored on C3 (MIDI 48), hear each 1-semitone expansion change harmonic mood from dark minor to bright major, open fourth, restless tritone, rock fifth, and suspended augmented fifth.",
+          "playback": "sequence",
+          "midiGroups": [
+            [48, 51],
+            [48, 52],
+            [48, 53],
+            [48, 54],
+            [48, 55],
+            [48, 56]
+          ]
+        }
+      ],
+      "visualTable": {
+        "title": "Simple-to-Compound Interval Reference & Guitar Fretboard Coordinates (Root = C)",
+        "caption": "Semitone counts, compound equivalents, and fretboard shapes from C at String 5 fret 3.",
+        "columns": [
+          "Simple Interval",
+          "Semitones",
+          "Compound Equivalent (+8ve)",
+          "Normal String-Pair Offset",
+          "Coordinate from C (Str 5 fr 3)"
+        ],
+        "rows": [
+          [
+            "Minor / Major 2nd (b2 / 2)",
+            "1 / 2",
+            "Minor 9th (b9) / Major 9th (9)",
+            "Compound on Str 3: -1 / 0 frets from octave",
+            "Simple D: Str 5 fr 5 | Compound D (9): Str 3 fr 7 (or Str 2 fr 3)"
+          ],
+          [
+            "Minor / Major 3rd (b3 / 3)",
+            "3 / 4",
+            "Minor 10th (#9 enharm.) / Major 10th",
+            "Next string: -2 frets (m3) / -1 fret (M3)",
+            "Simple Eb/E: Str 4 fr 1 / fr 2 | 10th E: Str 2 fr 5"
+          ],
+          [
+            "Perfect / Aug 4th (4 / #4)",
+            "5 / 6",
+            "Perfect 11th (11) / Sharp 11th (#11)",
+            "Next string: 0 fret (P4) / +1 fret (#4)",
+            "Simple F/F#: Str 4 fr 3 / fr 4 | #11 F#: Str 2 fr 7"
+          ],
+          [
+            "Perfect 5th (5)",
+            "7",
+            "Perfect 12th",
+            "Next string: +2 frets (+3 across G–B)",
+            "Simple G: Str 4 fr 5 | Compound G: Str 2 fr 8"
+          ],
+          [
+            "Minor / Major 6th (b6 / 6)",
+            "8 / 9",
+            "Flat 13th (b13) / Major 13th (13)",
+            "Skip 1 string: -1 fret (b6) / 0 fret (6)",
+            "Simple A (6): Str 3 fr 2 | Compound A (13): Str 1 fr 5"
+          ]
+        ]
+      },
+      "bookFigures": [
+        {
+          "bookMatch": "Kolb · Theory",
+          "pdfPage": 27,
+          "citationLabel": "Kolb · Theory, Ch. 4, p. 27",
+          "caption": "Figs. 5 & 6 display movable fretboard interval shapes on standard fourths-tuned string pairs alongside the shifted shapes straddling the G string."
+        },
+        {
+          "bookMatch": "Tagliarino · Workbook",
+          "pdfPage": 39,
+          "citationLabel": "Tagliarino · Workbook, Ch. 12, p. 39",
+          "caption": "Chapter 12 demonstrates how compound intervals (9ths, 11ths, 13ths) extend simple 2nds, 4ths, and 6ths past the octave on the guitar neck."
+        }
+      ],
+      "quiz": [
+        {
+          "id": "m2-c1-q1",
+          "question": "You anchor C on String 5 fret 3 and play F# an octave and an augmented fourth higher on String 2 fret 7 (18 semitones above C3). What is the exact compound interval name of F# over C?",
+          "options": [
+            "Flat 13th (b13)",
+            "Augmented 11th / Sharp 11th (#11)",
+            "Major 9th (9)",
+            "Major 7th (7)"
+          ],
+          "correctIndex": 1,
+          "explanation": "C up to F# within one octave is an Augmented 4th (#4, 6 semitones). Adding 7 for the extra octave (4 + 7 = 11) preserves the augmented quality, yielding an Augmented 11th (#11)."
+        },
+        {
+          "id": "m2-c1-q2",
+          "question": "What happens to the interval quality when a Perfect 5th (C to G, 7 semitones) is narrowed by one semitone to C–Gb (6 semitones)?",
+          "options": [
+            "It becomes a Minor 5th",
+            "It becomes a Diminished 5th",
+            "It becomes an Augmented 4th",
+            "It becomes a Major 4th"
+          ],
+          "correctIndex": 1,
+          "explanation": "Perfect intervals (1, 4, 5, 8) never use 'minor' or 'major' labels; shrinking C–G by one chromatic half step while keeping the 5-letter span C–D–E–F–G produces a Diminished 5th (C–Gb)."
+        },
+        {
+          "id": "m2-c1-q3",
+          "question": "Why are C–F# (Augmented 4th) and C–Gb (Diminished 5th) spelled differently even though both are played at the exact same 6-semitone fret distance?",
+          "options": [
+            "C–F# is 7 semitones while C–Gb is 5 semitones",
+            "They are enharmonic equivalents whose spelling reflects diatonic letter distance: C–D–E–F (4 letters = Augmented 4th) vs. C–D–E–F–G (5 letters = Diminished 5th)",
+            "C–F# can only be played ascending and C–Gb can only be played descending",
+            "F# only exists on Strings 1–3 while Gb only exists on Strings 4–6"
+          ],
+          "correctIndex": 1,
+          "explanation": "Numeric interval size counts inclusive alphabet letters: four letters (C to F#) makes an Augmented 4th, whereas five letters (C to Gb) makes a Diminished 5th."
+        }
+      ],
+      "guidedExercise": {
+        "title": "Simple-to-Compound Expansion Drill (2→9, 4→11, 6→13) from One Anchor Bass",
+        "sourceCitation": "[Tagliarino · Workbook, Ch. 12, p. 39]",
+        "pdfPage": 39,
+        "setup": "Interactive fretboard set to C Major (Ionian). Anchor your index finger on C at String 5 fret 3 and let the bass root sustain while testing upper voices.",
+        "steps": [
+          "Play the simple Major 2nd C–D (Str 5 fr 3 + Str 3 open or Str 5 fr 5 melodically), then pluck the compound Major 9th C–D together (Str 5 fr 3 + Str 2 fr 3) and hear the cluster clear into bell-like space.",
+          "Play the simple Perfect 4th C–F (Str 5 fr 3 + Str 4 fr 3), then pluck the compound Perfect 11th C–F (Str 5 fr 3 + Str 2 fr 6) followed by Lydian Sharp 11th C–F# (Str 5 fr 3 + Str 2 fr 7).",
+          "Play the simple Major 6th C–A (Str 5 fr 3 + Str 3 fr 2), then pluck the compound Major 13th C–A (Str 5 fr 3 + Str 1 fr 5).",
+          "Transpose the 9th, #11th, and 13th dyads up two frets to D (Str 5 fr 5) while naming each compound interval aloud."
+        ],
+        "preset": {
+          "key": "C",
+          "scaleId": "ionian"
+        }
+      },
+      "application": {
+        "challenge": "Over this atmospheric C–Am–F–G progression, voice every chord as a wide two- or three-note compound-interval texture: emphasize the `9th` on C (`C–G–D`), the `9th` or `11th` on Am (`A–E–B`), the `#11th` (`B`) on F (`F–C–B`), and the `13th` (`E`) on G (`G–B–E`).",
+        "milestoneCue": "Your wide compound-interval grips sound open, modern, and cinematic without needing thick six-string strumming.",
+        "timeSignature": "4/4",
+        "recommendedBpm": 72,
+        "progression": [
+          {
+            "chord": "Cadd9",
+            "roman": "Iadd9",
+            "beats": 4,
+            "lyric": "Second blooms into a ninth"
+          },
+          {
+            "chord": "Am9",
+            "roman": "vi9",
+            "beats": 4,
+            "lyric": "Wide above the bassline plinth"
+          },
+          {
+            "chord": "Fmaj7#11",
+            "roman": "IVmaj7#11",
+            "beats": 4,
+            "lyric": "Sharp eleven floats in air"
+          },
+          {
+            "chord": "G6",
+            "roman": "V13",
+            "beats": 4,
+            "lyric": "Thirteenth shines with open flair"
+          }
+        ]
+      }
+    },
+    "interval-inversion-consonance-vs-dissonance": {
+      "conceptId": "interval-inversion-consonance-vs-dissonance",
+      "theoryParagraphs": [
+        "**Inverting an interval** means flipping the vertical register order of its two pitches—either raising the lower note up an octave or dropping the upper note down an octave `[Hutchinson · 21st-Century, p. 48]`. Two mathematical symmetries govern every simple interval inversion without exception: **the Rule of Nine** (the old and new interval numbers always sum to **`9`**, while their semitone widths sum to **`12`**) and **Quality Reversal** (`Major ↔ Minor`, `Augmented ↔ Diminished`, while **`Perfect` remains `Perfect`**) `[Hutchinson · 21st-Century, p. 48]`.",
+        "Because of the Rule of Nine, **`2nds` invert into `7ths`** (`2 + 7 = 9`), **`3rds` invert into `6ths`** (`3 + 6 = 9`), and **`4ths` invert into `5ths`** (`4 + 5 = 9`) `[Harrison · CMT 1, p. 60]`. For example, `C` up to `E` is a **Major 3rd** (`4` semitones); flipping `C` above `E` (`E` up to `C`) produces a **Minor 6th** (`8` semitones: `3 + 6 = 9`, `4 + 8 = 12`, `Major → Minor`) `[Hutchinson · 21st-Century, p. 48]`. Only the **tritone** (`6` semitones) divides the octave exactly in half (`6 + 6 = 12`), inverting an **Augmented 4th** (`C–F#`) into a **Diminished 5th** (`F#–C`) of identical acoustic width `[Hutchinson · 21st-Century, p. 48]`.",
+        "For guitarists and songwriters, interval inversion is a practical **acoustic spacing tool** grounded in **consonance vs. dissonance** `[Goodrick · Advancing, p. 10]`. Acoustic theory divides harmonic intervals into three tension tiers: **Perfect Consonances** (`P1`, `P8`, `P5`—hollow, fused stability), **Imperfect Consonances** (`M3`, `m3`, `M6`, `m6`—warm, sweet tonal richness), and **Dissonances** (`m2`, `M2`, `m7`, `M7`, and the `A4/d5` tritone—active friction demanding motion or coloristic shimmer) `[Hutchinson · 21st-Century, p. 409]`.",
+        "Notice how inversion preserves consonance family while radically transforming **clarity in low vs. high guitar registers**: two guitars or a low fingerstyle double-stop playing **3rds** on wound Strings 6 and 5 easily sound muddy, whereas inverting those exact same pitch pairs into **6ths** across Strings 4 and 2 (skipping String 3) produces the iconic crystal-clear double-stop chime of soul, country, blues, and rock rhythm guitar `[Goodrick · Advancing, p. 10]`."
+      ],
+      "highlights": [
+        {
+          "term": "Rule of Nine & Semitone Sum of 12",
+          "explanation": "An interval and its inversion always add up to 9 in diatonic number (2+7, 3+6, 4+5) and 12 in chromatic semitones.",
+          "citation": "[Hutchinson · 21st-Century, p. 48]"
+        },
+        {
+          "term": "Quality Reversal Law",
+          "explanation": "Inverting flips Major ↔ Minor and Augmented ↔ Diminished, while Perfect intervals remain Perfect (P4 ↔ P5).",
+          "citation": "[Hutchinson · 21st-Century, p. 48]"
+        },
+        {
+          "term": "3rds-to-6ths Guitar Clarity",
+          "explanation": "Inverting close 3rds into wide 6ths preserves warm imperfect consonance while eliminating low-mid frequency mud on guitar.",
+          "citation": "[Goodrick · Advancing, p. 10]"
+        }
+      ],
+      "audioExamples": [
+        {
+          "label": "Hear Inversion Pairs Flip: M3 → m6, P4 → P5, M2 → m7",
+          "caption": "Listen to C–E (M3) flip to E–C (m6), C–F (P4) flip to F–C (P5), and sharp C–D rub (M2) soften into a bluesy D–C (m7).",
+          "playback": "sequence",
+          "midiGroups": [
+            [48, 52],
+            [52, 60],
+            [48, 53],
+            [53, 60],
+            [48, 50],
+            [50, 60]
+          ]
+        },
+        {
+          "label": "Hear Consonance-to-Dissonance Gradient (P5 → M6 → m7 → Tritone → m2)",
+          "caption": "Experience harmonic tension climb step-by-step from fused open P5 through warm M6, mellow m7, unstable tritone, and biting m2.",
+          "playback": "sequence",
+          "midiGroups": [
+            [48, 55],
+            [48, 57],
+            [48, 58],
+            [48, 54],
+            [59, 60]
+          ]
+        }
+      ],
+      "visualTable": {
+        "title": "Interval Inversion Pairs & Acoustic Consonance Gradient",
+        "caption": "How every simple interval flips under the Rule of Nine and behaves harmonically on guitar.",
+        "columns": [
+          "Original Interval",
+          "Inverted Partner (Sum = 9)",
+          "Semitone Split (Sum = 12)",
+          "Acoustic Stability Tier",
+          "Guitar Voicing Application"
+        ],
+        "rows": [
+          [
+            "Perfect 4th (P4)",
+            "Perfect 5th (P5)",
+            "5 + 7 = 12",
+            "Context-Dependent / Perfect Consonance",
+            "Inverted power chords (5th in bass, Str 4+3 same fret) for Smoke-on-the-Water crunch"
+          ],
+          [
+            "Major 3rd (M3)",
+            "Minor 6th (m6)",
+            "4 + 8 = 12",
+            "Imperfect Consonance (warm & lyrical)",
+            "Soul/R&B 6th double-stops on Strings 3 & 1 or 4 & 2"
+          ],
+          [
+            "Minor 3rd (m3)",
+            "Major 6th (M6)",
+            "3 + 9 = 12",
+            "Imperfect Consonance (sweet & open)",
+            "Steve Cropper / Hendrix sliding 6ths across major/minor chords"
+          ],
+          [
+            "Major 2nd (M2)",
+            "Minor 7th (m7)",
+            "2 + 10 = 12",
+            "Mild Dissonance (colorful & buoyant)",
+            "Close harp-rub M2 vs. roomy dominant/Dorian m7 shell"
+          ],
+          [
+            "Minor 2nd (m2) / Tritone (A4)",
+            "Major 7th (M7) / Tritone (d5)",
+            "1 + 11 = 12 | 6 + 6 = 12",
+            "Sharp / Restless Dissonance",
+            "M7 softens m2 clash into lush maj7 dreaminess; tritone drives V7→I"
+          ]
+        ]
+      },
+      "bookFigures": [
+        {
+          "bookMatch": "Hutchinson · 21st-Century",
+          "pdfPage": 48,
+          "citationLabel": "Hutchinson · 21st-Century, Ch. 5, p. 48",
+          "caption": "Chapter 5 lays out the exact numerical and quality inversion rules alongside augmented and diminished interval symmetries."
+        },
+        {
+          "bookMatch": "Harrison · CMT 1",
+          "pdfPage": 60,
+          "citationLabel": "Harrison · CMT 1, Ch. 2, p. 60",
+          "caption": "Harrison demonstrates step-by-step recognition of inverted intervals above any bass reference pitch."
+        }
+      ],
+      "quiz": [
+        {
+          "id": "m2-c2-q1",
+          "question": "If you take a Minor 7th interval (D3 up to C4, 10 semitones) and invert it by moving D3 up one octave to D4 (C4 up to D4), what interval is produced?",
+          "options": [
+            "Minor 2nd (1 semitone)",
+            "Major 2nd (2 semitones)",
+            "Major 6th (9 semitones)",
+            "Diminished 2nd (0 semitones)"
+          ],
+          "correctIndex": 1,
+          "explanation": "By the Rule of Nine, 9 - 7 = 2 (a 2nd), 12 - 10 = 2 semitones, and Minor flips to Major—yielding a Major 2nd (C4 to D4)."
+        },
+        {
+          "id": "m2-c2-q2",
+          "question": "Which group lists ONLY Imperfect Consonances—the intervals prized for sweet, parallel harmonized guitar double-stops?",
+          "options": [
+            "Perfect 4th, Perfect 5th, Octave",
+            "Minor 2nd, Major 7th, Augmented 4th",
+            "Major 3rd, Minor 3rd, Major 6th, Minor 6th",
+            "Major 2nd, Minor 7th, Diminished 5th"
+          ],
+          "correctIndex": 2,
+          "explanation": "Major and minor 3rds along with their inversions—minor and major 6ths—constitute the four imperfect consonances, providing clear tonal warmth without hollow fifths or harsh dissonance."
+        },
+        {
+          "id": "m2-c2-q3",
+          "question": "Why does inverting a close B–C Minor 2nd (1 semitone) into a C–B Major 7th (11 semitones) make the harmony sound dreamy and playable inside a Cmaj7 guitar chord?",
+          "options": [
+            "Because C and B become enharmonically identical",
+            "Because spreading the semitone friction across 11 semitones removes the tight acoustic beating of adjacent pitches while preserving poignant leading-tone shimmer",
+            "Because a Major 7th has the same frequency ratio as an octave",
+            "Because Major 7ths are Perfect Consonances"
+          ],
+          "correctIndex": 1,
+          "explanation": "Adjacent semitones (B3–C4) beat intensely against each other, whereas inverting to C3–B3 (Major 7th) opens an 11-semitone register cushion that turns harsh clash into lush maj7 glow."
+        }
+      ],
+      "guidedExercise": {
+        "title": "Harmonized 3rds Inverted into Soulful 6th Double-Stops in C Major",
+        "sourceCitation": "[Hutchinson · 21st-Century, Ch. 5, p. 48]",
+        "pdfPage": 48,
+        "setup": "Set the interactive fretboard to C Major (Ionian). Use hybrid picking (pick + middle finger) or thumb + index finger so both notes of every dyad speak simultaneously.",
+        "steps": [
+          "First play the diatonic scale harmonized in close 3rds on Strings 3 & 2: C–E (fr 5/5), D–F (fr 7/6), E–G (fr 9/8), F–A (fr 10/10), G–B (fr 12/12).",
+          "Now INVERT every 3rd into a 6th on Strings 3 & 1 by moving the lower note up an octave onto String 1 (muting String 2): E–C (Str 3 fr 9 + Str 1 fr 8 = `m6`), F–D (fr 10/10 = `M6`), G–E (fr 12/12 = `M6`), A–F (fr 14/13 = `m6`), B–G (fr 4/3 = `m6`).",
+          "Notice the physical Rule of Nine under your fingers: `M3` (same fret on Str 3–2) flipped into `m6` (1-fret slant on Str 3–1), and `m3` (1-fret slant on Str 3–2) flipped into `M6` (same fret on Str 3–1)!",
+          "Contrast that sweet 6th consonance by striking the diatonic tritone F–B (Str 4 fr 3 + Str 3 fr 4) and resolving it inward by half steps to the Major 3rd E–C (Str 4 fr 2 + Str 3 fr 5)."
+        ],
+        "preset": {
+          "key": "C",
+          "scaleId": "ionian"
+        }
+      },
+      "application": {
+        "challenge": "Weave a classic R&B/soul 6th-interval double-stop hook on Strings 3 and 1 over this C–G–Am–F progression, sliding into each chord's target 6th dyad (`E–C` over C, `B–G` or `D–B` over G, `C–A` over Am, `A–F` over F).",
+        "milestoneCue": "Every 6th double-stop chimes cleanly with String 2 silently muted, outlining all four chord changes with two-note elegance.",
+        "timeSignature": "4/4",
+        "recommendedBpm": 80,
+        "progression": [
+          {
+            "chord": "C",
+            "roman": "I",
+            "beats": 4,
+            "lyric": "Flip the third into a sixth"
+          },
+          {
+            "chord": "G",
+            "roman": "V",
+            "beats": 4,
+            "lyric": "Slide the double-stops betwixt"
+          },
+          {
+            "chord": "Am",
+            "roman": "vi",
+            "beats": 4,
+            "lyric": "Sweet imperfect consonance"
+          },
+          {
+            "chord": "F",
+            "roman": "IV",
+            "beats": 4,
+            "lyric": "Two pure voices lead the dance"
+          }
+        ]
+      }
+    },
+    "relative-ear-training-via-song-association": {
+      "conceptId": "relative-ear-training-via-song-association",
+      "theoryParagraphs": [
+        "While **absolute (perfect) pitch**—naming an isolated frequency with zero external reference—is a rare neurological trait, **relative pitch** is a learnable skill shared by virtually every great improviser and songwriter `[Kolb · Theory, p. 29]`. Relative pitch measures each new note by comparing its **intervallic character** against a reference pitch or tonal center, bridging the gap between the music in your imagination and your fingers on the fretboard `[Govan · Creative 1, p. 11]`.",
+        "Tom Kolb introduces **Song Association** as the fastest launchpad for instant interval recognition: anchoring each of the twelve ascending and twelve descending chromatic intervals to the opening two-note leap of an unforgettable melody you already hold in long-term memory `[Kolb · Theory, p. 29]`. For example, hearing an ascending `5`-semitone call immediately evokes *\"Here Comes the Bride\"* (**Perfect 4th**); `6` semitones evokes *\"The Simpsons\"* (**Tritone / `d5`/`A4`**); `7` semitones evokes *\"2001: A Space Odyssey\"* or *\"Twinkle, Twinkle\"* (**Perfect 5th**); and `9` semitones evokes the horn riff of *\"Soul Man\"* (**Major 6th**) `[Kolb · Theory, p. 29]`.",
+        "Crucially, **ascending and descending versions of the exact same interval feel emotionally distinct** and require separate melodic hooks `[Kolb · Theory, p. 29]`. A descending **Minor 3rd** (`-3` semitones) rings immediately as the opening vocal of *\"Hey Jude\"*; a descending **Major 3rd** (`-4` semitones) is *\"Summertime\"*; and a descending **Tritone** (`-6` semitones) is Jimi Hendrix's blues opener *\"Red House\"* `[Kolb · Theory, p. 29]`.",
+        "Unlike passive paper-only dictation, Kolb's guitar ear-training method insists that **ear and fretboard train together** `[Kolb · Theory, p. 30]`. When you hear an interval above a known anchor (such as `C` at String 6 fret `8`), you first **sing both pitches back**, identify the interval via its melodic cue, and immediately **execute its physical fretboard shape**—fusing auditory recognition directly with motor action `[Vogl · Theory, p. 20]`."
+      ],
+      "highlights": [
+        {
+          "term": "Relative Pitch Comparison",
+          "explanation": "Recognizing and reproducing melodies and harmonies by hearing exact pitch distances relative to a reference root or tonic.",
+          "citation": "[Kolb · Theory, p. 29]"
+        },
+        {
+          "term": "Directional Song Association",
+          "explanation": "Pairing every ascending AND descending interval (1 to 12 semitones) with a familiar 2-note song opening stored permanently in auditory memory.",
+          "citation": "[Kolb · Theory, p. 29]"
+        },
+        {
+          "term": "Hear → Sing → Locate Loop",
+          "explanation": "Completing ear training directly on the guitar neck by vocalizing an interval and immediately mapping its fret geometry from an anchor pitch.",
+          "citation": "[Kolb · Theory, p. 30]"
+        }
+      ],
+      "audioExamples": [
+        {
+          "label": "Hear Kolb Drill #1 Ascending Prompts from C3: P5, M3, M6, m3, m7",
+          "caption": "Anchored on C3 (Str 6 fret 8, MIDI 48), test your ear on Kolb's exact opening five intervals: P5 (G), M3 (E), M6 (A), m3 (Eb), and m7 (Bb).",
+          "playback": "sequence",
+          "midiGroups": [
+            [48, 55],
+            [48, 52],
+            [48, 57],
+            [48, 51],
+            [48, 58]
+          ]
+        },
+        {
+          "label": "Hear Descending Interval Signatures from C4: m3 (Hey Jude), M3 (Summertime), d5 (Red House)",
+          "caption": "Listen from C4 (MIDI 60) downward to A3 (-3, Hey Jude), Ab3 (-4, Summertime), and Gb3 (-6, Red House).",
+          "playback": "sequence",
+          "midiGroups": [
+            [60, 57],
+            [60, 56],
+            [60, 54]
+          ]
+        }
+      ],
+      "visualTable": {
+        "title": "Kolb's Canonical Ascending & Descending Song-Association Matrix",
+        "caption": "Authentic two-note melodic anchors from Kolb Ch. 4 paired with fret targets from C at String 6 fret 8.",
+        "columns": [
+          "Interval",
+          "Semitones",
+          "Ascending Song Anchor",
+          "Descending Song Anchor",
+          "Target from C (Str 6 fr 8)"
+        ],
+        "rows": [
+          [
+            "Minor 2nd (m2)",
+            "1",
+            "Theme from 'Jaws'",
+            "Theme from 'Jurassic Park'",
+            "Up: Db (Str 6 fr 9) | Down: B (Str 6 fr 7)"
+          ],
+          [
+            "Minor / Major 3rd",
+            "3 / 4",
+            "m3: 'Greensleeves' | M3: 'When the Saints'",
+            "m3: 'Hey Jude' | M3: 'Summertime'",
+            "Up Eb: Str 5 fr 6 | Up E: Str 5 fr 7"
+          ],
+          [
+            "Perfect 4th / Tritone",
+            "5 / 6",
+            "P4: 'Here Comes the Bride' | d5: 'The Simpsons'",
+            "P4: 'The Wave' | d5: 'Red House' (Hendrix)",
+            "Up F: Str 5 fr 8 | Up Gb: Str 5 fr 9"
+          ],
+          [
+            "Perfect 5th (P5)",
+            "7",
+            "'2001: A Space Odyssey'",
+            "'Flintstones' theme opening leap",
+            "Up G: Str 5 fr 10"
+          ],
+          [
+            "Major 6th / Minor 7th",
+            "9 / 10",
+            "M6: 'Soul Man' riff | m7: 'Star Trek' theme",
+            "M6: 'Nobody Knows the Trouble' | m7: 'Watermelon Man'",
+            "Up A: Str 4 fr 7 | Up Bb: Str 4 fr 8"
+          ]
+        ]
+      },
+      "bookFigures": [
+        {
+          "bookMatch": "Kolb · Theory",
+          "pdfPage": 29,
+          "citationLabel": "Kolb · Theory, Ch. 4, p. 29",
+          "caption": "Kolb's complete Ascending and Descending Interval Song-Association catalog for developing rapid relative pitch."
+        },
+        {
+          "bookMatch": "Kolb · Theory",
+          "pdfPage": 30,
+          "citationLabel": "Kolb · Theory, Ch. 4, p. 30",
+          "caption": "Ear Training Drill #1 (Fig. 10): transcribing and playing melodic-then-harmonic intervals above C at the 8th fret of String 6."
+        }
+      ],
+      "quiz": [
+        {
+          "id": "m2-c3-q1",
+          "question": "You hear a bass guitarist play E2 followed by an ascending leap that matches the opening horn riff of 'Soul Man' (9 semitones). Which note did the bassist jump to, and where does it sit relative to E at String 5 fret 7?",
+          "options": [
+            "C (Minor 6th) at String 3 fret 5",
+            "C# (Major 6th) at String 3 fret 6",
+            "D (Minor 7th) at String 3 fret 7",
+            "B (Perfect 5th) at String 4 fret 9"
+          ],
+          "correctIndex": 1,
+          "explanation": "'Soul Man' begins with an ascending Major 6th (9 semitones). Nine semitones above E is C#, located on String 3 fret 6 (skipping String 4, -1 fret from E at Str 5 fr 7)."
+        },
+        {
+          "id": "m2-c3-q2",
+          "question": "A vocal melody begins on G4 and drops by the exact opening interval of 'Hey Jude' ('Hey → Jude'). What interval and target pitch did the singer descend to?",
+          "options": [
+            "Descending Major 2nd to F4",
+            "Descending Minor 3rd to E4",
+            "Descending Major 3rd to Eb4",
+            "Descending Perfect 4th to D4"
+          ],
+          "correctIndex": 1,
+          "explanation": "The first two notes of 'Hey Jude' form a descending Minor 3rd (-3 semitones); descending 3 semitones from G4 lands on E4."
+        },
+        {
+          "id": "m2-c3-q3",
+          "question": "In Kolb's Ear Training Drill #1, why do you play each recognized interval on the guitar immediately after hearing and singing it rather than only writing its name on paper?",
+          "options": [
+            "Because guitarists do not use interval names",
+            "To hardwire the auditory sound of each interval directly to its visual/tactile fretboard shape so your fingers can play melodies by ear in real time",
+            "To test whether the guitar is in tune",
+            "Because harmonic intervals cannot be written on staff paper"
+          ],
+          "correctIndex": 1,
+          "explanation": "Linking the heard interval immediately to its physical fretboard coordinate builds direct ear-to-hand translation for improvisation and transcription."
+        }
+      ],
+      "guidedExercise": {
+        "title": "Kolb's 8th-Fret C Anchor Sing-and-Find Interval Drill",
+        "sourceCitation": "[Kolb · Theory, Ch. 4, p. 30]",
+        "pdfPage": 30,
+        "setup": "Interactive fretboard set to C Major (Ionian). Place your middle or index finger on C3 at String 6 fret 8 as your constant home anchor.",
+        "steps": [
+          "Pluck C3 (String 6 fret 8), then BEFORE fretting the second note, sing the opening leap of 'Soul Man' (Major 6th) above C. Now test your sung pitch at String 4 fret 7 (`A`) to verify accuracy.",
+          "Return to C3 (String 6 fret 8), sing the opening leap of 'The Simpsons' (Augmented 4th / tritone) above C, then verify at String 5 fret 9 (`F#/Gb`).",
+          "Run Kolb's Fig. 10 five-interval sequence from Str 6 fret 8, playing each pair first melodically (one by one) and then harmonically (together): `P5` (Str 5 fr 10), `M3` (Str 5 fr 7), `M6` (Str 4 fr 7), `m3` (Str 5 fr 6), and `m7` (Str 4 fr 8).",
+          "Close your eyes, pick any random fret between frets 6 and 10 on Strings 5 or 4 against C3, name the interval solely by ear, then open your eyes to check."
+        ],
+        "preset": {
+          "key": "C",
+          "scaleId": "ionian"
+        }
+      },
+      "application": {
+        "challenge": "Compose a memorable 4-bar vocal-style guitar hook over C–Am–F–G where every bar opens with a distinct, intentionally sung wide interval leap: an ascending `M6` ('Soul Man') over C, a descending `m3` ('Hey Jude') over Am, an ascending `P4` ('Here Comes the Bride') over F, and a `P5` leap over G.",
+        "milestoneCue": "You can sing your 4-bar guitar melody away from the instrument and play it verbatim on the first try because every leap is anchored by ear.",
+        "timeSignature": "4/4",
+        "recommendedBpm": 78,
+        "progression": [
+          {
+            "chord": "C",
+            "roman": "I",
+            "beats": 4,
+            "lyric": "Leap a major sixth to A"
+          },
+          {
+            "chord": "Am",
+            "roman": "vi",
+            "beats": 4,
+            "lyric": "Drop a minor third and stay"
+          },
+          {
+            "chord": "F",
+            "roman": "IV",
+            "beats": 4,
+            "lyric": "Fourth ascends across the bar"
+          },
+          {
+            "chord": "G",
+            "roman": "V",
+            "beats": 4,
+            "lyric": "Sing it first, then play guitar"
+          }
+        ]
+      }
+    },
+    "determining-key-centers-tonic-gravity": {
+      "conceptId": "determining-key-centers-tonic-gravity",
+      "theoryParagraphs": [
+        "A **key** is far more than a static list of seven notes—it is a dynamic gravitational field in which a collection of pitches and chords pulls toward one central home pitch called the **tonic** `[Kachulis · Harmony, p. 50]`. When improvising or writing melodies over chord changes, Tom Kolb calls grouping consecutive chords under their shared tonal umbrella **the key-center approach** `[Kolb · Theory, p. 54]`. Yet guitarists routinely misidentify key centers by assuming that **the first chord of a song must be the key** `[Edwards · Fretboard Logic, p. 75]`.",
+        "Countless classic progressions begin away from the tonic: *\"Sweet Home Alabama\"* (`D – C – G`) and *\"Can't Find My Way Home\"* start on `V` or `IV` before settling on `G`; jazz standards frequently open on **`ii7 – V7 – Imaj7`** (`Bm7 – E7 – Amaj7` is in **`A` Major**, not `B` Minor); and descending pop loops like `Dmaj7 – C#m7 – Bm7 – Amaj7` (`IVmaj7 – iii7 – ii7 – Imaj7`) only arrive home on bar 4 `[Kolb · Theory, p. 55]`.",
+        "Kolb teaches three diagnostic **structural clues** that pinpoint a progression's parent major/relative-minor scale instantaneously `[Kolb · Theory, p. 55]`. First, **two Major triads a whole step apart** (`F` and `G`, or `D` and `E`) can only be **`IV` and `V`** in a single diatonic major scale (`C` major and `A` major, respectively)—or `bVI` and `bVII` in its relative minor `[Kolb · Theory, p. 57]`. Second, **two Minor triads a whole step apart** (`Dm–Em` or `Em–F#m`) are either `ii–iii` or `iii–vi`? Wait—only **`ii` and `iii`** sit a whole step apart as minor chords (`Dm` and `Em` in `C` major)! Third, among seventh chords, **only one Dominant `7` chord (`V7`) and one Half-Diminished chord (`viiø7`)** exist naturally in a major scale `[Kolb · Theory, p. 55]`.",
+        "Once structural clues narrow the pitch pool to a relative pair (e.g., `C` Major vs. `A` Minor, or `D` Dorian / `G` Mixolydian), **tonic gravity by ear** makes the final verdict `[Edwards · Fretboard Logic, p. 75]`. Play the progression, pause at the phrase ending, and sing the single bass note and chord where all forward motion feels **completely at rest**: if `Am` feels like home (especially reinforced by an `E7` dominant cadence), the key center is **`A` Minor**, even if no `E7` appeared until the turnaround `[Kolb · Theory, p. 56]`."
+      ],
+      "highlights": [
+        {
+          "term": "First-Chord Fallacy",
+          "explanation": "Songs regularly open on IV, ii7, vi, or V; tonal home is determined by harmonic gravity and cadential resolution, never automatically by bar 1.",
+          "citation": "[Kolb · Theory, p. 55]"
+        },
+        {
+          "term": "Whole-Step Major Pair Clue (IV & V)",
+          "explanation": "In any diatonic major key, IV and V are the ONLY two major triads separated by a whole step (e.g., C and D major triads prove the parent scale is G Major / E Minor).",
+          "citation": "[Kolb · Theory, p. 57]"
+        },
+        {
+          "term": "Unique V7 Signature",
+          "explanation": "A diatonic major scale produces only one Dominant 7th chord—on degree V—so spotting E7 inside Dmaj7–Bm7–E7–Amaj7 immediately identifies A Major.",
+          "citation": "[Kolb · Theory, p. 55]"
+        }
+      ],
+      "audioExamples": [
+        {
+          "label": "Hear IVmaj7 → iii7 → ii7 → Imaj7 (Dmaj7–C#m7–Bm7–Amaj7) Resolve to A",
+          "caption": "Even though bar 1 opens brightly on Dmaj7, listen to the stepwise descent pull unmistakably downward until Amaj7 lands as true home.",
+          "playback": "sequence",
+          "midiGroups": [
+            [50, 57, 61, 66],
+            [49, 56, 59, 64],
+            [47, 54, 57, 62],
+            [45, 52, 56, 61]
+          ]
+        },
+        {
+          "label": "Hear Same Pitch Pool Pull to Two Different Tonics: C Major vs. A Minor",
+          "caption": "Compare Dm7–G7–Cmaj7 (gravity resting on C) against Bm7b5–E7–Am7 (gravity resting firmly on A).",
+          "playback": "sequence",
+          "midiGroups": [
+            [50, 53, 57, 60],
+            [43, 53, 55, 59],
+            [48, 55, 59, 64],
+            [47, 53, 57, 62],
+            [40, 52, 56, 59],
+            [45, 52, 55, 60]
+          ]
+        }
+      ],
+      "visualTable": {
+        "title": "Diagnostic Chord-Pair Fingerprints for Instant Key-Center Detection",
+        "caption": "How specific chord combinations narrow down the exact parent major/minor key on sight and by ear.",
+        "columns": [
+          "Observed Chord Clue",
+          "Diatonic Roman Identity",
+          "Example Chords",
+          "Deduced Parent Key",
+          "Ear Check for Relative Minor"
+        ],
+        "rows": [
+          [
+            "Two Major Triads 1 Whole Step Apart",
+            "IV and V (or bVI and bVII)",
+            "F Major & G Major",
+            "C Major (or A Natural Minor)",
+            "Does progression rest on C (I) or Am (i)?"
+          ],
+          [
+            "Two Major7 Chords a Perfect 4th/5th Apart",
+            "Imaj7 and IVmaj7",
+            "Amaj7 & Dmaj7",
+            "A Major (F# Minor)",
+            "Lower-fourth root (A) is Imaj7; upper-fourth (D) is IVmaj7"
+          ],
+          [
+            "Two Minor7 Chords 1 Whole Step Apart",
+            "ii7 and iii7",
+            "Bm7 & C#m7",
+            "A Major (F# Minor)",
+            "Step down 1 whole step below ii7 (Bm7) to find Imaj7 (A)"
+          ],
+          [
+            "Single Dominant 7th Surrounded by Diatonic Chords",
+            "V7 (or V7 of relative minor)",
+            "Bm7 – E7 – Amaj7",
+            "A Major (E7 is V7 of A)",
+            "If E7 resolves to F#m, check deceptive cadence vs. C#7 in F#m"
+          ],
+          [
+            "Two Minor Triads 1 Half Step Apart?",
+            "Impossible in 1 diatonic key!",
+            "Em & Fm",
+            "Modulation or Modal Mixture (iv borrowed in C)",
+            "Signals borrowed chord or key change"
+          ]
+        ]
+      },
+      "bookFigures": [
+        {
+          "bookMatch": "Kolb · Theory",
+          "pdfPage": 54,
+          "citationLabel": "Kolb · Theory, Ch. 9, p. 54",
+          "caption": "Chapter 9 introduces Determining Key Centers—grouping chord changes by shared diatonic membership for fluent improvisation and analysis."
+        },
+        {
+          "bookMatch": "Kolb · Theory",
+          "pdfPage": 55,
+          "citationLabel": "Kolb · Theory, Ch. 9, p. 55",
+          "caption": "Kolb analyzes deceptive non-tonic openings such as Dmaj7–C#m7–Bm7–Amaj7 (IV–iii–ii–I in A Major)."
+        }
+      ],
+      "quiz": [
+        {
+          "id": "m2-c4-q1",
+          "question": "A chord chart reads: | Em7 | F#m7 | Gmaj7 | A7 |. None of those four chords is D Major, yet they all belong strictly to one parent major key. What is the parent major scale, and what Roman numerals are those four chords?",
+          "options": [
+            "E Minor (i7 – ii7 – bIIImaj7 – IV7)",
+            "D Major (ii7 – iii7 – IVmaj7 – V7)",
+            "G Major (vi7 – vii7 – Imaj7 – II7)",
+            "A Major (v7 – vi7 – bVIImaj7 – I7)"
+          ],
+          "correctIndex": 1,
+          "explanation": "Two minor 7th chords a whole step apart (Em7 and F#m7) are ii7 and iii7, followed by Gmaj7 (IVmaj7) and the unique dominant A7 (V7)—all diatonic to D Major (building clear anticipation for D)."
+        },
+        {
+          "id": "m2-c4-q2",
+          "question": "You hear a guitarist loop | Am | F | G | Am |, while another song loops | C | F | G | C |. Both progressions share the exact same IV/V pair (F and G). What establishes Am as the true key center of the first song?",
+          "options": [
+            "A comes before C in the alphabet",
+            "Phrase beginnings, hypermetric arrival, and cadential rest settle on Am as the point of tonal stability (i – bVI – bVII – i in A Natural Minor)",
+            "F Major contains an A note",
+            "Minor chords always override major chords in every progression"
+          ],
+          "correctIndex": 1,
+          "explanation": "Although C Major and A Natural Minor share the same seven diatonic pitches, metric framing and melodic/harmonic resolution anchor tonic gravity firmly on A in | Am | F | G | Am |."
+        },
+        {
+          "id": "m2-c4-q3",
+          "question": "A jazz turnaround plays | F#m7 | B7 | Emaj7 | C#m7 |. Which single chord immediately rules out A Major and proves the key center is E Major?",
+          "options": [
+            "F#m7, because F#m is never in A Major",
+            "C#m7, because C#m is never in A Major",
+            "B7 (Dominant 7th), because B is ii7 (Bm7) in A Major—only E Major has B7 as its diatonic V7 resolving to Emaj7",
+            "None; both keys have identical chords"
+          ],
+          "correctIndex": 2,
+          "explanation": "F#m7, Emaj7? Wait: in A Major, E is E7 (V7) and B is Bm7 (ii7). Having B7 (dominant 7th with D#) resolving to Emaj7 (with D#) proves E Major (`ii7 – V7 – Imaj7 – vi7`)."
+        }
+      ],
+      "guidedExercise": {
+        "title": "Non-Tonic Opening Key-Center Detective & Sing-the-Tonic Test",
+        "sourceCitation": "[Kolb · Theory, Ch. 9, p. 55]",
+        "pdfPage": 55,
+        "setup": "Set the interactive fretboard to A Major (Ionian). Keep your voice ready to hum the single resting bass pitch after strumming a progression.",
+        "steps": [
+          "Play Kolb's non-tonic progression `Dmaj7 – C#m7 – Bm7 – Amaj7` (frets 5, 4, 2, and open/5 on String 5 roots) for two cycles, then stop abruptly after `Bm7` on cycle 3.",
+          "Feel the suspended unfinished gravity hanging on `Bm7` (`ii7`), hum the pitch your ear demands for complete rest (`A`), and strum `Amaj7` to verify.",
+          "Now play `Bm7 – C#m7 – Dmaj7 – E7` (starting on `ii7` and ending on `V7` without ever playing `A`!), pause, and hum the silent tonic (`A`) before improvising a 2-bar A Major Pentatonic melody over the changes.",
+          "Notice how knowing the true key center (`A` Major) lets one unified fretboard map sail effortlessly over all four chords even when `A` isn't played until the end."
+        ],
+        "preset": {
+          "key": "A",
+          "scaleId": "ionian"
+        }
+      },
+      "application": {
+        "challenge": "Write a sophisticated 4-bar chorus loop in A Major that deliberately withholds the tonic chord until bar 4 (`Dmaj7 – C#m7 – Bm7 – Amaj7`), playing a lyrical A Major melody that floats across the descending changes and lands on the root `A` or `C#` at bar 4.",
+        "milestoneCue": "Withholding the I chord until bar 4 creates effortless forward momentum while your melody sounds completely centered in A Major from beat 1.",
+        "timeSignature": "4/4",
+        "recommendedBpm": 80,
+        "progression": [
+          {
+            "chord": "Dmaj7",
+            "roman": "IVmaj7",
+            "beats": 4,
+            "lyric": "Open high away from home"
+          },
+          {
+            "chord": "C#m7",
+            "roman": "iii7",
+            "beats": 4,
+            "lyric": "Stepwise downward as we roam"
+          },
+          {
+            "chord": "Bm7",
+            "roman": "ii7",
+            "beats": 4,
+            "lyric": "Gravity begins to pull"
+          },
+          {
+            "chord": "Amaj7",
+            "roman": "Imaj7",
+            "beats": 4,
+            "lyric": "Tonic lands serene and full"
+          }
+        ]
+      }
+    },
+    "stability-change-tension-leading-tone-harmonic-pull": {
+      "conceptId": "stability-change-tension-leading-tone-harmonic-pull",
+      "theoryParagraphs": [
+        "Roman numerals become genuinely musical only when you stop hearing them as mathematical labels and start experiencing them as **three energetic states**: **Stability (Tonic)**, **Change / Departure (Subdominant)**, and **Tension / Return Pull (Dominant)** `[George · Color Theory, p. 11]`. Every compelling harmonic progression works like a story arc—establishing a grounded home (`Stability`), stepping outward into open motion (`Change`), building magnetic urgency (`Tension`), and releasing back into rest `[Hutchinson · 21st-Century, p. 91]`.",
+        "Where does that magnetic urgency come from physically? Inside a major scale (`1–2–3–4–5–6–7`), scale degrees **`1`, `3`, and `5`** form the stable tonic triad pillar, while the remaining active degrees lean toward those pillars via **half-step gravity** `[Kachulis · Harmony, p. 50]`. Degree **`7` (the leading tone)** sits just one semitone below `1` (`B → C` in `C` major), pulling strongly upward into the tonic; simultaneously, degree **`4`** sits just one semitone above `3` (`F → E`), pulling downward into the major third `[Vogl · Theory, p. 74]`.",
+        "When you stack the **`V7` dominant seventh chord** (`G–B–D–F` in `C` major), it captures **both active half-step tendency tones at once**—forming the volatile **diatonic tritone (`B` against `F`)** between its `3rd` and `b7th` `[Vogl · Theory, p. 74]`. Resolving `G7 → C` releases both springs simultaneously in contrary motion: `B` (`7`) steps up one fret to `C` (`1`), while `F` (`4`) steps down one fret to `E` (`3`), delivering the unmistakable acoustic \"exhale\" of tonal music `[Kachulis · Harmony, p. 53]`.",
+        "By contrast, the **Subdominant (`IV` or `ii`)** state (`F` major `F–A–C` or `Dm` `D–F–A`) contains degree `4` (`F`) *without* the leading tone `7` (`B`), producing an open feeling of **journeying or lifting away from home** (`Change`) without sharp tritone urgency `[George · Color Theory, p. 12]`. Songwriters deliberately pace these three energies—lingering in `Stability ↔ Change` (`I ↔ IV`) during reflective verses, then deploying full `Tension` (`V` or `V7`) when a pre-chorus demands unstoppable arrival into the chorus `[Kachulis · Harmony, p. 53]`."
+      ],
+      "highlights": [
+        {
+          "term": "Three Energetic States",
+          "explanation": "Tonic = Stability/Home (I, vi); Subdominant = Change/Motion Away (IV, ii); Dominant = Tension/Magnetic Pull Home (V, V7, vii°).",
+          "citation": "[George · Color Theory, p. 11]"
+        },
+        {
+          "term": "Leading Tone (7 → 1) & Fa-Mi Pull (4 → 3)",
+          "explanation": "The two natural half steps of the major scale turn degree 7 into an upward spring toward 1 and degree 4 into a downward spring toward 3.",
+          "citation": "[Vogl · Theory, p. 74]"
+        },
+        {
+          "term": "The Dominant Tritone Engine",
+          "explanation": "Inside V7 (e.g., G7 = G–B–D–F), the 6-semitone tritone between 3rd (B) and b7th (F) resolves in contrary half steps directly to the 1 and 3 of the tonic chord (C–E).",
+          "citation": "[Kachulis · Harmony, p. 53]"
+        }
+      ],
+      "audioExamples": [
+        {
+          "label": "Hear Stability → Change → Tension → Stability (Cmaj7 → Fmaj7 → G7 → C)",
+          "caption": "Feel the calm rest of C, the open horizon lift of F, the coiled tritone urgency of G7, and the satisfying release back to C.",
+          "playback": "sequence",
+          "midiGroups": [
+            [48, 52, 55, 60],
+            [41, 53, 57, 60],
+            [43, 53, 55, 59],
+            [48, 52, 55, 60]
+          ]
+        },
+        {
+          "label": "Hear Exposed Tritone Springs (F & B) Collapse Inward by Half Steps to (E & C)",
+          "caption": "Stripped to two voices, hear F3–B3 (6 semitones) resolve in contrary 1-fret motion to E3–C4 (Minor 6th of C Major).",
+          "playback": "sequence",
+          "midiGroups": [
+            [53, 59],
+            [52, 60]
+          ]
+        }
+      ],
+      "visualTable": {
+        "title": "Energetic States & Scale-Degree Tendency Map in C Major",
+        "caption": "How individual scale-degree pulls give Tonic, Subdominant, and Dominant chords their emotional motion.",
+        "columns": [
+          "Harmonic State",
+          "Primary Chords",
+          "Active Tendency Degrees Present",
+          "Emotional / Dramatic Sensation",
+          "Classic Resolution Trajectory"
+        ],
+        "rows": [
+          [
+            "Stability (Tonic)",
+            "C (I), Am (vi), Em (iii)",
+            "Anchored on 1 (C), 3 (E), 5 (G)",
+            "Grounded, resolved, centered at rest",
+            "Can stay put or step freely into Change or Tension"
+          ],
+          [
+            "Change (Subdominant)",
+            "F (IV), Dm (ii)",
+            "Degree 4 (F) & 6 (A) — NO leading tone 7",
+            "Lift, departure, widening horizon, warm motion",
+            "Progresses intensify into Tension (V7) or soften gently to I (plagal)"
+          ],
+          [
+            "Gentle Tension (Triadic V)",
+            "G (V)",
+            "Leading tone 7 (B) — no degree 4 tritone yet",
+            "Bright, expectant poise awaiting answer",
+            "B steps +1 fret up to C (1) on downbeat"
+          ],
+          [
+            "Maximum Tension (V7 / vii°)",
+            "G7 (V7), Bdim (vii°)",
+            "BOTH 7 (B) AND 4 (F) forming 6-semitone tritone",
+            "Urgent magnetic pull demanding resolution",
+            "B → C (+1 fret) and F → E (-1 fret) simultaneously"
+          ]
+        ]
+      },
+      "bookFigures": [
+        {
+          "bookMatch": "George · Color Theory",
+          "pdfPage": 11,
+          "citationLabel": "George · Color Theory, Lesson 7, p. 11",
+          "caption": "Lesson 7 maps how diatonic chords organize around Stability, Departure, and Tension across harmonic space."
+        },
+        {
+          "bookMatch": "Vogl · Theory",
+          "pdfPage": 74,
+          "citationLabel": "Vogl · Theory, Sec. 6, p. 74",
+          "caption": "Vogl details the special function of the 5 chord (Dominant 7th) and why its naturally occurring flat-7 creates unstoppable pull home."
+        }
+      ],
+      "quiz": [
+        {
+          "id": "m2-c5-q1",
+          "question": "In the key of G Major, which two specific notes inside a D7 chord (D–F#–A–C) form the active tritone, and which two notes of G Major do they resolve to by half step?",
+          "options": [
+            "D and A resolve to G and D",
+            "F# (leading tone 7) resolves UP a half step to G (1), while C (degree 4) resolves DOWN a half step to B (3)",
+            "F# resolves DOWN to E, while C resolves UP to D",
+            "A and C resolve to B and D"
+          ],
+          "correctIndex": 1,
+          "explanation": "In G Major, F# is degree 7 (1 fret below G) and C is degree 4 (1 fret above B). Inside D7, F# and C sit 6 semitones apart (tritone) and resolve by 1-fret steps to G and B."
+        },
+        {
+          "id": "m2-c5-q2",
+          "question": "Why does an F Major chord (IV in C Major: F–A–C) create a feeling of 'Change / Departure' rather than the sharp, urgent 'Tension' of G7 (G–B–D–F)?",
+          "options": [
+            "Because F Major is out of tune in C Major",
+            "Because F Major contains degree 4 (F) supported by stable tonic C without the leading tone B, avoiding the unstable B–F tritone clash",
+            "Because F Major has four sharps",
+            "Because IV chords are never allowed to move to I"
+          ],
+          "correctIndex": 1,
+          "explanation": "F Major shifts away from C's 3rd (E) up to 4 (F) and 6 (A), creating lift and travel without the B–F tritone friction that gives G7 its sharp homeward pull."
+        },
+        {
+          "id": "m2-c5-q3",
+          "question": "You pause a pre-chorus on a sustained Dominant V7 chord for an extra measure before the chorus downbeat. What dramatic effect does holding the Tension state produce?",
+          "options": [
+            "It puts the listener to sleep by removing all harmonic energy",
+            "It heightens listener anticipation so the chorus downbeat on Tonic I lands with maximum emotional release",
+            "It permanently erases the key signature",
+            "It turns the chorus into a minor key automatically"
+          ],
+          "correctIndex": 1,
+          "explanation": "Prolonging Dominant V7 stretches the coiled tritone spring, making the arrival of Tonic Stability on the chorus downbeat feel earned and inevitable."
+        }
+      ],
+      "guidedExercise": {
+        "title": "Fretboard Tritone-Spring Resolution Lab (3-Note Shell V7 → I)",
+        "sourceCitation": "[Kachulis · Harmony, Unit III, p. 53]",
+        "pdfPage": 53,
+        "setup": "Interactive workspace loaded with G7 3-Note Shell (`1–3–b7` on Strings 5–4–3) resolving to C Open Triad. Tempo: slow expressive rubato or 64 BPM.",
+        "steps": [
+          "Fret the G7 3-note shell on Strings 5–4–3: G at Str 5 fr 10, B (`3rd` of G7 = leading tone `7` of C) at Str 4 fr 9, and F (`b7th` of G7 = degree `4` of C) at Str 3 fr 10.",
+          "Pluck ONLY the inner tritone dyad (Str 4 fr 9 `B` + Str 3 fr 10 `F`), let its restless tension hang in the air, then slide Str 4 UP 1 fret to fr 10 (`C`) while sliding Str 3 DOWN 1 fret to fr 9 (`E`).",
+          "Now play the complete four-state arc on Strings 5–4–3: `Cmaj7` (`x-3-2-4-x-x`, Stability) → `Fmaj7` (`x-8-7-9-x-x`, Change) → `G7` (`x-10-9-10-x-x`, Tension) → `C` (`x-3-2-0-1-x` or `x-x-10-9-8-x`, Stability).",
+          "Sing the leading tone `B → C` first, then repeat the progression singing the upper voice `F → E`, feeling both half-step gravity lines inside your throat and fingers."
+        ],
+        "preset": {
+          "key": "C",
+          "scaleId": "ionian",
+          "voicingA": {
+            "root": "G",
+            "templateId": "shell-dom7-5"
+          },
+          "voicingB": {
+            "root": "C",
+            "templateId": "open-triad-maj-root"
+          }
+        }
+      },
+      "application": {
+        "challenge": "Shape dynamics and melodic note choices across C–F–Dm7–G7 to match each bar's energetic state: play calm, spacious chord tones on C (`Stability`), widen register upward on F and Dm7 (`Change`), and lean heavily into `F` and `B` on G7 (`Tension`) before resolving on beat 1 of the loop restart.",
+        "milestoneCue": "Anyone listening can feel the emotional swell from calm grounding through open lift to coiled urgency and release.",
+        "timeSignature": "4/4",
+        "recommendedBpm": 76,
+        "progression": [
+          {
+            "chord": "C",
+            "roman": "I",
+            "beats": 4,
+            "lyric": "Grounded home in quiet rest"
+          },
+          {
+            "chord": "F",
+            "roman": "IV",
+            "beats": 4,
+            "lyric": "Subdominant begins the quest"
+          },
+          {
+            "chord": "Dm7",
+            "roman": "ii7",
+            "beats": 4,
+            "lyric": "Deeper change prepares the climb"
+          },
+          {
+            "chord": "G7",
+            "roman": "V7",
+            "beats": 4,
+            "lyric": "Tritone pulls us home in time"
+          }
+        ]
+      }
+    },
+    "music-space-time-meter-subdivisions-dots-ties-tuplets": {
+      "conceptId": "music-space-time-meter-subdivisions-dots-ties-tuplets",
+      "theoryParagraphs": [
+        "Mike George summarizes the entire architecture of music in one equation: **Music = Space + Time** `[George · Color Theory, p. 14]`. Pitch, intervals, scales, and chord voicings govern vertical **Space**, while pulse, meter, subdivision, and silence govern horizontal **Time** `[Kolb · Theory, p. 11]`. On guitar, an ordinary pentatonic note placed with razor-sharp rhythmic subdivision and syncopation always sounds more compelling than an exotic chord played with mushy, unanchored timing `[Govan · Creative 2, p. 11]`.",
+        "**Meter** organizes steady beats into recurring accent groups via a **time signature**: **simple meters** (`4/4`, `3/4`) divide each quarter-note beat cleanly by twos into **eighth notes (`1 &`)** and **sixteenth notes (`1 e & a`)**, whereas **compound meters** (`6/8`, `12/8`) group three eighth notes into each dotted-quarter pulse (**`1-la-li 2-la-li`**) `[Hutchinson · 21st-Century, p. 36]`, and **asymmetrical/odd meters** like **`5/4`** pair `3 + 2` or `2 + 3` beats per measure `[Kolb · Theory, p. 12]`. Guthrie Govan recommends maintaining a continuous **down-up picking pendulum** wired to the active subdivision (`8ths` or `16ths`) so your strumming/picking hand acts as a physical metronome `[Govan · Creative 2, p. 12]`.",
+        "Three rhythmic modifiers break square, robotic on-the-beat phrasing into expressive vocal flow: **dots**, **ties**, and **tuplets** `[Kolb · Theory, p. 13]`. A **augmentation dot** extends any note by **half (`+50%`) of its original duration** (e.g., a dotted quarter equals `1.5` beats = three eighth notes, creating the classic `3 + 3 + 2` tresillo syncopation inside `4/4`) `[Kolb · Theory, p. 12]`. A **tie** fuses two notes of the same pitch across a beat or barline without re-attacking, generating **syncopated anticipations** (\"pushes\") when you strike on the `&` of beat `2` or `4` and let the chord sustain across the strong beat `[Vogl · Theory, p. 87]`.",
+        "Finally, **tuplets** temporarily borrow a contrasting division inside the prevailing meter—most famously **eighth-note triplets (`3` equal attacks inside `1` quarter-note beat)** or **quarter-note triplets (`3` equal attacks across `2` beats)**, as well as **sextuplets (`6` per beat)** `[Hutchinson · 21st-Century, p. 37]`. Switching cleanly from crisp `16th`-note duple grid into rolling triplets mid-phrase injects instant rhythmic elasticity `[Govan · Creative 2, p. 15]`."
+      ],
+      "highlights": [
+        {
+          "term": "Simple vs. Compound Meter",
+          "explanation": "Simple meters (4/4, 3/4) divide each beat into 2 equal eighth notes; compound meters (6/8) feel 2 big dotted-quarter beats per bar, each divided into 3 eighth notes.",
+          "citation": "[Hutchinson · 21st-Century, p. 36]"
+        },
+        {
+          "term": "Dots (+50%) & Syncopated Ties",
+          "explanation": "A dot adds half a note's value; a tie sustains across a beat or barline without re-picking, creating syncopated upbeat 'pushes' when paired with a ghosted downstroke.",
+          "citation": "[Kolb · Theory, p. 13]"
+        },
+        {
+          "term": "Constant-Pendulum Subdivision Engine",
+          "explanation": "Keeping your picking hand moving down on beats/eighths and up on offbeats guarantees locked time even when ties and rests skip string contact.",
+          "citation": "[Govan · Creative 2, p. 12]"
+        }
+      ],
+      "audioExamples": [
+        {
+          "label": "Hear One Pitch (E3) Shift Across Subdivisions: Quarters → 8ths → Triplets → 16ths",
+          "caption": "Listen on a single pitch (MIDI 52) as rhythmic density accelerates smoothly from 1 to 2, 3, and 4 even attacks per beat.",
+          "playback": "melodic",
+          "midiGroups": [
+            [52],
+            [52],
+            [52],
+            [52],
+            [55],
+            [55],
+            [57],
+            [57],
+            [59],
+            [59],
+            [59],
+            [64],
+            [64],
+            [64],
+            [64]
+          ]
+        },
+        {
+          "label": "Hear Dotted-Quarter Tresillo (3 + 3 + 2 Eighths) Syncopation on E7/A7",
+          "caption": "Splitting eight 8th notes into 3 + 3 + 2 (beat 1, the '&' of 2, and beat 4) creates infectious cross-accent momentum inside 4/4.",
+          "playback": "sequence",
+          "midiGroups": [
+            [40, 52, 56, 59],
+            [40, 52, 56, 59],
+            [45, 55, 57, 61]
+          ]
+        }
+      ],
+      "visualTable": {
+        "title": "Meter, Subdivision Grid & Rhythmic Modifier Toolkit for Guitarists",
+        "caption": "How beat divisions, dots, ties, and tuplets map directly to right-hand picking mechanics.",
+        "columns": [
+          "Rhythmic Element",
+          "Counting Syllable Grid",
+          "Duration Formula",
+          "Right-Hand Pendulum Rule",
+          "Signature Songwriting Feel"
+        ],
+        "rows": [
+          [
+            "Simple 16th Grid (4/4)",
+            "1 e & a  2 e & a  3 e & a  4 e & a",
+            "4 equal notes per quarter beat",
+            "Down on 1 & | Up on e a",
+            "Tight funk strumming & precision rock riffs"
+          ],
+          [
+            "Compound 6/8 Grid",
+            "1 - la - li   2 - la - li (or 1 2 3  4 5 6)",
+            "2 dotted-quarter macro-beats × 3 eighths",
+            "Accent beat 1 & 4; light inner strokes",
+            "Swaying soul ballad & Celtic/acoustic lilt"
+          ],
+          [
+            "Dotted Quarter + Eighth",
+            "1 (2) &   3 (4) &",
+            "1.5 beats + 0.5 beat = 2 beats",
+            "Down on 1, ghost air-down on 2, Up on &",
+            "Propulsive pop/rock verse bass & arpeggio hook"
+          ],
+          [
+            "Upbeat Tie ('Push')",
+            "1  2  &-(3)  4",
+            "Attack on '& of 2' tied across beat 3",
+            "Upstroke attacks chord; miss strings on beat 3 downstroke",
+            "Forward-leaning chorus or chord-change anticipation"
+          ],
+          [
+            "Eighth-Note Triplet",
+            "1 - trip - let  2 - trip - let",
+            "3 equal attacks in the time of 2 eighths",
+            "Alternating D-U-D / U-D-U or D-h-h legato",
+            "Blues shuffle turnaround & fluid lead flourish"
+          ]
+        ]
+      },
+      "bookFigures": [
+        {
+          "bookMatch": "George · Color Theory",
+          "pdfPage": 14,
+          "citationLabel": "George · Color Theory, Lesson 9, p. 14",
+          "caption": "Lesson 9 illustrates Music = Space + Time, uniting pitch coordinates with proportional rhythmic durations."
+        },
+        {
+          "bookMatch": "Hutchinson · 21st-Century",
+          "pdfPage": 37,
+          "citationLabel": "Hutchinson · 21st-Century, Ch. 4, p. 37",
+          "caption": "Chapter 4 presents rhythmic subdivisions, tuplets (triplets, quintuplets, sextuplets), and metric beaming clarity."
+        }
+      ],
+      "quiz": [
+        {
+          "id": "m2-c6-q1",
+          "question": "Why are 3/4 and 6/8 NOT musically interchangeable even though a bar of each contains six eighth notes?",
+          "options": [
+            "6/8 is always played twice as slow as 3/4",
+            "3/4 is a simple triple meter with THREE quarter-note beats (1-& 2-& 3-&), whereas 6/8 is a compound duple meter with TWO dotted-quarter beats divided into threes (1-2-3 4-5-6)",
+            "6/8 cannot contain chords",
+            "3/4 only allows triplets"
+          ],
+          "correctIndex": 1,
+          "explanation": "Metric accent placement separates them completely: 3/4 pulses in three groups of two eighths (ONE-and TWO-and THREE-and), while 6/8 sways in two groups of three eighths (ONE-two-three FOUR-five-six)."
+        },
+        {
+          "id": "m2-c6-q2",
+          "question": "You are strumming steady eighth notes (Down on numbers, Up on '&'s) in 4/4, and the chart calls for a chord 'push' hitting on the '&' of beat 2 tied through beat 3 (`&-(3)`). What should your strumming hand physically do on beat 3?",
+          "options": [
+            "Freeze motionless above the strings until beat 4",
+            "Strike the strings with a second loud downstroke on beat 3",
+            "Attack on the '&' of 2 with an UPSTROKE, then let your hand pass silently DOWN past the strings in the air on beat 3 without touching them so the pendulum stays locked in phase",
+            "Switch to all downstrokes for the rest of the song"
+          ],
+          "correctIndex": 2,
+          "explanation": "Ghosting the downstroke in the air on the tied beat 3 lets the upbeat chord sustain unbroken while keeping Down=on-beat and Up=off-beat alignment intact for beat 4."
+        },
+        {
+          "id": "m2-c6-q3",
+          "question": "In 4/4 time, how many beats last across the tresillo dotted pattern: Dotted Quarter + Dotted Quarter + Quarter Note?",
+          "options": [
+            "3 beats total",
+            "4 beats total (1.5 + 1.5 + 1.0 = 4.0 beats, or 3 + 3 + 2 eighth notes)",
+            "5 beats total",
+            "4.5 beats total"
+          ],
+          "correctIndex": 1,
+          "explanation": "Each dotted quarter equals 1.5 beats (3 eighth notes); 1.5 + 1.5 + 1.0 = exactly 4.0 beats (attacks on beat 1, the '&' of 2, and beat 4)."
+        }
+      ],
+      "guidedExercise": {
+        "title": "Single-String Subdivision Pyramid & Syncopated Tie Gear-Shift",
+        "sourceCitation": "[Kolb · Theory, Ch. 2, p. 13]",
+        "pdfPage": 13,
+        "setup": "Isolate String 6 (Unitar mode in E Minor Pentatonic) with a strict 72 BPM metronome click. Keep your picking hand oscillating gently like a clock pendulum.",
+        "steps": [
+          "Gear Ladder on open Low E (1 bar each, zero tempo drift): Bar 1 = Quarter notes (`1 2 3 4`), Bar 2 = Eighth notes (`1 & 2 & 3 & 4 &`), Bar 3 = Eighth-note Triplets (`1-trip-let...`), Bar 4 = Sixteenth notes (`1 e & a...`).",
+          "Climb back down the pyramid (`16ths → triplets → 8ths → quarters`) while fretting `E–G–A–B` along String 6 (`frets 0, 3, 5, 7`), verifying beat 1 lands dead-center on the click.",
+          "Tresillo & Tie Drill: Play the `3 + 3 + 2` rhythm on String 6 (`E` at fr 0 on beat **`1`**, `G` at fr 3 on **`& of 2`** via upstroke tied across ghosted beat 3, and `A` at fr 5 on beat **`4`**).",
+          "Once steady in 4/4, test the swaying two-pulse feel of `6/8` (`ONE-two-three FOUR-five-six`) along String 6."
+        ],
+        "preset": {
+          "key": "E",
+          "scaleId": "minor_pentatonic",
+          "onlyStringIndex": 0
+        }
+      },
+      "application": {
+        "challenge": "Bring this 6/8 progression (`Em – G – D – C`, 6 eighth-note beats per bar, accented on beats `1` and `4`) to life by locking into a swaying compound-duple arpeggio or strumming pattern with a tied pickup across beat 6 into bar 3.",
+        "milestoneCue": "You feel two deep macro-swings per bar (`1-2-3 4-5-6`) rather than six stiff mechanical ticks, and the tied anticipation lifts seamlessly into `D`.",
+        "timeSignature": "6/8",
+        "recommendedBpm": 108,
+        "progression": [
+          {
+            "chord": "Em",
+            "roman": "i",
+            "beats": 6,
+            "lyric": "ONE-two-three FOUR-five-six sway"
+          },
+          {
+            "chord": "G",
+            "roman": "bIII",
+            "beats": 6,
+            "lyric": "Space and time open the way"
+          },
+          {
+            "chord": "D",
+            "roman": "bVII",
+            "beats": 6,
+            "lyric": "Tie across the barline bright"
+          },
+          {
+            "chord": "C",
+            "roman": "bVI",
+            "beats": 6,
+            "lyric": "Compound meter locks it tight"
+          }
+        ]
+      }
+    },
+    "generating-a-groove-tempo-feel-repetition": {
+      "conceptId": "generating-a-groove-tempo-feel-repetition",
+      "theoryParagraphs": [
+        "Hit songs rarely start as abstract chord charts on silent paper—they begin with a **groove**, a self-sustaining rhythmic engine so infectious that even a **single repeated chord** feels alive `[Kachulis · Harmony, p. 21]`. In *The Songwriter's Workshop: Harmony*, Jimmy Kachulis breaks every groove down into four ordered building blocks: **Tempo**, **Feel**, **Rhythmic Level**, and **Rhythmic Idea (Motive)** `[Kachulis · Harmony, p. 21]`.",
+        "**Tempo** sets the emotional heartbeat in beats per minute (slow ballad reflection vs. mid-tempo head-nod vs. urgent up-tempo drive). **Feel** determines how subdivisions sit inside each beat: **straight feel** splits eighths or sixteenths into crisp, even halves, whereas **shuffle / swing feel** delays the offbeat into a rolling triplet lilt (long–short, `1-(trip)-let`) `[Kachulis · Harmony, p. 21]`. **Rhythmic Level** selects the underlying pulse density (`quarter`, `eighth`, or `sixteenth` grid) against which your accents and rests push `[Kachulis · Harmony, p. 21]`.",
+        "On top of those three foundations sits the **Rhythmic Idea**—a short, memorable one- or two-bar rhythmic motive combining **low bass-string thumps**, **high treble chord stabs**, **percussive left-hand muting (chucks)**, and **intentional space (rests)** `[Kachulis · Harmony, p. 22]`. Treating the guitar like a two-zone drum kit (Strings 6–5 = kick drum; Strings 3–1 = snare backbeat on `2` and `4`) creates rhythmic interplay before a second chord ever enters `[Berklee · Songwriting, p. 14]`.",
+        "What turns a one-bar rhythmic idea into a hypnotic **groove** rather than a random fill is **Repetition with Subtle Variation** `[Kachulis · Harmony, p. 24]`. Repeating the exact rhythmic motive for bars `1–3` establishes an irresistible physical contract with the listener's body; placing a small **turnaround pickup or rhythmic variation at the end of bar 4** refreshes the ear just as the loop recycles `[Kachulis · Harmony, p. 24]`."
+      ],
+      "highlights": [
+        {
+          "term": "Four Pillars of a Groove",
+          "explanation": "Tempo (BPM speed), Feel (straight vs. swing/shuffle), Rhythmic Level (8th vs. 16th pulse engine), and Rhythmic Idea (the signature accent/rest motive).",
+          "citation": "[Kachulis · Harmony, p. 21]"
+        },
+        {
+          "term": "Kick-and-Snare Guitar Split",
+          "explanation": "Separating low-string root/5th attacks (kick drum) from crisp upper-string triad/shell stabs and muted scratches (snare/hi-hat) makes one guitar sound like a full rhythm section.",
+          "citation": "[Berklee · Songwriting, p. 14]"
+        },
+        {
+          "term": "3 + 1 Groove Repetition Rule",
+          "explanation": "Repeating a rhythmic motive consistently across three measures builds hypnotic pocket, while varying the final two beats of measure 4 propels the loop forward.",
+          "citation": "[Kachulis · Harmony, p. 24]"
+        }
+      ],
+      "audioExamples": [
+        {
+          "label": "Hear One-Chord A7 Groove: Bass Kick vs. Upper Shell Snare Interplay",
+          "caption": "Without changing chords once, hear low A2 bass pulses trade off against crisp C#4–G4 tritone shell stabs to create pocket.",
+          "playback": "sequence",
+          "midiGroups": [
+            [45],
+            [61, 67],
+            [45],
+            [52],
+            [61, 67],
+            [45],
+            [61, 67]
+          ]
+        },
+        {
+          "label": "Hear Same Groove Expanded to Two-Chord Color Shift (A7 ↔ D7/A or G/A)",
+          "caption": "Once the rhythmic motive locks in, shifting the upper triad by two frets over the steady A bass transforms one groove into a verse hook.",
+          "playback": "sequence",
+          "midiGroups": [
+            [45, 61, 67],
+            [45, 61, 67],
+            [45, 59, 67],
+            [45, 62, 66]
+          ]
+        }
+      ],
+      "visualTable": {
+        "title": "Kachulis's Four Groove Parameters & Guitar Execution Blueprints",
+        "caption": "How altering Tempo, Feel, Level, and Motive transforms a single chord into four completely different genres.",
+        "columns": [
+          "Groove Style",
+          "Tempo & Feel",
+          "Rhythmic Level",
+          "1-Bar Guitar Motive (Kick / Snare / Space)",
+          "Bar-4 Variation Cue"
+        ],
+        "rows": [
+          [
+            "Pocket Funk Vamp",
+            "96 BPM · Straight 16ths",
+            "16th-note pendulum",
+            "Beat 1 bass root → 'a of 1' shell stab → Beat 2 muted chuck → '& of 3' shell",
+            "Two quick 16th stabs on '4 e' sliding -1→0 fret"
+          ],
+          [
+            "Texas / Chicago Shuffle",
+            "108 BPM · Triplet Swing",
+            "Swung 8th triplets",
+            "Low root-5th shuffle on 1 & 3; crisp upper 3-b7 shell stab on 2 & 4",
+            "Chromatic walk-up on beat 4 triplet"
+          ],
+          [
+            "Indie Pulse Drive",
+            "122 BPM · Straight 8ths",
+            "Palm-muted 8th engine",
+            "Muted bass 8ths with unmuted open-ring accents on '1', '& of 2', '4'",
+            "Open full chord bloom across beats 3–4"
+          ],
+          [
+            "Neo-Soul / R&B Pocket",
+            "78 BPM · Laid-back 16ths",
+            "16th with deep space",
+            "Warm thumb+fingers pluck on Beat 1, complete silence on Beat 2, ghost tap on 2-&, lush slide on 3-&",
+            "Add hammer-on 9th flourish on '4 &'"
+          ]
+        ]
+      },
+      "bookFigures": [
+        {
+          "bookMatch": "Kachulis · Harmony",
+          "pdfPage": 21,
+          "citationLabel": "Kachulis · Harmony, Unit I Lesson 1, p. 21",
+          "caption": "Creating a Groove: Kachulis's foundational breakdown of tempo, feel, rhythmic level, and rhythmic idea."
+        },
+        {
+          "bookMatch": "Berklee · Songwriting",
+          "pdfPage": 14,
+          "citationLabel": "Berklee · Songwriting, Kachulis, p. 14",
+          "caption": "Berklee's songwriting guide showing how rhythmic groove and chord color work together as an integrated accompaniment engine."
+        }
+      ],
+      "quiz": [
+        {
+          "id": "m2-c7-q1",
+          "question": "According to Kachulis, why should a songwriter test a new rhythmic groove on a SINGLE sustained or repeated chord before adding a multi-chord progression?",
+          "options": [
+            "Because hit songs are never allowed to have more than one chord",
+            "Because stripping away harmonic changes forces the rhythm itself—tempo, feel, accents, muting, and space—to stand on its own and generate genuine forward momentum",
+            "Because changing chords always ruins tempo",
+            "Because rhythm only exists in minor keys"
+          ],
+          "correctIndex": 1,
+          "explanation": "If a 1-bar or 2-bar rhythmic motive cannot feel alive and compelling on a single chord, adding extra chords merely masks a weak groove."
+        },
+        {
+          "id": "m2-c7-q2",
+          "question": "What happens when you keep the exact same chord, tempo (96 BPM), and eighth-note rhythmic idea, but switch the 'Feel' parameter from Straight to Shuffle/Swing?",
+          "options": [
+            "The key signature transposes up a perfect fifth",
+            "Every pair of equal eighth notes shifts into a triplet-based long–short lilt (first 2/3 + final 1/3 of the beat), transforming crisp pop/rock drive into blues/soul bounce",
+            "The time signature changes from 4/4 to 5/4",
+            "All rests are removed from the bar"
+          ],
+          "correctIndex": 1,
+          "explanation": "Feel controls micro-subdivision spacing: straight divides the beat 50/50, while shuffle/swing divides the beat ~67/33 (triplet grid), completely changing body feel without altering chord or BPM."
+        },
+        {
+          "id": "m2-c7-q3",
+          "question": "Why is intentional silence (left-hand pressure release + right-hand muting rests) essential inside a guitar groove?",
+          "options": [
+            "To rest tired fingers so you can play louder later",
+            "Because contrasting crisp chord attacks against crisp pockets of silence defines rhythmic contour and backbeat punch—unbroken ringing washes out the groove",
+            "Because amplifiers overheat if chords sustain for four beats",
+            "Silence is only used in classical music, never in grooves"
+          ],
+          "correctIndex": 1,
+          "explanation": "Groove lives in note-endings as much as note-beginnings: releasing left-hand finger pressure right after a stab carves rhythmic space like a snare drum hit."
+        }
+      ],
+      "guidedExercise": {
+        "title": "Kachulis One-Chord Groove Lab: Kick/Snare Split & 3+1 Repetition",
+        "sourceCitation": "[Kachulis · Harmony, Unit I Lesson 2, p. 24]",
+        "pdfPage": 24,
+        "setup": "Interactive workspace set to A Mixolydian with the A7 3-Note Shell preset (`A–C#–G` on Strings 5–4–3 at frets 12–11–12 or 0–x–5–6 on A–G–C#). Metronome at 92 BPM.",
+        "steps": [
+          "Build a 1-bar Kick/Snare motive on A7 alone: pluck the low String-5 `A` root firmly on Beat `1` (kick), strike the upper `C#–G` shell staccato on Beat `2` (releasing left-hand pressure immediately for crisp snare snap!), pluck low `A` on `& of 2` and `& of 3`, and snap the upper shell on Beat `4`.",
+          "Play that exact 1-bar motive three times in a row (Bars 1–3) until your head nods involuntarily, then add a 1-fret chromatic approach slide (`C–F# → C#–G`) on Beat `4-&` of Bar 4 (`3 + 1` rule).",
+          "Feel Flip: Keep the exact same BPM and Kick/Snare motive, but flip your subdivision from crisp **straight eighths** into a deep **triplet shuffle** for 4 bars.",
+          "Notice how two completely distinct song foundations emerged from one three-note chord grip."
+        ],
+        "preset": {
+          "key": "A",
+          "scaleId": "mixolydian",
+          "voicingA": {
+            "root": "A",
+            "templateId": "shell-dom7-5"
+          }
+        }
+      },
+      "application": {
+        "challenge": "Lock one infectious 1-bar rhythmic motive (combining low bass pulse, staccato upper-chord stab, and a clean rest) across all four bars of this Mixolydian rock/soul groove (`A7 – A7 – G – D`), keeping the rhythm identical on bars 1–3 and adding a rhythmic pickup fill at the end of bar 4.",
+        "milestoneCue": "The rhythmic motive stays rock-solid when the chords change on bars 3–4, making the progression feel like a record rather than a chord exercise.",
+        "timeSignature": "4/4",
+        "recommendedBpm": 94,
+        "progression": [
+          {
+            "chord": "A7",
+            "roman": "I7",
+            "beats": 4,
+            "lyric": "Lock the kick and snare in one"
+          },
+          {
+            "chord": "A7",
+            "roman": "I7",
+            "beats": 4,
+            "lyric": "Space between the stabs is fun"
+          },
+          {
+            "chord": "G",
+            "roman": "bVII",
+            "beats": 4,
+            "lyric": "Keep the exact groove on G"
+          },
+          {
+            "chord": "D",
+            "roman": "IV",
+            "beats": 4,
+            "lyric": "Bar-four pickup sets it free"
+          }
+        ]
+      }
+    }
+  }
+}

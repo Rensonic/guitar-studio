@@ -1,0 +1,540 @@
+{
+  "moduleId": "experimental-vault-optional-art-rock-21st-century-expansions",
+  "schemaVersion": "2.0.0",
+  "lessons": {
+    "impressionism-pandiatonicism-quartal-quintal-secundal-harmony": {
+      "conceptId": "impressionism-pandiatonicism-quartal-quintal-secundal-harmony",
+      "theoryParagraphs": [
+        "Standard tertian harmony builds every chord out of stacked thirds (`1–3–5–7`), locking every harmony into clear major or minor polarity. At the turn of the 20th century—and echoed directly in modern art-rock, post-rock, Andy Summers, Miles Davis (*'So What'*), and Radiohead—composers escaped tertian gravity by stacking **Fourths (`Quartal Harmony`)**, **Fifths (`Quintal Harmony`)**, and **Seconds (`Secundal / Cluster Harmony`)** [Hutchinson · 21st-Century, p. 451]!",
+        "Wait until you realize why **Quartal Harmony is more native to the guitar than to any other instrument on earth**: because standard guitar strings `6–5–4–3` (and `2–1`) are **literally tuned in Perfect Fourths**, barring **three or four adjacent strings at the exact same fret** (adjusting `+1` fret on String 2 for the `G–B` shift!) produces an instant, luminous **Quartal Voicing** (`e.g., D–G–C–F` at Fret 5: `x–5–5–5–6–x`) [Vincent · Three-Note Voicings, PDF p. 148]! **Quintal voicings** (`1 – 5 – 9`, e.g., Andy Summers' *'Message in a Bottle'* grip `x–4–6–8–x–x` for `C#5add9`) stack two consecutive fifths for vast, crystalline stereo spread!",
+        "Pair non-tertian grips with two Impressionist devices from Debussy and Ravel [Hutchinson · 21st-Century, p. 453]: **1) Planing (Parallelism)**—sliding a fixed Quartal or Open-Triad grip parallel up and down the neck either chromatically (*real planing*) or adjusted to stay inside one mode (*diatonic planing*); and **2) Pandiatonicism**—floating freely across all seven notes of a diatonic scale without V7→I functional cadences, letting open strings ring against fretted seconds (`Secundal harp clusters`) like watercolors!"
+      ],
+      "highlights": [
+        {
+          "term": "Guitar-Native Quartal Stacks (1 – 4 – b7 – b3)",
+          "explanation": "Barring Strings 4–3–2 with +1 fret on String 2 (e.g., x–x–5–5–6–x = G–C–F, or 5-note 'So What' chord 5–7–7–7–8–7? -> x–5–5–5–6–5 = D–G–C–F–A!) creates suspended modal magic.",
+          "citation": "[Vincent · Three-Note Voicings, PDF p. 148]"
+        },
+        {
+          "term": "Quintal Stacked-5ths ('Andy Summers' 1–5–9 Grip)",
+          "explanation": "Stacking two perfect fifths across three adjacent strings (e.g., A–E–B: 5–7–9–x–x–x or x–0–2–4–x–x) creates wide, shimmering ambiguity with zero 3rd.",
+          "citation": "[Hutchinson · 21st-Century, p. 456]"
+        },
+        {
+          "term": "Harmonic Planing & Secundal Harp Voicings",
+          "explanation": "Sliding quartal shapes parallel along a mode—or pitting a fretted note on String 3 against an open String 2 a whole-step away (Secundal 2nd rub)—evokes pure Impressionist cinema.",
+          "citation": "[Hutchinson · 21st-Century, p. 453]"
+        }
+      ],
+      "audioExamples": [
+        {
+          "label": "Hear Modal Quartal Planing ('So What' Voicings Sliding E Dorian → D Dorian)",
+          "caption": "Four stacked fourths + top major third sliding down a whole step.",
+          "playback": "sequence",
+          "midiGroups": [
+            [52, 57, 62, 67, 71],
+            [50, 55, 60, 65, 69]
+          ]
+        },
+        {
+          "label": "Hear Quintal Stacked-5ths (`1–5–9`) & Secundal Close-2nd Harp Cluster",
+          "caption": "Wide C–G–D stacked fifths followed by shimmering E–F#–G–B secundal cluster.",
+          "playback": "sequence",
+          "midiGroups": [
+            [48, 55, 62],
+            [52, 59, 66, 67]
+          ]
+        }
+      ],
+      "visualTable": {
+        "title": "Non-Tertian & Impressionist Guitar Voicing Palette",
+        "caption": "Quartal, Quintal, Secundal, and Planing grips that unlock modern art-rock textures.",
+        "columns": ["Harmony Type", "Interval Architecture", "Playable 6-String Grip", "Pitches Sounded", "Signature Sonic World"],
+        "rows": [
+          ["3-Note Quartal", "P4 + P4 (1 – 4 – b7)", "x–x–5–5–6–x (slide anywhere!)", "G – C – F", "Floating McCoy Tyner / modal suspense"],
+          ["5-Note 'So What' Chord", "P4 + P4 + P4 + M3", "x–5–5–5–6–5", "D – G – C – F – A (Dm11)", "Iconic Miles Davis Dorian pillow"],
+          ["Quintal (Stacked 5ths)", "P5 + P5 (1 – 5 – 9)", "x–3–5–7–x–x (or 5–7–9–x–x–x)", "C – G – D", "Andy Summers / wide post-rock shimmer"],
+          ["Secundal Harp Cluster", "Adjacent M2 / m2 rubs", "0–7–9–11–0–0 (open B & e!)", "E – E – B – F# – B – e", "Pandiatonic open-string waterfall"],
+          ["Diatonic Quartal Planing", "Parallel 4ths inside 1 scale", "(5,5,6) → (7,7,8) → (9,9,10)", "Diatonic D-Dorian 4th stacks", "Debussy / Radiohead weightless drift"]
+        ]
+      },
+      "bookFigures": [
+        {
+          "bookMatch": "Vincent · Three-Note Voicings",
+          "pdfPage": 154,
+          "citationLabel": "Vincent · Three-Note Voicings, Ch. 8, PDF p. 154",
+          "caption": "Randy Vincent's Chapter 8 breakdown of Quartal and Secundal 3-note guitar voicings along the fretboard."
+        },
+        {
+          "bookMatch": "Hutchinson · 21st-Century",
+          "pdfPage": 465,
+          "citationLabel": "Hutchinson · 21st-Century, Ch. 30, p. 455",
+          "caption": "Impressionist planing, pandiatonicism, and quartal/quintal/secundal chord structures."
+        }
+      ],
+      "quiz": [
+        {
+          "id": "m9-c1-q1",
+          "question": "Why does barring Strings 4, 3, and 2 at Fret 5 (`x–x–5–5–5–x`) NOT produce a pure Quartal stack (`P4 + P4`), whereas `x–x–5–5–6–x` DOES?",
+          "options": [
+            "Because String 3 (`G`) to String 2 (`B`) is tuned to a Major 3rd (`4` semitones), so String 2 must shift `+1` fret (`fret 6 = F`) to restore a `5`-semitone Perfect 4th above `C`!",
+            "Because Fret 5 is out of tune",
+            "Because `5–5–5` is a diminished triad",
+            "Because quartal chords require six strings"
+          ],
+          "correctIndex": 0,
+          "explanation": "`5–5–5` on Strings 4–3–2 produces G–C–E (a 2nd-inversion C Major triad!); compensating +1 fret on String 2 (`5–5–6`) yields G–C–F (two stacked Perfect 4ths)."
+        },
+        {
+          "id": "m9-c1-q2",
+          "question": "What interval stack forms a **Quintal** 3-note guitar voicing like `x–3–5–7–x–x` (`C – G – D`)?",
+          "options": [
+            "Two stacked minor thirds",
+            "Two stacked Perfect Fifths (`C → G` + `G → D`, producing an open, 3rd-less `1 – 5 – 9` sonority)",
+            "Three octaves of C",
+            "A dominant tritone"
+          ],
+          "correctIndex": 1,
+          "explanation": "Stacking two consecutive perfect fifths (C→G→D) spans a major ninth across three adjacent strings with striking clarity."
+        },
+        {
+          "id": "m9-c1-q3",
+          "question": "What is **Pandiatonicism** in modern art-rock and ambient guitar composition?",
+          "options": [
+            "Using all 12 chromatic notes randomly",
+            "Using the 7 notes of a single diatonic collection freely in vertical clusters, fourths, and open-string washes WITHOUT traditional V7→I functional cadences or leading-tone rules",
+            "Changing key every beat",
+            "Playing strictly power chords"
+          ],
+          "correctIndex": 1,
+          "explanation": "Pandiatonicism keeps the pure consonant color of a 7-note scale while dissolving traditional functional chord hierarchy into floating washes."
+        }
+      ],
+      "guidedExercise": {
+        "title": "Diatonic Quartal Planing & Quintal 1–5–9 Arpeggio Etude",
+        "sourceCitation": "[Vincent · Three-Note Voicings, Ch. 8, PDF p. 148]",
+        "pdfPage": 148,
+        "setup": "Engage the D Root Drone (D) with a clean stereo reverb/delay rig (`Cory Wong` or `John Mayer X`).",
+        "steps": [
+          "**Diatonic Quartal Planing in D Dorian (Strings 4–3–2):** Slide pure/diatonic 4th stacks smoothly up the neck over the D Drone: `(0–0–1: D–G–C)` → `(2–2–3: E–A–D)` → `(3–4–5: F–B–E)` → `(5–5–6: G–C–F)` → `(7–7–8: A–D–G)` → `(9–9–10: B–E–A)`!",
+          "**'So What' 5-String Grip:** Strum `Em11` (`x–7–7–7–8–7`) sliding down 2 frets into `Dm11` (`x–5–5–5–6–5`)!",
+          "**Quintal 1–5–9 Stretch:** Arpeggiate `D5add9` (`x–5–7–9–x–x`) → `C5add9` (`x–3–5–7–x–x`) → `Bb5add9` (`x–1–3–5–x–x`)!"
+        ],
+        "preset": {
+          "key": "D",
+          "scaleId": "dorian"
+        }
+      },
+      "application": {
+        "challenge": "Record a floating 4-bar **Quartal / Quintal** ambient guitar bed in the Looper (`R`), then improvise a sparse vocal or single-string melody drifting pandiatonically above it!",
+        "milestoneCue": "Pin your non-tertian art-rock texture take to Song Vault.",
+        "timeSignature": "4/4",
+        "recommendedBpm": 78,
+        "progression": [
+          { "chord": "Dm9", "roman": "Quartal Dm11 (55565)", "beats": 4, "lyric": "" },
+          { "chord": "Em7", "roman": "Quartal Em11 (77787)", "beats": 4, "lyric": "" },
+          { "chord": "Cadd9", "roman": "Quintal C5add9 (x357)", "beats": 4, "lyric": "" },
+          { "chord": "Asus2", "roman": "Pandiatonic Wash", "beats": 4, "lyric": "" }
+        ]
+      }
+    },
+    "additive-minimalism-phase-shifting": {
+      "conceptId": "additive-minimalism-phase-shifting",
+      "theoryParagraphs": [
+        "Pioneered by Steve Reich, Philip Glass, and Terry Riley—and translated directly into modern art-rock guitar by **Radiohead (*'Weird Fishes'*, *'Let Down'*), King Crimson (*Discipline*), Battles, and Foals**—**Minimalist Process Composition** replaces constant chord-progression changes with **hypnotic rhythmic cells that evolve gradually over time** [Hutchinson · 21st-Century, p. 491]!",
+        "**Additive (and Subtractive) Minimalism** takes a tiny rhythmic/melodic module (`e.g., a 3-note eighth-note cell 1–2–3`) and expands or contracts it systematically by **adding or removing a single note/beat per cycle**: `1–2–3` (`3/8`), then `1–2–3–4` (`4/8`), then `1–2–3–4–5` (`5/8`), or inserting single beats into an arpeggio [Hutchinson · 21st-Century, p. 492]! Because the pitches remain consonant and familiar while the metric downbeat keeps rotating, the listener enters an exhilarating trance.",
+        "**Phase Shifting (Polymetric Cross-Rhythm)** plays a **3-note or 5-note guitar arpeggio cell** continuously in even eighth notes **against a steady `4/4` drum/bass/looper pulse** [Hutchinson · 21st-Century, p. 493]! For example, repeating a **`3`-eighth-note guitar arpeggio** (`E → G → B`) over a `4/4` (`8`-eighth-note) bar causes your cell's starting note (`E`) to land on a **different beat every cycle** (`Beat 1 → '&' of 2 → Beat 4 → '&' of 1 → Beat 3...`), realigning on Beat 1 every **3 full measures (`24` eighth notes)**—making a simple 3-note grip sound like a shimmering polyrhythmic kaleidoscope!"
+      ],
+      "highlights": [
+        {
+          "term": "3-Over-4 Polymetric Phase Cycle",
+          "explanation": "A 3-eighth-note arpeggio cell played continuously over a 4/4 looper shifts phase across 3 bars (3 × 8 = 24 eighths) before landing back on Beat 1 automatically!",
+          "citation": "[Hutchinson · 21st-Century, p. 493]"
+        },
+        {
+          "term": "5-Note Cell Over 4/4 ('Weird Fishes' Engine)",
+          "explanation": "Cycling a 5-eighth-note guitar pattern over 4/4 rotates accent colors across 5 bars before realigning, creating weightless forward motion.",
+          "citation": "[Hutchinson · 21st-Century, p. 494]"
+        },
+        {
+          "term": "Additive Cell Growth (3 → 4 → 5 → 6)",
+          "explanation": "Growing a small motif by one note each repetition builds architectural tension through pure rhythm rather than louder distortion.",
+          "citation": "[Hutchinson · 21st-Century, p. 492]"
+        }
+      ],
+      "audioExamples": [
+        {
+          "label": "Hear 3-Note Guitar Arpeggio (`E–B–G`) Phase-Shifting Across a 4/4 Bass Pulse!",
+          "caption": "Listen to the low C bass hit every 4 notes while the upper 3-note cell rotates accents across the bar!",
+          "playback": "sequence",
+          "midiGroups": [
+            [48, 64], [59], [67], [64],
+            [48, 59], [67], [64], [59],
+            [48, 67], [64], [59], [67],
+            [48, 64]
+          ]
+        },
+        {
+          "label": "Hear Philip Glass-Style Additive Arpeggio Growth (`3 → 4 → 5 → 6` Notes)",
+          "caption": "A–C–E (3) → A–C–E–G (4) → A–C–E–G–E (5) → A–C–E–G–B–E (6).",
+          "playback": "melodic",
+          "midiGroups": [[57, 60, 64, 57, 60, 64, 67, 57, 60, 64, 67, 64, 57, 60, 64, 67, 71, 64]]
+        }
+      ],
+      "visualTable": {
+        "title": "Art-Rock Minimalist & Polymetric Guitar Engines",
+        "caption": "Exact cycle math for layering odd-note guitar ostinatos over a steady 4/4 Looper or Metronome.",
+        "columns": ["Engine Type", "Guitar Cell Length", "Underlying Meter", "Realignment Cycle", "Famous Art-Rock Feel"],
+        "rows": [
+          ["3-against-4 Cross-Arpeggio", "3 eighth notes", "4/4 (8 eighths/bar)", "Every 3 Bars (24 eighths)", "Radiohead 'Weird Fishes' / Police"],
+          ["5-against-4 Phase Ostinato", "5 eighth notes", "4/4 (8 eighths/bar)", "Every 5 Bars (40 eighths)", "King Crimson / Math-pop hypnosis"],
+          ["6-against-8 (3/4 over 4/4)", "6 eighth notes", "4/4 (8 eighths/bar)", "Every 3 Bars (24 eighths)", "Rolling ocean-wave polyrhythm"],
+          ["Additive Expansion", "3 + 4 + 5 + 4 (= 16 eighths)", "2 Bars of 4/4!", "Fits inside every 2 Bars!", "3+4+5+4 sums to 16 eighths—locks back on Bar 3 Beat 1!"]
+        ]
+      },
+      "bookFigures": [
+        {
+          "bookMatch": "Hutchinson · 21st-Century",
+          "pdfPage": 502,
+          "citationLabel": "Hutchinson · 21st-Century, Ch. 32, p. 492",
+          "caption": "Additive minimalism and phase-shifting process diagrams from Hutchinson Chapter 32."
+        }
+      ],
+      "quiz": [
+        {
+          "id": "m9-c2-q1",
+          "question": "Look at the **Additive Grouping `3 + 4 + 5 + 4` eighth notes**. Why does this asymmetric additive guitar riff work so effortlessly over a standard `4/4` drummer and bassist?",
+          "options": [
+            "Because `3 + 4 + 5 + 4 = 16` eighth notes—the exact length of **2 bars of `4/4`**, so the riff swells and contracts internally while landing right back on Beat 1 every two measures!",
+            "Because 3+4+5+4 equals 12",
+            "Because it stops the drummer",
+            "It only works in 7/8"
+          ],
+          "correctIndex": 0,
+          "explanation": "Subdividing 16 eighth notes into asymmetric additive pockets (like 3+4+5+4 or 3+3+3+3+4) creates exhilarating internal motion while staying 100% locked to 2-bar 4/4 form!"
+        },
+        {
+          "id": "m9-c2-q2",
+          "question": "If you record a 3-bar `4/4` chord/bass loop (`24` eighth notes) in the Bottom Looper and play a continuous **3-eighth-note arpeggio cell** (`Str 4 → Str 3 → Str 2`) on top without stopping, when does your arpeggio realign cleanly on Beat 1?",
+          "options": [
+            "Never",
+            "Every **3 bars (`24` eighth notes, `8` repetitions of the 3-note cell)**, rotating smoothly across the beat grid in between!",
+            "On Beat 2 of Bar 1",
+            "Every 17 bars"
+          ],
+          "correctIndex": 1,
+          "explanation": "The least common multiple of 3 eighths and 8 eighths (one 4/4 bar) is 24 eighths = 3 full bars of 4/4."
+        },
+        {
+          "id": "m9-c2-q3",
+          "question": "Why should the harmonies underneath an intricate **Phase-Shifting** or **Additive Minimalist** guitar pattern usually stay simple and slow-moving (e.g., 1 chord every 2–4 bars)?",
+          "options": [
+            "Because Minimalist composers hate chords",
+            "Keeping the pitch/chord surface calm and consonant lets the listener's ear savor the shifting rhythmic phase patterns without cognitive overload",
+            "Because fast chord changes break guitar strings",
+            "Because arpeggios have no harmony"
+          ],
+          "correctIndex": 1,
+          "explanation": "Consistent with the Inverse Density Law, rhythmic intricacy shines brightest against a luminous, unhurried harmonic canvas."
+        }
+      ],
+      "guidedExercise": {
+        "title": "'Weird Fishes' 3-Over-4 Phase Arpeggio & `3+4+5+4` Additive Riff",
+        "sourceCitation": "[Hutchinson · 21st-Century, Ch. 32, p. 493]",
+        "pdfPage": 503,
+        "setup": "Set Bottom Looper to `3 Turns` (`3` bars of `4/4`!) at 98 BPM in E Minor (`Em9`).",
+        "steps": [
+          "**Step 1 (Record 3-Bar `4/4` Anchor Loop with R):** Record a calm `3-bar` whole-note bass/pad chord cycle: `Em9 (Bar 1) → F#m11/A (Bar 2) → Gmaj7 (Bar 3)` (`24` eighth notes total).",
+          "**Step 2 (Play 3-Eighth Phase Arpeggio Live Over Loop!):** Hold an upper `G–B–F#` (`Em9`) grip on Strings 3–2–1 (`x–x–x–12–12–14`) and pick steady `1–2–3, 1–2–3` eighth notes (`8` times = `24` eighths)—feel it float out of phase across Bars 1–2 and snap magically back onto Beat 1 of Bar 1!",
+          "**Step 3 (`3+4+5+4` Additive Cell):** Over a 2-bar `4/4` click, play `A–C–E` (`3`) + `A–C–E–G` (`4`) + `A–C–E–G–F#` (`5`) + `A–C–E–D` (`4`) = `16` eighths!"
+        ],
+        "preset": {
+          "key": "E",
+          "scaleId": "dorian"
+        }
+      },
+      "application": {
+        "challenge": "Set Bottom Looper to `3 Turns` (`4/4` at 98 BPM), record a spacious 3-bar harmonic bed (`R`), and weave a **3-note polymetric arpeggio** on top—just like Ed O'Brien & Jonny Greenwood!",
+        "milestoneCue": "Pin your hypnotic art-rock minimalist loop take to Song Vault.",
+        "timeSignature": "4/4",
+        "recommendedBpm": 98,
+        "progression": [
+          { "chord": "Em9", "roman": "im9 (Bar 1)", "beats": 4, "lyric": "" },
+          { "chord": "Asus2", "roman": "IVsus2 (Bar 2)", "beats": 4, "lyric": "" },
+          { "chord": "Gmaj7", "roman": "bIIImaj7 (Bar 3 → Realign!)", "beats": 4, "lyric": "" }
+        ]
+      }
+    },
+    "neapolitan-bii-augmented-sixth-chords": {
+      "conceptId": "neapolitan-bii-augmented-sixth-chords",
+      "theoryParagraphs": [
+        "When an art-rock bridge, film-score cue, or dramatic minor ballad calls for intense **dark Romantic gravity** right before the Dominant (`V7`) chord, classical chromatic harmony offers two extraordinary pre-dominant weapons: the **Neapolitan Chord (`bII` / `N6`)** and the **Augmented Sixth Chords (`It+6`, `Fr+6`, `Ger+6`)** [Hutchinson · 21st-Century, p. 261]!",
+        "The **Neapolitan (`bII`)** is a **Major triad built on the lowered second scale degree (`b2`)**—for example, a radiant **`Bb Major` triad inside the key of `A Minor`** (classically voiced in 1st inversion **`Bb/D` = `N6`** so its bass `D` sits on the subdominant `4th` degree!) [Hutchinson · 21st-Century, p. 261]. Moving from `Am → Bb/D → E7 → Am` injects haunting Phrygian `b2` (`Bb`) pathos followed by a searing melodic diminished-third drop (`Bb → G#`) straight into the leading tone of `E7`!",
+        "**Augmented Sixth Chords (`+6`)** approach the Dominant root (`5`, e.g., `E` in A Minor) via a **chromatic pincer movement from both one half-step ABOVE (`b6 = F`) and one half-step BELOW (`#4 = D#`) simultaneously** [Hutchinson · 21st-Century, p. 264]! Notice the interval between `F` in the bass and `D#` on top: `10` semitones spelled as an **Augmented 6th (`F → D#`)**, which **expands outward in contrary half-steps onto an octave `E – E`**! Three flavors exist: **Italian (`It+6`: `F–A–D#`)**, **French (`Fr+6`: `F–A–B–D#`, biting whole-tone `#11` grit!)**, and **German (`Ger+6`: `F–A–C–D#`, enharmonic twin of `F7` = tritone sub `bVI7 → V`!)** [Hutchinson · 21st-Century, p. 265]!"
+      ],
+      "highlights": [
+        {
+          "term": "Neapolitan Major Triad (bII / bII6)",
+          "explanation": "In A Minor, replacing dim ii° (B°) with a Major Bb triad (especially Bb/D) bathes the pre-dominant bar in tragic Phrygian grandeur before snapping into E7.",
+          "citation": "[Hutchinson · 21st-Century, p. 261]"
+        },
+        {
+          "term": "The Chromatic Pincer (b6 ↓ 5 & #4 ↑ 5)",
+          "explanation": "Augmented Sixth chords squeeze the Dominant root from a half-step above (F→E) and below (D#→E) simultaneously, expanding an Augmented 6th outward into a pure octave!",
+          "citation": "[Hutchinson · 21st-Century, p. 264]"
+        },
+        {
+          "term": "German +6 = Guitar 'F7 → E7' Blues/Rock Cadence!",
+          "explanation": "On guitar, Ger+6 in A Minor (F–A–C–D#) is fingered identically to an F7 dominant grip (1–x–1–2–1–x) sliding down 1 fret into E7 (0–x–0–1–0–x)!",
+          "citation": "[Hutchinson · 21st-Century, p. 266]"
+        }
+      ],
+      "audioExamples": [
+        {
+          "label": "Hear Neapolitan `N6` Drama: `Am → Bb/D → E7 → Am`",
+          "caption": "Listen to the majestic Bb Major triad over D bass snap across to E7's G# leading tone!",
+          "playback": "sequence",
+          "midiGroups": [
+            [45, 52, 60, 64],
+            [50, 53, 58, 62],
+            [40, 52, 56, 59],
+            [45, 52, 57, 60]
+          ]
+        },
+        {
+          "label": "Hear French (`Fr+6`) & German (`Ger+6`) Pincer Resolving Outward Into `E7`!",
+          "caption": "Bass F drops 1 fret to E while top D# climbs 1 fret to E!",
+          "playback": "sequence",
+          "midiGroups": [
+            [41, 57, 59, 63],
+            [40, 56, 59, 64],
+            [41, 57, 60, 63],
+            [40, 56, 59, 64]
+          ]
+        }
+      ],
+      "visualTable": {
+        "title": "Neapolitan & Augmented-Sixth Pre-Dominants (Key of A Minor → Resolving to E / E7)",
+        "caption": "Exact pitch formulas, 6-string grips, and voice-leading resolutions.",
+        "columns": ["Chromatic Chord", "Pitches in A Minor", "Playable Guitar Grip", "Resolution Into E / E7", "Dramatic Character"],
+        "rows": [
+          ["Neapolitan 6th (bII6)", "D – F – Bb (Bb/D)", "x–5–3–3–3–x (or root Bb: x–1–3–3–3–x)", "Bb↓G# (or ↓A in Am/E → E7)", "Operatic / Muse / Radiohead tragedy"],
+          ["Italian +6 (It+6)", "F – A – D#", "x–8–7–8–x–x (3-note shell!)", "F↓E in bass; D#↑E on top!", "Lean, crystalline 3-voice pincer"],
+          ["French +6 (Fr+6)", "F – A – B – D#", "1–x–1–2–0–x (open B string!!)", "F↓E, D#↑E, B holds as 5th of E!", "Exotic whole-tone / film-noir suspense"],
+          ["German +6 (Ger+6)", "F – A – C – D# (= F7!)", "1–x–1–2–1–x (standard F7 shell+5!)", "Slides 1 fret down → Am/E or E7!", "Lush Romantic / blues-minor gravity"]
+        ]
+      },
+      "bookFigures": [
+        {
+          "bookMatch": "Hutchinson · 21st-Century",
+          "pdfPage": 274,
+          "citationLabel": "Hutchinson · 21st-Century, Ch. 19, p. 264",
+          "caption": "Neapolitan Sixth and Italian, French, and German Augmented Sixth voice-leading diagrams."
+        }
+      ],
+      "quiz": [
+        {
+          "id": "m9-c3-q1",
+          "question": "In the key of `E Minor`, which Major triad functions as the **Neapolitan (`bII`)** pre-dominant chord right before `B7` (`V7`)?",
+          "options": [
+            "`F Major` (`F–A–C`, built on `b2` of E, often voiced in 1st inversion as `F/A` before resolving to `B7`!)",
+            "`F# Major`",
+            "`G Major`",
+            "`D Major`"
+          ],
+          "correctIndex": 0,
+          "explanation": "One half-step above E is F (`b2`); a Major triad on b2 (`F Major` or 1st-inversion `F/A`) is the Neapolitan of E Minor!"
+        },
+        {
+          "id": "m9-c3-q2",
+          "question": "Why does a **German Augmented Sixth (`Ger+6`)** in A Minor (`F–A–C–D#`) look and feel identical under a guitarist's fingers to an **`F7` (`bVI7`)** dominant chord?",
+          "options": [
+            "Because `D#` (`#4`) is enharmonically identical to `Eb` (`b7` of F7)—when it resolves outward `F↓E` and `D#↑E` into `E7` (`V7`), it acts as `Ger+6`; if it resolved to `Bb`, it would act as `F7`!",
+            "Because F7 has no 3rd",
+            "Because guitar frets ignore accidentals",
+            "They sound completely different"
+          ],
+          "correctIndex": 0,
+          "explanation": "Ger+6 and bVI7 share identical pitches on equal-tempered instruments—giving guitarists an effortless 1-fret slide (`F7 → E7` in A Minor; `C7 → B7` in E Minor)!"
+        },
+        {
+          "id": "m9-c3-q3",
+          "question": "Look at the **French Augmented Sixth (`Fr+6`)** grip in A Minor: `1–x–1–2–0–x` (`F – D# – A – open B`). Which pitch stays completely stationary as a **common tone** when `Fr+6` resolves into `E` / `E7`?",
+          "options": [
+            "The open `B` string (`2nd` degree of A Minor = `5th` of E7), while `F` and `D#` snap into `E`!",
+            "F natural",
+            "C natural",
+            "No common tone exists"
+          ],
+          "correctIndex": 0,
+          "explanation": "Fr+6 (F–A–B–D#) contains scale degree 2 (B), which holds steady as the 5th of E7 while F and D# converge onto E!"
+        }
+      ],
+      "guidedExercise": {
+        "title": "Cinematic Art-Rock Pre-Dominants in A Minor (`N6`, `Fr+6` & `Ger+6`)",
+        "sourceCitation": "[Hutchinson · 21st-Century, Ch. 19, p. 265]",
+        "pdfPage": 275,
+        "setup": "Clean or ambient overdriven tone in A Minor at 72 BPM.",
+        "steps": [
+          "**Neapolitan Pathos:** Play `Am` (`x–0–2–2–1–0`) → **`Bb/D` (`N6`: `x–5–3–3–3–x`)** → `Am/E` (`0–x–2–2–1–0`, cadential 6/4!) → `E7` (`0–2–0–1–0–0`) → `Amadd9`!",
+          "**Open-B French `+6` Grip:** Play `Am7` → `Dm7` → **`Fr+6` (`1–x–1–2–0–x`: F–D#–A–B)** → `E7` (`0–x–0–1–0–0`)! Listen to `F` and `D#` squeeze onto `E` around the ringing open `B`!",
+          "**German `+6` Slide:** Slide `F7` (`1–x–1–2–1–x` or `x–8–7–8–6–x`) down 1 fret into `E7` (`0–x–0–1–0–x` or `x–7–6–7–5–x`)!"
+        ],
+        "preset": {
+          "key": "A",
+          "scaleId": "harmonic_minor"
+        }
+      },
+      "application": {
+        "challenge": "Write a 4-bar cinematic minor bridge climax using either the **Neapolitan `Bb/D` (`bII6`)** or **German/French `+6` (`F7 → E7`)** resolving into `Am`!",
+        "milestoneCue": "Record the dramatic chromatic minor loop with R and Pin to Song Vault.",
+        "timeSignature": "4/4",
+        "recommendedBpm": 74,
+        "progression": [
+          { "chord": "Am9", "roman": "im9", "beats": 4, "lyric": "" },
+          { "chord": "Bb/D", "roman": "N6 (Neapolitan bII6!)", "beats": 4, "lyric": "" },
+          { "chord": "F7", "roman": "Ger+6 (Pincer → E)", "beats": 4, "lyric": "" },
+          { "chord": "E7", "roman": "V7 (Harm. Minor)", "beats": 4, "lyric": "" }
+        ]
+      }
+    },
+    "binary-ternary-sonata-rondo-forms-set-theory-serialism": {
+      "conceptId": "binary-ternary-sonata-rondo-forms-set-theory-serialism",
+      "theoryParagraphs": [
+        "For moments when you want to break completely outside 3-minute Verse–Chorus song structure—composing epic multi-part art-rock suites (*Radiohead's 'Paranoid Android'*, *Pink Floyd*, *Jonny Greenwood film scores*, *St. Vincent*)—Robert Hutchinson surveys **classical macro-forms** alongside **post-tonal Pitch-Class Set Theory** [Hutchinson · 21st-Century, p. 323]!",
+        "Four macro-forms offer immediate blueprints for instrumental and art-rock composition: **1) Binary Form (`AB` / Rounded Binary `A – B+A'`)** pairs two complementary halves (moving `Home → Away` in `A`, then `Away → Home` in `B`); **2) Ternary Form (`ABA`)** frames a self-contained contrasting middle episode (`B`, often in the parallel or relative key) between two complete statements of `A`; **3) Rondo Form (`ABACA` or `ABACABA`)** alternates one recurring, infectious **anchor guitar riff (`A`)** with multiple wildly contrasting episodes (`B`, `C`); and **4) Sonata Form (`Exposition → Development → Recapitulation`)** pits **two contrasting themes in different keys** against each other, Tears/mutates their motives violently inside a **Development** section, and reconciles both themes in the home key in the **Recapitulation** [Hutchinson · 21st-Century, p. 343]!",
+        "When venturing into post-tonal suspense or angular angular riffs, **Pitch-Class Set Theory** replaces major/minor scales with compact **3- or 4-note interval cells** (numbered `0` to `11` in semitones, such as `[0, 1, 6]`—a semitone + tritone cell!) transposed, inverted, or reordered across the neck (**Serialism** takes this to all 12 pitch classes in a non-repeating tone row) [Hutchinson · 21st-Century, p. 463]—ideal for tense sci-fi intros, horror interludes, or angular guitar transitions before a warm tonal chord crashes back in!"
+      ],
+      "highlights": [
+        {
+          "term": "Rondo Form (ABACA) as the Ultimate Riff-Song Blueprint",
+          "explanation": "If you write one killer signature guitar riff (A), Rondo form lets it anchor the whole track while Episode B (quiet vocal) and Episode C (wild chromatic bridge) provide contrast.",
+          "citation": "[Hutchinson · 21st-Century, p. 361]"
+        },
+        {
+          "term": "Sonata 'Development' Mindset for Guitar Solos/Bridges",
+          "explanation": "Instead of soloing over verse chords, treat your Bridge like a Sonata Development: take 2 motives from earlier in the song and fragment, invert, and modulate them through unstable keys!",
+          "citation": "[Hutchinson · 21st-Century, p. 345]"
+        },
+        {
+          "term": "Compact Pitch-Class Cells (e.g. [0, 1, 6] & [0, 2, 7])",
+          "explanation": "Designing an angular riff from a 3-note interval set—like [0, 1, 6] (E–F–Bb, semitone + tritone) vs. consonant [0, 2, 7] (E–F#–B, sus2)—creates razor-sharp motivic unity without needing a key signature.",
+          "citation": "[Hutchinson · 21st-Century, p. 466]"
+        }
+      ],
+      "audioExamples": [
+        {
+          "label": "Compare Angular `[0, 1, 6]` Set Cell vs. Open `[0, 2, 7]` Release!",
+          "caption": "Tense semitone+tritone cell (E–F–Bb → G–Ab–Db) suddenly melting into radiant open `[0, 2, 7]` (E–F#–B)!",
+          "playback": "sequence",
+          "midiGroups": [
+            [52, 53, 58],
+            [55, 56, 61],
+            [52, 54, 59, 64]
+          ]
+        },
+        {
+          "label": "Hear `ABA` Ternary Contrast: Dark Minor Theme A → Luminous Parallel Episode B → Return A",
+          "caption": "Self-contained A statement contrasted by warm B episode before returning home.",
+          "playback": "sequence",
+          "midiGroups": [
+            [45, 52, 60], [41, 52, 57],
+            [45, 57, 61, 66], [50, 57, 62, 66],
+            [45, 52, 60]
+          ]
+        }
+      ],
+      "visualTable": {
+        "title": "Large-Scale Musical Forms & Pitch-Class Cell Applications for Guitarists",
+        "caption": "Translating concert-hall architecture and set cells into ambitious modern art-rock compositions.",
+        "columns": ["Form / System", "Blueprint", "Core Dramatic Principle", "Modern Art-Rock Guitar Translation"],
+        "rows": [
+          ["Ternary (ABA)", "Closed A → Contrasting B → A", "Symmetrical departure & return", "3-part instrumental or atmospheric song"],
+          ["Rondo (ABACA)", "Riff A → Verse B → Riff A → Bridge C → Riff A", "Recurring anchor riff unifies bold excursions", "Led Zeppelin / Muse / Jack White riff epics"],
+          ["Sonata Principle", "2 Themes (Key 1/Key 2) → Development → Recap", "Motivic collision, mutation & reconciliation", "Multi-section art-rock suite ('Paranoid Android')"],
+          ["Set Cell [0, 1, 6]", "Root + m2 + Tritone (e.g. E–F–Bb)", "High-voltage post-tonal suspense", "Tense angular intro/interlude riff before chorus"],
+          ["Set Cell [0, 2, 7]", "Root + M2 + P5 (sus2 / quintal)", "Pure symmetrical consonance", "Shimmering ambient resolution cell"]
+        ]
+      },
+      "bookFigures": [
+        {
+          "bookMatch": "Hutchinson · 21st-Century",
+          "pdfPage": 354,
+          "citationLabel": "Hutchinson · 21st-Century, Ch. 22, p. 344",
+          "caption": "Sonata, Rondo, Binary, and Ternary large-scale form diagrams."
+        },
+        {
+          "bookMatch": "Hutchinson · 21st-Century",
+          "pdfPage": 476,
+          "citationLabel": "Hutchinson · 21st-Century, Ch. 31, p. 466",
+          "caption": "Pitch-class integer clock (0–11), prime-form interval sets, and set transposition/inversion."
+        }
+      ],
+      "quiz": [
+        {
+          "id": "m9-c4-q1",
+          "question": "You have written an unforgettable, punchy 4-bar guitar riff (`A`) and want it to recur as the central pillar between two completely different lyric episodes (`B` and `C`). Which classical macro-form fits this design naturally?",
+          "options": [
+            "**Rondo Form (`A – B – A – C – A`)**",
+            "12-Bar Blues",
+            "Strict Strophic AAA",
+            "12-Tone Row"
+          ],
+          "correctIndex": 0,
+          "explanation": "Rondo form alternates a recurring refrain/riff (`A`) with multiple contrasting episodes (`B`, `C`), giving wild variety strong structural glue."
+        },
+        {
+          "id": "m9-c4-q2",
+          "question": "In Pitch-Class Set integer notation (`0` to `11` semitones), what intervals make up the classic modern suspense set **`[0, 1, 6]`** (such as `E – F – Bb` on guitar: `0–1–x–3–x–x` or `x–7–8–9?` → `x–7–8–x–11` / `0–1–2?` → Str 6 fret 0 `E`, Str 5 fret 8? No: Str 6 fret 0 `E` [0], Str 6 fret 1 `F` [1], Str 5 fret 1 `Bb` [6])?",
+          "options": [
+            "A Major 3rd and Perfect 5th",
+            "A **Minor 2nd (`+1` semitone)** and a **Tritone (`+6` semitones)** above the base pitch (enclosing a Perfect 4th of `5` semitones between `1` and `6`!)",
+            "Three stacked octaves",
+            "A Pentatonic scale"
+          ],
+          "correctIndex": 1,
+          "explanation": "`[0, 1, 6]` combines the two sharpest dissonances (semitone 0→1 + tritone 0→6) with a clean fourth (1→6), making it a favorite angular cell from Bartók to Radiohead and King Crimson!"
+        },
+        {
+          "id": "m9-c4-q3",
+          "question": "How can a songwriter borrow the **'Development'** concept from **Sonata Form** when crafting an unforgettable Bridge or instrumental middle section?",
+          "options": [
+            "Ignore the rest of the song completely",
+            "Take `1` or `2` familiar motives from the Verse/Chorus and **fragment, invert, and pass them through unstable shifting keys** before snapping back home for the final section ('Recapitulation')",
+            "Repeat Verse 1 note-for-note",
+            "Turn down all instruments"
+          ],
+          "correctIndex": 1,
+          "explanation": "Developing existing song motives through harmonic turbulence creates thrilling narrative drama and makes the home-key return feel triumphant."
+        }
+      ],
+      "guidedExercise": {
+        "title": "`[0, 1, 6]` Angular Set-Cell Riff → Tonal Catharsis Release",
+        "sourceCitation": "[Hutchinson · 21st-Century, Ch. 31, p. 466]",
+        "pdfPage": 476,
+        "setup": "Clean-with-delay or gritty art-rock overdrive at 88 BPM (`5/4` or `4/4`).",
+        "steps": [
+          "**Fret the `[0, 1, 6]` Cell:** Play `E` (Str 4 fret 2 = `0`) → `F` (Str 4 fret 3 = `1`) → `Bb` (Str 3 fret 3 = `6`)! Notice how compact that 2-string triangle is!",
+          "**Transpose the Set Cell Parallel (`+3` Frets Each Bar):** Play `[0,1,6]` rooted on `E` (frets `2–3` / `3`) → slide up 3 frets to `G` (frets `5–6` / `6`) → slide up 3 frets to `Bb` (frets `8–9` / `9`)!",
+          "**Tonal Catharsis (`[0, 2, 7]` Release!):** On Bar 4, resolve all that angular post-tonal tension into a wide, sunlit **`Eadd9` (`0–2–4–1–0–0`)** or **`Amaj9` (`x–0–2–1–0–0`)** chord!"
+        ],
+        "preset": {
+          "key": "E",
+          "scaleId": "diminished_hw"
+        }
+      },
+      "application": {
+        "challenge": "Switch Meter to **`5/4`** (or `4/4`) in the Application bench below to sketch a multi-part art-rock Rondo or Sonata-Development section contrasting angular tension against luminous tonal release!",
+        "milestoneCue": "Record your experimental art-rock take in the Looper (R) and Pin to Song Vault.",
+        "timeSignature": "5/4",
+        "recommendedBpm": 96,
+        "progression": [
+          { "chord": "Em7b5", "roman": "[0,1,6] Tension Cell", "beats": 5, "lyric": "" },
+          { "chord": "Gm7b5", "roman": "+3 Fret Cell Shift", "beats": 5, "lyric": "" },
+          { "chord": "Cmaj9", "roman": "Luminous Catharsis!", "beats": 5, "lyric": "" },
+          { "chord": "Bsus4", "roman": "[0,2,7] Open Pivot", "beats": 5, "lyric": "" }
+        ]
+      }
+    }
+  }
+}

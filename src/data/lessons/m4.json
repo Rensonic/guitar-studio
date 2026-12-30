@@ -1,0 +1,1813 @@
+{
+  "moduleId": "scales-modes-tonal-color",
+  "schemaVersion": "2.0.0",
+  "lessons": {
+    "scale-vs-pattern-vs-mode": {
+      "conceptId": "scale-vs-pattern-vs-mode",
+      "theoryParagraphs": [
+        "One of the most persistent misconceptions on the guitar is equating a physical **fingering pattern** with a musical **mode**. Because guitarists learn movable visual grids across the fretboard, players often assume that starting a C major pattern on its second note (D) or playing a box shape at the fifth fret automatically produces D Dorian [Alexander · Practical, p. 37]. In reality, a **scale** is an abstract collection of pitches arranged by interval formula, a **pattern** (or CAGED scale form) is merely a geometric map for locating those pitches in one fretboard region, and a **mode** is a distinct **tonal orientation** created when harmony establishes one specific note of that collection as home [Edwards · Fretboard Logic, p. 77].",
+        "If you play the notes `D–E–F–G–A–B–C–D` over a `C` major chord—or unaccompanied after your ear has been primed in C major—your brain still hears `C` as the **parent scale** tonic, meaning you are simply playing C Ionian from its second degree [Alexander · Practical, p. 37]. Those exact same seven notes only become **D Dorian** when the underlying harmony frames `Dm` (or a `Dm7–G7` vamp) as the gravitational center so the listener stops expecting resolution back to `C` [Kolb · Theory, p. 72]. Harmony, bass root, and phrase landing points—never your left-hand starting finger—dictate what mode the audience actually hears [Alexander · Practical, p. 39].",
+        "Understanding this distinction frees your fretboard navigation immediately. Once `Dm7` is established harmonically as the `i7` tonic chord, every single CAGED diatonic pattern of the **parent scale** (C major) across the entire neck becomes a D Dorian map, provided you emphasize D Dorian's **chord tones** (`D–F–A–C`) and characteristic color tone (`B`) rather than treating `C` as home [Kolb · Theory, p. 70]. As Bill Edwards notes, moving into modal playing means subordinating visual pattern symmetry to **tonal center** and **target notes** [Edwards · Fretboard Logic, p. 77]."
+      ],
+      "highlights": [
+        {
+          "term": "Parent Scale",
+          "explanation": "The major scale from which a diatonic mode shares its pitch collection—for instance, C major is the parent scale of D Dorian, E Phrygian, F Lydian, and G Mixolydian.",
+          "citation": "[Kolb · Theory, p. 70]"
+        },
+        {
+          "term": "Tonal Orientation",
+          "explanation": "The auditory perception of one specific pitch and chord acting as gravitational 'home'; shifting tonal orientation within a seven-note scale creates a new mode.",
+          "citation": "[Edwards · Fretboard Logic, p. 77]"
+        },
+        {
+          "term": "Harmonic Framing",
+          "explanation": "Using a chord vamp or pedal bass (such as Dm7–G7 for D Dorian) so the ear accepts the modal root as tonic instead of drifting back to the parent major chord.",
+          "citation": "[Alexander · Practical, p. 39]"
+        }
+      ],
+      "audioExamples": [
+        {
+          "label": "Same Pitches Framed as C Ionian (Over C Pedal)",
+          "caption": "Hear C–D–E–F–G–A–B–C anchored by a low C3 bass note: C feels unmistakably like home.",
+          "playback": "sequence",
+          "midiGroups": [
+            [48, 55, 60, 64],
+            [62],
+            [64],
+            [65],
+            [67],
+            [69],
+            [71],
+            [72]
+          ]
+        },
+        {
+          "label": "Identical Pitch Pool Framed as D Dorian (Dm7–G7)",
+          "caption": "Now hear Dm7 to G7 establish D as tonic before the exact same white-key pitches resolve onto D4 and B4.",
+          "playback": "sequence",
+          "midiGroups": [
+            [50, 57, 60, 65],
+            [43, 53, 59, 62],
+            [62],
+            [64],
+            [65],
+            [69],
+            [71],
+            [69],
+            [62]
+          ]
+        }
+      ],
+      "visualTable": {
+        "title": "Separating Scale, Fretboard Pattern & Musical Mode",
+        "caption": "Why changing your hand position does not change the mode—and changing the backing chord changes everything.",
+        "columns": [
+          "Musical Layer",
+          "What It Actually Defines",
+          "Example Using White-Key Pitches",
+          "Auditory Result Over Dm7 Backing"
+        ],
+        "rows": [
+          [
+            "Scale (Pitch Collection)",
+            "An ordered set of 7 pitch classes built by an interval formula",
+            "C, D, E, F, G, A, B",
+            "Raw pitch pool awaiting a tonal center"
+          ],
+          [
+            "Pattern (Fretboard Form)",
+            "A movable geometric fingering grid in one neck zone",
+            "CAGED G-form or A-form diatonic box",
+            "Still sounds D Dorian anywhere on the neck"
+          ],
+          [
+            "Parent Scale",
+            "The Ionian major scale sharing the mode's key signature",
+            "C Major (0 sharps / 0 flats)",
+            "Provides fretboard map, NOT melodic landing notes"
+          ],
+          [
+            "Mode (Tonal Center)",
+            "Harmonic & melodic gravity centered on one specific degree",
+            "D Dorian (1=D, b3=F, 5=A, 6=B, b7=C)",
+            "Moody minor tonality with bright natural-6 lift"
+          ]
+        ]
+      },
+      "bookFigures": [
+        {
+          "bookMatch": "Alexander · Practical",
+          "pdfPage": 37,
+          "citationLabel": "Alexander · Practical, p. 37",
+          "caption": "Examples 10a and 10b contrasting identical fretboard notes played in isolation versus framed by a Dorian chordal backing track."
+        },
+        {
+          "bookMatch": "Edwards · Fretboard Logic",
+          "pdfPage": 77,
+          "citationLabel": "Edwards · Fretboard Logic, p. 77",
+          "caption": "Edwards's transition from CAGED scale forms to Modes, emphasizing tonal orientation over geometric box shapes."
+        }
+      ],
+      "quiz": [
+        {
+          "id": "m4-c1-q1",
+          "question": "A guitarist plays an E Phrygian 3-notes-per-string fingering starting at the 12th fret while the rhythm section vamps steadily on a Cmaj7 chord. What mode will the listener actually hear?",
+          "options": [
+            "E Phrygian, because the soloist started on E at the 12th fret",
+            "C Ionian, because the Cmaj7 harmony establishes C as the tonal center",
+            "A Aeolian, because 12th-fret patterns default to minor",
+            "E Minor Pentatonic, because Cmaj7 cancels out F and B"
+          ],
+          "correctIndex": 1,
+          "explanation": "A fingering pattern cannot override harmonic gravity. Over a static Cmaj7 chord, the pitches C–D–E–F–G–A–B function around C as root (1), making the sound C Ionian—starting on E simply means beginning on the major 3rd of Cmaj7."
+        },
+        {
+          "id": "m4-c1-q2",
+          "question": "Using Tom Kolb's three-step parent-scale method, which major scale is the parent scale of A Mixolydian?",
+          "options": [
+            "A Major",
+            "E Major",
+            "D Major",
+            "G Major"
+          ],
+          "correctIndex": 2,
+          "explanation": "Mixolydian is the 5th mode of a major scale. Since A is the 5th scale degree of D major (D–E–F#–G–A), D major is the parent scale of A Mixolydian."
+        },
+        {
+          "id": "m4-c1-q3",
+          "question": "Once a rhythm guitar establishes a D Dorian vamp (`Dm7–G7`), which C major fretboard pattern(s) can you use to solo in D Dorian?",
+          "options": [
+            "Only the pattern whose lowest note on the 6th string is D",
+            "All five CAGED patterns of C major across the neck, targeting D Dorian chord and color tones",
+            "Only D major patterns shifted up two frets",
+            "None—you must avoid all C major shapes when playing D Dorian"
+          ],
+          "correctIndex": 1,
+          "explanation": "Every CAGED form of the C major parent scale contains the exact notes of D Dorian; any position works across the entire fretboard as long as your phrasing targets D (`1`), F (`b3`), A (`5`), C (`b7`), and B (`6`)."
+        }
+      ],
+      "guidedExercise": {
+        "title": "Harmonic Framing Proof: One Shape, Two Tonal Centers (Ex. 10a–10b)",
+        "sourceCitation": "[Alexander · Practical, p. 37]",
+        "pdfPage": 37,
+        "setup": "Standard tuning around 5th–8th position. Use the D drone or alternate `Dm7` and `G7` shell voicings to frame D as tonic.",
+        "steps": [
+          "Strum a Cmaj7 shell voicing, let it ring, and play the white-key notes between frets 5 and 8 ending on C (3rd string, 5th fret); notice how C sounds completely resolved.",
+          "Now engage the D root drone (or loop `Dm7` at fret 5 to `G7` at fret 10/5) for four full bars before playing a single lead note so your ear resets `D` as `1`.",
+          "Using the exact same 5th-position fretboard shape, build short phrases that begin on D (5th string, 5th fret), brush against B natural (1st string, 7th fret or 4th string, 9th fret), and resolve onto F (`b3`) or D (`1`).",
+          "Shift up to 10th position and play the same D-centered melodic phrase to prove that the D Dorian sound travels with the tonal center, not the box shape."
+        ],
+        "preset": {
+          "key": "D",
+          "scaleId": "dorian",
+          "voicingA": {
+            "root": "D",
+            "templateId": "shell-min7-6"
+          },
+          "voicingB": {
+            "root": "G",
+            "templateId": "shell-dom7-5"
+          }
+        }
+      },
+      "application": {
+        "challenge": "Loop this 4-bar D Dorian vamp and improvise three distinct melodic statements in three different neck positions, ending every phrase on D, F, or B natural so it never drifts toward C major.",
+        "milestoneCue": "Your phrases feel rooted in D minor with a luminous natural-6 lift regardless of which CAGED form your left hand occupies.",
+        "timeSignature": "4/4",
+        "recommendedBpm": 88,
+        "progression": [
+          {
+            "chord": "Dm7",
+            "roman": "i7",
+            "beats": 4,
+            "lyric": "Establish D as home"
+          },
+          {
+            "chord": "G7",
+            "roman": "IV7",
+            "beats": 4,
+            "lyric": "Spotlight B natural (6)"
+          },
+          {
+            "chord": "Dm7",
+            "roman": "i7",
+            "beats": 4,
+            "lyric": "Shift up a CAGED form"
+          },
+          {
+            "chord": "Em7",
+            "roman": "ii7",
+            "beats": 4,
+            "lyric": "Resolve back to D or F"
+          }
+        ]
+      }
+    },
+    "relative-vs-parallel-mode-comparison-differentiating-scale-degrees": {
+      "conceptId": "relative-vs-parallel-mode-comparison-differentiating-scale-degrees",
+      "theoryParagraphs": [
+        "There are two complementary lenses for understanding modes: the **relative (derivative)** view and the **parallel** view [Goodrick · Advancing, p. 10]. The relative approach derives seven modes from one shared parent key—such as C Ionian, D Dorian, E Phrygian, F Lydian, G Mixolydian, A Aeolian, and B Locrian—which is handy for borrowing fretboard fingerings, yet terrible for training your ear because the root keeps jumping to a new pitch [Alexander · Practical, p. 38]. To genuinely hear each mode's emotional personality, you must compare them in **parallel** from the *exact same root*—C Lydian, C Ionian, C Mixolydian, C Dorian, C Aeolian, C Phrygian, and C Locrian—against a single C drone [Goodrick · Advancing, p. 10].",
+        "When you line up all seven parallel modes from the same root, Mick Goodrick demonstrates that they form an unmistakable **brightness-to-darkness continuum** where each adjacent mode lowers exactly one pitch by a half step [Goodrick · Advancing, p. 11]. Starting at the brightest extreme, **Lydian** (`1–2–3–#4–5–6–7`) has a raised `#4`; lowering `#4` to `4` yields **Ionian** (`1–2–3–4–5–6–7`); lowering `7` to `b7` produces **Mixolydian** (`1–2–3–4–5–6–b7`); lowering `3` to `b3` crosses into minor-family **Dorian** (`1–2–b3–4–5–6–b7`); lowering `6` to `b6` gives **Aeolian** (`1–2–b3–4–5–b6–b7`); lowering `2` to `b2` darkens into **Phrygian** (`1–b2–b3–4–5–b6–b7`); and finally lowering `5` to `b5` reaches **Locrian** (`1–b2–b3–4–b5–b6–b7`) [Goodrick · Advancing, p. 11].",
+        "Rather than memorizing seven unrelated formulas, Tom Kolb teaches treating modes as **altered major or natural minor scales** defined by a single **differentiating scale degree** (or character tone) [Kolb · Theory, p. 72]. Compared to parallel Ionian (`1–2–3–4–5–6–7`), Lydian alters only `#4` and Mixolydian alters only `b7`. Compared to parallel Aeolian (`1–2–b3–4–5–b6–b7`), Dorian alters only the natural `6`, Phrygian alters only `b2`, and Locrian alters `b2` plus `b5` [Kolb · Theory, p. 74]. Isolating that single differentiating degree over a root chord instantly reveals the mode's unmistakable color [George · Color Theory, p. 26]."
+      ],
+      "highlights": [
+        {
+          "term": "Parallel Mode Comparison",
+          "explanation": "Auditioning modes from the identical tonic pitch (e.g., C Ionian vs. C Lydian vs. C Dorian) so your ear hears pure interval color shifts against a fixed root.",
+          "citation": "[Goodrick · Advancing, p. 10]"
+        },
+        {
+          "term": "Brightness Spectrum",
+          "explanation": "Ordering the seven diatonic modes from brightest to darkest—Lydian, Ionian, Mixolydian, Dorian, Aeolian, Phrygian, Locrian—by flattening one degree at each step.",
+          "citation": "[Goodrick · Advancing, p. 11]"
+        },
+        {
+          "term": "Differentiating Scale Degree",
+          "explanation": "The single characteristic pitch (such as `#4` in Lydian, `b7` in Mixolydian, `6` in Dorian, or `b2` in Phrygian) that separates a mode from parallel major or natural minor.",
+          "citation": "[Kolb · Theory, p. 72]"
+        }
+      ],
+      "audioExamples": [
+        {
+          "label": "Parallel Brightness Drop: C Lydian vs. C Mixolydian",
+          "caption": "Hear C Lydian (`F#` = `#4`, `B` = `7`) followed by C Mixolydian (`F` = `4`, `Bb` = `b7`) over the same C root.",
+          "playback": "melodic",
+          "midiGroups": [
+            [60, 62, 64, 66, 67, 69, 71, 72, 60, 62, 64, 65, 67, 69, 70, 72]
+          ]
+        },
+        {
+          "label": "Minor-Family Character Tones: C Dorian (`A`) vs. C Phrygian (`Db`)",
+          "caption": "Compare C Dorian spotlighting natural 6 (`A4` = MIDI 69) against C Phrygian leaning into flat 2 (`Db4` = MIDI 61).",
+          "playback": "melodic",
+          "midiGroups": [
+            [60, 63, 67, 69, 67, 63, 60, 60, 61, 63, 67, 68, 61, 60]
+          ]
+        }
+      ],
+      "visualTable": {
+        "title": "The Seven Modes on C Ordered from Brightest to Darkest",
+        "caption": "Notice how moving down each row lowers exactly one degree by a semitone while rotating a fifth flatward through parent keys.",
+        "columns": [
+          "Brightness Rank & Mode",
+          "Parallel Formula on C",
+          "Differentiating Degree",
+          "Parent Major Key",
+          "Core Tonal Character"
+        ],
+        "rows": [
+          [
+            "1. C Lydian",
+            "1 – 2 – 3 – #4 – 5 – 6 – 7",
+            "#4 (F#)",
+            "G Major (1 sharp)",
+            "Floating, weightless, cinematic wonder"
+          ],
+          [
+            "2. C Ionian",
+            "1 – 2 – 3 – 4 – 5 – 6 – 7",
+            "4 & 7 (F, B)",
+            "C Major (0 sharps/flats)",
+            "Clear, resolved, classic major stability"
+          ],
+          [
+            "3. C Mixolydian",
+            "1 – 2 – 3 – 4 – 5 – 6 – b7",
+            "b7 (Bb)",
+            "F Major (1 flat)",
+            "Bluesy, earthy rock & funk drive"
+          ],
+          [
+            "4. C Dorian",
+            "1 – 2 – b3 – 4 – 5 – 6 – b7",
+            "Natural 6 (A)",
+            "Bb Major (2 flats)",
+            "Soulful, sophisticated minor with hopeful lift"
+          ],
+          [
+            "5. C Aeolian",
+            "1 – 2 – b3 – 4 – 5 – b6 – b7",
+            "b6 (Ab)",
+            "Eb Major (3 flats)",
+            "Dramatic, poignant natural minor gravity"
+          ],
+          [
+            "6. C Phrygian",
+            "1 – b2 – b3 – 4 – 5 – b6 – b7",
+            "b2 (Db)",
+            "Ab Major (4 flats)",
+            "Exotic, tense, Spanish/metal dark pull"
+          ],
+          [
+            "7. C Locrian",
+            "1 – b2 – b3 – 4 – b5 – b6 – b7",
+            "b2 & b5 (Db, Gb)",
+            "Db Major (5 flats)",
+            "Unresolved half-diminished friction"
+          ]
+        ]
+      },
+      "bookFigures": [
+        {
+          "bookMatch": "Goodrick · Advancing",
+          "pdfPage": 10,
+          "citationLabel": "Goodrick · Advancing, p. 10",
+          "caption": "Goodrick's Derivative vs. Parallel comparison table showing all seven modes both from a C major parent key and from a constant C root."
+        },
+        {
+          "bookMatch": "Goodrick · Advancing",
+          "pdfPage": 11,
+          "citationLabel": "Goodrick · Advancing, p. 11",
+          "caption": "The seven modes arranged in strict order of brightness from Lydian (`#4`) down to Locrian (`b2, b5`)."
+        }
+      ],
+      "quiz": [
+        {
+          "id": "m4-c2-q1",
+          "question": "Moving one step darker along Goodrick's parallel brightness spectrum from A Mixolydian (`A–B–C#–D–E–F#–G`) lowers which single pitch to produce A Dorian?",
+          "options": [
+            "F# lowers to F natural (`6` to `b6`)",
+            "C# lowers to C natural (`3` to `b3`)",
+            "B lowers to Bb (`2` to `b2`)",
+            "E lowers to Eb (`5` to `b5`)"
+          ],
+          "correctIndex": 1,
+          "explanation": "A Mixolydian (`1–2–3–4–5–6–b7`) and A Dorian (`1–2–b3–4–5–6–b7`) differ by only one note: lowering the major 3rd (`C#`) to a minor 3rd (`C`) crosses cleanly from the darkest major-family mode into the brightest minor-family mode."
+        },
+        {
+          "id": "m4-c2-q2",
+          "question": "Which single differentiating scale degree separates E Dorian from E Aeolian (E natural minor)?",
+          "options": [
+            "D# (major 7th) instead of D natural",
+            "F (flat 2nd) instead of F#",
+            "C# (natural 6th) instead of C natural (`b6`)",
+            "Bb (flat 5th) instead of B natural"
+          ],
+          "correctIndex": 2,
+          "explanation": "E Aeolian contains C natural (`b6`: `E–F#–G–A–B–C–D`), whereas E Dorian raises the sixth degree to C# (`1–2–b3–4–5–6–b7`), eliminating the dark `b6` pull down to the 5th."
+        },
+        {
+          "id": "m4-c2-q3",
+          "question": "Why is parallel comparison superior to relative comparison for ear training?",
+          "options": [
+            "Parallel modes all share the exact same key signature of zero sharps and flats",
+            "Keeping a constant tonic drone forces your ear to judge every interval directly against the same root",
+            "Parallel modes require only one fret position without ever changing fingers",
+            "Relative modes cannot be played on standard-tuned guitars"
+          ],
+          "correctIndex": 1,
+          "explanation": "When the tonic stays fixed (e.g., an open A or C drone), every flattened degree immediately registers emotionally against that root, whereas jumping roots in a relative scale disguises the interval alterations."
+        }
+      ],
+      "guidedExercise": {
+        "title": "Unitar Single-String Parallel Brightness Descent",
+        "sourceCitation": "[Goodrick · Advancing, p. 11]",
+        "pdfPage": 11,
+        "setup": "Isolate the 3rd string (`G` string, `onlyStringIndex: 2`) against a G drone so every half-step alteration is visible as a 1-fret shift.",
+        "steps": [
+          "Start the G drone and play **G Lydian** up the 3rd string from open G (frets `0–2–4–6–7–9–11–12`), pausing on fret 6 (`C#`, the `#4`) to savor its floating lift.",
+          "Repeat from open G, lowering fret 6 to fret 5 (`C`, natural `4`) for **G Ionian**, then lower fret 11 to fret 10 (`F`, `b7`) for **G Mixolydian**.",
+          "Cross into the minor family by lowering fret 4 to fret 3 (`Bb`, `b3`) for **G Dorian** (`0–2–3–5–7–9–10–12`), lingering on fret 9 (`E`, natural `6`).",
+          "Continue darkening one fret at a time: lower fret 9 to 8 (`Eb`, `b6`) for **G Aeolian**, lower fret 2 to 1 (`Ab`, `b2`) for **G Phrygian**, and finally lower fret 7 to 6 (`Db`, `b5`) for **G Locrian**."
+        ],
+        "preset": {
+          "key": "G",
+          "scaleId": "lydian",
+          "onlyStringIndex": 2
+        }
+      },
+      "application": {
+        "challenge": "Over this 4-bar A pedal vamp, play a 2-bar A Mixolydian phrase (`C#` + `G`) in bars 1–2 and answer it with a parallel A Dorian variation (`C` + `F#`) in bars 3–4 using the exact same rhythmic motive.",
+        "milestoneCue": "You can toggle cleanly between parallel major-family (`3`) and minor-family (`b3`) colors on the same root without hesitating.",
+        "timeSignature": "4/4",
+        "recommendedBpm": 84,
+        "progression": [
+          {
+            "chord": "A7",
+            "roman": "I7 (Mixolydian)",
+            "beats": 4,
+            "lyric": "Target C# (3) and G (b7)"
+          },
+          {
+            "chord": "Gadd9/A",
+            "roman": "bVII/I",
+            "beats": 4,
+            "lyric": "Let b7 ring over A pedal"
+          },
+          {
+            "chord": "Am7",
+            "roman": "i7 (Dorian)",
+            "beats": 4,
+            "lyric": "Flatten C# to C natural (b3)"
+          },
+          {
+            "chord": "D7/A",
+            "roman": "IV7/i",
+            "beats": 4,
+            "lyric": "Highlight F# natural 6th"
+          }
+        ]
+      }
+    },
+    "major-family-modes-lydian-4-ionian-mixolydian-b7": {
+      "conceptId": "major-family-modes-lydian-4-ionian-mixolydian-b7",
+      "theoryParagraphs": [
+        "All three **major-family modes**—**Lydian**, **Ionian**, and **Mixolydian**—share a major triad (`1–3–5`) and a natural `2` and `6` at their core, which gives them an open, affirmative foundation [Kolb · Theory, p. 73]. Their dramatic differences live entirely in how they treat the **4th** and **7th** degrees—the two tendency tones that normally form the `4–7` tritone inside a major key [Edwards · Fretboard Logic, p. 83]. By altering one side of that tritone, you control whether your major tonality floats upward in weightless wonder (Lydian), settles with classical finality (Ionian), or grooves forward with earthy blues-rock momentum (Mixolydian) [Kolb · Theory, p. 76].",
+        "**Ionian** (`1–2–3–4–5–6–7`) is the standard major scale; because its natural `4` clashes by a half step against the major `3` of a `Imaj7` chord, `4` acts as a melodic passing or suspension tone rather than a resting pitch, while the leading tone `7` pulls strongly up to `1` [Kolb · Theory, p. 73]. **Lydian** (`1–2–3–#4–5–6–7`) raises that `4` to `#4` (also called `#11` over `maj7`), eliminating the semitone rub against `3` so every single scale tone can sustain consonantly over a `Imaj7` or `Iadd9` chord [Alexander · Practical, p. 65]. Joseph Alexander highlights the signature **slash-chord** sound of Lydian—placing a major triad a whole step above the bass (`II/I`, such as `B/A` or `D/C`), the exact technique Joe Satriani uses to evoke luminous suspension [Alexander · Practical, p. 65].",
+        "**Mixolydian** (`1–2–3–4–5–6–b7`), often called the **dominant mode**, lowers the leading tone `7` to `b7`, matching `7`, `9`, `13`, and `7sus4` chords [Kolb · Theory, p. 76]. Without a leading tone pulling urgently to tonic, Mixolydian lets static dominant vamps (`E9` funk grooves) and classic rock progressions (`I–bVII–IV`, such as `A–G–D`) cycle indefinitely with swagger rather than nursery-rhyme predictability [Kolb · Theory, p. 77]. Melodically, leaning on the `3` and `b7` together immediately broadcasts Mixolydian's warm dominant identity [Kachulis · Melody, p. 116]."
+      ],
+      "highlights": [
+        {
+          "term": "Lydian (#4 / #11)",
+          "explanation": "The fourth mode of major (`1–2–3–#4–5–6–7`); raising the 4th removes the `3–4` half-step clash and creates a soaring, dreamlike `Imaj7(#11)` or `II/I` sound.",
+          "citation": "[Kolb · Theory, p. 76]"
+        },
+        {
+          "term": "II/I Lydian Slash Chord",
+          "explanation": "Superimposing a major triad built on degree 2 over the tonic bass (e.g., `B/A`), simultaneously sounding `2` (`9`), `#4` (`#11`), and `6` (`13`) against the root.",
+          "citation": "[Alexander · Practical, p. 65]"
+        },
+        {
+          "term": "Mixolydian (b7 Dominant Mode)",
+          "explanation": "The fifth mode of major (`1–2–3–4–5–6–b7`), pairing a bright major 3rd with a bluesy flat 7th for funk `I9` vamps and rock `I–bVII–IV` anthems.",
+          "citation": "[Kolb · Theory, p. 77]"
+        }
+      ],
+      "audioExamples": [
+        {
+          "label": "A Lydian Soaring `I – II/I` (`Amaj7` to `B/A`)",
+          "caption": "Listen to the `#4` (`D#5` = MIDI 75) float weightlessly inside a `B` triad voiced over an `A` bass pedal.",
+          "playback": "sequence",
+          "midiGroups": [
+            [45, 57, 61, 64, 68],
+            [45, 59, 63, 66, 75],
+            [45, 57, 61, 66, 73]
+          ]
+        },
+        {
+          "label": "A Mixolydian Rock/Funk Vamp (`A7` to `Gadd9`)",
+          "caption": "Hear the lowered 7th (`G4` = MIDI 67) trade against the major 3rd (`C#4` = MIDI 61) for grounded dominant drive.",
+          "playback": "sequence",
+          "midiGroups": [
+            [45, 55, 61, 64],
+            [43, 55, 59, 62, 69],
+            [61, 64, 67, 69, 67, 61, 57]
+          ]
+        }
+      ],
+      "visualTable": {
+        "title": "Comparing the Three Major-Family Modes in Practical Context",
+        "caption": "How altering only the 4th or 7th degree reshapes chord compatibility, target notes, and harmonic groove.",
+        "columns": [
+          "Major Mode",
+          "Scale Formula",
+          "Signature Vamp",
+          "Primary Target Tones",
+          "Note Requiring Care"
+        ],
+        "rows": [
+          [
+            "Lydian",
+            "1 – 2 – 3 – #4 – 5 – 6 – 7",
+            "Imaj7 – II/I (e.g., Amaj7 – B/A)",
+            "3, #4 (#11), 7, 2 (9)",
+            "None over Imaj7; avoid lingering too long on IV (parent I)"
+          ],
+          [
+            "Ionian",
+            "1 – 2 – 3 – 4 – 5 – 6 – 7",
+            "I – IV – V – I (e.g., A – D – E – A)",
+            "1, 3, 5, 7 (leading tone)",
+            "Natural 4 clashes against 3 if sustained over Imaj7"
+          ],
+          [
+            "Mixolydian",
+            "1 – 2 – 3 – 4 – 5 – 6 – b7",
+            "I7 – bVII – IV (e.g., A7 – G – D)",
+            "3, b7, 6 (13), 2 (9)",
+            "Natural 4 clashes against 3 on I7 (unless playing I7sus4)"
+          ],
+          [
+            "Mixolydian Sus",
+            "1 – 2 – 4 – 5 – 6 – b7 (+3)",
+            "I9sus4 – I7 (e.g., A9sus4 – A7)",
+            "4 (on sus), resolving to 3",
+            "Resolve 4 -> 3 cleanly when harmony shifts off sus4"
+          ]
+        ]
+      },
+      "bookFigures": [
+        {
+          "bookMatch": "Kolb · Theory",
+          "pdfPage": 76,
+          "citationLabel": "Kolb · Theory, p. 76",
+          "caption": "Kolb's G Lydian `I–II` (`G–A`) melodic figure alongside the Mixolydian dominant-mode breakdown."
+        },
+        {
+          "bookMatch": "Vogl · Scales",
+          "pdfPage": 70,
+          "citationLabel": "Vogl · Scales, p. 70",
+          "caption": "Fretboard position maps for C Lydian highlighting tonic anchors and the raised `#4` (`F#`) across all strings."
+        }
+      ],
+      "quiz": [
+        {
+          "id": "m4-c3-q1",
+          "question": "Why can every note of C Lydian be held as a long, sustained melody note over a Cmaj7 chord, whereas C Ionian contains an 'avoid' rub?",
+          "options": [
+            "C Lydian omits the 7th degree completely",
+            "Raising F (`4`) to F# (`#4`) replaces a dissonant minor-9th clash against E (`3`) with a consonant whole-step/fifth relationship",
+            "C Lydian replaces the major 3rd E with Eb",
+            "C Lydian has only five notes like a pentatonic scale"
+          ],
+          "correctIndex": 1,
+          "explanation": "In C Ionian, F natural sits a half step (or compound minor 9th) above the chord's major 3rd (E), creating harsh friction if held; raising F to F# (`#11`) sits a consonant whole step above E and a perfect fifth above B (`7`)."
+        },
+        {
+          "id": "m4-c3-q2",
+          "question": "You want to write an unmistakable A Lydian two-chord riff using Joseph Alexander's slash-chord formula (`II/I`). Which chord pair achieves this?",
+          "options": [
+            "A to G/A",
+            "Aadd9 to B/A",
+            "A to Dm/A",
+            "Am7 to B7/A"
+          ],
+          "correctIndex": 1,
+          "explanation": "`B/A` places a B major triad (`B–D#–F#`) over an A bass pedal, delivering the 9th (`B`), the Lydian `#4` (`D#`), and the 13th (`F#`) directly against the Amajor root."
+        },
+        {
+          "id": "m4-c3-q3",
+          "question": "Over a funky `E9` one-chord groove, which pair of target notes best defines E Mixolydian rather than E Ionian or E Dorian?",
+          "options": [
+            "G natural (`b3`) and D natural (`b7`)",
+            "G# (`3`) and D# (`7`)",
+            "G# (`3`) and D natural (`b7`)",
+            "A# (`#4`) and D# (`7`)"
+          ],
+          "correctIndex": 2,
+          "explanation": "E Mixolydian is uniquely defined among diatonic modes by combining the bright major 3rd (`G#`) with the lowered dominant 7th (`D` natural)."
+        }
+      ],
+      "guidedExercise": {
+        "title": "Lydian `I–II` vs. Mixolydian `I7–bVII` Dual-Vamp Contrast",
+        "sourceCitation": "[Alexander · Practical, p. 65]",
+        "pdfPage": 65,
+        "setup": "Key of A with open 5th-string A pedal available. Compare `Aadd9` -> `B` open triad (`II/I`) against `A7` -> `G` open triad (`bVII/I`).",
+        "steps": [
+          "Let the open 5th string (`A`) ring as a drone while playing an `A` open triad on strings 4–3–2 (`7–6–5`, notes `A–C#–E`), then slide that exact major triad up two frets to `B` (`9–8–7`, notes `B–D#–F#`) over the ringing A bass to hear `B/A` (`A Lydian`).",
+          "Improvise a slow 2-bar A Lydian melody on the top three strings that rises through `C#` (`3`) to sustain `D#` (`#4`, 3rd string 8th fret or 2nd string 4th fret) before resolving to `E` (`5`).",
+          "Now slide the `A` triad *down* two frets over the open A bass to `G/A` (`5–4–3`, notes `G–B–D`), immediately shifting the atmosphere from floating Lydian to earthy **A Mixolydian**.",
+          "Answer with a 2-bar A Mixolydian lick using third-intervals (`C#–E`, `B–D`, `A–C#`, `G–B`) as shown in Alexander's Mixolydian interval studies (`p. 78`)."
+        ],
+        "preset": {
+          "key": "A",
+          "scaleId": "lydian",
+          "voicingA": {
+            "root": "A",
+            "templateId": "add9-5"
+          },
+          "voicingB": {
+            "root": "B",
+            "templateId": "open-triad-maj-root"
+          }
+        }
+      },
+      "application": {
+        "challenge": "Compose a soaring 4-bar A Lydian guitar theme over this `Amaj7 – B/A` progression where bar 2 sustains the `#4` (`D#`) across at least two full beats.",
+        "milestoneCue": "The `#4` sounds intentional, radiant, and lyrical rather than like an accidental out-of-key passing note.",
+        "timeSignature": "4/4",
+        "recommendedBpm": 82,
+        "progression": [
+          {
+            "chord": "Amaj7",
+            "roman": "Imaj7",
+            "beats": 4,
+            "lyric": "Open on C# (3) or E (5)"
+          },
+          {
+            "chord": "B/A",
+            "roman": "II/I",
+            "beats": 4,
+            "lyric": "Float on D# (#4) over A bass"
+          },
+          {
+            "chord": "Amaj7",
+            "roman": "Imaj7",
+            "beats": 4,
+            "lyric": "Echo motive an octave up"
+          },
+          {
+            "chord": "F#m7",
+            "roman": "vi7",
+            "beats": 4,
+            "lyric": "Glide through G# (7) to E"
+          }
+        ]
+      }
+    },
+    "minor-family-modes-dorian-nat-6-aeolian-b6-phrygian-b2-locrian-b2-b5": {
+      "conceptId": "minor-family-modes-dorian-nat-6-aeolian-b6-phrygian-b2-locrian-b2-b5",
+      "theoryParagraphs": [
+        "Four diatonic modes contain a flattened minor third (`b3`) and lowered seventh (`b7`), placing them in the **minor-family** spectrum: **Dorian**, **Aeolian**, **Phrygian**, and **Locrian** [Kolb · Theory, p. 74]. The first three share a stable perfect fifth (`1–b3–5`), meaning all three work over a minor triad or `m7` tonic chord, yet their emotional temperatures diverge sharply depending on the **6th** and **2nd** scale degrees [Govan · Creative 1, p. 96]. Guthrie Govan summarizes the contrast vividly: Dorian feels relatively upbeat, soulful, and jazzy (think Santana or Miles Davis), whereas Aeolian carries heavier, fateful drama (think classic rock ballads or Iron Maiden), and Phrygian plunges into exotic Spanish and thrash-metal tension [Govan · Creative 1, p. 96].",
+        "**Dorian** (`1–2–b3–4–5–6–b7`) replaces natural minor's `b6` with a **raised natural 6th**, transforming the subdominant `iv` chord into a bright major `IV` (or `IV7`) and `ii°` into `ii7` (`Am7–D9` or `Dm7–G7`) [Kolb · Theory, p. 74]. **Aeolian** (`1–2–b3–4–5–b6–b7`), the **natural minor** scale, restores the `b6` half-step pull down toward `5`, fueling anthemic `i–bVI–bVII` progressions (`Dm–Bb–C`) [Kolb · Theory, p. 78]. **Phrygian** (`1–b2–b3–4–5–b6–b7`) keeps Aeolian's `b6` and darkens the `2` down to **`b2`**, creating a searing half-step rub right above the tonic root (`i7–bIImaj7`, such as `Dm7–Ebmaj7` or `Em–F`) [Kolb · Theory, p. 75].",
+        "**Locrian** (`1–b2–b3–4–b5–b6–b7`), the seventh mode, lowers the fifth itself to a diminished **`b5`**, stripping the tonic chord of a stable perfect fifth and producing a restless `m7b5` (**half-diminished**) harmony [Edwards · Fretboard Logic, p. 85]. Because a `m7b5` chord naturally wants to resolve elsewhere, Locrian rarely serves as an entire song's key center outside experimental metal riffs, but shines constantly as the chord-scale over `iiø7` (`Bm7b5`) in minor-key `iiø7–V7–i` cadences [Kolb · Theory, p. 78]."
+      ],
+      "highlights": [
+        {
+          "term": "Dorian Natural 6th",
+          "explanation": "Raising `b6` to natural `6` inside a minor scale removes the half-step pull onto `5` and turns the `IV` chord major (`i7–IV7`), producing a smooth, bittersweet groove.",
+          "citation": "[Kolb · Theory, p. 74]"
+        },
+        {
+          "term": "Phrygian b2 Upper Leading Tone",
+          "explanation": "The half-step `b2` (`F` in E Phrygian, `Eb` in D Phrygian) leans downward magnetically onto the root `1`, driving `i–bII` Spanish and fusion vamps.",
+          "citation": "[Kolb · Theory, p. 75]"
+        },
+        {
+          "term": "Locrian Half-Diminished (`b2, b5`)",
+          "explanation": "The darkest diatonic mode (`1–b2–b3–4–b5–b6–b7`), matching `m7b5` harmony where the diminished fifth (`b5`) destabilizes the tonic triad.",
+          "citation": "[Edwards · Fretboard Logic, p. 85]"
+        }
+      ],
+      "audioExamples": [
+        {
+          "label": "A Dorian (`F#`) vs. A Aeolian (`F`) Over `Am`",
+          "caption": "Hear the same `Am` phrase touch natural 6 (`F#4` = MIDI 66) for soulful lift, then `b6` (`F4` = MIDI 65) for poignant melancholy.",
+          "playback": "melodic",
+          "midiGroups": [
+            [57, 60, 64, 66, 64, 60, 57, 57, 60, 64, 65, 64, 60, 57]
+          ]
+        },
+        {
+          "label": "E Phrygian `i – bII` (`Em` to `Fmaj7`)",
+          "caption": "Listen to the `b2` (`F4` = MIDI 65) press tightly against `E4` (MIDI 64) before resolving downward by semitone.",
+          "playback": "sequence",
+          "midiGroups": [
+            [40, 52, 55, 59, 64],
+            [41, 53, 57, 60, 64],
+            [67, 65, 64]
+          ]
+        }
+      ],
+      "visualTable": {
+        "title": "Minor-Family Mode Selector & Harmonic Fingerprints",
+        "caption": "Choose your minor shade by deciding how the 6th, 2nd, and 5th degrees behave against the minor root.",
+        "columns": [
+          "Minor Mode",
+          "Formula",
+          "Color Tone(s)",
+          "Defining Chord Move",
+          "Upper Triad Shortcut (Over Root)"
+        ],
+        "rows": [
+          [
+            "Dorian",
+            "1 – 2 – b3 – 4 – 5 – 6 – b7",
+            "Natural 6",
+            "i7 – IV7 or i7 – ii7 (Am7 – D9)",
+            "Minor triad on 5 or Major triad on b7 (G over Am)"
+          ],
+          [
+            "Aeolian",
+            "1 – 2 – b3 – 4 – 5 – b6 – b7",
+            "b6 (with nat 2)",
+            "i – bVI – bVII (Am – F – G)",
+            "Major triad on b6 (F over Am)"
+          ],
+          [
+            "Phrygian",
+            "1 – b2 – b3 – 4 – 5 – b6 – b7",
+            "b2 (with b6)",
+            "i7 – bIImaj7 (Am7 – Bbmaj7)",
+            "Major triad on b2 (Bb over Am)"
+          ],
+          [
+            "Locrian",
+            "1 – b2 – b3 – 4 – b5 – b6 – b7",
+            "b5 & b2",
+            "iiø7 – V7alt – i (Bm7b5 – E7b9 – Am)",
+            "Major triad on b5 (F over Bm7b5)"
+          ]
+        ]
+      },
+      "bookFigures": [
+        {
+          "bookMatch": "Kolb · Theory",
+          "pdfPage": 75,
+          "citationLabel": "Kolb · Theory, p. 75",
+          "caption": "Figure 14 illustrating D Phrygian phrasing over a `Dm7–Ebmaj7` (`i7–bIImaj7`) progression spotlighting `Eb` (`b2`)."
+        },
+        {
+          "bookMatch": "Vogl · Scales",
+          "pdfPage": 71,
+          "citationLabel": "Vogl · Scales, p. 71",
+          "caption": "Five fretboard position diagrams for A Phrygian showing the immediate `A–Bb` half-step adjacent to every root."
+        }
+      ],
+      "quiz": [
+        {
+          "id": "m4-c4-q1",
+          "question": "A songwriter loops `Em7` to `A7` (`i7 – IV7`). Why does E Aeolian clash over the second chord while E Dorian fits seamlessly?",
+          "options": [
+            "E Aeolian has a `b6` (`C` natural) that clashes directly against `A7`'s major 3rd (`C#`), whereas E Dorian contains `C#`",
+            "E Aeolian contains `G#` instead of `G` natural",
+            "E Dorian omits the 5th degree `B`",
+            "A7 contains `F` natural, requiring E Phrygian"
+          ],
+          "correctIndex": 0,
+          "explanation": "An `A7` chord is spelled `A–C#–E–G`. That `C#` is the raised natural 6th of E, which is the exact differentiating tone of E Dorian; playing E Aeolian's `C` natural against `A7`'s `C#` creates an unintended minor/major third collision."
+        },
+        {
+          "id": "m4-c4-q2",
+          "question": "In Joseph Alexander's Phrygian triad approach, superimposing which major triad over an A Phrygian pedal immediately highlights its `b2`, `4`, and `b6` tensions?",
+          "options": [
+            "D Major (`IV`)",
+            "Bb Major (`bII`)",
+            "E Major (`V`)",
+            "A Major (`I`)"
+          ],
+          "correctIndex": 1,
+          "explanation": "A `Bb` major triad (`Bb–D–F`) played against an `A` bass delivers `b2` (`Bb`), `4` (`D`), and `b6` (`F`), encapsulating A Phrygian's signature tension in three notes."
+        },
+        {
+          "id": "m4-c4-q3",
+          "question": "Where does the Locrian mode appear most naturally in everyday tonal and jazz songwriting?",
+          "options": [
+            "Over a major `Imaj7` chorus hook",
+            "Over a 12-bar dominant `I7` blues shuffle",
+            "Over the half-diminished `iiø7` (`m7b5`) chord setting up a minor-key `iiø7–V7–i` cadence",
+            "Over a country `I–IV–V` turnaround"
+          ],
+          "correctIndex": 2,
+          "explanation": "Because Locrian's tonic chord is `m7b5` (`1–b3–b5–b7`), it serves primarily as the diatonic chord-scale for `iiø7` (e.g., `Bm7b5` in A minor or C major)."
+        }
+      ],
+      "guidedExercise": {
+        "title": "Three Shades of Minor Over One `Am` Pedal (`6` vs. `b6` vs. `b2`)",
+        "sourceCitation": "[Kolb · Theory, p. 74]",
+        "pdfPage": 74,
+        "setup": "5th-position `Am` with open 5th-string A drone ringing continuously. Keep your core `Am7` shell (`A–C–E–G`) identical while swapping only the modal color degrees.",
+        "steps": [
+          "Pluck the open A string and play an **A Dorian** 2-bar motif centering on `A–C–E` that climbs to **F#** (2nd string, 7th fret) over an implied `D9` color before settling on `E`.",
+          "Pluck the open A string again and repeat the exact rhythmic contour, but lower `F#` by one fret to **F natural** (2nd string, 6th fret) for **A Aeolian**, feeling how `F` wants to sigh downward by half step to `E` (`5`).",
+          "On the third pass, keep `F` natural and lower `B` (1st string, 7th fret / 3rd string, 4th fret) to **Bb** (1st string, 6th fret / 3rd string, 3rd fret) for **A Phrygian**, resolving `Bb -> A` into the tonic.",
+          "Finally, drop `E` (2nd string, 5th fret) to **Eb** (2nd string, 4th fret) alongside `Bb` to audition **A Locrian's** restless `b5` friction, then resolve back to `Am7`."
+        ],
+        "preset": {
+          "key": "A",
+          "scaleId": "dorian",
+          "voicingA": {
+            "root": "A",
+            "templateId": "shell-min7-6"
+          },
+          "voicingB": {
+            "root": "D",
+            "templateId": "shell-dom7-5"
+          }
+        }
+      },
+      "application": {
+        "challenge": "Improvise an expressive 4-bar E Phrygian guitar intro over this `Em7 – Fmaj7` vamp, using slow half-step slides or bends between `E` (`1`) and `F` (`b2`) and between `B` (`5`) and `C` (`b6`).",
+        "milestoneCue": "Every half-step resolution (`F -> E` and `C -> B`) lands cleanly in pocket with dark, cinematic authority.",
+        "timeSignature": "4/4",
+        "recommendedBpm": 80,
+        "progression": [
+          {
+            "chord": "Em7",
+            "roman": "i7",
+            "beats": 4,
+            "lyric": "Anchor E, G, and B"
+          },
+          {
+            "chord": "Fmaj7",
+            "roman": "bIImaj7",
+            "beats": 4,
+            "lyric": "Lean into F (b2) and C (b6)"
+          },
+          {
+            "chord": "Em7",
+            "roman": "i7",
+            "beats": 4,
+            "lyric": "Resolve F -> E by semitone"
+          },
+          {
+            "chord": "Dm7",
+            "roman": "bvii7",
+            "beats": 4,
+            "lyric": "Climb D (b7) back into E"
+          }
+        ]
+      }
+    },
+    "five-common-key-colors-modal-progressions-major-minor-mixolydian-dorian-blues": {
+      "conceptId": "five-common-key-colors-modal-progressions-major-minor-mixolydian-dorian-blues",
+      "theoryParagraphs": [
+        "When songwriters move from practicing scales to writing actual songs, Jimmy Kachulis emphasizes that **95% of popular, rock, soul, folk, and R&B harmony** draws from **five core key colors**: **Major**, **Minor (Aeolian)**, **Mixolydian**, **Dorian**, and **Blues** [Kachulis · Harmony, p. 53]. The secret to locking in any modal key color is pairing the **tonic chord** (which establishes root and major/minor quality) with a **characteristic color chord** built around that mode's differentiating scale degree—while deliberately *avoiding* strong `V7–I` cadences toward the relative parent major key [Kolb · Theory, p. 72].",
+        "Each of the five key colors has a signature two-chord groove engine that establishes its mood within two bars. **Major** alternates tonic `I` with subdominant `IV` or high-tension dominant `V` (`C–F` or `C–G`) [Kachulis · Harmony, p. 53]. **Minor (Aeolian)** pairs `imin` with `bVII` or `bVI` (`Am(sus4)–Gsus4` or `Am–F`), preserving a melancholic minor feel even when borrowing major chords [Kachulis · Harmony, p. 56]. **Mixolydian** pairs a major tonic `I` (or `I7`) with a chord containing the lowered seventh—most famously `bVII` (`G7–Fadd2`) or `vmin` (`G–Dm`) [Kachulis · Harmony, p. 58]. **Dorian** pairs a minor tonic `imin` with a chord containing the raised natural sixth—most powerfully major `IV` or `IV7` (`Dm–G7`, heard in classics like *Oye Como Va*, *I Wish*, and *Lowdown*), or `iimin` (`Dm–Em`) [Kachulis · Harmony, p. 60].",
+        "Finally, the **Blues key color** breaks strict diatonic rules altogether by blending major and parallel natural minor on the same root [Kachulis · Harmony, p. 62]. In a C blues key, the tonic and subdominant chords become dominant sevenths (`C7` and `F7` instead of `Cmaj7` and `Fmaj7`), while major chords built on minor-scale roots `bIII` (`Eb`) and `bVII` (`Bb`) freely enter the progression (`C7–Eb–F7–C7`) [Kachulis · Harmony, p. 62]. Mastering these five compact chord cells lets you set any lyric's emotional backdrop before writing a single melody note."
+      ],
+      "highlights": [
+        {
+          "term": "Modal Cadence Trap",
+          "explanation": "Including the parent key's `V7–I` (such as `G7–C` inside a D Dorian song) hijacks the listener's ear back to C major; keep the modal `i` on strong bars 1 and 3 instead.",
+          "citation": "[Kolb · Theory, p. 72]"
+        },
+        {
+          "term": "Mixolydian `I – bVII` Engine",
+          "explanation": "Alternating a major tonic (`G` or `G7`) with the major chord a whole step below (`F` or `Fadd2`) delivers Mixolydian's lowered 7th without traditional `V–I` finality.",
+          "citation": "[Kachulis · Harmony, p. 58]"
+        },
+        {
+          "term": "Dorian `imin – IV` Engine",
+          "explanation": "Pairing a minor tonic (`Dm7`) with a major subdominant (`G` or `G7`) spotlights the raised natural 6th (`B` natural) for an infectious soul/funk/rock pocket.",
+          "citation": "[Kachulis · Harmony, p. 60]"
+        },
+        {
+          "term": "Blues Hybrid Key Color",
+          "explanation": "Turning `I` and `IV` into dominant 7th chords (`I7, IV7`) while mixing in parallel-minor borrowed chords `bIII` and `bVII`.",
+          "citation": "[Kachulis · Harmony, p. 62]"
+        }
+      ],
+      "audioExamples": [
+        {
+          "label": "G Mixolydian Two-Chord Vamp (`G7` – `Fadd9`)",
+          "caption": "Hear `G7` step down a whole tone to `Fadd9` (`bVII`) and return—classic open-highway Mixolydian motion.",
+          "playback": "sequence",
+          "midiGroups": [
+            [43, 53, 59, 62],
+            [41, 53, 57, 60, 67],
+            [43, 53, 59, 62]
+          ]
+        },
+        {
+          "label": "G Dorian vs. G Blues Key Color (`Gm7–C7` vs. `G7–Bb–C7`)",
+          "caption": "Compare smooth Dorian `i7–IV7` (`Gm7–C7`) against gritty Blues-key `G7–Bb–C7` on the same G root.",
+          "playback": "sequence",
+          "midiGroups": [
+            [43, 53, 58, 62],
+            [48, 52, 58, 62],
+            [43, 53, 59, 62],
+            [46, 53, 58, 62],
+            [48, 52, 58, 62]
+          ]
+        }
+      ],
+      "visualTable": {
+        "title": "The Five Songwriting Key Colors & Their Two-Chord Grooves",
+        "caption": "All five key colors shown from a G tonic so you can compare their exact chord shifts side by side.",
+        "columns": [
+          "Key Color",
+          "Tonic Chord",
+          "Primary Color Chord(s)",
+          "Signature Progression in G",
+          "Emotional Subtext"
+        ],
+        "rows": [
+          [
+            "Major (Ionian)",
+            "I or Imaj7 (G)",
+            "IV (C), V (D)",
+            "G – C – D – G (I – IV – V – I)",
+            "Bright, resolved, direct optimism"
+          ],
+          [
+            "Minor (Aeolian)",
+            "imin (Gm)",
+            "bVI (Eb), bVII (F), iv (Cm)",
+            "Gm – Eb – F – Gm (i – bVI – bVII – i)",
+            "Serious, yearning, nocturnal drama"
+          ],
+          [
+            "Mixolydian",
+            "I or I7 (G / G7)",
+            "bVII (F / Fadd9), vmin (Dm)",
+            "G7 – Fadd9 – C – G7 (I7 – bVII – IV – I7)",
+            "Rebellious, rootsy, laid-back groove"
+          ],
+          [
+            "Dorian",
+            "imin or imin7 (Gm7)",
+            "IV / IV7 (C / C7), iimin (Am7)",
+            "Gm7 – C7 – Gm7 – Am7 (i7 – IV7 – i7 – ii7)",
+            "Hypnotic, cool, resilient minor lift"
+          ],
+          [
+            "Blues",
+            "I7 (G7)",
+            "IV7 (C7), bIII (Bb), bVII (F)",
+            "G7 – Bb – C7 – G7 (I7 – bIII – IV7 – I7)",
+            "Raw, gritty, swaggering attitude"
+          ]
+        ]
+      },
+      "bookFigures": [
+        {
+          "bookMatch": "Kachulis · Harmony",
+          "pdfPage": 58,
+          "citationLabel": "Kachulis · Harmony, p. 58",
+          "caption": "Lesson 11 showing how G Mixolydian locks in its lowered-7th color by alternating tonic `G7` with `Fadd2` (`bVII`)."
+        },
+        {
+          "bookMatch": "Kachulis · Harmony",
+          "pdfPage": 60,
+          "citationLabel": "Kachulis · Harmony, p. 60",
+          "caption": "Lesson 12 illustrating D Dorian's signature `Dmin – G7` (`imin – IV7`) progression spotlighting B natural (`6`)."
+        }
+      ],
+      "quiz": [
+        {
+          "id": "m4-c5-q1",
+          "question": "You are writing a verse in A Dorian (`Am7` tonic), and your progression currently runs `Am7 – Dm7 – G7 – Cmaj7`. Why does it keep sounding like C Major instead of A Dorian, and how do you fix it?",
+          "options": [
+            "Because `Dm7` is non-diatonic; replace it with `D#dim`",
+            "Because `Dm7 – G7 – Cmaj7` is a textbook `ii–V–I` into the parent C major tonic; replace `Dm7–G7–Cmaj7` with `Am7 – D7` (`i7 – IV7`) or `Am7 – Bm7 – D7`",
+            "Because `Am7` contains a minor 3rd; change `Am7` to `A7`",
+            "Because A Dorian requires an `Fmaj7` chord in every bar"
+          ],
+          "correctIndex": 1,
+          "explanation": " first, `Dm7` (`iv7`) belongs to A Aeolian (`F` natural), not A Dorian (`F#`); second, `G7 -> Cmaj7` cadences straight into the relative major tonic `C`. Anchoring `Am7` on bar 1 and pairing it with `D7` (`IV7`, containing `F#`) locks in A Dorian."
+        },
+        {
+          "id": "m4-c5-q2",
+          "question": "Which two-chord loop unmistakably establishes an E Mixolydian key color?",
+          "options": [
+            "E – B7 (`I – V7`)",
+            "Em7 – A7 (`i7 – IV7`)",
+            "E7 – Dadd9 (`I7 – bVII`)",
+            "Em – Cmaj7 (`i – bVImaj7`)"
+          ],
+          "correctIndex": 2,
+          "explanation": "`E7` establishes a major/dominant E tonic (`G#`), while `Dadd9` (`bVII`) highlights the lowered seventh (`D` natural) without ever using `D#` leading-tone harmony."
+        },
+        {
+          "id": "m4-c5-q3",
+          "question": "According to Jimmy Kachulis, what distinguishes a C Blues key progression (`C7 – Eb – F7 – C7`) from a standard C Major progression?",
+          "options": [
+            "It uses only minor seventh chords on `I`, `IV`, and `V`",
+            "It converts `I` and `IV` into dominant 7ths (`C7, F7`) while mixing in major chords built on parallel-minor roots like `bIII` (`Eb`) and `bVII` (`Bb`)",
+            "It forbids using the subdominant `F` root completely",
+            "It requires modulating up a half step every four bars"
+          ],
+          "correctIndex": 1,
+          "explanation": "Blues-key harmony blends major-key roots with dominant-7th chord qualities (`I7, IV7`) and borrows flat-side major chords (`bIII`, `bVII`) directly from the parallel minor/blues scale."
+        }
+      ],
+      "guidedExercise": {
+        "title": "Five Key-Color Groove Transformation on One Rhythm",
+        "sourceCitation": "[Kachulis · Harmony, p. 60]",
+        "pdfPage": 60,
+        "setup": "Keep one steady 1-bar eighth-note rhythm groove on root A at 92 BPM while rotating through all five key colors.",
+        "steps": [
+          "Play 4 bars of **A Major** alternating `A` (`open-triad-maj-root` or `add9-5`) and `Dadd9` (`I – IV`), listening to its bright, settled folk/pop clarity.",
+          "Keep the exact strumming groove and switch to **A Mixolydian**: alternate `A7` (`shell-dom7-5`) with `Gadd9` (`I7 – bVII`), noticing how `G` natural adds instant rock attitude.",
+          "Cross into **A Dorian**: change tonic to `Am7` (`shell-min7-6`) alternating with `D7` (`shell-dom7-5`, `i7 – IV7`), listening for `F#` lifting the minor mood.",
+          "Finish by contrasting **A Minor (Aeolian)** (`Am(sus2)` to `Fmaj7/G`, `i – bVI – bVII`) against **A Blues** (`A7 – C – D7 – A7`, `I7 – bIII – IV7 – I7`) so your hands and ears own all five songwriting palettes."
+        ],
+        "preset": {
+          "key": "A",
+          "scaleId": "mixolydian",
+          "voicingA": {
+            "root": "A",
+            "templateId": "shell-dom7-5"
+          },
+          "voicingB": {
+            "root": "G",
+            "templateId": "add9-5"
+          }
+        }
+      },
+      "application": {
+        "challenge": "Strum a tight, syncopated 4-bar A Mixolydian rhythm part over `A7 – Gadd9 – D/F# – A7` and sing a 2-phrase vocal hook that emphasizes `G` natural (`b7`) over bar 2 and `C#` (`3`) on bar 4.",
+        "milestoneCue": "The groove feels self-contained on `A` without ever needing an `E7` dominant turnaround.",
+        "timeSignature": "4/4",
+        "recommendedBpm": 96,
+        "progression": [
+          {
+            "chord": "A7",
+            "roman": "I7",
+            "beats": 4,
+            "lyric": "Lock in the tonic pocket"
+          },
+          {
+            "chord": "Gadd9",
+            "roman": "bVII",
+            "beats": 4,
+            "lyric": "Sing G natural lowered 7th"
+          },
+          {
+            "chord": "D",
+            "roman": "IV",
+            "beats": 4,
+            "lyric": "Open subdominant lift"
+          },
+          {
+            "chord": "A7",
+            "roman": "I7",
+            "beats": 4,
+            "lyric": "Land vocal hook on C# (3)"
+          }
+        ]
+      }
+    },
+    "major-minor-pentatonics-parallel-pentatonic-mixing": {
+      "conceptId": "major-minor-pentatonics-parallel-pentatonic-mixing",
+      "theoryParagraphs": [
+        "**Pentatonic scales** distill seven-note diatonic scales down to five essential pitches (`penta` = five, `tonos` = tone) by removing the two notes responsible for harsh half-step friction [Tagliarino · Workbook, p. 29]. Removing degrees `4` and `7` from the major scale leaves the **Major Pentatonic** (`1–2–3–5–6`, e.g., `C–D–E–G–A`) [Vogl · Theory, p. 43]; removing degrees `2` and `b6` from the natural minor scale—remembered by Barrett Tagliarino's mantra, *\"minor pentatonic has no two and no six\"*—leaves the **Minor Pentatonic** (`1–b3–4–5–b7`, e.g., `A–C–D–E–G`) [Tagliarino · Workbook, p. 30]. Because neither scale contains a single semitone or tritone, every note sounds melodic, vocal, and ergonomic in two-note-per-string guitar boxes [Vogl · Theory, p. 38].",
+        "Just like relative major and minor scales, `C` major pentatonic and `A` minor pentatonic share the **exact same five fretboard patterns**—only the root location shifts [Kolb · Theory, p. 66]. However, the real expressive breakthrough in rock, country, soul, and jazz-blues happens when you combine **parallel** major and minor pentatonics from the *same root* (for example, **A Major Pentatonic** `A–B–C#–E–F#` and **A Minor Pentatonic** `A–C–D–E–G` over an `A7` groove) [Kolb · Theory, p. 67].",
+        "Mixing parallel pentatonics over a dominant `I7–IV7–V7` progression unlocks an eight-note hybrid vocabulary (`1, 2, b3, 3, 4, 5, 6, b7`) brimming with tension and sweetness [Kolb · Theory, p. 67]. Over `A7`, A Major Pentatonic supplies warm consonant chord/color tones (`1, 9, 3, 5, 13`), while A Minor Pentatonic injects gritty blues tension (`b3` functioning as `#9`, `4`, and `b7`) [Kolb · Theory, p. 65]. As Guthrie Govan highlights, slightly micro-bending the minor pentatonic `b3` (`C`) upward toward the major pentatonic `3` (`C#`) over `A7` bridges both worlds in a single vocal gesture—though over `IV7` (`D7`), be careful with A Major Pentatonic's `C#` (`maj7` of D), which clashes against `D7`'s `C` natural (`b7`) [Govan · Creative 1, p. 85]."
+      ],
+      "highlights": [
+        {
+          "term": "\"No Two and No Six\" / \"No Four and No Seven\"",
+          "explanation": "Minor pentatonic (`1–b3–4–5–b7`) omits degrees 2 and b6 of natural minor; major pentatonic (`1–2–3–5–6`) omits degrees 4 and 7 of Ionian, eliminating all semitones.",
+          "citation": "[Tagliarino · Workbook, p. 30]"
+        },
+        {
+          "term": "Parallel Pentatonic Mixing",
+          "explanation": "Alternating or fusing Major Pentatonic (`1–2–3–5–6`) and Minor Pentatonic (`1–b3–4–5–b7`) on the same tonic over dominant chords for B.B. King / Clapton / Allman Brothers phrasing.",
+          "citation": "[Kolb · Theory, p. 67]"
+        },
+        {
+          "term": "The `b3 -> 3` Sweet-Sour Curl",
+          "explanation": "Nudging or hammering the minor 3rd (`C`) into the major 3rd (`C#`) over an `A7` chord to resolve minor-pentatonic bite into major-pentatonic warmth.",
+          "citation": "[Govan · Creative 1, p. 85]"
+        }
+      ],
+      "audioExamples": [
+        {
+          "label": "A Major Pentatonic vs. A Minor Pentatonic (Same Root)",
+          "caption": "Hear sweet, country-soul A Major Pentatonic (`A–B–C#–E–F#–A`) contrasted immediately with gritty A Minor Pentatonic (`A–C–D–E–G–A`).",
+          "playback": "melodic",
+          "midiGroups": [
+            [57, 59, 61, 64, 66, 69, 57, 60, 62, 64, 67, 69]
+          ]
+        },
+        {
+          "label": "Blended Parallel Phrase Over `A7` (`b3 -> 3` + `6` + `b7`)",
+          "caption": "Listen to a classic hybrid line over `A7` curl `C4 -> C#4`, climb through `E4` and `F#4` (`13`), and answer with `G4` (`b7`).",
+          "playback": "sequence",
+          "midiGroups": [
+            [45, 55, 61, 64],
+            [60],
+            [61],
+            [64],
+            [66],
+            [69],
+            [67],
+            [64],
+            [57]
+          ]
+        }
+      ],
+      "visualTable": {
+        "title": "Parallel A Major vs. A Minor Pentatonic Across `A7 – D7 – E7`",
+        "caption": "Knowing where each parallel scale shines—and where `C#` clashes on `D7`—turns blind box licks into targeted chord-aware phrasing.",
+        "columns": [
+          "Scale Choice",
+          "Pitches & Formula",
+          "Sound Over I7 (A7)",
+          "Sound Over IV7 (D7)",
+          "Sound Over V7 (E7)"
+        ],
+        "rows": [
+          [
+            "A Major Pentatonic",
+            "A–B–C#–E–F# (1–2–3–5–6)",
+            "Bright, sweet: targets 3 (C#) & 13 (F#)",
+            "Caution: C# is maj7 clash against D7's C natural!",
+            "Great: outlines 4, 5, 13, 1, 9 of E7"
+          ],
+          [
+            "A Minor Pentatonic",
+            "A–C–D–E–G (1–b3–4–5–b7)",
+            "Bluesy bite: C acts as #9, G hits b7",
+            "Ideal: C natural nails the b7 of D7 cleanly!",
+            "Gritty: G acts as #9 against E7's G#"
+          ],
+          [
+            "Hybrid Call & Response",
+            "Major on I7 -> Minor on IV7",
+            "Open phrase in A Major Pentatonic",
+            "Switch to A Minor Pentatonic when D7 arrives",
+            "Blend both + bend G slightly toward G# (3 of E7)"
+          ],
+          [
+            "5th-Fret Box Anchor",
+            "Shift index vs. pinky root",
+            "Pinky on 6th string fret 5 = A Maj Pent",
+            "Index on 6th string fret 5 = A Min Pent",
+            "Overlap both in frets 4–8 without big jumps"
+          ]
+        ]
+      },
+      "bookFigures": [
+        {
+          "bookMatch": "Kolb · Theory",
+          "pdfPage": 67,
+          "citationLabel": "Kolb · Theory, p. 67",
+          "caption": "Parallel Pentatonic Scales showing how Major Pentatonic and Minor Pentatonic share the same tonic while coloring different chord tones."
+        },
+        {
+          "bookMatch": "Tagliarino · Workbook",
+          "pdfPage": 30,
+          "citationLabel": "Tagliarino · Workbook, p. 30",
+          "caption": "Tagliarino's minor pentatonic derivation ('no two and no six') and fretboard pattern construction drill."
+        }
+      ],
+      "quiz": [
+        {
+          "id": "m4-c6-q1",
+          "question": "If you already know the classic 5th-fret A Minor Pentatonic box (index finger on 6th string, 5th fret = A), how can you play A Major Pentatonic in that exact area without jumping up to the 12th fret?",
+          "options": [
+            "Keep your index finger at fret 5 and flatten every note by one fret",
+            "Place your pinky (4th finger) on the same 6th-string 5th-fret A so the familiar box shape shifts down three frets into frets 2–5 (the relative F# minor pentatonic shape rooted on A)",
+            "Play only the open strings",
+            "Move the 5th-fret box up two frets to fret 7 with your index finger"
+          ],
+          "correctIndex": 1,
+          "explanation": "A Major Pentatonic (`A–B–C#–E–F#`) shares the exact same notes as its relative minor, F# Minor Pentatonic (`2nd–5th` frets). Anchoring your pinky on A (6th string, 5th fret) puts A Major Pentatonic right underneath your hand next to the 5th-fret A Minor box."
+        },
+        {
+          "id": "m4-c6-q2",
+          "question": "During an A blues solo (`A7 – D7 – E7`), why do veteran players typically switch from A Major Pentatonic on bar 1 (`A7`) to A Minor Pentatonic on bar 5 (`D7`)?",
+          "options": [
+            "Because A Major Pentatonic contains `C#`, which rubs against `D7`'s `C` natural (`b7`), whereas A Minor Pentatonic contains `C` natural and `D`",
+            "Because `D7` is a minor chord",
+            "Because A Major Pentatonic does not contain the note `A`",
+            "Because A Minor Pentatonic contains `F#`, the major 3rd of `D7`"
+          ],
+          "correctIndex": 0,
+          "explanation": "`D7` is spelled `D–F#–A–C`. A Major Pentatonic's `C#` clashes by a half step against `D7`'s defining `b7` (`C` natural), while A Minor Pentatonic (`A–C–D–E–G`) lands squarely on `D` (`1`) and `C` (`b7`)."
+        },
+        {
+          "id": "m4-c6-q3",
+          "question": "Which two degrees of the major scale are omitted to form the Major Pentatonic scale, and why does removing them make the scale so versatile?",
+          "options": [
+            "Degrees 1 and 5, removing the root and fifth",
+            "Degrees 2 and 6, removing all whole steps",
+            "Degrees 4 and 7, removing both half steps and the `4–7` tritone",
+            "Degrees 3 and 6, making the scale neutral"
+          ],
+          "correctIndex": 2,
+          "explanation": "In a major scale, `3–4` and `7–1` are the two half steps, and `4–7` forms the unstable tritone. Removing `4` and `7` leaves `1–2–3–5–6`, free of semitone clashes."
+        }
+      ],
+      "guidedExercise": {
+        "title": "Frets 2–8 Parallel Pentatonic Switch Over `A7 – D7`",
+        "sourceCitation": "[Kolb · Theory, p. 67]",
+        "pdfPage": 67,
+        "setup": "Stay between frets 2 and 8 in the key of A (`A7` and `D7` shell voicings). Use pinky-root A Major Pentatonic (frets 2–5) and index-root A Minor Pentatonic (frets 5–8).",
+        "steps": [
+          "Strum `A7` and play a bright 2-bar **A Major Pentatonic** phrase on strings 3–2–1 in frets 2–5 (`A–B–C#–E–F#`), ending solidly on `C#` (2nd string, 2nd fret or 3rd string, 6th fret).",
+          "Strum `D7` and immediately shift your index finger to fret 5 for **A Minor Pentatonic** (`A–C–D–E–G`), playing an answering 2-bar phrase that targets `C` natural (3rd string, 5th fret)—the `b7` of `D7`.",
+          "Return to `A7` and fuse both boxes inside frets 4–7: hammer on from `C` (3rd string, 5th fret) to `C#` (3rd string, 6th fret), grab `E` and `F#` (2nd string, 5th & 7th frets), then pull back to `G` (2nd string, 8th fret) and `E`.",
+          "Over a turn to `E7`, play `A` Minor Pentatonic and slightly bend `G` (3rd string, 12th fret or 2nd string, 8th fret) a half step up into `G#` (the major 3rd of `E7`) as Guthrie Govan recommends (`p. 85`)."
+        ],
+        "preset": {
+          "key": "A",
+          "scaleId": "major_pentatonic",
+          "voicingA": {
+            "root": "A",
+            "templateId": "shell-dom7-5"
+          },
+          "voicingB": {
+            "root": "D",
+            "templateId": "shell-dom7-5"
+          }
+        }
+      },
+      "application": {
+        "challenge": "Trade 1-bar chord hits and 1-bar parallel-pentatonic fills across this `A7 – D7 – A7 – E7` loop: play A Major Pentatonic on `A7`, A Minor Pentatonic on `D7`, a `C -> C#` hybrid curl on bar 3 `A7`, and resolve into `G#` on `E7`.",
+        "milestoneCue": "Your listener hears the chord changes inside your lead line even if the rhythm guitar drops out.",
+        "timeSignature": "4/4",
+        "recommendedBpm": 92,
+        "progression": [
+          {
+            "chord": "A7",
+            "roman": "I7",
+            "beats": 4,
+            "lyric": "Sweet A Major Pentatonic"
+          },
+          {
+            "chord": "D7",
+            "roman": "IV7",
+            "beats": 4,
+            "lyric": "Switch to A Minor Pent (hit C)"
+          },
+          {
+            "chord": "A7",
+            "roman": "I7",
+            "beats": 4,
+            "lyric": "Hammer b3 (C) into 3 (C#)"
+          },
+          {
+            "chord": "E7",
+            "roman": "V7",
+            "beats": 4,
+            "lyric": "Bend G up to G# (3 of E7)"
+          }
+        ]
+      }
+    },
+    "blues-scales-major-minor-12-bar-blues-harmony": {
+      "conceptId": "blues-scales-major-minor-12-bar-blues-harmony",
+      "theoryParagraphs": [
+        "Blues music—the foundational crossroads of African melodic/rhythmic tradition and European chordal harmony—deliberately bends classical diatonic rules in two thrilling ways [Kolb · Theory, p. 62]. First, in a traditional **12-bar blues progression**, all three primary chords—tonic **`I7`**, subdominant **`IV7`**, and dominant **`V7`** (such as `A7`, `D7`, and `E7`)—are **dominant seventh chords** containing an active `3–b7` tritone, yet `I7` functions as a stable home base rather than demanding resolution to another key [Kolb · Theory, p. 62]. Second, the **12-bar form** organizes those three chords into three asymmetric 4-bar phrases (bars 1–4 on `I7`, often with a **quick-change** to `IV7` in bar 2; bars 5–8 moving `IV7–IV7–I7–I7`; and bars 9–12 driving `V7–IV7–I7–V7` as a turnaround) [Kolb · Theory, p. 63].",
+        "Melodically, adding a single chromatic **blue note** into the five-note pentatonic skeleton creates the six-note **Blues Scales** [Edwards · Fretboard Logic, p. 96]. Adding the diminished fifth / sharp fourth (`b5` / `#4`) between degrees `4` and `5` of the minor pentatonic builds the **Minor Blues Scale** (`1–b3–4–b5–5–b7`, e.g., `A–C–D–Eb–E–G`) [Vogl · Scales, p. 78]. Adding the minor third (`b3`) as a chromatic bridge between degrees `2` and `3` of the major pentatonic builds the **Major Blues Scale** (`1–2–b3–3–5–6`, e.g., `A–B–C–C#–E–F#`) [Edwards · Fretboard Logic, p. 96].",
+        "Notice a remarkable fretboard symmetry: just as C major pentatonic and A minor pentatonic share the exact same notes, **C Major Blues** (`C–D–Eb–E–G–A`) and **A Minor Blues** (`A–C–D–Eb–E–G`) share the *exact same chromatic pitch `Eb`*! Treating the blue note (`b5` in minor, `b3` in major) as an expressive **passing tone**, grace-note slide, or microtonal bend—rather than parking flat-footed on it—turns simple riffs and vocal melodies into urgent, vocal-like cries [Kachulis · Melody, p. 113]. Meanwhile, in a **minor 12-bar blues** (`i7–iv7–i7`, often moving `bVImaj7–V7alt–i7` in bars 9–10), the minor blues scale pairs seamlessly with altered dominant tension on `V7` [Kolb · Theory, p. 64]."
+      ],
+      "highlights": [
+        {
+          "term": "Dominant-Tonic Blues Rule",
+          "explanation": "Unlike diatonic major harmony where only `V7` is dominant, 12-bar blues makes `I7`, `IV7`, and `V7` all dominant 7th chords while keeping `I7` as tonic home.",
+          "citation": "[Kolb · Theory, p. 62]"
+        },
+        {
+          "term": "Minor vs. Major Blue Note",
+          "explanation": "Minor Blues (`1–b3–4–b5–5–b7`) inserts `b5` between `4` and `5`; Major Blues (`1–2–b3–3–5–6`) inserts `b3` between `2` and `3`—both function as vocal passing/bending inflections.",
+          "citation": "[Edwards · Fretboard Logic, p. 96]"
+        },
+        {
+          "term": "Quick-Change & Turnaround",
+          "explanation": "In 12-bar blues, visiting `IV7` in bar 2 before returning to `I7` in bar 3 is a 'quick change,' while `V7` in bar 12 propels the loop back to bar 1.",
+          "citation": "[Kolb · Theory, p. 63]"
+        }
+      ],
+      "audioExamples": [
+        {
+          "label": "A Minor Blues Chromatic Run (`4 – b5 – 5` & `5 – b5 – 4 – b3`)",
+          "caption": "Hear `Eb4` (MIDI 63) slide chromatically between `D4` (62) and `E4` (64) before resolving onto tonic `A3` (57).",
+          "playback": "melodic",
+          "midiGroups": [
+            [57, 60, 62, 63, 64, 67, 64, 63, 62, 60, 57]
+          ]
+        },
+        {
+          "label": "Blues Turnaround Cadence (`E7 – D7 – A7 – E7`)",
+          "caption": "Hear bars 9–12 of an A blues progression using tight 3-note dominant shell voicings.",
+          "playback": "sequence",
+          "midiGroups": [
+            [52, 56, 62],
+            [50, 54, 60],
+            [45, 55, 61],
+            [52, 56, 62]
+          ]
+        }
+      ],
+      "visualTable": {
+        "title": "12-Bar Blues Architecture (Quick-Change Major/Dom7 vs. Minor Blues)",
+        "caption": "Three 4-bar AAB phrases form the DNA of blues, rock-and-roll, soul, and jazz-blues songwriting.",
+        "columns": [
+          "4-Bar Phrase",
+          "Bars",
+          "Quick-Change Dom7 Blues (in A)",
+          "Minor 12-Bar Blues (in Am)",
+          "Lead & Vocal Role (AAB Form)"
+        ],
+        "rows": [
+          [
+            "Phrase 1 (Statement A)",
+            "Bars 1–4",
+            "A7 | D7 | A7 | A7 (I7–IV7–I7–I7)",
+            "Am7 | Dm7 | Am7 | Am7 (i7–iv7–i7–i7)",
+            "State primary vocal/guitar hook in bars 1–2; fill bars 3–4"
+          ],
+          [
+            "Phrase 2 (Restatement A')",
+            "Bars 5–8",
+            "D7 | D7 | A7 | A7 (IV7–IV7–I7–I7)",
+            "Dm7 | Dm7 | Am7 | Am7 (iv7–iv7–i7–i7)",
+            "Repeat hook intensified over IV7; answer back on I7"
+          ],
+          [
+            "Phrase 3 (Resolution B)",
+            "Bars 9–10",
+            "E7 | D7 (V7 – IV7)",
+            "Fmaj7 | E7#9 (bVImaj7 – V7alt)",
+            "Climactic lyric punchline / peak bend over V7"
+          ],
+          [
+            "Turnaround",
+            "Bars 11–12",
+            "A7 | E7 (I7 – V7)",
+            "Am7 | E7#9 (i7 – V7alt)",
+            "Resolve hook on bar 11 tonic; launch V7 turnaround in bar 12"
+          ]
+        ]
+      },
+      "bookFigures": [
+        {
+          "bookMatch": "Kolb · Theory",
+          "pdfPage": 63,
+          "citationLabel": "Kolb · Theory, p. 63",
+          "caption": "Standard and Quick-Change 12-bar blues charts in A (`A7–D7–E7`) showing exact bar-by-bar Roman numeral motion."
+        },
+        {
+          "bookMatch": "Edwards · Fretboard Logic",
+          "pdfPage": 96,
+          "citationLabel": "Edwards · Fretboard Logic, p. 96",
+          "caption": "Blues Major and Blues Minor CAGED scale forms and lead patterns illustrating the added chromatic blue notes."
+        }
+      ],
+      "quiz": [
+        {
+          "id": "m4-c7-q1",
+          "question": "Which six pitch classes form the E Major Blues scale (`1–2–b3–3–5–6`)?",
+          "options": [
+            "E – G – A – Bb – B – D",
+            "E – F# – G – G# – B – C#",
+            "E – F – G – A – B – C",
+            "E – F# – G# – A – B – D#"
+          ],
+          "correctIndex": 1,
+          "explanation": "E Major Pentatonic is `E–F#–G#–B–C#` (`1–2–3–5–6`). Inserting the `b3` blue note (`G` natural) between `2` (`F#`) and `3` (`G#`) yields `E–F#–G–G#–B–C#`."
+        },
+        {
+          "id": "m4-c7-q2",
+          "question": "Why does resting on the `b5` blue note (`Eb` in A Minor Blues) for a full bar usually sound sour, whereas sliding or bending through it sounds electric?",
+          "options": [
+            "Because `Eb` is an octave equivalent of `A`",
+            "Because `Eb` forms a stark tritone against the `A` root and half-step clashes against `D` (`4`) and `E` (`5`), functioning best as an unstable chromatic passing or bend inflection into `E` or `D`",
+            "Because `Eb` is only allowed over major seventh chords",
+            "Because guitars cannot intonate `Eb` in standard tuning"
+          ],
+          "correctIndex": 1,
+          "explanation": "The `b5` blue note (`Eb`) is pure kinetic friction between `4` (`D`) and `5` (`E`); sliding `D -> Eb -> E`, descending `E -> Eb -> D -> C`, or bending `D` up a half step to `Eb` and releasing back to `D` harnesses that tension melodically."
+        },
+        {
+          "id": "m4-c7-q3",
+          "question": "In a Minor 12-Bar Blues in A minor, what typical harmonic substitution often occurs in bars 9–10 instead of `Vm7 – ivm7` to create stronger cadential drama?",
+          "options": [
+            "`Cmaj7 – Gmaj7` (`bIIImaj7 – bVIImaj7`)",
+            "`Fmaj7 – E7alt` (`bVImaj7 – V7#9/b9`)",
+            "`Dmaj7 – Amaj7` (`IVmaj7 – Imaj7`)",
+            "`Bm7 – F#m7`"
+          ],
+          "correctIndex": 1,
+          "explanation": "As Tom Kolb notes (`p. 64`), minor 12-bar blues frequently steps down from `bVImaj7` (`Fmaj7` in bar 9) to an altered dominant `V7` (`E7#9` or `E7b9` in bar 10) before resolving powerfully back to `Am7` in bar 11."
+        }
+      ],
+      "guidedExercise": {
+        "title": "3-Note Blues Shell Comping + Major/Minor Blue-Note Call & Response",
+        "sourceCitation": "[Kolb · Theory, p. 63]",
+        "pdfPage": 63,
+        "setup": "5th-position A Blues (`A7` root-on-6 or root-on-5 shell, `D7` root-on-5 shell at 5th fret, `E7` root-on-5 shell at 7th fret).",
+        "steps": [
+          "Map all three dominant 3-note shells in one compact zone: `A7` (`6th string fret 5 = A`, `4th string fret 5 = G`, `3rd string fret 6 = C#`), `D7` (`5th string fret 5 = D`, `4th string fret 4 = F#`, `3rd string fret 5 = C`), and `E7` shifted two frets higher (`7–6–7`). Notice how the 4th and 3rd strings move by just *one fret* (`5–6` on `A7` to `4–5` on `D7`)!",
+          "Play a 12-bar quick-change A blues punching each shell on beat 1 and filling beats 2–4 with **A Minor Blues** (`A–C–D–Eb–E–G`), sliding `D -> Eb -> E` on the 5th string (`5–6–7`) or 3rd string (`7–8–9`).",
+          "On the second 12-bar chorus, fill over `A7` bars using **A Major Blues** (`A–B–C–C#–E–F#`), sliding `B -> C -> C#` on the 3rd string (`4–5–6`) directly into the `C#` chord tone of your `A7` shell.",
+          "In bars 9–12 (`E7 – D7 – A7 – E7`), play one crisp blue-note bend on `D` (3rd string, 7th fret) up a half step to `Eb` and release back to `D -> C -> A`."
+        ],
+        "preset": {
+          "key": "A",
+          "scaleId": "blues_minor",
+          "voicingA": {
+            "root": "A",
+            "templateId": "shell-dom7-5"
+          },
+          "voicingB": {
+            "root": "D",
+            "templateId": "shell-dom7-5"
+          }
+        }
+      },
+      "application": {
+        "challenge": "Play bars 9–12 of an A blues turnaround (`E7 – D7 – A7 – E7`) mixing crisp dominant shell stabs on beat 1 with vocal `4–b5–5` and `2–b3–3` blue-note slides on beats 2–4.",
+        "milestoneCue": "Your guide tones (`C#–G` -> `C–F#` -> `D–G#`) and chromatic blue notes lock into one seamless shuffle groove.",
+        "timeSignature": "4/4",
+        "recommendedBpm": 90,
+        "progression": [
+          {
+            "chord": "E7",
+            "roman": "V7",
+            "beats": 4,
+            "lyric": "Peak tension: bend D to Eb"
+          },
+          {
+            "chord": "D7",
+            "roman": "IV7",
+            "beats": 4,
+            "lyric": "Release down through C (b7)"
+          },
+          {
+            "chord": "A7",
+            "roman": "I7",
+            "beats": 4,
+            "lyric": "Slide B -> C -> C# home"
+          },
+          {
+            "chord": "E7",
+            "roman": "V7",
+            "beats": 4,
+            "lyric": "Turnaround launch back to bar 1"
+          }
+        ]
+      }
+    },
+    "dorian-pentatonic-dominant-pentatonic-hexatonic-scale": {
+      "conceptId": "dorian-pentatonic-dominant-pentatonic-hexatonic-scale",
+      "theoryParagraphs": [
+        "Many guitarists feel trapped between two extremes: standard five-note pentatonics feel comfortable and punchy but can sound predictable, while full seven-note diatonic modes sometimes feel cluttered and scalar [Govan · Creative 2, p. 125]. The bridge between those two worlds is **pentatonic mutation** and **six-note hexatonic scales**—modifying or adding just *one strategic color tone* inside your familiar pentatonic framework so you gain unmistakable modal sophistication while keeping wide, melodic pentatonic intervals [Vogl · Scales, p. 66].",
+        "Peter Vogl spotlights two surgical five-note hybrids that replace a single degree of standard pentatonic. First, the **Dominant Pentatonic** (`1–2–3–5–b7`, e.g., `A–B–C#–E–G`) takes Major Pentatonic (`1–2–3–5–6`) and raises `6` (`F#`) to **`b7`** (`G`), outlining a complete `A9` chord (`1–3–5–b7–9`) with zero avoid notes—a favorite weapon of Robben Ford, Larry Carlton, and Jeff Beck over funk and blues-fusion dominants [Vogl · Scales, p. 66]. Second, the **Dorian Pentatonic** (`1–b3–4–5–6`, e.g., `A–C–D–E–F#`) takes Minor Pentatonic (`1–b3–4–5–b7`) and lowers `b7` (`G`) to the **natural `6`** (`F#`), delivering Santana/Robben Ford minor-6th warmth over `Am6`, `Am7–D9`, or even `D9` itself (since `A–C–D–E–F#` equals `5–b7–1–9–3` of `D9`!) [Vogl · Scales, p. 67].",
+        "Taking the additive route instead of replacement yields the six-note **Hexatonic Scale** [Edwards · Fretboard Logic, p. 99]. Bill Edwards defines the **Major Hexatonic** (`1–2–3–4–5–6`, e.g., `C–D–E–F–G–A`) as *\"either a Pentatonic with the addition of a 4th degree or a Diatonic without the 7th\"*—ideal for lyrical folk, country-rock, and gospel melodies (`Allman Brothers` / `Dickey Betts` style) that want smooth `3–4–5` scalar motion without sharp leading-tone tension [Edwards · Fretboard Logic, p. 99]. Its relative minor counterpart, **Minor Hexatonic** (`1–2–b3–4–5–b7`, e.g., `A–B–C–D–E–G`), adds the expressive **9th (`2`)** into Minor Pentatonic while omitting the polarizing `6`/`b6`, making it fit *both* Dorian and Aeolian minor grooves effortlessly!"
+      ],
+      "highlights": [
+        {
+          "term": "Dominant Pentatonic (`1–2–3–5–b7`)",
+          "explanation": "Replaces degree `6` of Major Pentatonic with `b7`, spelling a lush dominant 9th arpeggio (`1–9–3–5–b7`) inside a clean 5-note fingering.",
+          "citation": "[Vogl · Scales, p. 66]"
+        },
+        {
+          "term": "Dorian Pentatonic (`1–b3–4–5–6`)",
+          "explanation": "Replaces `b7` of Minor Pentatonic with natural `6`, spotlighting Dorian's signature `m6` sweetness (and doubling as Dominant Pentatonic a fifth below!).",
+          "citation": "[Vogl · Scales, p. 67]"
+        },
+        {
+          "term": "Hexatonic Six-Tone Bridge (`1–2–3–4–5–6` / `1–2–b3–4–5–b7`)",
+          "explanation": "Adds just one connecting step (`4` in major, `2` in minor) to pentatonic, bridging wide pentatonic leaps with lyrical diatonic passing motion while leaving out uncertain 7th/6th clashes.",
+          "citation": "[Edwards · Fretboard Logic, p. 99]"
+        }
+      ],
+      "audioExamples": [
+        {
+          "label": "A Dominant Pentatonic (`1–2–3–5–b7`) Over `A7`",
+          "caption": "Hear `A–B–C#–E–G–A` outline every tone of an `A9` chord with crisp pentatonic spacing.",
+          "playback": "sequence",
+          "midiGroups": [
+            [45, 55, 61, 64],
+            [57, 59, 61, 64, 67, 69, 67, 64, 61, 59, 57]
+          ]
+        },
+        {
+          "label": "A Dorian Pentatonic (`1–b3–4–5–6`) Over `Am7`",
+          "caption": "Listen to `F#4` (MIDI 66) replace `G4` inside the minor pentatonic frame (`A–C–D–E–F#–A`) for instant minor-6th elegance.",
+          "playback": "sequence",
+          "midiGroups": [
+            [45, 55, 60, 64],
+            [57, 60, 62, 64, 66, 69, 66, 64, 60, 57]
+          ]
+        }
+      ],
+      "visualTable": {
+        "title": "Hybrid 5-Note & 6-Note Scales Compared on Root A",
+        "caption": "Notice the hidden dual-purpose secret: A Dorian Pentatonic and D Dominant Pentatonic share the exact same five notes (`A–C–D–E–F#`)!",
+        "columns": [
+          "Scale Name",
+          "Formula on A",
+          "Notes in A",
+          "1-Note Change From Standard Pentatonic",
+          "Best Harmonic Home"
+        ],
+        "rows": [
+          [
+            "Dominant Pentatonic",
+            "1 – 2 – 3 – 5 – b7",
+            "A – B – C# – E – G",
+            "Major Pentatonic with 6 raised to b7",
+            "A7, A9, A13 funk/fusion & Mixolydian vamps"
+          ],
+          [
+            "Dorian Pentatonic",
+            "1 – b3 – 4 – 5 – 6",
+            "A – C – D – E – F#",
+            "Minor Pentatonic with b7 lowered to 6",
+            "Am6, Am7–D9 Dorian grooves (also D9!)"
+          ],
+          [
+            "Major Hexatonic",
+            "1 – 2 – 3 – 4 – 5 – 6",
+            "A – B – C# – D – E – F#",
+            "Major Pentatonic + added 4th (no 7th)",
+            "A, D/A, A–D–E lyrical country/folk/pop"
+          ],
+          [
+            "Minor Hexatonic",
+            "1 – 2 – b3 – 4 – 5 – b7",
+            "A – B – C – D – E – G",
+            "Minor Pentatonic + added 2nd/9th (no 6th)",
+            "Am9, works over BOTH A Dorian & A Aeolian"
+          ]
+        ]
+      },
+      "bookFigures": [
+        {
+          "bookMatch": "Vogl · Scales",
+          "pdfPage": 66,
+          "citationLabel": "Vogl · Scales, p. 66",
+          "caption": "Peter Vogl's Dominant Pentatonic formula (`1–2–3–5–b7`) and five fretboard shapes showing the `3–5` and `5–b7` minor-third leaps."
+        },
+        {
+          "bookMatch": "Edwards · Fretboard Logic",
+          "pdfPage": 99,
+          "citationLabel": "Edwards · Fretboard Logic, p. 99",
+          "caption": "Edwards's six-tone Hexatonic scale forms and lead patterns (`1–2–3–4–5–6`) adding a single 4th degree into CAGED pentatonic shapes."
+        }
+      ],
+      "quiz": [
+        {
+          "id": "m4-c8-q1",
+          "question": "What single fret adjustment transforms the familiar 5th-fret A Minor Pentatonic box (`A–C–D–E–G`) into A Dorian Pentatonic (`A–C–D–E–F#`)?",
+          "options": [
+            "Move every `C` up one fret to `C#`",
+            "Lower every `G` (`b7`, e.g., 4th string 5th fret & 2nd string 8th fret) down one fret to `F#` (`6`, 4th string 4th fret & 2nd string 7th fret)",
+            "Raise every `E` up one fret to `F`",
+            "Omit the root `A` completely"
+          ],
+          "correctIndex": 1,
+          "explanation": "A Minor Pentatonic (`1–b3–4–5–b7`) becomes A Dorian Pentatonic (`1–b3–4–5–6`) simply by lowering each `G` (`b7`) one half step to `F#` (`6`)."
+        },
+        {
+          "id": "m4-c8-q2",
+          "question": "Look closely at the five pitches of A Dorian Pentatonic (`A–C–D–E–F#`). Over a `D7` (`IV7`) chord in an A blues, what scale do those exact five pitches form from D?",
+          "options": [
+            "D Minor Pentatonic",
+            "D Dominant Pentatonic (`D–E–F#–A–C` = `1–2–3–5–b7`)",
+            "D Phrygian",
+            "D Whole Tone"
+          ],
+          "correctIndex": 1,
+          "explanation": "Reordering `A–C–D–E–F#` from root `D` gives `D (1) – E (2) – F# (3) – A (5) – C (b7)`—which is **D Dominant Pentatonic**! That means shifting from A Minor Pentatonic on `A7` to A Dorian Pentatonic on `D7` nails both `F#` (`3`) and `C` (`b7`) of `D7` automatically."
+        },
+        {
+          "id": "m4-c8-q3",
+          "question": "Why does A Minor Hexatonic (`A–B–C–D–E–G`, omitting any 6th degree) work seamlessly over an entire `Am – F – G – Am` progression AND an `Am7 – D7` progression?",
+          "options": [
+            "Because it adds the lush 9th (`B`) while omitting both `F` (`b6`) and `F#` (`6`), avoiding the only pitch where Aeolian and Dorian disagree",
+            "Because it contains both `F` and `F#` simultaneously",
+            "Because it has no minor third",
+            "Because it is a symmetrical whole-tone scale"
+          ],
+          "correctIndex": 0,
+          "explanation": "A Dorian (`F#`) and A Aeolian (`F`) share the six notes `A–B–C–D–E–G` (`1–2–b3–4–5–b7`). By adding `B` (`9`) to Minor Pentatonic while skipping the 6th altogether, Minor Hexatonic delivers expressive 9th-chord lyricism over both Dorian and Aeolian harmony."
+        }
+      ],
+      "guidedExercise": {
+        "title": "One-Fret Mutation Drill: Minor Pent -> Dorian Pent -> Minor Hexatonic",
+        "sourceCitation": "[Vogl · Scales, p. 67]",
+        "pdfPage": 67,
+        "setup": "5th-position A on strings 4–3–2–1 against an A root drone or `Am7 – D7` loop.",
+        "steps": [
+          "Play one octave of standard **A Minor Pentatonic** from 4th string fret 7 (`A`) up to 1st string fret 5 (`A`): `4th: 7` (`A`), `3rd: 5–7` (`C–D`), `2nd: 5–8` (`E–G`), `1st: 5` (`A`).",
+          "Mutate into **A Dorian Pentatonic** (`1–b3–4–5–6`) by moving only `2nd string fret 8` (`G`) down one fret to `2nd string fret 7` (`F#`), improvising three jazz-blues motifs that lean into that `E -> F# -> C` minor-6th sound.",
+          "Now mutate into **A Dominant Pentatonic** (`1–2–3–5–b7`) over an `A7` shell: play `4th: 7` (`A`), `3rd: 4–6` (`B–C#`), `2nd: 5–8` (`E–G`), `1st: 5` (`A`), savoring the snappy `C# -> E -> G` dominant triad arpeggio built right in.",
+          "Finish with **A Minor Hexatonic** (`1–2–b3–4–5–b7`) by adding `B` (`1st string fret 7` or `3rd string fret 4`) into your 5th-fret minor box (`1st string: 5–7–8` = `A–B–C`) for effortless `Am9` vocal lines."
+        ],
+        "preset": {
+          "key": "A",
+          "scaleId": "minor_hexatonic",
+          "voicingA": {
+            "root": "A",
+            "templateId": "shell-min7-6"
+          },
+          "voicingB": {
+            "root": "D",
+            "templateId": "shell-dom7-5"
+          }
+        }
+      },
+      "application": {
+        "challenge": "Over this funky `A7 – D9 – Am7 – D9` groove, play A Dominant Pentatonic (`A–B–C#–E–G`) in bar 1 over `A7`, then switch to A Dorian Pentatonic (`A–C–D–E–F#` = D Dominant Pentatonic!) across bars 2–4.",
+        "milestoneCue": "A single one-fret shift (`C# -> C` and `G -> F#`) tracks the `A7 -> D9` change with effortless fusion clarity.",
+        "timeSignature": "4/4",
+        "recommendedBpm": 94,
+        "progression": [
+          {
+            "chord": "A7",
+            "roman": "I7",
+            "beats": 4,
+            "lyric": "A Dominant Pent (C# & G)"
+          },
+          {
+            "chord": "D9",
+            "roman": "IV9",
+            "beats": 4,
+            "lyric": "A Dorian Pent (= D Dom Pent!)"
+          },
+          {
+            "chord": "Am7",
+            "roman": "i7",
+            "beats": 4,
+            "lyric": "Keep A Dorian Pent or Min Hex"
+          },
+          {
+            "chord": "D9",
+            "roman": "IV9",
+            "beats": 4,
+            "lyric": "Target F# (3 of D9 / 6 of Am)"
+          }
+        ]
+      }
+    },
+    "harmonic-minor-melodic-minor-chord-scale-relationships": {
+      "conceptId": "harmonic-minor-melodic-minor-chord-scale-relationships",
+      "theoryParagraphs": [
+        "When songs venture beyond a single diatonic parent key—introducing minor-key `V7–i` cadences, secondary dominants, tritone substitutions, or altered tensions—one blanket key scale is no longer enough. **Chord-scale relationship soloing** treats each chord as its own harmonic micro-world, matching the chord's core tones (`1, 3, 5, 7`) and desired upper extensions (`9, 11, 13`) to a tailor-made scale [Kolb · Theory, p. 85]. Robert Hutchinson codifies the underlying construction logic: write the chord's notes inside a one-octave span and fill every gap with whole or half steps while avoiding unintended consecutive half steps [Hutchinson · 21st-Century, p. 445].",
+        "Two non-diatonic minor parent scales generate the richest chord-scale modes in modern guitar. **Harmonic Minor** (`1–2–b3–4–5–b6–7`) raises natural minor's `b7` to a major `7` leading tone to create a true dominant `V7` in minor keys (`E7` in A minor), opening an exotic 1.5-step augmented second between `b6` (`F`) and `7` (`G#`) [Vogl · Theory, p. 34]. Its fifth mode, **Phrygian Dominant** (`1–b2–3–4–5–b6–b7`, e.g., `E–F–G#–A–B–C–D`), pairs a major `3` (`G#`) with `b9` (`F`) and `b13` (`C`), making it the go-to scale for minor-key `V7b9` chords and flamenco/neoclassical vamps [Kolb · Theory, p. 81]. Smoothing out that `b6–7` gap by also raising `b6` to natural `6` produces **Jazz Melodic Minor** (`1–2–b3–4–5–6–7` ascending *and* descending)—essentially a major scale with a `b3` [Goodrick · Advancing, p. 46].",
+        "Jazz Melodic Minor unlocks two powerhouse dominant chord-scales used across jazz, fusion, and sophisticated pop: its **4th mode, Lydian Dominant** (`1–2–3–#4–5–6–b7`, e.g., `G` Lydian Dominant from `D` melodic minor), fits non-resolving or backdoor dominant `7#11`/`9#11` chords (like `IV7` or `bVII7`); and its **7th mode, the Altered Scale / Super Locrian** (`1–b9–#9–3–b5–#5–b7`, e.g., `G` Altered from `Ab` melodic minor, a half step above the dominant root!), packs *every possible altered 9th and 5th* (`b9, #9, b5/#11, #5/b13`) over a resolving `V7alt` chord [Kolb · Theory, p. 83]. Rounding out the palette are the **symmetrical scales**: **Whole Tone** (`1–2–3–#4–#5–b7`) for `7#5`/`9b5` chords, **Half-Whole Diminished** (`1–b9–#9–3–#11–5–13–b7`) for `13b9` dominants, and **Whole-Half Diminished** for `dim7` chords [Kolb · Theory, p. 84]."
+      ],
+      "highlights": [
+        {
+          "term": "Phrygian Dominant (5th Mode of Harmonic Minor)",
+          "explanation": "Formula `1–b2–3–4–5–b6–b7`; play A Harmonic Minor starting from E over `E7b9` resolving to `Am` to nail `G#` (`3`), `F` (`b9`), and `C` (`b13`).",
+          "citation": "[Kolb · Theory, p. 81]"
+        },
+        {
+          "term": "Lydian Dominant (4th Mode of Melodic Minor)",
+          "explanation": "Formula `1–2–3–#4–5–6–b7`; derived from Melodic Minor a fifth above the dominant root (play D Melodic Minor over `G7#11`) for bright, Acoustic/Steely Dan `#11` color.",
+          "citation": "[Kolb · Theory, p. 81]"
+        },
+        {
+          "term": "Altered Scale (Melodic Minor Up a Half Step)",
+          "explanation": "Formula `1–b9–#9–3–b5–#5–b7` (7th mode of Melodic Minor); play `Ab` Melodic Minor over `G7alt` to generate maximum tension resolving into `Cm` or `Cmaj7`.",
+          "citation": "[Kolb · Theory, p. 83]"
+        },
+        {
+          "term": "Symmetrical Dominant Scales (Whole Tone & H-W Diminished)",
+          "explanation": "Whole Tone (`6` equal whole steps) repeats every 2 frets for `7#5`; Half-Whole Diminished (`8` notes alternating H–W) repeats every 3 frets for `13b9`.",
+          "citation": "[Kolb · Theory, p. 84]"
+        }
+      ],
+      "audioExamples": [
+        {
+          "label": "E Phrygian Dominant (`E7b9`) Resolving to `Am`",
+          "caption": "Hear `E–F–G#–A–B–C–D–E` (`1–b2–3–4–5–b6–b7`) create dramatic `F–G#` harmonic-minor pull before landing on `Am`.",
+          "playback": "sequence",
+          "midiGroups": [
+            [40, 56, 62, 65],
+            [64, 65, 68, 69, 71, 72, 74, 71, 68],
+            [45, 57, 60, 64, 69]
+          ]
+        },
+        {
+          "label": "G Lydian Dominant (`G7#11`) vs. G Altered (`G7alt -> Cmaj7`)",
+          "caption": "First hear buoyant G Lydian Dominant (`C#` = `#11`, `E` = `13`), then hear G Altered (`Ab` melodic minor) crunch into `Cmaj7`.",
+          "playback": "sequence",
+          "midiGroups": [
+            [43, 53, 59, 66],
+            [67, 69, 71, 73, 74, 76, 77],
+            [43, 53, 59, 68],
+            [75, 73, 71, 70, 68],
+            [48, 55, 59, 64, 67]
+          ]
+        }
+      ],
+      "visualTable": {
+        "title": "Master Chord-Scale Matchmaker for Guitarists",
+        "caption": "Match any extended or altered chord symbol directly to its ideal scale and parent-scale shortcut.",
+        "columns": [
+          "Chord Symbol / Context",
+          "Best Scale Choice",
+          "Formula",
+          "Guitarist's Parent Shortcut"
+        ],
+        "rows": [
+          [
+            "Am(maj7) / Minor Tonic Color",
+            "Jazz Melodic Minor",
+            "1 – 2 – b3 – 4 – 5 – 6 – 7",
+            "Play parallel A Major with C natural (b3)"
+          ],
+          [
+            "E7b9 -> Am (V7 of minor key)",
+            "E Phrygian Dominant",
+            "1 – b2 – 3 – 4 – 5 – b6 – b7",
+            "A Harmonic Minor (a 4th above E7)"
+          ],
+          [
+            "G7#11 / G9#11 (IV7 or bVII7)",
+            "G Lydian Dominant",
+            "1 – 2 – 3 – #4 – 5 – 6 – b7",
+            "D Melodic Minor (a 5th above G7)"
+          ],
+          [
+            "G7alt (G7#9b13 -> Cmaj7/Cm)",
+            "G Altered (Super Locrian)",
+            "1 – b9 – #9 – 3 – b5 – #5 – b7",
+            "Ab Melodic Minor (1 fret ABOVE G7 root!)"
+          ],
+          [
+            "G13b9 / G13#9",
+            "G Half-Whole Diminished",
+            "1 – b9 – #9 – 3 – #11 – 5 – 13 – b7",
+            "Repeats identically every 3 frets (minor 3rds)"
+          ],
+          [
+            "G7#5 / G9b5",
+            "G Whole Tone",
+            "1 – 2 – 3 – #4 – #5 – b7",
+            "6 equal whole steps; shifts identically every 2 frets"
+          ]
+        ]
+      },
+      "bookFigures": [
+        {
+          "bookMatch": "Kolb · Theory",
+          "pdfPage": 81,
+          "citationLabel": "Kolb · Theory, p. 81",
+          "caption": "Kolb's Chapter 12 overview comparing Harmonic Minor, Jazz Melodic Minor, Phrygian Dominant, and Lydian Dominant."
+        },
+        {
+          "bookMatch": "Hutchinson · 21st-Century",
+          "pdfPage": 445,
+          "citationLabel": "Hutchinson · 21st-Century, p. 445",
+          "caption": "Figure 31.10.1 illustrating how to derive the exact chord-scale for `Gmaj7(#11)` by mapping chord tones and filling octave gaps."
+        }
+      ],
+      "quiz": [
+        {
+          "id": "m4-c9-q1",
+          "question": "You encounter a `G7alt` (`G7#9#5`) chord resolving to `Cmaj7` in a `Dm7 – G7alt – Cmaj7` turnaround. What is the fastest melodic-minor parent shortcut to generate every altered tension of `G7alt`?",
+          "options": [
+            "Play G Melodic Minor starting on G",
+            "Play Ab Melodic Minor (starting one half step above G: `G–Ab–Bb–B–Db–Eb–F`), which gives `1, b9, #9, 3, b5, #5, b7` of G7!",
+            "Play C Major Pentatonic",
+            "Play D Harmonic Minor"
+          ],
+          "correctIndex": 1,
+          "explanation": "The Altered Scale is the 7th mode of Melodic Minor, meaning its parent Melodic Minor root sits just **one half step above** the dominant root: `Ab` Melodic Minor (`Ab–Bb–Cb[B]–Db–Eb–F–G`) contains `G` (`1`), `B` (`3`), `F` (`b7`), plus `Ab` (`b9`), `Bb` (`#9`), `Db` (`b5`), and `Eb` (`#5/b13`)!"
+        },
+        {
+          "id": "m4-c9-q2",
+          "question": "In an A minor progression (`Am – Dm7 – E7b9 – Am`), which scale played over `E7b9` contains `E7`'s major 3rd (`G#`) while preserving the `A` minor key's `F` (`b9`) and `C` (`b13`)?",
+          "options": [
+            "E Mixolydian",
+            "E Dorian",
+            "E Phrygian Dominant (`E–F–G#–A–B–C–D`, 5th mode of A Harmonic Minor)",
+            "A Natural Minor (`E` Phrygian with `G` natural)"
+          ],
+          "correctIndex": 2,
+          "explanation": "A Natural Minor has `G` natural, which clashes against `E7`'s major 3rd (`G#`). Raising `G` to `G#` yields A Harmonic Minor, which from `E` is **E Phrygian Dominant** (`1–b2–3–4–5–b6–b7`)."
+        },
+        {
+          "id": "m4-c9-q3",
+          "question": "Which chord-scale fits a non-resolving `C9#11` chord (or `Bb9#11` backdoor `bVII7` chord in C major) when you want natural `9` and natural `13` alongside a bright `#11`?",
+          "options": [
+            "Lydian Dominant (`1–2–3–#4–5–6–b7`, 4th mode of Melodic Minor)",
+            "Locrian (`1–b2–b3–4–b5–b6–b7`)",
+            "Phrygian (`1–b2–b3–4–5–b6–b7`)",
+            "Aeolian (`1–2–b3–4–5–b6–b7`)"
+          ],
+          "correctIndex": 0,
+          "explanation": "Lydian Dominant (`1–2–3–#4–5–6–b7`) combines Mixolydian's dominant `1–3–5–b7` and clean `9` (`2`) + `13` (`6`) with Lydian's raised `#4` (`#11`)."
+        }
+      ],
+      "guidedExercise": {
+        "title": "Three-Color Dominant Transformation Over `G7 -> Cmaj7`",
+        "sourceCitation": "[Kolb · Theory, p. 86]",
+        "pdfPage": 86,
+        "setup": "3rd- to 5th-position `G7` shell (`G–B–F`) resolving to `Cmaj7` shell (`C–E–B`). Hear how switching the scale on `G7` completely transforms the cadence.",
+        "steps": [
+          "Pass 1 (**Inside Diatonic**): Play `G7` (`3rd fret`) and run **G Mixolydian** (`G–A–B–C–D–E–F`) into `E` (`3` of `Cmaj7`) to establish the clean diatonic baseline.",
+          "Pass 2 (**Lydian Dominant `#11`**): Play `G7` and raise only `C` to **`C#`** (**G Lydian Dominant**, `G–A–B–C#–D–E–F` = D Melodic Minor), lingering on `C#` (`#11`, 3rd string 6th fret) before gliding up to `E` on `Cmaj7`.",
+          "Pass 3 (**Phrygian Dominant `b9, b13`**): Play `G7` and switch to **G Phrygian Dominant** (`G–Ab–B–C–D–Eb–F` = C Harmonic Minor), emphasizing the dramatic `Eb -> D -> B -> Ab` pull into `G` (`5` of `Cmaj7`).",
+          "Pass 4 (**Full Altered `b9, #9, b5, #5`**): Play `G7` and think **Ab Melodic Minor** one fret above `G` (`G–Ab–Bb–B–Db–Eb–F`), weaving `Eb (#5) -> Db (b5) -> Bb (#9) -> Ab (b9)` and resolving half-step down onto `G` or up onto `A/B` of `Cmaj7`."
+        ],
+        "preset": {
+          "key": "G",
+          "scaleId": "altered",
+          "voicingA": {
+            "root": "G",
+            "templateId": "shell-dom7-5"
+          },
+          "voicingB": {
+            "root": "C",
+            "templateId": "shell-maj7-6"
+          }
+        }
+      },
+      "application": {
+        "challenge": "Solo chord-by-chord across this `Am7 – Dm7 – F7#11 – E7b9` minor turnaround: use A Aeolian/Dorian on bars 1–2, F Lydian Dominant (`C` Melodic Minor, targeting `B` natural = `#11`) on bar 3, and E Phrygian Dominant (`A` Harmonic Minor, targeting `G#` and `F`) on bar 4.",
+        "milestoneCue": "Every chord change triggers an audible, expressive color shift that lands effortlessly on `G#` in bar 4 and `A`/`C` when the loop restarts.",
+        "timeSignature": "4/4",
+        "recommendedBpm": 84,
+        "progression": [
+          {
+            "chord": "Am7",
+            "roman": "i7",
+            "beats": 4,
+            "lyric": "Establish A minor lyricism"
+          },
+          {
+            "chord": "Dm7",
+            "roman": "iv7",
+            "beats": 4,
+            "lyric": "Target F and C chord tones"
+          },
+          {
+            "chord": "F7#11",
+            "roman": "bVI7#11",
+            "beats": 4,
+            "lyric": "F Lydian Dominant (hit B = #11)"
+          },
+          {
+            "chord": "E7b9",
+            "roman": "V7b9",
+            "beats": 4,
+            "lyric": "E Phrygian Dominant (G# & F -> A)"
+          }
+        ]
+      }
+    }
+  }
+}

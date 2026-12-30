@@ -1,0 +1,1944 @@
+{
+  "moduleId": "chord-vocabulary-voicings-voice-leading",
+  "schemaVersion": "2.0.0",
+  "lessons": {
+    "major-minor-diminished-augmented-triads-across-string-sets": {
+      "conceptId": "major-minor-diminished-augmented-triads-across-string-sets",
+      "theoryParagraphs": [
+        "Every tertian chord in Western harmony grows out of four **foundational triad qualities** built by stacking two consecutive thirds above a root: **Major** (`1–3–5`, major 3rd + minor 3rd), **Minor** (`1–b3–5`, minor 3rd + major 3rd), **Diminished** (`1–b3–b5`, two stacked minor 3rds), and **Augmented** (`1–3–#5`, two stacked major 3rds) [Kolb · Theory, p. 30]. While six-string barre chords duplicate roots and fifths across two octaves, compact **three-string triads** deliver pure three-voice clarity without masking bass or vocals in an arrangement [Vincent · Three-Note Voicings, PDF p. 39].",
+        "Standard guitar tuning divides the six strings into **four adjacent three-string sets**: Strings `6–5–4` (low register), Strings `5–4–3` (warm tenor register), Strings `4–3–2` (vocal midrange), and Strings `3–2–1` (crystalline treble) [Tagliarino · Workbook, p. 48]. Because Strings `3` and `2` are tuned a major third apart (`G–B`), any triad grip moved from Strings `5–4–3` onto `4–3–2` or `3–2–1` shifts any note sitting on String `2` or `1` **one fret higher toward the bridge** [Edwards · Fretboard Logic, p. 46].",
+        "Transforming one triad quality into any of the other three requires **single-semitone surgical adjustments** rather than learning twelve unrelated shapes [Harrison · CMT 1, p. 73]. Lowering the `3rd` of a Major triad by one fret creates **Minor**; lowering the `5th` of that Minor triad by one fret creates **Diminished**; and raising the `5th` of a Major triad by one fret creates **Augmented** [Hutchinson · 21st-Century, p. 50]."
+      ],
+      "highlights": [
+        {
+          "term": "Four Tertian Triad Qualities",
+          "explanation": "Major (1–3–5) is bright and stable; Minor (1–b3–5) is introspective; Diminished (1–b3–b5) encloses a tense tritone; Augmented (1–3–#5) divides the octave into three symmetrical major thirds.",
+          "citation": "[Kolb · Theory, p. 30]"
+        },
+        {
+          "term": "Four Adjacent String Sets",
+          "explanation": "Mapping triads onto string groups 6–5–4, 5–4–3, 4–3–2, and 3–2–1 lets you place harmony in the exact frequency pocket a song section needs.",
+          "citation": "[Tagliarino · Workbook, p. 48]"
+        },
+        {
+          "term": "One-Fret Quality Morphing",
+          "explanation": "Once you know the three Major triad grips on any string set, altering the 3rd (-1 fret) or 5th (-1/+1 fret) generates Minor, Diminished, and Augmented shapes automatically.",
+          "citation": "[Harrison · CMT 1, p. 75]"
+        }
+      ],
+      "audioExamples": [
+        {
+          "label": "Compare All 4 Triad Qualities on C",
+          "caption": "Listen to C Major (C–E–G), C Minor (C–Eb–G), C Diminished (C–Eb–Gb), and C Augmented (C–E–G#) played consecutively from the same root.",
+          "playback": "sequence",
+          "midiGroups": [[60, 64, 67], [60, 63, 67], [60, 63, 66], [60, 64, 68]]
+        },
+        {
+          "label": "Hear C Major Across 4 String Registers",
+          "caption": "Low 6–5–4 warmth up through bright 3–2–1 treble clarity.",
+          "playback": "sequence",
+          "midiGroups": [[48, 52, 55], [52, 55, 60], [55, 60, 64], [60, 64, 67]]
+        }
+      ],
+      "visualTable": {
+        "title": "Four Triad Qualities — Interval Stacks & One-Fret Transformations",
+        "caption": "How stacked thirds construct each triad quality and how to morph any Major grip on the fretboard.",
+        "columns": ["Triad Quality", "Scale Formula", "Stacked 3rds", "Fret Modification from Major", "Acoustic Character"],
+        "rows": [
+          ["Major (C)", "1 – 3 – 5", "Major 3rd + Minor 3rd", "Reference shape", "Resolved, open consonance"],
+          ["Minor (Cm)", "1 – b3 – 5", "Minor 3rd + Major 3rd", "Lower the 3rd by 1 fret", "Grounded, melancholic warmth"],
+          ["Diminished (C°)", "1 – b3 – b5", "Minor 3rd + Minor 3rd", "Lower both 3rd and 5th by 1 fret", "Unstable tritone pull toward resolution"],
+          ["Augmented (C+)", "1 – 3 – #5", "Major 3rd + Major 3rd", "Raise the 5th by 1 fret", "Dreamy, symmetrical floating tension"]
+        ]
+      },
+      "bookFigures": [
+        {
+          "bookMatch": "Kolb · Theory",
+          "pdfPage": 32,
+          "citationLabel": "Kolb · Theory, Ch. 5, p. 30",
+          "caption": "Tom Kolb's breakdown of Major, Minor, Diminished, and Augmented triads on the guitar neck."
+        }
+      ],
+      "quiz": [
+        {
+          "id": "m3-c1-q1",
+          "question": "Starting from a C Major triad grip (C–E–G) on Strings 4–3–2, which physical adjustment turns it into a C Diminished triad?",
+          "options": [
+            "Raise G up one fret to G#",
+            "Lower both E (the 3rd) and G (the 5th) down one fret to Eb and Gb",
+            "Lower C down one fret to B while keeping E and G",
+            "Raise E up one fret to F"
+          ],
+          "correctIndex": 1,
+          "explanation": "A diminished triad has formula 1–b3–b5, so lowering both the major 3rd and perfect 5th of a major triad by one semitone produces C–Eb–Gb."
+        },
+        {
+          "id": "m3-c1-q2",
+          "question": "Why are low close-position triads on Strings 6–5–4 used more sparingly than triads on Strings 4–3–2 in full-band arrangements?",
+          "options": [
+            "Strings 6–5–4 cannot form minor triads",
+            "Narrow third intervals in the low bass register generate overtone beating and compete with the bass guitar",
+            "Strings 6–5–4 lack a major third tuning interval",
+            "Low strings only support power chords"
+          ],
+          "correctIndex": 1,
+          "explanation": "Closely spaced thirds below C3 produce dense low-mid overtone clash, whereas Strings 4–3–2 and 3–2–1 sit cleanly in the guitar's vocal midrange."
+        },
+        {
+          "id": "m3-c1-q3",
+          "question": "Which triad quality is completely symmetrical, repeating the exact same grip every four frets up the same string set?",
+          "options": [
+            "Major triad",
+            "Minor triad",
+            "Diminished triad",
+            "Augmented triad"
+          ],
+          "correctIndex": 3,
+          "explanation": "An augmented triad divides the 12-semitone octave into three equal major thirds (4 + 4 + 4 semitones), so shifting any augmented grip by 4 frets yields an inversion of the exact same pitches."
+        }
+      ],
+      "guidedExercise": {
+        "title": "Four-Quality Triad Morph Drill on Strings 4–3–2",
+        "sourceCitation": "[Tagliarino · Workbook, Ch. 14, p. 48]",
+        "pdfPage": 50,
+        "setup": "Engage the G Root Drone in the Bottom Rack and focus strictly on Strings 4–3–2.",
+        "steps": [
+          "Fret a G Major triad on Strings 4–3–2 (frets 5–4–3, pitches G–B–D) and listen to each voice ring clearly.",
+          "Morph to G Minor (5–3–3), then G Diminished (5–3–2), then return through G Major (5–4–3) to G Augmented (5–4–4), naming the moving chord degree aloud.",
+          "Repeat the exact four-quality morph starting from a 1st-inversion G Major triad higher up Strings 4–3–2 (frets 9–7–8, pitches B–D–G)."
+        ],
+        "preset": {
+          "key": "G",
+          "scaleId": "ionian",
+          "voicingA": { "root": "G", "templateId": "open-triad-maj-root" },
+          "voicingB": { "root": "G", "templateId": "open-triad-min-root" }
+        }
+      },
+      "application": {
+        "challenge": "Write a 4-bar art-rock progression on Strings 4–3–2 using line-cliché fifth motion (C → C+ → C6 → C7) where a single inner voice climbs chromatically.",
+        "milestoneCue": "Record the 4-bar chromatic triad line into the Looper (press R) and sing a stationary vocal melody above it before pinning to your Song Vault.",
+        "timeSignature": "4/4",
+        "recommendedBpm": 86,
+        "progression": [
+          { "chord": "C", "roman": "I (5th = G)", "beats": 4, "lyric": "" },
+          { "chord": "Cmaj7", "roman": "I+ / #5 color", "beats": 4, "lyric": "" },
+          { "chord": "C6", "roman": "I6 (6th = A)", "beats": 4, "lyric": "" },
+          { "chord": "Fmaj7", "roman": "IVmaj7", "beats": 4, "lyric": "" }
+        ]
+      }
+    },
+    "closed-vs-open-triads": {
+      "conceptId": "closed-vs-open-triads",
+      "theoryParagraphs": [
+        "A **closed-position triad** packs all three chord tones (`1`, `3`, `5`) inside a single octave on three adjacent strings—such as `C–E–G` spanning just a perfect fifth [Kolb · Theory, p. 33]. While compact and punchy, closed triads cluster their frequencies into a narrow band. Displacing the **middle voice up by one octave** (or dropping an outer voice down an octave) transforms the grip into an **open triad** (also called a **spread triad**), spanning more than an octave (`C–G–E`, a major tenth from bass to soprano) [Vincent · Three-Note Voicings, PDF p. 43].",
+        "On guitar, raising the middle note of any closed triad by an octave requires **skipping one interior string**, creating **non-adjacent string sets** such as Strings `5–3–2`, Strings `6–4–3`, or Strings `5–4–2` [Kolb · Theory, p. 34]. Plucked with hybrid picking or fingerstyle, open triads project piano-like stereo width and harmonic transparency—a signature texture of Eric Johnson, Andy Summers, and modern art-rock guitar writing [Govan · Creative 2, p. 83].",
+        "Every open triad retains three clean inversions along its string set: **Root Position** (`1` in bass, `5` in middle, `3` on top — creating a lush tenth between outer voices), **First Inversion** (`3` in bass, `1` in middle, `5` on top), and **Second Inversion** (`5` in bass, `3` in middle, `1` on top) [Vincent · Three-Note Voicings, PDF p. 44]. Voice-leading open triads through a diatonic progression turns three-chord songs into cinematic arrangements."
+      ],
+      "highlights": [
+        {
+          "term": "Octave Displacement of the Middle Voice",
+          "explanation": "Taking the middle pitch of a closed triad (e.g., E in C–E–G) and moving it up one octave produces C–G–E: a Perfect 5th on the bottom plus a Major 6th on top, totaling a Major 10th.",
+          "citation": "[Kolb · Theory, p. 33]"
+        },
+        {
+          "term": "String-Set Skipping (5–3–2 & 6–4–3)",
+          "explanation": "Skipping String 4 (on set 5–3–2) or String 5 (on set 6–4–3) naturally accommodates the wide interval spread under a comfortable four-fret hand span.",
+          "citation": "[Vincent · Three-Note Voicings, PDF p. 43]"
+        },
+        {
+          "term": "Outer-Voice Tenths",
+          "explanation": "Root-position open triads place the 3rd an octave plus a third (a 10th) above the bass root, creating rich acoustic resonance without midrange clutter.",
+          "citation": "[Kolb · Theory, p. 34]"
+        }
+      ],
+      "audioExamples": [
+        {
+          "label": "Compare Closed C Triad vs. Open Spread C Triad",
+          "caption": "Hear cramped closed C–E–G (MIDI 48–52–55) open up into wide C–G–E (MIDI 48–55–64).",
+          "playback": "sequence",
+          "midiGroups": [[48, 52, 55], [48, 55, 64]]
+        },
+        {
+          "label": "Hear I – V – vi – IV Voiced in Open Triads",
+          "caption": "C – G/B – Am – F voiced as wide spread triads with smooth soprano voice leading.",
+          "playback": "sequence",
+          "midiGroups": [[48, 55, 64], [47, 55, 62], [45, 52, 60], [41, 48, 57]]
+        }
+      ],
+      "visualTable": {
+        "title": "Closed vs. Open Triad Voicing Geometry (Key of C Major)",
+        "caption": "Transforming closed 3-string grips into wide spread voicings by raising the middle voice an octave.",
+        "columns": ["Inversion", "Closed Stack (< 1 Oct)", "Open Stack (> 1 Oct)", "Guitar String Set", "Example C Major Frets"],
+        "rows": [
+          ["Root Position", "1 – 3 – 5 (C–E–G)", "1 – 5 – 3 (C–G–E)", "Strings 5 – 4 – 2 (or 5–3–2)", "x–3–5–x–5–x (or x–3–x–0–5–x)"],
+          ["1st Inversion", "3 – 5 – 1 (E–G–C)", "3 – 1 – 5 (E–C–G)", "Strings 5 – 3 – 2", "x–7–x–5–8–x"],
+          ["2nd Inversion", "5 – 1 – 3 (G–C–E)", "5 – 3 – 1 (G–E–C)", "Strings 5 – 3 – 2", "x–10–x–9–13–x"],
+          ["Low Warm Root Pos", "1 – 3 – 5 (C–E–G)", "1 – 5 – 3 (C–G–E)", "Strings 6 – 4 – 3", "8–x–5–9–x–x"]
+        ]
+      },
+      "bookFigures": [
+        {
+          "bookMatch": "Kolb · Theory",
+          "pdfPage": 35,
+          "citationLabel": "Kolb · Theory, Ch. 5, p. 33",
+          "caption": "Open-voiced spread triads compared directly against closed-position triads across the neck."
+        },
+        {
+          "bookMatch": "Vincent · Three-Note Voicings",
+          "pdfPage": 49,
+          "citationLabel": "Vincent · Three-Note Voicings, Ch. 3, PDF p. 49",
+          "caption": "Randy Vincent's open triad harmonizations up and down non-adjacent string sets."
+        }
+      ],
+      "quiz": [
+        {
+          "id": "m3-c2-q1",
+          "question": "If you take a closed root-position D Minor triad (D–F–A) and convert it into an open triad by raising the middle voice one octave, what is the new low-to-high pitch order?",
+          "options": [
+            "F – A – D",
+            "D – A – F (spanning a minor 10th from bass to soprano)",
+            "A – D – F",
+            "D – F – D"
+          ],
+          "correctIndex": 1,
+          "explanation": "Raising the middle note (F, the b3) up an octave yields D–A–F (1–5–b3), creating an airy minor-10th outer frame."
+        },
+        {
+          "id": "m3-c2-q2",
+          "question": "Why do open triads require non-adjacent string sets (such as Strings 5–3–2 or 6–4–3) on a standard-tuned guitar?",
+          "options": [
+            "Adjacent strings are tuned in 4ths/3rds, so spanning a 5th plus a 6th without huge fret stretches naturally skips an interior string",
+            "Because String 4 cannot be tuned accurately",
+            "Because open triads always require six strings",
+            "Because open strings are mandatory in every open triad"
+          ],
+          "correctIndex": 0,
+          "explanation": "Skipping an interior string provides ~8–10 semitones of natural vertical tuning span, letting wide 1–5–3 voicings sit comfortably inside a 3-to-4 fret reach."
+        },
+        {
+          "id": "m3-c2-q3",
+          "question": "Which right-hand technique cleanly sounds non-adjacent open triads (like Strings 5–3–2) simultaneously without strumming unwanted muted strings in between?",
+          "options": [
+            "Heavy palm-muted downstrokes across all six strings",
+            "Hybrid picking (pick on String 5 + middle and ring fingers plucking Strings 3 and 2) or fingerpicking",
+            "Tremolo picking a single string",
+            "Tapping behind the nut"
+          ],
+          "correctIndex": 1,
+          "explanation": "Hybrid picking or fingerstyle plucks only the exact three active strings simultaneously, eliminating pick-scrape noise from the skipped interior string."
+        }
+      ],
+      "guidedExercise": {
+        "title": "Diatonic Open-Triad Scale Walk on Strings 5–3–2",
+        "sourceCitation": "[Kolb · Theory, Ch. 5, p. 34]",
+        "pdfPage": 36,
+        "setup": "Use hybrid picking (pick = Str 5, middle = Str 3, ring = Str 2) with a clean or edge-of-breakup tone.",
+        "steps": [
+          "Play C Major as a root-position open triad on Strings 5–3–2: C (Str 5 fret 3), G (Str 3 open or fret 0 / or transpose to D Major: x–5–x–7–7–x).",
+          "Ascend the entire D Major harmonized scale in root-position open triads along Strings 5–3–2: D (x–5–x–7–7) → Em (x–7–x–9–8) → F#m (x–9–x–11–10) → G (x–10–x–12–12) → A (x–12–x–14–14).",
+          "Now play I – V – vi – IV in D Major keeping all four open triads between frets 4 and 9 by mixing root position and 1st inversion."
+        ],
+        "preset": {
+          "key": "D",
+          "scaleId": "ionian",
+          "voicingA": { "root": "D", "templateId": "open-triad-maj-root" },
+          "voicingB": { "root": "B", "templateId": "open-triad-min-root" }
+        }
+      },
+      "application": {
+        "challenge": "Re-voice a 4-bar chord progression entirely with Open Triads on Strings 5–3–2 so a low vocal melody sits effortlessly in the pocket between bass and soprano.",
+        "milestoneCue": "Record 4 bars of hybrid-picked open triads into the Looper (R) at 84 BPM and Pin the take to your Song Vault.",
+        "timeSignature": "4/4",
+        "recommendedBpm": 84,
+        "progression": [
+          { "chord": "D", "roman": "I (open 1–5–3)", "beats": 4, "lyric": "" },
+          { "chord": "A/C#", "roman": "V6 (open 3–1–5)", "beats": 4, "lyric": "" },
+          { "chord": "Bm", "roman": "vi (open 1–5–b3)", "beats": 4, "lyric": "" },
+          { "chord": "G", "roman": "IV (open 1–5–3)", "beats": 4, "lyric": "" }
+        ]
+      }
+    },
+    "triad-inversions-1st-2nd-inversion-six-four-chord-functions": {
+      "conceptId": "triad-inversions-1st-2nd-inversion-six-four-chord-functions",
+      "theoryParagraphs": [
+        "A triad's **inversion** is determined exclusively by which chord member occupies the **lowest sounding bass voice**—regardless of how upper notes are arranged [Hutchinson · 21st-Century, p. 51]. When the root (`1`) is lowest, the triad is in **Root Position** (`5/3`); when the `3rd` is in the bass (`C/E`), it is in **First Inversion** (`6` or `6/3`); and when the `5th` is in the bass (`C/G`), it is in **Second Inversion** (`6/4`, pronounced *six-four*) [Kolb · Theory, p. 32].",
+        "First-inversion (`6`) chords soften the heavy finality of root-position harmony, allowing bass lines to move by **smooth melodic steps**—for example, linking `C → G/B → Am` so the bass walks `C → B → A` cleanly beneath your vocal [George · Color Theory, p. 24]. On guitar, memorizing all three inversions up each 3-string set unlocks horizontal voice leading across the entire fretboard [Shipway · Complete, Vol. 2 Ch. 5].",
+        "Second-inversion (`6/4`) triads place a **perfect fourth above the bass**, historically treated as an active dissonance requiring deliberate context [Hutchinson · 21st-Century, p. 379]. Robert Hutchinson codifies the **three canonical six-four functions**: the **Cadential `6/4`** (`I6/4 → V`, where tonic notes `C` and `E` suspend above `G` before resolving down to `B` and `D`), the **Passing `6/4`** (bridging stepwise bass motion like `I → V6/4 → I6`), and the **Pedal (Neighbor) `6/4`** (`I → IV6/4 → I` over a stationary tonic bass, the beloved Keith Richards / gospel embellishment!) [Hutchinson · 21st-Century, p. 380]."
+      ],
+      "highlights": [
+        {
+          "term": "First Inversion (C/E · Figured Bass 6)",
+          "explanation": "Places the 3rd in the bass (6th and 3rd above bass), lightening harmonic weight and enabling stepwise bass lines into adjacent diatonic roots.",
+          "citation": "[Kolb · Theory, p. 32]"
+        },
+        {
+          "term": "Cadential Six-Four (I6/4 → V)",
+          "explanation": "Sounds like a tonic triad over the dominant bass (e.g., C/G → G), acting functionally as a double-appoggiatura ornamenting the V chord.",
+          "citation": "[Hutchinson · 21st-Century, p. 379]"
+        },
+        {
+          "term": "Pedal Six-Four (I → IV6/4 → I)",
+          "explanation": "Holds the tonic bass stationary while upper voices step up to the IV triad and back (e.g., C → F/C → C), a staple of soul, gospel, and classic rock rhythm guitar.",
+          "citation": "[Hutchinson · 21st-Century, p. 380]"
+        }
+      ],
+      "audioExamples": [
+        {
+          "label": "Hear Stepwise Bass Walk: C → G/B → Am → F",
+          "caption": "Using 1st-inversion G/B transforms a disjointed root jump into a lyrical C–B–A bass descent.",
+          "playback": "sequence",
+          "midiGroups": [[48, 55, 64], [47, 55, 62], [45, 52, 60], [41, 53, 57]]
+        },
+        {
+          "label": "Hear Pedal 6/4 (C → F/C → C) & Cadential 6/4 (C/G → G7 → C)",
+          "caption": "Notice the warm gospel swell of F/C and the dramatic cadential pull of C/G resolving into G7.",
+          "playback": "sequence",
+          "midiGroups": [[48, 52, 55], [48, 53, 57], [48, 52, 55], [43, 52, 60], [43, 53, 59], [48, 52, 60]]
+        }
+      ],
+      "visualTable": {
+        "title": "Triad Inversions & The Three Canonical Six-Four (6/4) Functions",
+        "caption": "Bass degree, lead-sheet slash symbol, figured-bass shorthand, and compositional role.",
+        "columns": ["Position / Function", "Lowest Bass Tone", "Slash Symbol (in C)", "Intervals Above Bass", "Musical Songwriting Function"],
+        "rows": [
+          ["Root Position", "Root (1 = C)", "C", "3rd & 5th (5/3)", "Grounded harmonic arrival and section anchor"],
+          ["1st Inversion", "3rd (3 = E)", "C/E", "3rd & 6th (6/3)", "Lighter forward momentum; smooth stepwise bass connectors"],
+          ["Cadential 6/4", "5th (5 = G)", "C/G → G", "4th & 6th → 3rd & 5th", "Intensifies V at a major cadence via 6→5 and 4→3 resolution"],
+          ["Passing 6/4", "5th of V (D)", "C → G/D → C/E", "4th & 6th", "Harmonizes a smooth C → D → E ascending bass line"],
+          ["Pedal (Neighbor) 6/4", "5th of IV (= Tonic C)", "C → F/C → C", "4th & 6th over tonic", "Gospel / Rolling Stones rhythm-guitar chord embellishment"]
+        ]
+      },
+      "bookFigures": [
+        {
+          "bookMatch": "Hutchinson · 21st-Century",
+          "pdfPage": 389,
+          "citationLabel": "Hutchinson · 21st-Century, Ch. 24, p. 379",
+          "caption": "Voice-leading diagrams of Cadential, Passing, and Pedal Six-Four chords."
+        }
+      ],
+      "quiz": [
+        {
+          "id": "m3-c3-q1",
+          "question": "When you play C → F/C → C on guitar by hammering your fingers onto the F triad while keeping C in the bass, which six-four function are you executing?",
+          "options": [
+            "Cadential 6/4",
+            "Pedal (or Neighbor) 6/4, because the IV triad is in 2nd inversion over a stationary tonic pedal",
+            "Tritone substitution",
+            "Root-position authentic cadence"
+          ],
+          "correctIndex": 1,
+          "explanation": "F has notes F–A–C; placing C (its 5th) in the bass creates F/C (IV6/4) embellishing a held C tonic bass—a classic Pedal 6/4."
+        },
+        {
+          "id": "m3-c3-q2",
+          "question": "Which chord symbol represents an A Major triad in First Inversion?",
+          "options": ["A/E", "A/C#", "A/G", "C#m/A"],
+          "correctIndex": 1,
+          "explanation": "An A Major triad consists of A (1) – C# (3) – E (5). First inversion places the 3rd (C#) in the bass: A/C#."
+        },
+        {
+          "id": "m3-c3-q3",
+          "question": "In a Cadential 6/4 progression in G Major (G/D → D7 → G), how does G/D actually function to the listener's ear?",
+          "options": [
+            "As a settled final tonic resolution",
+            "As an embellishment delaying and intensifying the Dominant (D), where G and B resolve down by step to F# and A",
+            "As a modulation to C Major",
+            "As a minor subdominant chord"
+          ],
+          "correctIndex": 1,
+          "explanation": "Despite containing tonic pitches G–B–D, placing D in the bass at a cadence makes G and B sound like double suspensions (4–3 and 6–5) ornamenting the D dominant."
+        }
+      ],
+      "guidedExercise": {
+        "title": "Three-Inversion Horizontal Triad Climb + Keith Richards Pedal 6/4",
+        "sourceCitation": "[Kolb · Theory, Ch. 5, p. 32]",
+        "pdfPage": 34,
+        "setup": "Clean tone on Strings 4–3–2; start at 76 BPM.",
+        "steps": [
+          "Play C Major up Strings 4–3–2 through all three inversions: 2nd Inv C/G (5–5–5), Root Pos C (10–9–8), and 1st Inv C/E (14–12–13).",
+          "At fret 5 (A-form C bar on Strings 4–3–2: frets 5–5–5 = G–C–E), hammer onto frets 7–5–6 (A–C–F = F/C) and release back to 5–5–5 to feel the instant Pedal 6/4 embellishment.",
+          "Connect C (x–3–2–0–1–0) → G/B (x–2–0–0–3–x) → Am7 (x–0–2–0–1–0) → F/A (x–0–3–2–1–x), listening strictly to the melodic bass contour."
+        ],
+        "preset": {
+          "key": "C",
+          "scaleId": "ionian",
+          "voicingA": { "root": "C", "templateId": "open-triad-maj-root" },
+          "voicingB": { "root": "A", "templateId": "open-triad-min-root" }
+        }
+      },
+      "application": {
+        "challenge": "Craft a 4-bar verse progression where EVERY chord change moves the bass note by a half-step or whole-step using 1st- and 2nd-inversion triads.",
+        "milestoneCue": "Audition the stepwise bass loop below, then record your fingerpicked guitar performance into the Looper (R) and Pin it.",
+        "timeSignature": "4/4",
+        "recommendedBpm": 82,
+        "progression": [
+          { "chord": "C", "roman": "I", "beats": 4, "lyric": "" },
+          { "chord": "G/B", "roman": "V6 (bass B)", "beats": 4, "lyric": "" },
+          { "chord": "Gm/Bb", "roman": "v6 (borrowed Bb)", "beats": 4, "lyric": "" },
+          { "chord": "F/A", "roman": "IV6 (bass A)", "beats": 4, "lyric": "" }
+        ]
+      }
+    },
+    "slash-chords-polychords": {
+      "conceptId": "slash-chords-polychords",
+      "theoryParagraphs": [
+        "Lead-sheet **slash notation** (`Chord/Bass`) always specifies an upper triad or seventh chord on the left of thediagonal slash and a **single bass pitch** on the right—never two full chords unless separated by a horizontal line (`Polychord`) [Kolb · Theory, p. 47]. Slash chords fall into two distinct musical categories: **inversion slash chords** (where the bass note already belongs to the upper triad, like `D/F#`) and **non-chord-bass hybrid slash chords** (where the bass note is external to the upper triad, like `Bb/C` or `D/C`) [Vincent · Three-Note Voicings, PDF p. 87].",
+        "Hybrid slash chords are a secret weapon on six-string guitar because a simple three-finger upper triad paired with a single low bass note produces lush **five-part modal and suspended harmonies** effortlessly [Kolb · Theory, p. 48]. Placing a whole-step lower major triad over a bass root—such as **`Bb/C`** (`C–Bb–D–F`) or **`G/A`** (`A–G–B–D`)—instantly generates a rich **`9sus4` (`11`)** soul/pop dominant without any muddy third [Harrison · CMT 2, p. 209]. Similarly, placing a whole-step higher major triad over a bass root—such as **`D/C`** (`C–D–F#–A`)—produces radiant **Lydian `maj13(#11)`** suspense!",
+        "True **polychords** stack two complete triads simultaneously (notated fractionally like $\\frac{\\text{D}}{\\text{C}}$), creating dense six-note bitonal or extended sonorities such as Stravinsky's famous Petrushka chord or modern cinematic crescendos [Hutchinson · 21st-Century, p. 458]. On solo guitar, voicing the lower triad as an open power/shell dyad on Strings `6–5` and the upper triad cleanly on Strings `3–2–1` captures polychordal brilliance without low-end mud."
+      ],
+      "highlights": [
+        {
+          "term": "Inversion vs. Hybrid Slash Chord",
+          "explanation": "If the bass note is in the triad (C/E), it's a standard inversion; if the bass note is outside the triad (Bb/C or G/A), the interaction generates an instant extended/modal sonority.",
+          "citation": "[Kolb · Theory, p. 47]"
+        },
+        {
+          "term": "bVII / I Soul-Rock Dominant (Bb/C = C9sus4)",
+          "explanation": "Voicing a major triad one whole-step below the bass note yields 1 – b7 – 9 – 11, a velvety suspended dominant used constantly in Steely Dan, Carole King, and art-pop.",
+          "citation": "[Vincent · Three-Note Voicings, PDF p. 88]"
+        },
+        {
+          "term": "II / I Lydian Slash Chord (D/C)",
+          "explanation": "Placing a D Major triad (D–F#–A = 9–#11–13) over a C bass note evokes immediate Lydian wonder with a four-note grip.",
+          "citation": "[Kolb · Theory, p. 48]"
+        }
+      ],
+      "audioExamples": [
+        {
+          "label": "Hear Soul-Pop Hybrid: Bb/C → Fmaj7",
+          "caption": "Bb triad over C bass (C9sus4) resolving smoothly into Fmaj7.",
+          "playback": "sequence",
+          "midiGroups": [[48, 58, 62, 65], [41, 52, 57, 60]]
+        },
+        {
+          "label": "Hear Lydian Slash Vamp: Cmaj7 ↔ D/C",
+          "caption": "Shifting the upper triad from C up two frets to D over a sustained C bass lights up the #11.",
+          "playback": "sequence",
+          "midiGroups": [[48, 55, 59, 64], [48, 57, 62, 66]]
+        }
+      ],
+      "visualTable": {
+        "title": "High-Yield Guitar Hybrid Slash-Chord Formulas (Over C Bass)",
+        "caption": "Simple upper triads paired with a C bass root and the sophisticated extended harmonies they unlock.",
+        "columns": ["Slash Formula", "Example Over C", "Resulting Intervals", "Equivalent Extended Chord", "Playable 6-String Grip"],
+        "rows": [
+          ["bVII / I", "Bb / C", "1 – b7 – 9 – 11", "C9sus4 (C11)", "x–3–3–3–3–1 (or x–3–x–3–3–1)"],
+          ["II / I", "D / C", "1 – 9 – #11 – 13", "Cmaj13(#11) [Lydian]", "x–3–x–2–3–2"],
+          ["v / I", "Gm / C", "1 – 5 – b7 – 9 – 11", "C11 (smooth minor-v color)", "x–3–x–3–3–3"],
+          ["iii / I", "Em / C", "1 – 3 – 5 – 7", "Cmaj7 (root + upper iii triad)", "x–3–2–0–0–0"],
+          ["V / vi", "G / A", "1 – b7 – 9 – 11", "A9sus4", "x–0–5–4–3–3"]
+        ]
+      },
+      "bookFigures": [
+        {
+          "bookMatch": "Vincent · Three-Note Voicings",
+          "pdfPage": 93,
+          "citationLabel": "Vincent · Three-Note Voicings, Ch. 5, PDF p. 93",
+          "caption": "Triads in slash chords and upper-structure grips on the guitar fingerboard."
+        }
+      ],
+      "quiz": [
+        {
+          "id": "m3-c4-q1",
+          "question": "What extended harmonic quality is produced when you play a G Major triad (G–B–D) over an A open-string bass note (G/A)?",
+          "options": [
+            "A Minor triad in 1st inversion",
+            "A9sus4 (1 – b7 – 9 – 11), because G=b7, B=9, and D=11 against A",
+            "A Diminished 7th",
+            "G Major root position"
+          ],
+          "correctIndex": 1,
+          "explanation": "Against an A bass, G is the b7, B is the 9th, and D is the suspended 4th/11th—producing an effortless A9sus4."
+        },
+        {
+          "id": "m3-c4-q2",
+          "question": "What distinguishes standard lead-sheet slash notation (D/C) from a true polychord (D over C with a horizontal bar)?",
+          "options": [
+            "They mean the exact same thing",
+            "D/C specifies a D triad over a single C bass note, whereas a polychord stacks a complete D triad over a complete C triad",
+            "Slash chords are only played on bass guitar",
+            "Polychords omit the bass note"
+          ],
+          "correctIndex": 1,
+          "explanation": "In slash notation, the letter after '/' is always a single bass pitch; a horizontal line denotes two simultaneous full chords."
+        },
+        {
+          "id": "m3-c4-q3",
+          "question": "Alternating between Asus2 and B/A on guitar (keeping the open 5th string A ringing while sliding an upper B triad) evokes which modal color?",
+          "options": [
+            "A Locrian (b5)",
+            "A Lydian (#4 / #11, because the B triad contains D#, the #4 of A)",
+            "A Phrygian (b2)",
+            "A Harmonic Minor"
+          ],
+          "correctIndex": 1,
+          "explanation": "B Major contains B (9), D# (#11), and F# (13) over A, projecting shimmering A Lydian harmony."
+        }
+      ],
+      "guidedExercise": {
+        "title": "Open-A Pedal Slash-Chord Palette",
+        "sourceCitation": "[Kolb · Theory, Ch. 7, p. 47]",
+        "pdfPage": 49,
+        "setup": "Let the open 5th string (A) ring continuously while fretting upper triads on Strings 4–3–2.",
+        "steps": [
+          "Play A/A (x–0–7–6–5–x), then slide down two frets to G/A (x–0–5–4–3–x) to hear A9sus4.",
+          "Slide up to B/A (x–0–9–8–7–x) to hear the bright A Lydian #11 lift, then play F/A (x–0–3–2–1–x) for dramatic modal-interchange tension.",
+          "Improvise a 4-bar rhythmic groove combining three of these `/A` slash grips before resolving home to Asus2."
+        ],
+        "preset": {
+          "key": "A",
+          "scaleId": "lydian",
+          "voicingA": { "root": "A", "templateId": "add9-5" },
+          "voicingB": { "root": "G", "templateId": "open-triad-maj-root" }
+        }
+      },
+      "application": {
+        "challenge": "Build a 4-bar chorus lift using hybrid slash chords (`G/A`, `Bb/C`, or `B/A`) to create wide, suspended harmonic tension before resolving.",
+        "milestoneCue": "Loop the progression at 90 BPM, layer your guitar voicing into the Looper (R), and Pin the take to Song Vault.",
+        "timeSignature": "4/4",
+        "recommendedBpm": 90,
+        "progression": [
+          { "chord": "Amaj7", "roman": "Imaj7", "beats": 4, "lyric": "" },
+          { "chord": "B/A", "roman": "II/I (Lydian)", "beats": 4, "lyric": "" },
+          { "chord": "G/A", "roman": "bVII/I (9sus4)", "beats": 4, "lyric": "" },
+          { "chord": "Dmaj7", "roman": "IVmaj7", "beats": 4, "lyric": "" }
+        ]
+      }
+    },
+    "suspended-chords-sus2-sus4-7sus4-iv-5": {
+      "conceptId": "suspended-chords-sus2-sus4-7sus4-iv-5",
+      "theoryParagraphs": [
+        "Because the `3rd` is the degree that declares a chord major or minor, **replacing the 3rd** with either a major `2nd` (**`sus2`**, `1–2–5`) or a perfect `4th` (**`sus4`**, `1–4–5`) suspends major/minor polarity altogether [Kolb · Theory, p. 42]. Suspended triads produce an open, spacious quartal/quintal resonance where every adjacent voice sits a whole step, fourth, or fifth apart—allowing them either to **resolve** into the `3rd` (`sus4 → 3`) or to **float unresolved** as modern ambient tonics [Hutchinson · 21st-Century, p. 53].",
+        "Notice a powerful enharmonic inversion symmetry on the fretboard: **`Csus2` (`C–D–G`) and `Gsus4` (`G–C–D`) contain the exact same three pitch classes** [Harrison · CMT 1, p. 225]! Changing only the bass note reinterprets a bright `sus2` into a yearning `sus4` a fifth above, making suspended grips extraordinarily versatile across multiple keys [Shipway · Complete, Vol. 2 Ch. 2].",
+        "Adding a minor seventh (`b7`) to a `sus4` triad creates **`7sus4`** (`1–4–5–b7`, e.g., `G7sus4`), which softens the harsh tritone bite of a traditional `V7` chord because the leading tone (`3`) is withheld [Harrison · CMT 1, p. 231]. On guitar and piano, `G7sus4` is routinely voiced as **`F/G` (`IV/5`)**—a simple `IV` major triad (`F–A–C`) over the `5` bass (`G`), delivering `1–b7–9–11` gospel/pop dominant lift in one effortless grip [Kolb · Theory, p. 48]."
+      ],
+      "highlights": [
+        {
+          "term": "3rd Replacement (1–2–5 & 1–4–5)",
+          "explanation": "A true sus2 or sus4 chord omits the 3rd completely; if the 3rd remains present alongside the 2nd or 4th, the chord is an add9 or add4/11 chord instead.",
+          "citation": "[Kolb · Theory, p. 42]"
+        },
+        {
+          "term": "sus2 ↔ sus4 Inversion Symmetry",
+          "explanation": "Asus2 (A–B–E) shares identical notes with Esus4 (E–A–B), letting one fret-hand shape serve two tonal centers.",
+          "citation": "[Harrison · CMT 1, p. 225]"
+        },
+        {
+          "term": "7sus4 & IV/5 (F/G = G9sus4)",
+          "explanation": "Placing the IV triad over scale degree 5 in the bass softens dominant cadences by delaying or replacing the leading tone while preserving strong bass-fifth resolution.",
+          "citation": "[Edwards · Fretboard Logic, p. 84]"
+        }
+      ],
+      "audioExamples": [
+        {
+          "label": "Hear Asus4 → A Major → Asus2 Movement",
+          "caption": "Classic single-finger melodic motion on String 2 (D → C# → B) inside an open A chord.",
+          "playback": "sequence",
+          "midiGroups": [[45, 52, 57, 62], [45, 52, 57, 61], [45, 52, 57, 59]]
+        },
+        {
+          "label": "Hear IV/5 Gospel Cadence: F/G → G7 → C",
+          "caption": "Suspended dominant warmth relaxing into traditional V7 and tonic C.",
+          "playback": "sequence",
+          "midiGroups": [[43, 53, 57, 60], [43, 53, 59, 62], [48, 55, 60, 64]]
+        }
+      ],
+      "visualTable": {
+        "title": "Suspended Chord Vocabulary & Guitar Shapes",
+        "caption": "Formulas, omitted 3rd rule, and practical movable/open shapes.",
+        "columns": ["Chord Type", "Interval Formula", "Example in C / G", "Movable Guitar Grip", "Characteristic Resolution / Role"],
+        "rows": [
+          ["sus2", "1 – 2 – 5", "Csus2 (C–D–G)", "A-form root Str 5: x–3–5–5–3–3", "Airy art-rock tonic or gentle pull up to 3"],
+          ["sus4", "1 – 4 – 5", "Csus4 (C–F–G)", "A-form root Str 5: x–3–5–5–6–3", "Yearning 4 → 3 melodic sigh"],
+          ["7sus4", "1 – 4 – 5 – b7", "G7sus4 (G–C–D–F)", "E-form root Str 6: 3–5–3–5–3–3", "Velvety pre-cadential dominant"],
+          ["IV / 5 (9sus4)", "1 – b7 – 9 – 11", "F/G (G–F–A–C)", "Thumb/3rd on 6: 3–x–3–2–1–x", "Soul/pop chorus lift resolving straight to I"]
+        ]
+      },
+      "bookFigures": [
+        {
+          "bookMatch": "Edwards · Fretboard Logic",
+          "pdfPage": 86,
+          "citationLabel": "Edwards · Fretboard Logic, Vol. II, p. 84",
+          "caption": "CAGED derivation of movable sus4 and sus2 chord forms across the five positions."
+        }
+      ],
+      "quiz": [
+        {
+          "id": "m3-c5-q1",
+          "question": "What is the structural difference between `Csus2` and `Cadd9`?",
+          "options": [
+            "Csus2 replaces the 3rd (E) with D (1–2–5), whereas Cadd9 keeps the 3rd (E) and adds D alongside it (1–3–5–9)",
+            "Csus2 includes a Bb minor seventh",
+            "Cadd9 omits the root note",
+            "They contain identical pitch classes"
+          ],
+          "correctIndex": 0,
+          "explanation": "'Sus' means the 3rd has been removed and replaced by the 2nd or 4th; 'add9' retains the complete 1–3–5 triad plus the 9th."
+        },
+        {
+          "id": "m3-c5-q2",
+          "question": "An `Asus2` triad (A–B–E) contains the exact same three pitch classes as which `sus4` triad?",
+          "options": ["Dsus4", "Esus4 (E–A–B)", "Bsus4", "Fsus4"],
+          "correctIndex": 1,
+          "explanation": "Re-rooting A–B–E on E gives E (1) – A (4) – B (5), which is Esus4."
+        },
+        {
+          "id": "m3-c5-q3",
+          "question": "In the key of C Major, writing `F/G` (`IV/5`) at a cadence creates which dominant chord sound?",
+          "options": [
+            "G7(#9#5)",
+            "G9sus4 (1 – b7 – 9 – 11), delaying or softening the leading-tone tritone",
+            "G Diminished 7th",
+            "F#m7b5"
+          ],
+          "correctIndex": 1,
+          "explanation": "An F Major triad (F–A–C) over G supplies b7 (F), 9 (A), and 11/4 (C) above G, producing a warm G9sus4."
+        }
+      ],
+      "guidedExercise": {
+        "title": "Movable A-Form Sus2 / Major / Sus4 Melodic Toggle",
+        "sourceCitation": "[Edwards · Fretboard Logic, p. 84]",
+        "pdfPage": 86,
+        "setup": "Fret a movable A-form barre chord rooted on String 5 at fret 5 (D Major: x–5–7–7–7–5).",
+        "steps": [
+          "Play Dsus2 (x–5–7–7–5–5), then hammer String 2 onto fret 7 for D Major, then pinky onto fret 8 for Dsus4.",
+          "Move the same 3-state internal melody across a I – V – IV progression in A Major: A (open) → E (E-form sus4 toggle on Str 3 fret 2) → D (D-form sus2/sus4 toggle on Str 1).",
+          "Finish with the IV/5 cadence D/E (0–x–4–2–3–2) resolving cleanly into Asus2 (x–0–2–2–0–0)."
+        ],
+        "preset": {
+          "key": "D",
+          "scaleId": "ionian",
+          "voicingA": { "root": "D", "templateId": "sus2-5" },
+          "voicingB": { "root": "A", "templateId": "sus2-5" }
+        }
+      },
+      "application": {
+        "challenge": "Write an atmospheric 4-bar intro or verse where every chord uses `sus2`, `sus4`, or `IV/5` so major/minor resolution is withheld until Beat 1 of Bar 4.",
+        "milestoneCue": "Loop at 88 BPM, record your guitar voicings with R, and Pin to Song Vault.",
+        "timeSignature": "4/4",
+        "recommendedBpm": 88,
+        "progression": [
+          { "chord": "Asus2", "roman": "Isus2", "beats": 4, "lyric": "" },
+          { "chord": "F#m7", "roman": "vi7", "beats": 4, "lyric": "" },
+          { "chord": "Dsus2", "roman": "IVsus2", "beats": 4, "lyric": "" },
+          { "chord": "D/E", "roman": "IV/5 (E9sus4)", "beats": 4, "lyric": "" }
+        ]
+      }
+    },
+    "added-tone-sixth-chords-add9-add4-6-6-9": {
+      "conceptId": "added-tone-sixth-chords-add9-add4-6-6-9",
+      "theoryParagraphs": [
+        "When you want shimmering harmonic sophistication in rock, folk, or art-pop **without** triggering the bluesy/jazz pull of a seventh chord, **added-tone (`add9`, `add4`) and sixth (`6`, `6/9`) chords** are your primary palette [Kolb · Theory, p. 42]. Unlike a `maj9` or `9` chord—which includes the `7th` (`1–3–5–7–9`)—an **`add9`** chord (`1–3–5–9`) drops a single sparkling whole-step cluster (`2` against `3`, or voiced an octave up as a `9th`) directly onto a pure triad [Shipway · Complete, Vol. 2 Ch. 6].",
+        "Similarly, an **`add4` (`add11`)** chord (`1–3–4–5`) retains the `3rd` while letting an open `4th` rub gently against it—most famously heard when sliding standard open `E Major` (`0–2–2–1–0–0`) up the neck to fret `7` (`Aadd9/E` / `Badd4`), letting the open `B` and `e` strings drone against fretted major thirds [Govan · Creative 2, p. 114].",
+        "**Major and Minor Sixth chords** (`1–3–5–6` and `1–b3–5–6`) and **`6/9` chords** (`1–3–5–6–9`, often omitting the 5th on guitar as `1–3–6–9`) offer sweeter, calmer tonic resolution than `maj7` chords because they avoid the sharp half-step rub between `7` and `1` [George · Color Theory, p. 25]. Note that `Cm6` (`C–Eb–G–A`) always uses a **major 6th (`A`)**, creating a poignant Dorian/film-noir bittersweetness (`Eb` to `A` tritone!) loved by Beatles and Radiohead songwriters [Kolb · Theory, p. 43]."
+      ],
+      "highlights": [
+        {
+          "term": "add9 vs. Dominant/Major 9",
+          "explanation": "Add9 = 1–3–5–9 (NO 7th); Maj9 = 1–3–5–7–9; Dom9 = 1–3–5–b7–9. Omitting the 7th keeps add9 chords crisp under overdrive and delay.",
+          "citation": "[Kolb · Theory, p. 42]"
+        },
+        {
+          "term": "Minor 6th (m6) Dorian/Film-Noir Color",
+          "explanation": "Even on a minor chord, the '6' in m6 is always a Major 6th (1–b3–5–6), forming an evocative tritone between b3 and 6—classic on borrowed iv6 (Fm6 → C).",
+          "citation": "[Kolb · Theory, p. 43]"
+        },
+        {
+          "term": "5th-Omitted 6/9 Tonic Grip",
+          "explanation": "Voicing 1–3–6–9 on Strings 5–4–3–2 (e.g., C6/9: x–3–2–2–3–x) stacks fourths on top for a silky, unresolved-free final tonic chord.",
+          "citation": "[Vincent · Three-Note Voicings, PDF p. 150]"
+        }
+      ],
+      "audioExamples": [
+        {
+          "label": "Compare C Triad vs. Cadd9 vs. C6/9",
+          "caption": "Notice how Cadd9 and C6/9 add luminous upper chime without any seventh-chord tension.",
+          "playback": "sequence",
+          "midiGroups": [[48, 52, 55, 60], [48, 52, 55, 62], [48, 52, 57, 62]]
+        },
+        {
+          "label": "Hear Bittersweet Minor 6th Cadence: Fmaj7 → Fm6 → C6/9",
+          "caption": "The natural 6th (D) in Fm6 stays as a common tone becoming the 9th of C6/9!",
+          "playback": "sequence",
+          "midiGroups": [[41, 52, 57, 60], [41, 53, 56, 62], [48, 52, 57, 62]]
+        }
+      ],
+      "visualTable": {
+        "title": "Added-Tone & Sixth Chord Formulas & Signature Guitar Grips",
+        "caption": "Distinguishing non-seventh color chords on the six-string fingerboard.",
+        "columns": ["Chord Symbol", "Scale Formula", "7th Present?", "Playable Guitar Grip (Root C or E)", "Signature Sonic Texture"],
+        "rows": [
+          ["Cadd9", "1 – 3 – 5 – 9", "No", "x–3–2–0–3–0 (or movable x–3–2–5–3–x)", "Andy Summers / wide acoustic-electric shimmer"],
+          ["Eadd9", "1 – 3 – 5 – 9", "No", "0–2–4–1–0–0", "Close 2–3 harp-like rub on Strings 4 & 3"],
+          ["Badd4 (open drone)", "1 – 3 – 4 – 5", "No", "7–9–9–8–0–0", "Lifeson / modern art-rock open-string chime"],
+          ["Cm6", "1 – b3 – 5 – 6", "No (Maj 6!)", "x–3–1–2–1–x", "Cinematic noir / Dorian or borrowed iv6"],
+          ["C6/9", "1 – 3 – (5) – 6 – 9", "No", "x–3–2–2–3–3", "Warm quartal-topped tonic resolution"]
+        ]
+      },
+      "bookFigures": [
+        {
+          "bookMatch": "Kolb · Theory",
+          "pdfPage": 44,
+          "citationLabel": "Kolb · Theory, Ch. 7, p. 42",
+          "caption": "Sixth, add9, and suspended chord construction charts and guitar voicings."
+        }
+      ],
+      "quiz": [
+        {
+          "id": "m3-c6-q1",
+          "question": "What are the exact four notes of an `Am6` chord?",
+          "options": [
+            "A – C – E – F (using a minor 6th)",
+            "A – C – E – F# (1 – b3 – 5 – natural Major 6)",
+            "A – C# – E – F#",
+            "A – C – E – G"
+          ],
+          "correctIndex": 1,
+          "explanation": "In chord-symbol nomenclature, '6' always denotes the Major 6th interval (9 semitones above the root), so Am6 = A–C–E–F#."
+        },
+        {
+          "id": "m3-c6-q2",
+          "question": "Why do `add9` chords often sound cleaner under medium-gain overdrive than `maj9` or `dom9` chords?",
+          "options": [
+            "Because add9 chords omit the 3rd",
+            "Because add9 omits the 7th, avoiding extra dissonant beat frequencies while preserving major/minor triad clarity plus the 9th",
+            "Because add9 only contains two notes",
+            "Because add9 uses a flat 5th"
+          ],
+          "correctIndex": 1,
+          "explanation": "Omitting the 7th removes the sharp major-7th semitone clash or dominant tritone, letting the triad + 9th ring cleanly through amp saturation."
+        },
+        {
+          "id": "m3-c6-q3",
+          "question": "Which two notes of a `C6` chord (`C–E–G–A`) prove that it is an inversion of an `Am7` chord (`A–C–E–G`)?",
+          "options": [
+            "All four notes are identical—C6 and Am7 are enharmonic/inversional twins differentiated by their bass root",
+            "Only C and G match",
+            "They share no notes",
+            "C6 contains F# instead of A"
+          ],
+          "correctIndex": 0,
+          "explanation": "C–E–G–A rooted on C functions as tonic C6; rooted on A (`A–C–E–G`), the exact same four pitches form Am7 (`vi7`)."
+        }
+      ],
+      "guidedExercise": {
+        "title": "Movable Add9 & Open-Drone Chord Voicing Drill",
+        "sourceCitation": "[Kolb · Theory, Ch. 7, p. 43]",
+        "pdfPage": 45,
+        "setup": "Clean tone with subtle stereo reverb (e.g. Archetype Cory Wong X or John Mayer X).",
+        "steps": [
+          "Fret movable Cadd9 on Strings 5–4–3–2 (x–3–2–5–3–x: C–E–C/G–D) and arpeggiate slowly across the four strings.",
+          "Slide open E Major (`0–2–2–1–0–0`) up the neck keeping Strings 2 and 1 open: E (`0–2–2–1–0–0`) → F#m11 (`2–4–4–2–0–0`) → Aadd9 (`5–7–7–6–0–0`) → Badd4 (`7–9–9–8–0–0`).",
+          "Resolve a progression using Fmaj7 → Fm6 (1–x–0–1–1–x) → C6/9 (x–3–2–2–3–x), listening to D stay planted on String 2."
+        ],
+        "preset": {
+          "key": "E",
+          "scaleId": "ionian",
+          "voicingA": { "root": "C", "templateId": "add9-5" },
+          "voicingB": { "root": "A", "templateId": "add9-5" }
+        }
+      },
+      "application": {
+        "challenge": "Compose a shimmering 4-bar arpeggiated guitar hook using `add9`, `add4`, and `m6` colors to evoke wide-screen nostalgia.",
+        "milestoneCue": "Audition the loop at 86 BPM, record your arpeggiated guitar part with R, and Pin to Song Vault.",
+        "timeSignature": "4/4",
+        "recommendedBpm": 86,
+        "progression": [
+          { "chord": "Cadd9", "roman": "Iadd9", "beats": 4, "lyric": "" },
+          { "chord": "Em7", "roman": "iii7", "beats": 4, "lyric": "" },
+          { "chord": "Fadd9", "roman": "IVadd9", "beats": 2, "lyric": "" },
+          { "chord": "Fm6", "roman": "iv6 (borrowed)", "beats": 2, "lyric": "" }
+        ]
+      }
+    },
+    "chord-colors-major-minor-power-seventh-strategic-omission-of-the-5th": {
+      "conceptId": "chord-colors-major-minor-power-seventh-strategic-omission-of-the-5th",
+      "theoryParagraphs": [
+        "Jimmy Kachulis teaches songwriters to hear chord qualities not as dry formulas, but as distinct **emotional lighting cues** behind a lyric: **Major** projects brightness and assurance; **Minor** conveys introspection or vulnerability; **Power Chords (`1–5`)** strip out the 3rd for raw, genderless rock authority; and **Seventh Chords** soften hard edges into conversational urban warmth or bluesy grit [Kachulis · Harmony, p. 12]. Choosing the wrong chord density for a section—like playing lush 6-string jazz `maj9` chords under a driving rock riff, or rigid power chords under an intimate confession—fights the song's emotional intent [Berklee · Songwriting, p. 14].",
+        "When moving into four-note seventh chords and beyond on guitar, **strategic omission of the unaltered 5th** becomes the single most liberating ergonomic principle on the instrument [Edwards · Fretboard Logic, p. 55]. Acoustically, the perfect fifth is already present as the strong third harmonic overtone of the root pitch; harmonically, the **`3rd` and `7th` (guide tones)** carry 100% of a chord's quality and tendency [Vincent · Three-Note Voicings, PDF p. 7].",
+        "Dropping the redundant fifth reduces any seventh chord to a **three-note shell voicing (`1–3–7` or `1–7–3`)** [Vincent · Three-Note Voicings, PDF p. 8]. With only three fingers engaged on Strings `6–4–3` or `5–4–3`, your hand relaxes, midrange mud vanishes, and your fourth finger remains completely free to weave melodic `9ths`, `13ths`, or chord-melody hooks on the top strings while comping!"
+      ],
+      "highlights": [
+        {
+          "term": "Emotional Chord-Color Matching",
+          "explanation": "Triads feel direct and folk/pop-declarative; power chords (1–5) thrive under high gain; 7th shells add conversational nuance and emotional complexity.",
+          "citation": "[Kachulis · Harmony, p. 14]"
+        },
+        {
+          "term": "Guide Tones (3rd & 7th)",
+          "explanation": "The 3rd defines major/minor polarity while the 7th defines maj7 vs. dom7 tension—together they form the harmonic DNA of every seventh chord.",
+          "citation": "[Vincent · Three-Note Voicings, PDF p. 7]"
+        },
+        {
+          "term": "3-Note Shell Voicings (Omit 5)",
+          "explanation": "Playing strictly Root + 3rd + 7th on Strings 6–4–3 or 5–4–3 (muting String 5 when rooted on 6) yields studio-ready clarity and effortless voice leading.",
+          "citation": "[Vincent · Three-Note Voicings, PDF p. 8]"
+        }
+      ],
+      "audioExamples": [
+        {
+          "label": "Compare 6-Note Barre vs. 3-Note Shell Voicing (Gmaj7 → Cmaj7)",
+          "caption": "Hear how crisp 3-note shells (1–7–3 → 1–3–7) communicate complete harmony without low-mid congestion.",
+          "playback": "sequence",
+          "midiGroups": [[43, 54, 59], [48, 52, 59]]
+        },
+        {
+          "label": "Hear Same Root D Across 4 Emotional Colors",
+          "caption": "D5 Power → D Major → Dm → Dm7.",
+          "playback": "sequence",
+          "midiGroups": [[50, 57, 62], [50, 54, 57], [50, 53, 57], [50, 53, 60]]
+        }
+      ],
+      "visualTable": {
+        "title": "3-Note Shell Voicing Architecture (5th Omitted)",
+        "caption": "Randy Vincent's essential 3-note shell grips rooted on String 6 and String 5.",
+        "columns": ["Chord Quality", "Retained Degrees", "Root on Str 6 (6–4–3)", "Root on Str 5 (5–4–3)", "Emotional Color"],
+        "rows": [
+          ["Major 7 (Cmaj7)", "1 – 3 – 7", "8–x–9–9–x–x (1–7–3)", "x–3–2–4–x–x (1–3–7)", "Warm, reflective, bittersweet calm"],
+          ["Dominant 7 (C7)", "1 – 3 – b7", "8–x–8–9–x–x (1–b7–3)", "x–3–2–3–x–x (1–3–b7)", "Bluesy swagger or forward cadential drive"],
+          ["Minor 7 (Cm7)", "1 – b3 – b7", "8–x–8–8–x–x (1–b7–b3)", "x–3–1–3–x–x (1–b3–b7)", "Cool, soulful, conversational minor"],
+          ["Power Chord (C5)", "1 – 5 – (1)", "8–10–10–x–x–x", "x–3–5–5–x–x", "Focused distortion-friendly punch (no 3rd)"]
+        ]
+      },
+      "bookFigures": [
+        {
+          "bookMatch": "Vincent · Three-Note Voicings",
+          "pdfPage": 7,
+          "citationLabel": "Vincent · Three-Note Voicings, Ch. 1, PDF p. 7",
+          "caption": "Randy Vincent's Chapter 1 introduction to three-note shell voicings through cycle progressions."
+        }
+      ],
+      "quiz": [
+        {
+          "id": "m3-c7-q1",
+          "question": "When may the 5th of a chord NOT be omitted without losing essential harmonic identity?",
+          "options": [
+            "On a standard Major 7th chord",
+            "On a standard Minor 7th chord",
+            "When the 5th is altered (`b5` in `m7b5` or `#5` in `aug7`), because the altered 5th is a defining color tone",
+            "On a Dominant 9th chord"
+          ],
+          "correctIndex": 2,
+          "explanation": "An unaltered perfect 5th blends into the root's overtone series, whereas a b5 or #5 actively defines diminished/half-diminished or augmented harmony and must be kept."
+        },
+        {
+          "id": "m3-c7-q2",
+          "question": "In a `Dm7 → G7 → Cmaj7` progression using 3-note shells (Dm7 on Str 5: x–5–3–5, G7 on Str 6: 3–x–3–4, Cmaj7 on Str 5: x–3–2–4), how far do the upper two guide-tone voices move at each chord change?",
+          "options": [
+            "They jump 5 frets every bar",
+            "One guide tone stays stationary (common tone) while the other moves down by a single fret (half-step)!",
+            "All three voices leap an octave",
+            "Neither voice moves at all"
+          ],
+          "correctIndex": 1,
+          "explanation": "Dm7 (F & C) → G7 (F stays, C drops 1 fret to B) → Cmaj7 (B stays, F drops 1 fret to E)—textbook guide-tone voice leading."
+        },
+        {
+          "id": "m3-c7-q3",
+          "question": "Why do heavy overdriven rock riffs often favor Power Chords (`1–5`) over full Major or Seventh chords?",
+          "options": [
+            "Distortion amplifies intermodulation overtones, turning major/minor 3rds and 7ths into dissonant beating, whereas 1–5 aligns cleanly with harmonic overtones",
+            "Power chords contain more unique pitch classes",
+            "Guitar amps filter out perfect fifths",
+            "Power chords automatically change key"
+          ],
+          "correctIndex": 0,
+          "explanation": "Non-linear clipping generates sum-and-difference frequencies; pure fifths reinforce natural harmonics while thirds/sevenths blur under heavy gain."
+        }
+      ],
+      "guidedExercise": {
+        "title": "Randy Vincent's Cycle-of-Fourths 3-Note Shell Etude",
+        "sourceCitation": "[Vincent · Three-Note Voicings, Ch. 1, PDF p. 8]",
+        "pdfPage": 8,
+        "setup": "Mute unused strings lightly with the underside of your index finger; pluck only the 3 active strings.",
+        "steps": [
+          "Play Dm7 as a Str-5 shell (`x–5–3–5–x–x`: D–F–C), then switch to G7 as a Str-6 shell (`3–x–3–4–x–x`: G–F–B), noticing String 4 stays on fret 3 (`F`) while String 3 drops from fret 5 (`C`) to fret 4 (`B`).",
+          "Resolve G7 (`3–x–3–4–x–x`) into Cmaj7 on Str 5 (`x–3–2–4–x–x`: C–E–B), noticing String 3 stays on fret 4 (`B`) while String 4 drops from fret 3 (`F`) to fret 2 (`E`).",
+          "Continue cycling diatonic 3-note shells through Fmaj7 (`1–x–2–2`) → Bm7b5 (add b5 on Str 2) → E7 (`0–x–0–1`) → Am7 (`5–x–5–5`)."
+        ],
+        "preset": {
+          "key": "C",
+          "scaleId": "ionian",
+          "voicingA": { "root": "G", "templateId": "shell-maj7-6" },
+          "voicingB": { "root": "C", "templateId": "shell-dom7-5" }
+        }
+      },
+      "application": {
+        "challenge": "Comp a 4-bar groove using strictly 3-note shell voicings (`1–3–7`), then use your free pinky on String 2 or 1 to add a 2-note melodic answer at the end of Bar 2 and Bar 4.",
+        "milestoneCue": "Record the shell-voicing + pinky-fill groove into the Looper (R) and Pin to Song Vault.",
+        "timeSignature": "4/4",
+        "recommendedBpm": 92,
+        "progression": [
+          { "chord": "Am7", "roman": "i7 (shell)", "beats": 4, "lyric": "" },
+          { "chord": "Dm7", "roman": "iv7 (shell)", "beats": 4, "lyric": "" },
+          { "chord": "G7", "roman": "bVII7 (shell)", "beats": 4, "lyric": "" },
+          { "chord": "Cmaj7", "roman": "bIIImaj7 (shell)", "beats": 4, "lyric": "" }
+        ]
+      }
+    },
+    "diatonic-seventh-chords-six-primary-qualities": {
+      "conceptId": "diatonic-seventh-chords-six-primary-qualities",
+      "theoryParagraphs": [
+        "Stacking one additional third onto the `1–3–5` triad produces a **four-note seventh chord (`1–3–5–7`)** [Kolb · Theory, p. 37]. Combining the four triad bases with either a **Major 7th (`7`, `11` semitones)**, **Minor 7th (`b7`, `10` semitones)**, or **Diminished 7th (`bb7`, `9` semitones)** yields the **six primary seventh-chord qualities** used across contemporary music: **Major 7 (`maj7`)**, **Dominant 7 (`7`)**, **Minor 7 (`m7`)**, **Half-Diminished (`m7b5` / `ø7`)**, **Fully Diminished (`dim7` / `°7`)**, and **Augmented 7 / Minor-Major 7 (`7#5` / `m(maj7)`)** [Harrison · CMT 1, p. 157].",
+        "On a six-string guitar, closed four-note piano stacks (`C–E–G–B` inside one octave) require awkward stretches. Guitarists instead rely on **Drop 2 voicings**: taking the second-highest voice of a close four-note stack and dropping it down one octave so all four notes fall naturally onto **four adjacent strings** (`Strings 4–3–2–1` or `Strings 5–4–3–2`) [Vincent · Three-Note Voicings, PDF p. 161].",
+        "Just like triads, all six seventh-chord qualities morph into one another by **one-fret chain reaction** [Edwards · Fretboard Logic, p. 52]. Starting from `Cmaj7` (`1–3–5–7`), lowering `7 → b7` makes **`C7`**; lowering `3 → b3` makes **`Cm7`**; lowering `5 → b5` makes **`Cm7b5`**; and lowering `b7 → bb7` makes **`Cdim7`**—a symmetrical four-fret stack of pure minor thirds [Tagliarino · Workbook, p. 54]!"
+      ],
+      "highlights": [
+        {
+          "term": "One-Fret Seventh-Chord Waterfall",
+          "explanation": "maj7 (1–3–5–7) → 7 (1–3–5–b7) → m7 (1–b3–5–b7) → m7b5 (1–b3–b5–b7) → dim7 (1–b3–b5–bb7): each step lowers exactly one chord member by a single fret.",
+          "citation": "[Kolb · Theory, p. 40]"
+        },
+        {
+          "term": "Drop 2 Guitar Voicings",
+          "explanation": "Dropping the second-from-top voice of a close 7th chord down an octave places all four tones on four consecutive strings (4–3–2–1 or 5–4–3–2) with ergonomic 4-finger grips.",
+          "citation": "[Vincent · Three-Note Voicings, PDF p. 161]"
+        },
+        {
+          "term": "Half-Diminished (m7b5) vs. Fully Diminished (dim7)",
+          "explanation": "m7b5 has a minor 7th (10 st) and functions diatonically as viiø7 (or iiø7 in minor); dim7 lowers the 7th to bb7 (9 st), making it repeat symmetrically every 3 frets.",
+          "citation": "[Hutchinson · 21st-Century, p. 71]"
+        }
+      ],
+      "audioExamples": [
+        {
+          "label": "Hear the 5-Step Waterfall: Cmaj7 → C7 → Cm7 → Cm7b5 → Cdim7",
+          "caption": "Listen to one voice drop by a half-step at each transition, gradually darkening from luminous maj7 to tense dim7.",
+          "playback": "sequence",
+          "midiGroups": [
+            [48, 55, 59, 64],
+            [48, 55, 58, 64],
+            [48, 55, 58, 63],
+            [48, 54, 58, 63],
+            [48, 54, 57, 63]
+          ]
+        },
+        {
+          "label": "Hear Augmented Dominant C7#5 Resolving to Fm9",
+          "caption": "The raised #5 (G#) pulls upward by half-step into the 3rd (Ab) or 9th of the target chord.",
+          "playback": "sequence",
+          "midiGroups": [[48, 52, 56, 58], [41, 48, 56, 63, 67]]
+        }
+      ],
+      "visualTable": {
+        "title": "Six Primary Seventh-Chord Qualities & Movable Drop-2 Grips (Root C on Str 5)",
+        "caption": "Interval formulas, triad + 7th construction, and single-fret morphing from Cmaj7 at fret 3.",
+        "columns": ["Seventh Quality", "Symbol", "Formula", "Triad + 7th", "Movable Str 5–4–3–2 Grip (C)"],
+        "rows": [
+          ["Major Seventh", "Cmaj7", "1 – 3 – 5 – 7", "Major + Maj 7", "x–3–5–4–5–x"],
+          ["Dominant Seventh", "C7", "1 – 3 – 5 – b7", "Major + Min 7", "x–3–5–3–5–x"],
+          ["Minor Seventh", "Cm7", "1 – b3 – 5 – b7", "Minor + Min 7", "x–3–5–3–4–x"],
+          ["Half-Diminished", "Cm7b5 (Cø7)", "1 – b3 – b5 – b7", "Dim + Min 7", "x–3–4–3–4–x"],
+          ["Fully Diminished", "Cdim7 (C°7)", "1 – b3 – b5 – bb7", "Dim + Dim 7", "x–3–4–2–4–x"],
+          ["Augmented Dominant", "C7#5 (C+7)", "1 – 3 – #5 – b7", "Aug + Min 7", "x–3–x–3–5–4 (Str 5–3–2–1)"]
+        ]
+      },
+      "bookFigures": [
+        {
+          "bookMatch": "Kolb · Theory",
+          "pdfPage": 42,
+          "citationLabel": "Kolb · Theory, Ch. 7, p. 40",
+          "caption": "Side-by-side comparison of seventh-chord formulas and movable guitar voicings."
+        },
+        {
+          "bookMatch": "Edwards · Fretboard Logic",
+          "pdfPage": 54,
+          "citationLabel": "Edwards · Fretboard Logic, Vol. II, p. 52",
+          "caption": "Bill Edwards' step-by-step alteration of CAGED seventh chord forms."
+        }
+      ],
+      "quiz": [
+        {
+          "id": "m3-c8-q1",
+          "question": "Starting from `Dm7` (`x–5–7–5–6–x`), which single finger change converts it into `Dm7b5` (`Dø7`)?",
+          "options": [
+            "Raise F (fret 6 on Str 2) to F# (fret 7)",
+            "Lower A (the 5th, fret 7 on Str 4) down one fret to Ab (fret 6), yielding x–5–6–5–6–x",
+            "Lower C (fret 5 on Str 3) to B (fret 4)",
+            "Raise D (fret 5 on Str 5) to Eb"
+          ],
+          "correctIndex": 1,
+          "explanation": "m7 = 1–b3–5–b7 and m7b5 = 1–b3–b5–b7; lowering only the 5th (A → Ab on String 4) converts Dm7 into Dm7b5."
+        },
+        {
+          "id": "m3-c8-q2",
+          "question": "Why does a Fully Diminished 7th chord (`dim7`) repeat the exact same voicing grip every 3 frets up the neck?",
+          "options": [
+            "Because it omits the 3rd and 7th",
+            "Because it stacks three equal minor thirds (0–3–6–9 semitones), dividing the 12-note octave into four symmetrical 3-fret steps",
+            "Because all strings are tuned in minor thirds",
+            "Because it is identical to a Major 7th chord"
+          ],
+          "correctIndex": 1,
+          "explanation": "12 semitones ÷ 4 notes = 3 semitones between every adjacent chord member, so moving any dim7 grip by 3 frets produces an inversion of the exact same four pitches."
+        },
+        {
+          "id": "m3-c8-q3",
+          "question": "In a Major key, which scale degrees naturally produce `maj7`, `7`, `m7`, and `m7b5` when harmonized in diatonic four-part chords?",
+          "options": [
+            "Imaj7 & IVmaj7; V7; iim7, iiim7 & vim7; viim7b5",
+            "All seven chords are Dominant 7th",
+            "Imaj7; II7; III7; IVm7b5",
+            "Only vi produces maj7"
+          ],
+          "correctIndex": 0,
+          "explanation": "Harmonizing the Ionian scale in thirds yields Imaj7 – iim7 – iiim7 – IVmaj7 – V7 – vim7 – viim7b5."
+        }
+      ],
+      "guidedExercise": {
+        "title": "Single-Root Seventh-Chord Waterfall on String-5 & String-6 Roots",
+        "sourceCitation": "[Tagliarino · Workbook, Ch. 16, p. 54]",
+        "pdfPage": 56,
+        "setup": "Play slowly at 68 BPM, letting all four notes ring cleanly on each change.",
+        "steps": [
+          "On String-5 root D (fret 5), play the 5-step waterfall: Dmaj7 (`x–5–7–6–7–x`) → D7 (`x–5–7–5–7–x`) → Dm7 (`x–5–7–5–6–x`) → Dm7b5 (`x–5–6–5–6–x`) → Ddim7 (`x–5–6–4–6–x`).",
+          "Now repeat the waterfall rooted on String 6 at G (fret 3) using Drop-3 / shell-plus-5th grips: Gmaj7 (`3–x–4–4–3–x`) → G7 (`3–x–3–4–3–x`) → Gm7 (`3–x–3–3–3–x`) → Gm7b5 (`3–x–3–3–2–x`) → Gdim7 (`3–x–2–3–2–x`).",
+          "Link a minor key `iiø7 – V7 – im7` cadence in C Minor: Dm7b5 (`x–5–6–5–6–x`) → G7#5 (`3–x–3–4–4–x`) → Cm7 (`x–3–5–3–4–x`)."
+        ],
+        "preset": {
+          "key": "C",
+          "scaleId": "harmonic_minor",
+          "voicingA": { "root": "D", "templateId": "drop2-maj7-4321" },
+          "voicingB": { "root": "C", "templateId": "shell-min7-6" }
+        }
+      },
+      "application": {
+        "challenge": "Write a 4-bar minor or bittersweet progression featuring at least three different seventh-chord qualities (`maj7`, `m7`, `m7b5`, `7`, or `dim7`).",
+        "milestoneCue": "Audition at 84 BPM, record your Drop-2 voicings into the Looper (R), and Pin to Song Vault.",
+        "timeSignature": "4/4",
+        "recommendedBpm": 84,
+        "progression": [
+          { "chord": "Cmaj7", "roman": "Imaj7", "beats": 4, "lyric": "" },
+          { "chord": "C#dim7", "roman": "#idim7 (passing)", "beats": 4, "lyric": "" },
+          { "chord": "Dm7", "roman": "iim7", "beats": 2, "lyric": "" },
+          { "chord": "G7", "roman": "V7", "beats": 2, "lyric": "" }
+        ]
+      }
+    },
+    "extended-9-11-11-13-altered-b5-5-b9-9-five-part-chords": {
+      "conceptId": "extended-9-11-11-13-altered-b5-5-b9-9-five-part-chords",
+      "theoryParagraphs": [
+        "Continuing to stack thirds above the `7th` produces **compound chord extensions**: the **`9th`** (an octave above `2`), the **`11th` / `#11th`** (an octave above `4` / `#4`), and the **`13th`** (an octave above `6`) [Kolb · Theory, p. 43]. Because a theoretical `13th` chord contains seven notes (`1–3–5–7–9–11–13`) and a guitarist has four fretting fingers, **guitar adaptation is mandatory**: drop the `5th` (and lower extensions like the natural `11th`, which clashes by a harsh minor 9th against a major `3rd`) to build sleek **four-note voicings: `Root + 3rd + 7th + Color Extension`** [Harrison · CMT 2, p. 19]!",
+        "On **Major and Dominant chords**, the natural `11th` (`F` over `Cmaj7` or `C7`) collides against the major `3rd` (`E`) as an avoid-note rub unless the `3rd` is omitted (`C11 = C9sus4`) or the `11th` is raised by a half-step to **`#11`** (`Cmaj7#11` / `C9#11`), turning clash into luminous Lydian-dominant radiance [Kolb · Theory, p. 44]. On **Minor 7th chords**, by contrast, the natural `11th` sits a sweet whole step above `b3`, making `m9` and `m11` effortless, velvety guitar grips!",
+        "**Altered Dominants** (`7b9`, `7#9`, `7b5`, `7#5`, `7b13`) inject maximum harmonic tension right before resolving down a fifth into a Major or Minor tonic [Tagliarino · Workbook, p. 59]. The famous **Hendrix chord (`E7#9`: `E–G#–D–G`)** pits the major `3rd` (`G#`) in a lower octave against the `#9` (`G` natural, enharmonic minor 3rd!) on top—fusing major grit and minor blues wail inside a single four-note grip [Kolb · Theory, p. 46]."
+      ],
+      "highlights": [
+        {
+          "term": "4-Note Guitar Formula: Root + Guide Tones (3 & 7) + Color Tone",
+          "explanation": "Every 9th, #11th, 13th, or altered chord sounds 100% complete on guitar with just four notes: 1 + 3 + 7 + [9, #11, 13, b9, or #9].",
+          "citation": "[Harrison · CMT 2, p. 22]"
+        },
+        {
+          "term": "Why #11 Replaces Natural 11 on Major/Dom Chords",
+          "explanation": "Natural 11 sits a grating minor-9th (13 semitones) above a major 3rd; raising it to #11 creates a consonant whole-step/sixth relationship.",
+          "citation": "[Kolb · Theory, p. 44]"
+        },
+        {
+          "term": "Altered Dominant Resolution (7b9, 7#9, 7b13)",
+          "explanation": "Altered extensions sit a half-step away from chord tones of the target tonic (e.g., G7b9's Ab resolves down 1 fret to G, the 5th of Cm/C).",
+          "citation": "[Tagliarino · Workbook, p. 59]"
+        }
+      ],
+      "audioExamples": [
+        {
+          "label": "Hear Lush Extended Cadence: Dm9 → G13 → Cmaj9",
+          "caption": "Notice how 4-note 5th-less voicings project rich upper extensions with silky top-voice motion (E → E → D).",
+          "playback": "sequence",
+          "midiGroups": [[50, 53, 60, 64], [43, 53, 59, 64], [48, 52, 59, 62]]
+        },
+        {
+          "label": "Hear Altered Tension: E7#9 (Hendrix) & G7b9 → Cm9",
+          "caption": "Biting blues-rock #9 crunch and dark b9 pull resolving into minor tonic.",
+          "playback": "sequence",
+          "midiGroups": [[40, 56, 62, 67], [43, 53, 59, 63], [48, 51, 58, 62]]
+        }
+      ],
+      "visualTable": {
+        "title": "Essential 4-Finger Extended & Altered Guitar Voicings",
+        "caption": "Practical 6-string grips built from Root + Guide Tones (3 & 7) + Upper Tension (5th omitted).",
+        "columns": ["Chord Symbol", "Retained 4 Degrees", "Root String", "Playable Fret Grip", "Best Musical Context"],
+        "rows": [
+          ["Cmaj9", "1 – 3 – 7 – 9", "Str 5 (C=3)", "x–3–2–4–3–x", "Dreamy Neo-Soul / Art-Pop tonic I or IV"],
+          ["Dm9", "1 – b3 – b7 – 9", "Str 5 (D=5)", "x–5–3–5–5–x", "Velvety minor tonic or ii9 subdominant"],
+          ["Am11", "1 – b7 – b3 – 11", "Str 6 (A=5)", "5–x–5–5–3–x", "Modern modal minor groove"],
+          ["G13", "1 – b7 – 3 – 13", "Str 6 (G=3)", "3–x–3–4–5–x", "Warm R&B / Jazz dominant (drop E→Eb for G7b13!)"],
+          ["E7#9", "1 – 3 – b7 – #9", "Str 5 (E=7)", "x–7–6–7–8–x", "Blues-rock swagger or V7#9 → im9 cadence"],
+          ["B7b9 (rootless D#°7)", "3 – b7 – b9 – 5", "Str 5 (D#=6)", "x–6–7–5–7–x", "Urgent minor-key dominant pulling into Em"]
+        ]
+      },
+      "bookFigures": [
+        {
+          "bookMatch": "Kolb · Theory",
+          "pdfPage": 47,
+          "citationLabel": "Kolb · Theory, Ch. 7, p. 45",
+          "caption": "Extended 9th, 11th, 13th, and altered dominant chord charts adapted for four-finger guitar ergonomics."
+        }
+      ],
+      "quiz": [
+        {
+          "id": "m3-c9-q1",
+          "question": "If you are holding `G13` (`3–x–3–4–5–x`, pitches `G–F–B–E`) and want to turn it into an altered `G7b13` resolving to `Cm9`, which single fret moves?",
+          "options": [
+            "Drop String 2 from fret 5 (E = 13) down one fret to fret 4 (Eb = b13), which then becomes the b3 common tone of Cm9!",
+            "Move String 6 up two frets",
+            "Mute String 3",
+            "Raise String 4 up three frets"
+          ],
+          "correctIndex": 0,
+          "explanation": "Lowering the 13th (E) by one fret produces Eb (b13), which anticipates the minor third of C Minor!"
+        },
+        {
+          "id": "m3-c9-q2",
+          "question": "Why is the natural `11th` normally omitted from `Cmaj13` or `G13` voicings when the major `3rd` is present?",
+          "options": [
+            "Because guitar strings cannot reach the 11th",
+            "Because the natural 11th forms a harsh minor-9th / semitone clash against the chord's major 3rd",
+            "Because the 11th is enharmonic to the root",
+            "Because 13th chords never contain a 7th"
+          ],
+          "correctIndex": 1,
+          "explanation": "Over G13, the major 3rd (B) and natural 11th (C) clash sharply by a minor 9th, so guitarists voice 1–b7–3–13 cleanly without the 11th."
+        },
+        {
+          "id": "m3-c9-q3",
+          "question": "What interval tension gives the `E7#9` ('Purple Haze' / Hendrix) chord (`x–7–6–7–8–x`) its unmistakable blues-rock bite?",
+          "options": [
+            "Simultaneous sounding of the Major 3rd (G#) in the lower voice and the Sharp 9th (G natural, enharmonically the Minor 3rd) in the top voice",
+            "Two stacked perfect fifths",
+            "Omission of both 3rd and 7th",
+            "A major seventh against the root"
+          ],
+          "correctIndex": 0,
+          "explanation": "Voicing G# on String 4 below G natural (#9) on String 2 creates a searing cross-relation major/minor rub over the E–D dominant shell."
+        }
+      ],
+      "guidedExercise": {
+        "title": "4-Finger Extended II–V–I & Altered Minor Turnaround",
+        "sourceCitation": "[Kolb · Theory, Ch. 7, p. 46]",
+        "pdfPage": 48,
+        "setup": "Warm clean or Cory Wong clean-comp preset at 80 BPM.",
+        "steps": [
+          "Play Major extended `ii9 – V13 – Imaj9` in C: Dm9 (`x–5–3–5–5–x`) → G13 (`3–x–3–4–5–x`) → Cmaj9 (`x–3–2–4–3–x`). Notice how compact and relaxed your fretting hand stays.",
+          "Now play Minor altered `iiø7 – V7b13 – im9` in C Minor: Dm7b5 (`x–5–6–5–6–x`) → G7b13 (`3–x–3–4–4–x`) → Cm9 (`x–3–1–3–3–x`).",
+          "Test `E7#9` (`x–7–6–7–8–x`) sliding up one fret from `Eb7#9` or resolving into `Am11` (`5–x–5–5–3–x`)."
+        ],
+        "preset": {
+          "key": "C",
+          "scaleId": "dorian",
+          "voicingA": { "root": "D", "templateId": "shell-min7-6" },
+          "voicingB": { "root": "G", "templateId": "shell-dom7-5" }
+        }
+      },
+      "application": {
+        "challenge": "Upgrade a plain 4-bar chord progression by replacing standard bar chords with 4-note `maj9`, `m9`, `13`, and `7#9` / `7b13` voicings.",
+        "milestoneCue": "Loop at 82 BPM, record your 4-note extended comping into the Looper (R), and Pin to Song Vault.",
+        "timeSignature": "4/4",
+        "recommendedBpm": 82,
+        "progression": [
+          { "chord": "Dm9", "roman": "iim9", "beats": 4, "lyric": "" },
+          { "chord": "G13", "roman": "V13", "beats": 4, "lyric": "" },
+          { "chord": "Cmaj9", "roman": "Imaj9", "beats": 4, "lyric": "" },
+          { "chord": "A7", "roman": "VI7(b13/#9)", "beats": 4, "lyric": "" }
+        ]
+      }
+    },
+    "triad-four-part-upper-structure-chords": {
+      "conceptId": "triad-four-part-upper-structure-chords",
+      "theoryParagraphs": [
+        "**Upper-structure harmony** generates complex extended and altered chords by **superimposing a familiar basic triad or 7th shape** in the upper register over a foundation root or guide-tone tritone below [Harrison · CMT 2, p. 207]. Instead of calculating five individual altered intervals on the fly while performing, you simply play a **three-note triad you already know** on Strings `3–2–1` [Vincent · Three-Note Voicings, PDF p. 95]!",
+        "Mark Harrison and Randy Vincent highlight how powerful this is when playing with a bassist (or over a looped bass/shell): over a **`C7` tritone (`E` + `Bb`)**, playing a **`D Major` triad** (`D–F#–A`) on top instantly voices `9–#11–13` (**`C13(#11)`**); playing an **`A Major` triad** (`A–C#–E`) voices `13–b9–3` (**`C13(b9)`**); and playing an **`Eb Major` triad** (`Eb–G–Bb`) voices `#9–5–b7` (**`C7(#9)`**) [Harrison · CMT 2, p. 317]!",
+        "Upper structures work equally well on **diatonic Major and Minor chords** (often called **rootless four-part substitutions**): playing an **`Em7` arpeggio or voicing (`E–G–B–D`)** over a `C` bass supplies `3–5–7–9` of **`Cmaj9`**, while playing **`Cmaj7` (`C–E–G–B`)** over an `A` bass supplies `b3–5–b7–9` of **`Am9`** [Kolb · Theory, p. 90]!"
+      ],
+      "highlights": [
+        {
+          "term": "Upper-Structure Triad Shortcut",
+          "explanation": "Superimposing a simple major/minor triad on Strings 3–2–1 over a bass/tritone lets you play multi-extension harmonies using basic 3-finger triad shapes.",
+          "citation": "[Harrison · CMT 2, p. 207]"
+        },
+        {
+          "term": "Diatonic 3rd-Up Rule (iii7 over I = Imaj9)",
+          "explanation": "Playing the diatonic seventh chord built a third higher than your bass root automatically yields a rootless 9th chord (Em7/C = Cmaj9; Cmaj7/A = Am9; Fmaj7/D = Dm9).",
+          "citation": "[Kolb · Theory, p. 90]"
+        },
+        {
+          "term": "US II (D Triad over C7 = C13#11) & US bVI (Ab Triad over C7 = C7#9b13)",
+          "explanation": "Two of the richest altered dominant colors in modern music come from simple major triads a whole-step or minor-sixth above the dominant root.",
+          "citation": "[Vincent · Three-Note Voicings, PDF p. 98]"
+        }
+      ],
+      "audioExamples": [
+        {
+          "label": "Hear C7 Tritone + Upper-Structure Triads (D Maj & Ab Maj)",
+          "caption": "First C7 with D triad (Lydian Dominant 9–#11–13), then C7 with Ab triad (Altered b13–1–#9) resolving to Fm9.",
+          "playback": "sequence",
+          "midiGroups": [[48, 52, 58, 62, 66, 69], [48, 52, 58, 63, 68], [41, 51, 56, 60, 67]]
+        },
+        {
+          "label": "Hear Rootless 9th Shortcut: Cmaj7 Voicing Over Open A Bass = Am9",
+          "caption": "A familiar Cmaj7 grip over an A drone blooms into effortless Am9.",
+          "playback": "chord",
+          "midiGroups": [[45, 52, 55, 59, 60]]
+        }
+      ],
+      "visualTable": {
+        "title": "Upper-Structure Triads & 4-Part Superimpositions (Guitar Quick Map)",
+        "caption": "Which simple upper shape to play on Strings 3–2–1 (or 4–3–2–1) over a root/bass to achieve rich extensions.",
+        "columns": ["Underlying Harmony", "Play This Upper Shape", "Relationship to Root", "Tensions Generated", "Sonic Character"],
+        "rows": [
+          ["Cmaj9", "Em7 (4-part)", "iii7 (Major 3rd up)", "3 – 5 – 7 – 9", "weightless floating Major 9"],
+          ["Am9", "Cmaj7 (4-part)", "bIIImaj7 (Minor 3rd up)", "b3 – 5 – b7 – 9", "Silky Neo-Soul / Art-Rock minor 9"],
+          ["C13(#11)", "D Major Triad", "US II (Whole step up)", "9 – #11 – 13", "Bright Lydian-Dominant shimmer"],
+          ["C13(b9)", "A Major Triad", "US VI (Major 6th up)", "13 – b9 – 3", "Sophisticated jazz/film dominant"],
+          ["C7(#9b13)", "Ab Major Triad", "US bVI (Minor 6th up)", "b13 – 1 – #9", "Dark altered pull into F Minor"]
+        ]
+      },
+      "bookFigures": [
+        {
+          "bookMatch": "Vincent · Three-Note Voicings",
+          "pdfPage": 102,
+          "citationLabel": "Vincent · Three-Note Voicings, Ch. 5, PDF p. 102",
+          "caption": "Upper-structure triadsvoiced over guide-tone shells on the guitar."
+        }
+      ],
+      "quiz": [
+        {
+          "id": "m3-c10-q1",
+          "question": "While your looper or bassist holds an `A` minor pedal, playing a `Cmaj7` grip (`C–E–G–B`) on Strings 4–3–2–1 produces which overall harmony?",
+          "options": [
+            "A Diminished 7th",
+            "Am9 (rootless upper structure: b3 – 5 – b7 – 9 over A)",
+            "A7(#9#5)",
+            "F#m7b5"
+          ],
+          "correctIndex": 1,
+          "explanation": "Against A, C=b3, E=5, G=b7, and B=9, forming a complete, lush Am9."
+        },
+        {
+          "id": "m3-c10-q2",
+          "question": "Over a `G7` dominant chord (guide tones `B` and `F`), superimposing an `Eb Major` triad (`Eb–G–Bb`, i.e., `US bVI`) on Strings 3–2–1 supplies which altered tensions?",
+          "options": [
+            "Natural 9 and Natural 13",
+            "b13 (Eb), Root (G), and #9 (Bb), creating an altered G7(#9b13) pulling strongly into C Minor",
+            "Major 7th and Perfect 4th",
+            "No altered tensions"
+          ],
+          "correctIndex": 1,
+          "explanation": "Relative to G, Eb is b13 (#5) and Bb (A#) is #9, giving instant altered dominant crunch with a simple 3-note Eb triad."
+        },
+        {
+          "id": "m3-c10-q3",
+          "question": "Which upper triad played over a `G7` chord creates the bright Lydian-Dominant `G13(#11)` sound (`9 – #11 – 13`)?",
+          "options": [
+            "A Major triad (`A–C#–E`, US II a whole step above G)",
+            "Ab Minor triad",
+            "G Minor triad",
+            "C Minor triad"
+          ],
+          "correctIndex": 0,
+          "explanation": "One whole step above G is A Major: A (9), C# (#11), and E (13)."
+        }
+      ],
+      "guidedExercise": {
+        "title": "Drone-Backed Upper-Structure Triad Superimposition",
+        "sourceCitation": "[Vincent · Three-Note Voicings, Ch. 5, PDF p. 96]",
+        "pdfPage": 96,
+        "setup": "Engage the Bottom-Rack Root Drone on A (first step) and then C (second step).",
+        "steps": [
+          "With the A Drone active, play Cmaj7 Drop-2 on Strings 4–3–2–1 (`x–x–10–9–8–7`) and arpeggiate it slowly to hear how pure Cmaj7 turns into Am9 against A.",
+          "Switch the Drone to C. Play a low C7 tritone (`x–3–2–3–x–x`), then answer on Strings 3–2–1 with a D Major triad (`x–x–x–7–7–5`) for C13(#11).",
+          "Now play an Ab Major triad (`x–x–x–8–9–8`) over the C Drone to hear the dark altered C7(#9b13) resolve into an Fm9 grip (`x–8–6–8–8–x`)."
+        ],
+        "preset": {
+          "key": "A",
+          "scaleId": "dorian",
+          "voicingA": { "root": "C", "templateId": "drop2-maj7-4321" },
+          "voicingB": { "root": "A", "templateId": "shell-min7-6" }
+        }
+      },
+      "application": {
+        "challenge": "Record a simple bass/shell loop in the Looper (R), then layer high-register upper-structure triads on Strings 3–2–1 in a second pass to hear two-guitar harmonic orchestration.",
+        "milestoneCue": "Pin your layered upper-structure take to the Song Vault.",
+        "timeSignature": "4/4",
+        "recommendedBpm": 85,
+        "progression": [
+          { "chord": "Am9", "roman": "im9 (Cmaj7/A)", "beats": 4, "lyric": "" },
+          { "chord": "Dm9", "roman": "ivm9 (Fmaj7/D)", "beats": 4, "lyric": "" },
+          { "chord": "E7", "roman": "V7 (US C triad = #9b13)", "beats": 4, "lyric": "" },
+          { "chord": "Am9", "roman": "im9", "beats": 4, "lyric": "" }
+        ]
+      }
+    },
+    "common-tone-retention-types-of-motion-stepwise-voice-leading": {
+      "conceptId": "common-tone-retention-types-of-motion-stepwise-voice-leading",
+      "theoryParagraphs": [
+        "**Voice leading** is the art of treating every chord not as a vertical block to be jumped between, but as a choir of **independent horizontal melodies** moving smoothly from one harmony to the next [Hutchinson · 21st-Century, p. 371]. Amateur guitarists frequently slide a single E-form barre shape wildly from fret `3` (`G`) to fret `8` (`C`) to fret `10` (`D`), forcing every voice to leap in rigid lockstep; mature arrangers connect chords within a **2-to-3 fret neighborhood** using **parsimonious (minimum-effort) motion** [Harrison · CMT 2, p. 177].",
+        "Two golden laws govern smooth voice leading: **1) Common-Tone Retention** (if two consecutive chords share one or more pitch classes, keep those notes in the exact same voice/string) and **2) Stepwise Voice Leading** (move the remaining changing voices by the smallest possible interval—a half step or whole step) [Hutchinson · 21st-Century, p. 373].",
+        "Any two voices moving simultaneously exhibit one of **four canonical types of contrapuntal motion**: **Oblique Motion** (one voice holds a common tone while the other moves), **Contrary Motion** (voices move in opposite directions, creating widest harmonic independence), **Similar Motion** (same direction by different intervals), and **Parallel Motion** (same direction by the exact same generic interval—powerful for parallel rock riffs or 3rds/6ths, though overusing strict parallel block chords sacrifices vocal smoothness) [Hutchinson · 21st-Century, p. 372]."
+      ],
+      "highlights": [
+        {
+          "term": "Common-Tone Retention",
+          "explanation": "Anchors the listener's ear across chord changes—for instance, C (C–E–G) and Am (A–C–E) share two common tones (C and E), so only G needs to step up two frets to A!",
+          "citation": "[Harrison · CMT 2, p. 178]"
+        },
+        {
+          "term": "Oblique & Contrary Motion",
+          "explanation": "Keeping an inner or top voice stationary (oblique) or moving soprano opposite to the bass (contrary) gives solo guitar parts true piano-like sophistication.",
+          "citation": "[Hutchinson · 21st-Century, p. 372]"
+        },
+        {
+          "term": "Same-Zone Fretboard Economy",
+          "explanation": "Because every triad and 7th chord exists in multiple inversions across every 4-fret zone, you never need to jump 7 frets to reach the next chord.",
+          "citation": "[Vincent · Three-Note Voicings, PDF p. 41]"
+        }
+      ],
+      "audioExamples": [
+        {
+          "label": "Compare Jumping Parallel Blocks vs. Voice-Led Triads (C – F – G – C)",
+          "caption": "First hear clumsy parallel jumps (C → F → G jumping up), then hear silky voice-led inversions staying in one register (C → F/C → G/B → C).",
+          "playback": "sequence",
+          "midiGroups": [
+            [48, 52, 55],
+            [53, 57, 60],
+            [55, 59, 62],
+            [60, 64, 67],
+            [48, 52, 55],
+            [48, 53, 57],
+            [47, 55, 62],
+            [48, 52, 60]
+          ]
+        },
+        {
+          "label": "Hear Contrary Outer Voices (Ascending Bass + Descending Soprano)",
+          "caption": "Bass climbs C → D → E while soprano descends G → F → E.",
+          "playback": "sequence",
+          "midiGroups": [[48, 55, 67], [50, 57, 65], [52, 55, 64]]
+        }
+      ],
+      "visualTable": {
+        "title": "The Four Types of Two-Voice Motion & Triad Connection Rules",
+        "caption": "Contrapuntal motion classes and common-tone counts by root-movement interval.",
+        "columns": ["Motion / Root Link", "Voice Behavior", "Common Tones Shared", "Guitar Example (Strings 4–3–2)", "Musical Effect"],
+        "rows": [
+          ["Oblique Motion", "Voice 1 holds; Voice 2 moves", "1–2 notes held", "C (5–5–5) → F/C (7–5–6): C stays fixed", "Smooth harmonic continuity"],
+          ["Contrary Motion", "Voices move in opposite directions", "0–1", "Bass C↑D while Soprano E↓D", "Maximum two-voice independence"],
+          ["Roots a 3rd Apart (I → vi)", "2 common tones; 1 voice steps", "2 of 3 notes", "C (5–5–5) → Am/E (2? No: 7–5–5 = A–C–E!)", "1-finger 2-fret shift"],
+          ["Roots a 4th/5th Apart (I → IV)", "1 common tone; 2 voices step", "1 of 3 notes", "C (5–5–5) → F/C (7–5–6)", "Classic tight cadence motion"],
+          ["Roots a 2nd Apart (IV → V)", "0 common tones; move contrary to bass", "0 of 3 notes", "F (3–2–1) → G/D (0–0–3 or 5–4–3)", "Prevents stiff parallel jumps"]
+        ]
+      },
+      "bookFigures": [
+        {
+          "bookMatch": "Hutchinson · 21st-Century",
+          "pdfPage": 382,
+          "citationLabel": "Hutchinson · 21st-Century, Ch. 24, p. 372",
+          "caption": "Illustrated comparison of Parallel, Similar, Oblique, and Contrary motion alongside smooth triad voice-leading laws."
+        }
+      ],
+      "quiz": [
+        {
+          "id": "m3-c11-q1",
+          "question": "If you hold a 2nd-inversion C Major triad on Strings 4–3–2 (`frets 5–5–5`, pitches `G–C–E`) and want to move to A Minor with the absolute minimum finger movement, which grip achieves true common-tone voice leading?",
+          "options": [
+            "Jump down to open Am on Strings 5–4–3",
+            "Keep C and E planted on frets 5–5 (Strings 3 & 2) and move only String 4 up two frets from G (fret 5) to A (fret 7), forming `7–5–5`!",
+            "Slide all three fingers up to fret 12",
+            "Mute String 2 and play a power chord"
+          ],
+          "correctIndex": 1,
+          "explanation": "C (C–E–G) and Am (A–C–E) share C and E; raising only G → A (`5–5–5` → `7–5–5`) retains both common tones via oblique motion!"
+        },
+        {
+          "id": "m3-c11-q2",
+          "question": "When one voice sustains a stationary pitch across a chord change while another voice moves up or down, what type of contrapuntal motion occurs?",
+          "options": [
+            "Parallel motion",
+            "Oblique motion",
+            "Contrary motion",
+            "Similar motion"
+          ],
+          "correctIndex": 1,
+          "explanation": "Oblique motion is defined by one stationary voice against one moving voice."
+        },
+        {
+          "id": "m3-c11-q3",
+          "question": "When connecting two triads whose roots are a step apart (such as `F Major → G Major`, sharing zero common tones), how does traditional voice leading avoid clunky parallel block-chord sound?",
+          "options": [
+            "Move the upper voices in contrary motion against the ascending bass",
+            "Skip two octaves between the chords",
+            "Omit the 3rd of both chords",
+            "Play only the root note"
+          ],
+          "correctIndex": 0,
+          "explanation": "Moving upper triad tones downward to the nearest notes of G while the bass steps upward F → G creates balanced contrary motion."
+        }
+      ],
+      "guidedExercise": {
+        "title": "Zero-Shift 4-Fret Box Voice-Leading Challenge (I – vi – IV – V)",
+        "sourceCitation": "[Harrison · CMT 2, Ch. 6, p. 177]",
+        "pdfPage": 185,
+        "setup": "Confine your fretting hand strictly between frets 4 and 7 on Strings 4–3–2 (NO position shifts allowed!).",
+        "steps": [
+          "Start on C Major 2nd Inv (`frets 5–5–5`: G–C–E).",
+          "Move to A Minor Root Pos (`frets 7–5–5`: A–C–E) — only 1 finger moves 2 frets!",
+          "Move to F Major 2nd Inv (`frets 7–5–6`: A–C–F) — only 1 finger moves 1 fret! Then finish on G Major Root Pos (`frets 5–4–3`: G–B–D) and resolve by half-step `B → C` back into `5–5–5`."
+        ],
+        "preset": {
+          "key": "C",
+          "scaleId": "ionian",
+          "voicingA": { "root": "C", "templateId": "open-triad-maj-root" },
+          "voicingB": { "root": "A", "templateId": "open-triad-min-root" }
+        }
+      },
+      "application": {
+        "challenge": "Voice-lead a 4-bar chord progression inside a single 4-fret region on Strings 4–3–2 so that the highest (soprano) string forms a gentle 3-note singable melody.",
+        "milestoneCue": "Record your tight voice-led progression into the Looper (R) and Pin to Song Vault.",
+        "timeSignature": "4/4",
+        "recommendedBpm": 80,
+        "progression": [
+          { "chord": "C", "roman": "I (5–5–5)", "beats": 4, "lyric": "" },
+          { "chord": "Am", "roman": "vi (7–5–5)", "beats": 4, "lyric": "" },
+          { "chord": "F", "roman": "IV (7–5–6)", "beats": 4, "lyric": "" },
+          { "chord": "G", "roman": "V (5–4–3)", "beats": 4, "lyric": "" }
+        ]
+      }
+    },
+    "voice-leading-triads-seventh-chords-chromatic-harmonies": {
+      "conceptId": "voice-leading-triads-seventh-chords-chromatic-harmonies",
+      "theoryParagraphs": [
+        "When seventh chords and chromatic harmonies enter a progression, voice leading gains two powerful magnetic tendencies driven by the **active tritone (`3` and `b7`)** inside dominant and diminished chords [Hutchinson · 21st-Century, p. 387]: **1) Tendency-Tone Resolution of the Leading Tone** (the `3rd` of `V7`—scale degree `7`—resolves **up by half step** to tonic `1`) and **2) Chordal-Seventh Resolution** (the `b7` of `V7`—scale degree `4`—resolves **down by half step** to the `3rd` of `I`) [Harrison · CMT 2, p. 311].",
+        "In a **Circle-of-Fifths seventh-chord chain** (`vi7 → ii7 → V7 → Imaj7`, e.g., `Am7 → Dm7 → G7 → Cmaj7`), those two guide tones execute a mesmerizing **role-swap interlocking dance**: the `3rd` of each chord stays stationary to become the `7th` of the next chord, while the `7th` of each chord steps down by a half or whole step to become the `3rd` of the next chord [Vincent · Three-Note Voicings, PDF p. 10]!",
+        "The exact same guide-tone gravity makes **chromatic harmonies**—such as **Secondary Dominants (`V7/x`)**, **Leading-Tone Half-Diminished/Diminished (`viiø7` / `vii°7`)**, and **Borrowed Chords (`iv → I`)**—sound effortless rather than jarring on guitar [Hutchinson · 21st-Century, p. 398]. Whenever a non-diatonic chord appears, locate the **single chromatic half-step thread** (such as `G → G# → A` in `Em7 → E7 → Am7`, or `A → Ab → G` in `Fmaj7 → Fm6 → Cmaj7`) and voice that chromatic line prominently in your top or inner string!"
+      ],
+      "highlights": [
+        {
+          "term": "Tritone Contraction (B–F → C–E)",
+          "explanation": "In G7 → C, the unstable tritone between B (3rd) and F (b7) contracts inward in contrary half steps onto C (root) and E (3rd).",
+          "citation": "[Hutchinson · 21st-Century, p. 388]"
+        },
+        {
+          "term": "3rd ↔ 7th Circle-of-Fifths Role Swap",
+          "explanation": "Across root motion down a fifth (Dm7 → G7 → Cmaj7), 3rds become 7ths (held) and 7ths step down to become 3rds.",
+          "citation": "[Vincent · Three-Note Voicings, PDF p. 10]"
+        },
+        {
+          "term": "Chromatic Guide-Tone Threading",
+          "explanation": "Secondary dominants and borrowed chords cohere because one voice glides chromatically by single frets across three chords (e.g., C → B → Bb → A in Dm7 → G7 → C7 → Fmaj7).",
+          "citation": "[Harrison · CMT 2, p. 312]"
+        }
+      ],
+      "audioExamples": [
+        {
+          "label": "Hear Tritone Contraction: G7 (B + F) → C (C + E)",
+          "caption": "Listen to the unstable B–F tritone relax inward by contrary semitones into C–E.",
+          "playback": "sequence",
+          "midiGroups": [[59, 65], [60, 64]]
+        },
+        {
+          "label": "Hear Chromatic Thread: Dm7 → G7 → C7 (V7/IV) → Fmaj7",
+          "caption": "Follow the inner guide-tone line descending by single half-steps: C → B → Bb → A!",
+          "playback": "sequence",
+          "midiGroups": [[50, 53, 60], [43, 53, 59], [48, 52, 58], [41, 52, 57]]
+        }
+      ],
+      "visualTable": {
+        "title": "Guide-Tone Resolutions Across Diatonic & Chromatic Cadences",
+        "caption": "Tracking the exact 3rd and 7th semitone motions on adjacent guitar strings.",
+        "columns": ["Progression (in C)", "Active Guide Tones", "Voice-Leading Motion", "Guitar Strings 4 & 3 Frets", "Harmonic Mechanism"],
+        "rows": [
+          ["G7 → Cmaj7", "F (b7) & B (3)", "F↓E (-1 st), B stays on B (or B↑C)", "(3,4) → (2,4) [with bass 3→x3]", "Diatonic V7 → Imaj7"],
+          ["Bm7b5 → E7 → Am7", "A & D → G# & D → G & C", "A↓G#↓G (-1, -1 st); D holds then ↓C", "(7,7) → (6,7) → (5,5)", "Minor iiø7 – V7 – im7"],
+          ["Em7 → E7 → Am7", "G (b3) → G# (3) → A (1)", "Chromatic ascent G↑G#↑A", "Str 3: fret 0 → 1 → 2", "Secondary Dominant V7/vi"],
+          ["Fmaj7 → Fm6 → Cmaj7", "A (3) → Ab (b3) → G (5)", "Chromatic descent A↓Ab↓G", "Str 3: fret 2 → 1 → 0", "Borrowed ivPlagal sigh"]
+        ]
+      },
+      "bookFigures": [
+        {
+          "bookMatch": "Hutchinson · 21st-Century",
+          "pdfPage": 398,
+          "citationLabel": "Hutchinson · 21st-Century, Ch. 25, p. 388",
+          "caption": "Seventh-chord tendency-tone resolutions and Circle-of-Fifths voice-leading chains."
+        }
+      ],
+      "quiz": [
+        {
+          "id": "m3-c12-q1",
+          "question": "In the chromatic progression `Dm7 → G7 → C7 → Fmaj7`, which continuous four-note half-step line runs smoothly through the guide tones?",
+          "options": [
+            "C (b7 of Dm7) → B (3rd of G7) → Bb (b7 of C7) → A (3rd of Fmaj7)",
+            "F → F# → G → G#",
+            "C → D → E → F#",
+            "No voice moves by half step"
+          ],
+          "correctIndex": 0,
+          "explanation": "Turning Cmaj7 into C7 (V7/IV) lowers B one more half step to Bb, which then resolves down one half step to A (the 3rd of Fmaj7): C → B → Bb → A!"
+        },
+        {
+          "id": "m3-c12-q2",
+          "question": "When `G7` resolves to a `C Major` triad, how do its two tritone tones (`B` and `F`) naturally resolve?",
+          "options": [
+            "B resolves up a half step to C, and F resolves down a half step to E",
+            "Both B and F leap up a perfect fourth",
+            "B drops to G and F rises to G",
+            "Neither pitch resolves"
+          ],
+          "correctIndex": 0,
+          "explanation": "Scale degree 7 (B, the leading tone) pulls upward by semitone to 1 (C), while scale degree 4 (F, the chordal 7th) pulls downward by semitone to 3 (E)."
+        },
+        {
+          "id": "m3-c12-q3",
+          "question": "In `Bm7b5 → E7 → Am7`, which pitch stays stationary as a common tone between `Bm7b5` (`B–D–F–A`) and `E7` (`E–G#–B–D`)?",
+          "options": [
+            "B and D are both shared common tones while A steps down 1 fret to G#",
+            "Only F# is shared",
+            "Zero pitches are shared",
+            "C and G are shared"
+          ],
+          "correctIndex": 0,
+          "explanation": "Bm7b5 (B–D–F–A) and E7 (E–G#–B–D) share both B and D, while A steps down by half-step to the leading tone G#."
+        }
+      ],
+      "guidedExercise": {
+        "title": "Chromatic Guide-Tone Chain on Strings 4 & 3 (With Bass Root)",
+        "sourceCitation": "[Vincent · Three-Note Voicings, Ch. 1, PDF p. 11]",
+        "pdfPage": 11,
+        "setup": "Pluck Bass + Strings 4 & 3 together so you hear the inner chromatic line clearly.",
+        "steps": [
+          "Play `Am7` (`5–x–5–5–x–x`) → `D7` (`x–5–4–5–x–x`) → `G7` (`3–x–3–4–x–x`) → `C7` (`x–3–2–3–x–x`) → `Fmaj7` (`1–x–2–2–x–x`).",
+          "Isolate ONLY Strings 4 and 3 without the bass and play that exact two-note dyad stream: `(5,5) → (4,5) → (3,4) → (2,3) → (2,2)`—hear how two descending chromatic lines carry the entire harmony!",
+          "Now play `Bm7b5` (`7–x–7–7–6–x`) → `E7b9` (`0–x–6–7–6–x`) → `Am9` (`5–x–5–5–5–7`) to feel minor-key chromatic voice leading."
+        ],
+        "preset": {
+          "key": "C",
+          "scaleId": "ionian",
+          "voicingA": { "root": "G", "templateId": "shell-dom7-5" },
+          "voicingB": { "root": "C", "templateId": "shell-maj7-6" }
+        }
+      },
+      "application": {
+        "challenge": "Write a 4-bar bridge progression featuring at least one chromatic guide-tone descent (`3 → b3` or `7 → b7 → 3`) connecting cleanly across every barline.",
+        "milestoneCue": "Audition at 84 BPM, record your voice-led guitar take with R, and Pin to Song Vault.",
+        "timeSignature": "4/4",
+        "recommendedBpm": 84,
+        "progression": [
+          { "chord": "Em7", "roman": "iii7 (G nat)", "beats": 4, "lyric": "" },
+          { "chord": "A7", "roman": "V7/ii (G→G#/C#)", "beats": 4, "lyric": "" },
+          { "chord": "Dm7", "roman": "ii7 (C nat)", "beats": 2, "lyric": "" },
+          { "chord": "G7", "roman": "V7 (C→B)", "beats": 2, "lyric": "" }
+        ]
+      }
+    },
+    "harmonizing-the-major-scale-roman-numerals-nashville-number-system": {
+      "conceptId": "harmonizing-the-major-scale-roman-numerals-nashville-number-system",
+      "theoryParagraphs": [
+        "Building a triad (`1–3–5`) or four-part chord (`1–3–5–7`) on each of the seven degrees of any Major scale using strictly notes from that key produces a **universal diatonic chord sequence** that never changes regardless of key [Kolb · Theory, p. 35]: **`I` (Major / `maj7`) – `ii` (minor / `m7`) – `iii` (minor / `m7`) – `IV` (Major / `maj7`) – `V` (Major / `7`) – `vi` (minor / `m7`) – `vii°` (diminished / `m7b5`)** [Vogl · Theory, p. 57].",
+        "**Roman Numeral Analysis** encodes both scale degree and chord quality simultaneously (uppercase `I, IV, V` for major; lowercase `ii, iii, vi` for minor; `vii°` / `viiø7` for diminished/half-diminished) [Hutchinson · 21st-Century, p. 57]. Studio guitarists in recording sessions also use the **Nashville Number System (NNS)**, which writes Arabic numbers **`1` through `7`** (major by default, appending `-` or `m` for minor like `2-`, `6-`, and `/` for inversions like `5/7` meaning `V` over the `7th` scale degree, e.g., `G/B` in C!) [Vogl · Theory, p. 81].",
+        "Thinking in numbers rather than fixed chord letters transforms how you hear and compose on guitar [Alexander · Practical, p. 18]. Instead of memorizing `C – G/B – Am – F` as four isolated chords, hearing **`1 – 5/7 – 6m – 4`** lets you move a capo-free progression instantly to `Eb`, `A`, or `F#` to match your exact vocal range—and reveals spatial fretboard shortcuts (`IV` always sits directly one string higher than `I` at the same fret; `V` sits two frets above `IV`!) [Kolb · Theory, p. 38]."
+      ],
+      "highlights": [
+        {
+          "term": "Invariant Diatonic Quality Pattern",
+          "explanation": "In every Major key: 1, 4, 5 are Major (Imaj7, IVmaj7, V7); 2, 3, 6 are Minor (iim7, iiim7, vim7); and 7 is Diminished (vii° / viim7b5).",
+          "citation": "[Kolb · Theory, p. 36]"
+        },
+        {
+          "term": "Nashville Number System (NNS)",
+          "explanation": "Uses 1–7 Arabic numerals (major unmarked, minor marked '-' or 'm', slash bass written as scale degree like 1/3 for C/E) for instant key-independent studio charts.",
+          "citation": "[Vogl · Theory, p. 81]"
+        },
+        {
+          "term": "Spatial I–IV–V–vi Fretboard Geometry",
+          "explanation": "With I rooted on String 6 fret N: IV is at String 5 fret N, V is at String 5 fret N+2, vi is at String 6 fret N-3 (or Str 5 fret N+4), and ii is at String 5 fret N-3.",
+          "citation": "[Alexander · Practical, p. 20]"
+        }
+      ],
+      "audioExamples": [
+        {
+          "label": "Hear All 7 Harmonized Major-Scale Seventh Chords (Key of C)",
+          "caption": "Cmaj7 – Dm7 – Em7 – Fmaj7 – G7 – Am7 – Bm7b5 – Cmaj7.",
+          "playback": "sequence",
+          "midiGroups": [
+            [48, 52, 55, 59],
+            [50, 53, 57, 60],
+            [52, 55, 59, 62],
+            [53, 57, 60, 64],
+            [55, 59, 62, 65],
+            [57, 60, 64, 67],
+            [59, 62, 65, 69],
+            [60, 64, 67, 71]
+          ]
+        },
+        {
+          "label": "Hear Nashville Chart `1 – 5/7 – 6- – 4` Transposed from C Up to E",
+          "caption": "Identical harmonic relationships shifted cleanly up a major third to fit a higher vocal tessitura.",
+          "playback": "sequence",
+          "midiGroups": [
+            [48, 55, 64],
+            [47, 55, 62],
+            [45, 52, 60],
+            [41, 48, 57],
+            [52, 59, 68],
+            [51, 59, 66],
+            [49, 56, 64],
+            [45, 52, 61]
+          ]
+        }
+      ],
+      "visualTable": {
+        "title": "Harmonized Major Scale — Roman Numerals, Nashville Numbers & Fretboard Map",
+        "caption": "Complete diatonic reference across Triads, 7th Chords, NNS shorthand, and spatial location relative to Root on String 6.",
+        "columns": ["Degree", "Roman (Triad / 7th)", "Nashville Number", "Example in G Major", "Fret Offset from I on Str 6"],
+        "rows": [
+          ["1 (Tonic)", "I / Imaj7", "1 / 1Δ7", "G / Gmaj7", "Str 6, Fret N (Anchor)"],
+          ["2 (Supertonic)", "ii / iim7", "2- / 2-7", "Am / Am7", "Str 6, Fret N + 2"],
+          ["3 (Mediant)", "iii / iiim7", "3- / 3-7", "Bm / Bm7", "Str 5, Fret N - 1"],
+          ["4 (Subdominant)", "IV / IVmaj7", "4 / 4Δ7", "C / Cmaj7", "Str 5, Fret N (Directly above I)"],
+          ["5 (Dominant)", "V / V7", "5 / 57", "D / D7", "Str 5, Fret N + 2"],
+          ["6 (Submediant)", "vi / vim7", "6- / 6-7", "Em / Em7", "Str 6, Fret N - 3 (or Str 5, N+4)"],
+          ["7 (Leading Tone)", "vii° / viiø7", "7° / 7-7b5", "F#° / F#m7b5", "Str 6, Fret N - 1"]
+        ]
+      },
+      "bookFigures": [
+        {
+          "bookMatch": "Vogl · Theory",
+          "pdfPage": 84,
+          "citationLabel": "Vogl · Theory, Sec. 7, p. 81",
+          "caption": "Peter Vogl's Nashville Number System chart and key-transposition matrix for guitarists."
+        }
+      ],
+      "quiz": [
+        {
+          "id": "m3-c13-q1",
+          "question": "In a Nashville Number System studio chart in the key of `A Major`, what chord is indicated by the symbol `5/7`?",
+          "options": [
+            "E Major in 1st inversion with G# in the bass (`E/G#`, i.e., the 5 chord over the 7th scale degree)",
+            "E7#9",
+            "G Major over B",
+            "Em7"
+          ],
+          "correctIndex": 0,
+          "explanation": "In A Major, scale degree 5 is E Major and scale degree 7 is G#, so `5/7` means `E/G#`."
+        },
+        {
+          "id": "m3-c13-q2",
+          "question": "Which scale degree in a harmonized Major scale is the ONLY diatonic chord that naturally forms a Dominant 7th (`1–3–5–b7`) quality?",
+          "options": [
+            "Degree 1 (I)",
+            "Degree 4 (IV)",
+            "Degree 5 (V7)",
+            "Degree 2 (ii)"
+          ],
+          "correctIndex": 2,
+          "explanation": "I and IV form Major 7th (`maj7`) chords, whereas only V combines a major 3rd with a minor 7th (`V7`), giving it unique dominant pull toward I."
+        },
+        {
+          "id": "m3-c13-q3",
+          "question": "If `Bb Major` is your `IV` chord, what Major key are you in and what is the `vi` chord?",
+          "options": [
+            "Key of F Major; `vi` is D Minor",
+            "Key of Bb Major; `vi` is G Minor",
+            "Key of C Major; `vi` is A Minor",
+            "Key of Eb Major; `vi` is C Minor"
+          ],
+          "correctIndex": 0,
+          "explanation": "Bb is the 4th degree of F Major (`F–G–A–Bb–C–D–E`), whose 6th degree (`vi`) is D Minor."
+        }
+      ],
+      "guidedExercise": {
+        "title": "3-Key Instant Nashville Number Transposition Drill",
+        "sourceCitation": "[Vogl · Theory, Sec. 7, p. 83]",
+        "pdfPage": 86,
+        "setup": "Read strictly from the number chart `1 – 3- – 6- – 4 – 1/3 – 2-7 – 5` without writing letter names down.",
+        "steps": [
+          "Play `1 – 3- – 6- – 4` in G Major (`G – Bm – Em – C`), singing the top vocal note of a simple phrase.",
+          "Immediately transpose that exact Nashville chart up to Bb Major (`Bb – Dm – Gm – Eb`) using movable CAGED/shell grips around frets 5–8 to notice how your vocal timbre changes.",
+          "Transpose once more to E Major (`E – G#m – C#m – A`) and decide which of the three keys sits in your richest singing sweet spot."
+        ],
+        "preset": {
+          "key": "G",
+          "scaleId": "ionian",
+          "voicingA": { "root": "G", "templateId": "shell-maj7-6" },
+          "voicingB": { "root": "E", "templateId": "shell-min7-6" }
+        }
+      },
+      "application": {
+        "challenge": "Write a 4-bar Nashville Number progression (`e.g., 6-7 · 4Δ7 · 1/3 · 5`) and test it in two keys at least a minor third apart before recording the key that best serves your voice.",
+        "milestoneCue": "Record your chosen key in the Looper (R) and note the Nashville numbers in your Pin tag.",
+        "timeSignature": "4/4",
+        "recommendedBpm": 90,
+        "progression": [
+          { "chord": "Em7", "roman": "6-7 (vim7)", "beats": 4, "lyric": "" },
+          { "chord": "Cmaj7", "roman": "4Δ7 (IVmaj7)", "beats": 4, "lyric": "" },
+          { "chord": "G/B", "roman": "1/3 (I6)", "beats": 4, "lyric": "" },
+          { "chord": "D", "roman": "5 (V)", "beats": 4, "lyric": "" }
+        ]
+      }
+    },
+    "harmonizing-natural-harmonic-melodic-minor-scales": {
+      "conceptId": "harmonizing-natural-harmonic-melodic-minor-scales",
+      "theoryParagraphs": [
+        "Unlike Major harmony—which draws nearly all diatonic chords from one Ionian scale—**Minor-key songwriting is a composite harmonic ecosystem** blending chords from **Natural Minor (Aeolian)**, **Harmonic Minor**, and **Melodic Minor** simultaneously [Kolb · Theory, p. 49]! Understanding what each of the three minor scales contributes unlocks the dramatic harmonic richness of Radiohead, Muse, Portishead, and classic songwriting [Hutchinson · 21st-Century, p. 58].",
+        "**Natural Minor (`1–2–b3–4–5–b6–b7`)** supplies the moody rock/folk foundation: **`im7 – iiø7 – bIIImaj7 – ivm7 – vm7 – bVImaj7 – bVII7`** [Vogl · Theory, p. 62]. Notice that degree `5` in Natural Minor is a **minor dominant (`vm7`, e.g., `Em7` in A Minor)** lacking a half-step leading tone (`G` sits a whole step below `A`), yielding gentle, understated modal turnarounds (`Am – G – F – Em`) [Shipway · Complete, Vol. 3 Ch. 6].",
+        "Raising scale degree `b7 → 7` (`G → G#` in A Minor) creates **Harmonic Minor**, transforming bland `vm7` into a **searing Dominant `V7` (`E7`)** and `bVII` into **`vii°7` (`G#dim7`)** for urgent gravitational pull back to `im`—while also generating exotic `im(maj7)` and `bIIImaj7(#5)` colors [Harrison · CMT 1, p. 201]! Raising `b6 → 6` alongside `7` creates **Ascending Melodic Minor**, adding bright **`IV7`** (shared with Dorian) and `vim7b5` so descending bass lines like **`Am → Am(maj7)/G# → Am7/G → D/F# → Fmaj7 → E7`** glide chromatically across six chords!"
+      ],
+      "highlights": [
+        {
+          "term": "Composite Minor Key Palette",
+          "explanation": "Minor-key songs freely combine Aeolian's bVI and bVII with Harmonic Minor's V7/vii°7 and Melodic Minor's IV7 inside the very same progression.",
+          "citation": "[Kolb · Theory, p. 51]"
+        },
+        {
+          "term": "Why V7 Replaces vm7 at Cadences",
+          "explanation": "Raising b7 to natural 7 creates the leading tone (e.g., G# in E7 → Am) and forms a dominant tritone (G#–D) that pulls decisively home to A Minor.",
+          "citation": "[Vogl · Theory, p. 63]"
+        },
+        {
+          "term": "The Minor Line-Cliché (1 → 7 → b7 → 6 → b6)",
+          "explanation": "Walking one inner voice chromatically downward through A → G# (Harm. Min) → G (Nat. Min) → F# (Mel. Min) → F (Nat. Min) traverses all three minor scales in four bars.",
+          "citation": "[Kolb · Theory, p. 52]"
+        }
+      ],
+      "audioExamples": [
+        {
+          "label": "Compare Soft Aeolian `vm7 → im` vs. Urgent Harmonic Minor `V7 → im`",
+          "caption": "First hear Em7 → Am7 (G natural), then hear E7 → Am7 (G# leading tone).",
+          "playback": "sequence",
+          "midiGroups": [[52, 55, 59, 62], [45, 52, 57, 60], [52, 56, 59, 62], [45, 52, 57, 60]]
+        },
+        {
+          "label": "Hear Iconic Chromatic Minor Line-Cliché: Am → Am(maj7) → Am7 → Am6 → Fmaj7 → E7",
+          "caption": "One inner voice descends A → G# → G → F# → F → E across all three minor scales.",
+          "playback": "sequence",
+          "midiGroups": [
+            [45, 57, 60, 64],
+            [45, 56, 60, 64],
+            [45, 55, 60, 64],
+            [45, 54, 60, 64],
+            [41, 53, 57, 60],
+            [40, 52, 56, 59]
+          ]
+        }
+      ],
+      "visualTable": {
+        "title": "Composite Minor Harmony — Chords Across Natural, Harmonic & Melodic Minor (Key of A Minor)",
+        "caption": "How each minor scale alters degrees 6 and 7 to expand your songwriting chord vocabulary.",
+        "columns": ["Degree", "Natural Minor (b6, b7)", "Harmonic Minor (b6, 7)", "Melodic Minor (6, 7)", "Primary Songwriting Use"],
+        "rows": [
+          ["i", "Am7", "Am(maj7)", "Am(maj7) / Am6", "Tonic minor + spy/noir line-cliché color"],
+          ["ii", "Bm7b5 (iiø7)", "Bm7b5 (iiø7)", "Bm7", "Pre-dominant minor II–V–i anchor"],
+          ["bIII", "Cmaj7", "Cmaj7(#5)", "Cmaj7(#5)", "Relative-major emotional lift"],
+          ["iv / IV", "Dm7", "Dm7", "D7 (IV7)", "Dark subdominant (Dm7) vs. Dorian/soul lift (D7)"],
+          ["v / V", "Em7 (soft v)", "E7 / E7b9 (strong V7)", "E7", "Modal understatement (Em7) vs. strong cadence (E7)"],
+          ["bVI / vi", "Fmaj7", "Fmaj7", "F#m7b5", "Epic rock deceptive arrival (Fmaj7)"],
+          ["bVII / vii", "G7 (subtonic)", "G#dim7 (vii°7)", "G#m7b5", "Anthemic bVII step vs. urgent leading-tone dim7"]
+        ]
+      },
+      "bookFigures": [
+        {
+          "bookMatch": "Kolb · Theory",
+          "pdfPage": 51,
+          "citationLabel": "Kolb · Theory, Ch. 8, p. 49",
+          "caption": "Harmonized Natural, Harmonic, and Melodic Minor chord tables in Tom Kolb's Chapter 8."
+        }
+      ],
+      "quiz": [
+        {
+          "id": "m3-c14-q1",
+          "question": "In an A Minor progression `Am – F – Dm7 – E7`, where does the `E7` chord come from?",
+          "options": [
+            "A Natural Minor (Aeolian)",
+            "A Harmonic Minor (or Melodic Minor), which raises G → G# to create a Major/Dominant V7 chord with a half-step leading tone to A",
+            "C Pentatonic",
+            "A Locrian"
+          ],
+          "correctIndex": 1,
+          "explanation": "A Natural Minor contains G natural (yielding Em7); raising the 7th degree to G# via Harmonic Minor turns v into V7 (E7)."
+        },
+        {
+          "id": "m3-c14-q2",
+          "question": "What is the standard diatonic `ii` chord in a minor-key `ii – V – i` progression (e.g., in C Minor before `G7 → Cm7`)?",
+          "options": [
+            "Dmaj7",
+            "Dm7b5 (`iiø7`, half-diminished, containing the b6 Ab of C Minor)",
+            "D7#9",
+            "Dbmaj7"
+          ],
+          "correctIndex": 1,
+          "explanation": "Both Natural and Harmonic Minor build a half-diminished chord on degree 2 (`iiø7` = Dm7b5: D–F–Ab–C)."
+        },
+        {
+          "id": "m3-c14-q3",
+          "question": "Why does the progression `Am → D7` (or `Am → Am6`) draw from Melodic Minor / Dorian rather than Natural or Harmonic Minor?",
+          "options": [
+            "Because D7 and Am6 contain `F#` (the raised natural 6th degree of A), replacing the `F` natural (`b6`) of Aeolian and Harmonic Minor",
+            "Because D7 contains G#",
+            "Because Am has no 3rd",
+            "Because F# is the flat-2 of A"
+          ],
+          "correctIndex": 0,
+          "explanation": "In A Minor, b6 is F natural; raising it to F# (natural 6) transforms ivm7 (Dm7) into IV7 (D7) and adds Am6."
+        }
+      ],
+      "guidedExercise": {
+        "title": "Minor Line-Cliché & Composite Minor Cadence Workout",
+        "sourceCitation": "[Kolb · Theory, Ch. 8, p. 51]",
+        "pdfPage": 53,
+        "setup": "Fingerpick or hybrid-pick Strings 4–3–2–1 in A Minor at 74 BPM.",
+        "steps": [
+          "Play the 4-bar String-4 chromatic descent on A Minor: `Am` (`x–0–7–5–5–5`) → `Am(maj7)` (`x–0–6–5–5–5`) → `Am7` (`x–0–5–5–5–5`) → `Am6` (`x–0–4–5–5–5`).",
+          "Continue smoothly into `Fmaj7` (`1–x–3–2–1–0` or `x–x–3–5–5–5`) → `Bm7b5` (`x–2–3–2–3–x`) → `E7b9` (`0–2–0–1–3–1` or `x–7–6–7–6–x`) → `Amadd9` (`x–0–7–5–0–0`).",
+          "Compare substituting `G#dim7` (`4–x–3–4–3–x`) in place of `E7` before landing on `Am`."
+        ],
+        "preset": {
+          "key": "A",
+          "scaleId": "harmonic_minor",
+          "voicingA": { "root": "A", "templateId": "shell-min7-6" },
+          "voicingB": { "root": "E", "templateId": "shell-dom7-5" }
+        }
+      },
+      "application": {
+        "challenge": "Compose a dramatic 4-bar art-rock verse combining Aeolian's `bVI` (`Fmaj7`) or `bVII` (`G`) with Harmonic Minor's `V7` (`E7`) or a line-cliché descent.",
+        "milestoneCue": "Loop at 78 BPM, record your minor progression in the Looper (R), and Pin to Song Vault.",
+        "timeSignature": "4/4",
+        "recommendedBpm": 78,
+        "progression": [
+          { "chord": "Am", "roman": "i", "beats": 4, "lyric": "" },
+          { "chord": "G6", "roman": "bVII6 (Aeolian)", "beats": 4, "lyric": "" },
+          { "chord": "Fmaj7", "roman": "bVImaj7", "beats": 4, "lyric": "" },
+          { "chord": "E7", "roman": "V7 (Harm. Minor)", "beats": 4, "lyric": "" }
+        ]
+      }
+    },
+    "harmonic-function-chord-families-tonic-subdominant-dominant": {
+      "conceptId": "harmonic-function-chord-families-tonic-subdominant-dominant",
+      "theoryParagraphs": [
+        "Every diatonic chord belongs to one of **three gravitational harmonic families** based on the scale degrees it contains and how much forward motion it generates [Kolb · Theory, p. 88]: **1) Tonic Family (`I, iii, vi`)** represents home, rest, and stability; **2) Subdominant / Pre-Dominant Family (`IV, ii`)** creates gentle departure and journey away from home; and **3) Dominant Family (`V, vii°`)** creates acute unstable tension demanding resolution [Hutchinson · 21st-Century, p. 86].",
+        "Why do chords inside the same family substitute effortlessly for one another? **Shared common tones** [Vogl · Theory, p. 71]! In C Major, `Cmaj7` (`C–E–G–B`), `Am7` (`A–C–E–G`), and `Em7` (`E–G–B–D`) each share **three out of four pitches** with `I`; `Fmaj7` (`F–A–C–E`) and `Dm7` (`D–F–A–C`) share three pitches (`F–A–C`, avoiding the leading tone `B` while featuring scale degree `4`); and `G7` (`G–B–D–F`) and `Bm7b5` (`B–D–F–A`) share the unstable **`B–F` tritone** [Kolb · Theory, p. 89]!",
+        "Modern rock, pop, and modal songwriting add a crucial fourth functional actor: the **Subtonic `bVII` chord** (`Bb` in C Major, or `G` in A Minor) [Hutchinson · 21st-Century, p. 97]. Unlike `V7`, `bVII` contains no sharp leading tone, allowing rock cadences like **`bVII → IV → I`** (*double-plagal*) or **`bVI → bVII → I`** (*Mario / anthemic Aeolian cadence*) to return home with swagger and warmth rather than classical V→I formality [George · Color Theory, p. 11]."
+      ],
+      "highlights": [
+        {
+          "term": "Tonic → Subdominant → Dominant → Tonic Cycle",
+          "explanation": "Classical and pop progressions breathe along the arc Home (I/vi) → Departure (IV/ii) → Tension (V/vii°) → Arrival (I/vi).",
+          "citation": "[Hutchinson · 21st-Century, p. 88]"
+        },
+        {
+          "term": "3-of-4 Shared Pitch Rule Within Families",
+          "explanation": "Chords a diatonic third apart (I & vi, I & iii, IV & ii, V7 & viiø7) share 75% of their seventh-chord pitches, making them natural functional stand-ins.",
+          "citation": "[Kolb · Theory, p. 88]"
+        },
+        {
+          "term": "Rock Subtonic Function (bVII → IV → I & bVI → bVII → I)",
+          "explanation": "In rock and art-pop, bVII acts either as a Mixolydian dominant substitute resolving directly to I or stepping down through IV into I.",
+          "citation": "[Hutchinson · 21st-Century, p. 99]"
+        }
+      ],
+      "audioExamples": [
+        {
+          "label": "Hear Classic Functional Arc: Imaj7 → IVmaj7 → iim7 → V7 → Imaj7",
+          "caption": "Tonic rest → Subdominant departure → Dominant tension → Tonic arrival.",
+          "playback": "sequence",
+          "midiGroups": [
+            [48, 52, 55, 59],
+            [41, 53, 57, 60],
+            [50, 53, 57, 60],
+            [43, 53, 59, 62],
+            [48, 52, 55, 60]
+          ]
+        },
+        {
+          "label": "Hear Double-Plagal Rock Cadence: Bb (bVII) → F (IV) → C (I)",
+          "caption": "Warm descending-fourth rock arrival without a leading-tone V7.",
+          "playback": "sequence",
+          "midiGroups": [[46, 53, 58, 62], [41, 53, 57, 60], [48, 55, 60, 64]]
+        }
+      ],
+      "visualTable": {
+        "title": "The Three Diatonic Chord Families + Rock Subtonic Role",
+        "caption": "Member chords, defining scale degrees, emotional gravity, and common progression paths.",
+        "columns": ["Functional Family", "Member Chords", "Defining Scale Degrees", "Gravitational Pull", "Example Substitutions (in C)"],
+        "rows": [
+          ["Tonic (Home)", "I, vi, iii", "Contains 1 & 3 (or 3 & 5); no 4", "Stable point of rest", "Swap Cmaj7 ↔ Am7 or Em7"],
+          ["Subdominant (Departure)", "IV, ii", "Contains 4 (F), no 7 (B)", "Moves away from I toward V (or plagal → I)", "Swap Fmaj7 ↔ Dm7"],
+          ["Dominant (Tension)", "V7, vii° / viiø7", "Contains 7 + 4 tritone (B & F)", "Strong resolution into I or deceptive vi", "Swap G7 ↔ Bm7b5"],
+          ["Rock Subtonic", "bVII", "Contains b7, 2, 4 (Bb–D–F)", "Earthy Mixolydian/Aeolian lift into I or IV", "Bb → F → C or Ab → Bb → C"]
+        ]
+      },
+      "bookFigures": [
+        {
+          "bookMatch": "Hutchinson · 21st-Century",
+          "pdfPage": 98,
+          "citationLabel": "Hutchinson · 21st-Century, Ch. 9, p. 88",
+          "caption": "Harmonic function flowchart mapping Tonic, Pre-Dominant, and Dominant progressions."
+        }
+      ],
+      "quiz": [
+        {
+          "id": "m3-c15-q1",
+          "question": "If your verse loop `C – F – G – C` (`I – IV – V – I`) feels too predictable, which chord belongs to the Subdominant family and can directly replace `F` (`IV`) while keeping three of four seventh-chord notes intact?",
+          "options": [
+            "Dm7 (`ii7`, sharing F–A–C with Fmaj7)",
+            "G7 (`V7`)",
+            "Em7 (`iii7`)",
+            "F#dim7"
+          ],
+          "correctIndex": 0,
+          "explanation": "ii7 (Dm7: D–F–A–C) and IVmaj7 (Fmaj7: F–A–C–E) share F–A–C and both carry Subdominant/Pre-Dominant function."
+        },
+        {
+          "id": "m3-c15-q2",
+          "question": "Which scale-degree pair forms the unstable tritone inside Dominant-family chords (`V7` and `viiø7`) that pulls strongly toward Tonic?",
+          "options": [
+            "Scale degrees 1 and 5",
+            "Scale degrees 7 (leading tone) and 4",
+            "Scale degrees 2 and 6",
+            "Scale degrees 1 and 3"
+          ],
+          "correctIndex": 1,
+          "explanation": "In C Major, B (7) and F (4) sit 6 semitones (a tritone) apart inside both G7 and Bm7b5, resolving inward to C (1) and E (3)."
+        },
+        {
+          "id": "m3-c15-q3",
+          "question": "In the classic rock progression `C – Bb – F – C` (`I – bVII – IV – I`), how is the return to tonic achieved?",
+          "options": [
+            "Through an Authentic V7 → I cadence",
+            "Through a Double-Plagal cadence (`bVII → IV → I`), descending twice by a perfect fourth without using a leading tone",
+            "Through a 12-tone row",
+            "Through a Secondary Dominant V7/vi"
+          ],
+          "correctIndex": 1,
+          "explanation": "Bb is the IV of F, and F is the IV of C—creating two consecutive plagal fourth-descents back home to C."
+        }
+      ],
+      "guidedExercise": {
+        "title": "Family Stand-In Reharmonization Over a Constant Vocal Melody",
+        "sourceCitation": "[Kolb · Theory, Ch. 13, p. 88]",
+        "pdfPage": 90,
+        "setup": "Sing or hum a simple 4-bar melody (e.g., whole notes `E – F – D – C`) while swapping functional family members underneath.",
+        "steps": [
+          "Play Pass 1 with primary chords: `Cmaj7` (`I`) → `Fmaj7` (`IV`) → `G7` (`V7`) → `Cmaj7` (`I`) while humming `E – F – D – C`.",
+          "Play Pass 2 swapping every chord for a family partner: `Am7` (`vi`, Tonic) → `Dm7` (`ii`, Subdominant) → `Bm7b5` (`viiø7`, Dominant) → `Em7` (`iii`, Tonic).",
+          "Play Pass 3 mixing families + rock subtonic: `Cmaj7` → `Bbadd9` (`bVII`) → `Fmaj7` (`IV`) → `Cmaj7`."
+        ],
+        "preset": {
+          "key": "C",
+          "scaleId": "mixolydian",
+          "voicingA": { "root": "C", "templateId": "shell-maj7-6" },
+          "voicingB": { "root": "A", "templateId": "shell-min7-6" }
+        }
+      },
+      "application": {
+        "challenge": "Take a 4-bar `I – IV – V – I` loop in Version A, then create a Version B chorus/turnaround by substituting `vi` or `iii` for `I` and `ii` (or `bVII`) for `IV`/`V`.",
+        "milestoneCue": "Record the 8-bar A+B functional variation into the Looper (R) and Pin to Song Vault.",
+        "timeSignature": "4/4",
+        "recommendedBpm": 94,
+        "progression": [
+          { "chord": "Cmaj7", "roman": "Imaj7 (Tonic)", "beats": 4, "lyric": "" },
+          { "chord": "Dm7", "roman": "iim7 (Subdom)", "beats": 4, "lyric": "" },
+          { "chord": "G7", "roman": "V7 (Dominant)", "beats": 4, "lyric": "" },
+          { "chord": "Am7", "roman": "vim7 (Tonic Twist)", "beats": 4, "lyric": "" }
+        ]
+      }
+    }
+  }
+}

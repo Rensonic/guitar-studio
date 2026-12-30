@@ -1,0 +1,818 @@
+{
+  "moduleId": "advanced-harmony-reharmonization-modulation",
+  "schemaVersion": "2.0.0",
+  "lessons": {
+    "diatonic-chord-family-substitution-stand-in-chords": {
+      "conceptId": "diatonic-chord-family-substitution-stand-in-chords",
+      "theoryParagraphs": [
+        "**Diatonic Chord-Family Substitution** refreshes any familiar chord progression without leaving the home key by swapping a primary chord (`I`, `IV`, or `V`) for a **'Stand-In' partner from the exact same functional family** [Kolb · Theory, p. 88]. Because family partners share **two out of three triad notes (and three out of four seventh-chord notes)**, your existing vocal melody continues to fit effortlessly while the emotional lighting shifts beneath it!",
+        "Review the three diatonic swap pools in any Major key (e.g., C Major) [Kolb · Theory, p. 89]: **Tonic Stand-Ins (`Cmaj7 ↔ Am7 ↔ Em7`)** replace bright certainty with reflective minor (`vi7`) or dreamy mediant (`iii7`) calm; **Subdominant Stand-Ins (`Fmaj7 ↔ Dm7`)** trade open folk warmth (`IV`) for soulful urban forward motion (`ii7`); and **Dominant Stand-Ins (`G7 ↔ Bm7b5`)** trade bold root-fifth drive (`V7`) for delicate half-diminished poignancy (`viiø7`).",
+        "An even sleeker guitar arranging move is **Splitting One Bar Across Two Family Partners** (*harmonic elaboration*): instead of holding `Cmaj7` for `4` full beats, play **`Cmaj7` (`2` beats) → `Am7` (`2` beats)**, followed by **`Fmaj7` (`2` beats) → `Dm7` (`2` beats)**—creating graceful descending-third bass motion while preserving the exact functional skeleton of `I → IV` [Shipway · Complete, Vol. 3 Ch. 4]!"
+      ],
+      "highlights": [
+        {
+          "term": "75% Shared-Pitch Safety Net",
+          "explanation": "Cmaj7 (C–E–G–B) and Em7 (E–G–B–D) share E–G–B; Fmaj7 (F–A–C–E) and Dm7 (D–F–A–C) share F–A–C—guaranteeing zero vocal-melody collisions.",
+          "citation": "[Kolb · Theory, p. 88]"
+        },
+        {
+          "term": "iiim7 for Imaj7 (The Mediant Substitute)",
+          "explanation": "Swapping I for iii7 on Verse 2 or mid-Chorus (e.g., Fmaj7 → G6 → Em7 instead of C!) prevents premature closure and keeps the lyric floating.",
+          "citation": "[Kolb · Theory, p. 89]"
+        },
+        {
+          "term": "Intra-Family Bar Splitting (I → vi | IV → ii)",
+          "explanation": "Dividing a 4-beat functional slot into 2 beats of the primary chord + 2 beats of its relative minor partner adds rich bass motion without harmonic clutter.",
+          "citation": "[Harrison · CMT 2, p. 65]"
+        }
+      ],
+      "audioExamples": [
+        {
+          "label": "Compare Plain `C – F – G7 – C` vs. Stand-In Reharmonization `Em7 – Dm9 – G13 – Am9`",
+          "caption": "Identical Tonic → Subdominant → Dominant → Tonic functional cycle—transformed into sophisticated art-pop!",
+          "playback": "sequence",
+          "midiGroups": [
+            [48, 55, 64], [41, 53, 57], [43, 53, 59], [48, 55, 60],
+            [40, 52, 59, 62], [50, 53, 60, 64], [43, 53, 59, 64], [45, 52, 60, 67]
+          ]
+        },
+        {
+          "label": "Hear Intra-Family Bar Split: `Cmaj7 (2) → Am7 (2) | Fmaj7 (2) → Dm7 (2)`",
+          "caption": "Smooth third-related bass walk carrying a single steady harmony per bar.",
+          "playback": "sequence",
+          "midiGroups": [
+            [48, 52, 55, 59],
+            [45, 52, 55, 60],
+            [41, 52, 57, 60],
+            [50, 53, 57, 60]
+          ]
+        }
+      ],
+      "visualTable": {
+        "title": "Diatonic Stand-In Substitution Dictionary (Key of C Major)",
+        "caption": "Primary chords, exact shared pitches, and when to deploy each diatonic stand-in.",
+        "columns": ["Primary Chord", "Stand-In Substitute", "Shared 7th-Chord Notes", "Mood Shift Produced", "Best Deployment Spot"],
+        "rows": [
+          ["Cmaj7 (Imaj7)", "Am7 (vim7)", "C – E – G (3 of 4)", "Bright home → warm introspection", "Chorus 2 start or deceptive Bar 4"],
+          ["Cmaj7 (Imaj7)", "Em7 (iiim7)", "E – G – B (3 of 4)", "Grounded tonic → weightless float", "Mid-phrase (`IV → V → iii7 → vi7`)"],
+          ["Fmaj7 (IVmaj7)", "Dm7 (iim7)", "F – A – C (3 of 4)", "Folk openness → smooth II–V pull", "Pre-cadential bar before V7"],
+          ["G7 (V7)", "Bm7b5 (viiø7)", "B – D – F (tritone!)", "Bold dominant → fragile tension", "Passing chord to `E7 → Am` or gentle `I6`"]
+        ]
+      },
+      "bookFigures": [
+        {
+          "bookMatch": "Kolb · Theory",
+          "pdfPage": 90,
+          "citationLabel": "Kolb · Theory, Ch. 13, p. 88",
+          "caption": "Tom Kolb's Chord Substitution chapter mapping Tonic, Subdominant, and Dominant stand-in replacements."
+        }
+      ],
+      "quiz": [
+        {
+          "id": "m8-c1-q1",
+          "question": "In the progression `Fmaj7 → G7 → Cmaj7`, replacing `Cmaj7` (`I`) with `Em7` (`iii7`) creates the progression `Fmaj7 → G7 → Em7 → Am7`. Why does `Em7` work so smoothly as a Tonic stand-in?",
+          "options": [
+            "Because Em7 is a dominant chord",
+            "Em7 (`E–G–B–D`) shares three of four notes (`E–G–B`) with `Cmaj7`, satisfying tonic harmony gently without stopping forward momentum into `Am7`",
+            "Because Em7 contains F#",
+            "Because Em7 has no 3rd"
+          ],
+          "correctIndex": 1,
+          "explanation": "Sharing E–G–B lets iii7 stand in for Imaj7 with a lighter, yearning bass note (3rd in bass) that flows naturally down a fifth into vi7 (Am7)."
+        },
+        {
+          "id": "m8-c1-q2",
+          "question": "Which chord is the primary diatonic Subdominant stand-in for `IVmaj7` (`Bbmaj7` in the key of F Major)?",
+          "options": [
+            "`Gm7` (`iim7`, sharing Bb–D–F)",
+            "`C7` (`V7`)",
+            "`Am7` (`iiim7`)",
+            "`Fmaj7` (`Imaj7`)"
+          ],
+          "correctIndex": 0,
+          "explanation": "In F Major, IVmaj7 is Bbmaj7 (Bb–D–F–A) and iim7 is Gm7 (G–Bb–D–F), sharing three of four tones in the Subdominant family."
+        },
+        {
+          "id": "m8-c1-q3",
+          "question": "When splitting a 1-bar Tonic slot across two family partners (`I → vi`), why is moving **from strong primary `I` to softer `vi` (`C → Am`)** usually smoother than `vi → I` inside a descending bass phrase?",
+          "options": [
+            "Stepping the bass downward (`C → A`, or via passing `C → G/B → Am`) carries natural gravitational momentum toward Subdominant `F` or `Dm7` in the next bar",
+            "vi → I is illegal in music theory",
+            "Am has more sharps than C",
+            "Guitarists cannot play Am on Beat 1"
+          ],
+          "correctIndex": 0,
+          "explanation": "I → vi → IV → V (or I → vi → ii → V) steps steadily downward by thirds into the Subdominant/Dominant cadence."
+        }
+      ],
+      "guidedExercise": {
+        "title": "Verse-1 to Verse-2 Stand-In Reharmonization Drill",
+        "sourceCitation": "[Kolb · Theory, Ch. 13, p. 89]",
+        "pdfPage": 91,
+        "setup": "Play in G Major at 84 BPM while humming a constant melody (`B – A – G – F# – G`).",
+        "steps": [
+          "**Verse 1 (Primary Chords):** Play `Gmaj7` (`3–x–4–4–3–x`) → `Cmaj7` (`x–3–2–0–0–0`) → `D7` (`x–5–4–5–3–x`) → `Gmaj7`.",
+          "**Verse 2 (Full Stand-In Swap):** Play `Bm7` (`iii7`: `7–x–7–7–7–x`) → `Am9` (`ii9`: `5–x–5–5–5–7`) → `D13` (`V13`) → `Em9` (`vi9`: `0–2–2–0–3–2`) while humming the EXACT same melody!",
+          "**Chorus Lift (`IV → V → iii7 → vi7`):** Play `Cmaj7 (2 beats) → D6 (2 beats) → Bm7 (2 beats) → Em7 (2 beats)`!"
+        ],
+        "preset": {
+          "key": "G",
+          "scaleId": "ionian",
+          "voicingA": { "root": "G", "templateId": "shell-maj7-6" },
+          "voicingB": { "root": "E", "templateId": "shell-min7-6" }
+        }
+      },
+      "application": {
+        "challenge": "Craft a refined 4-bar art-pop loop using the classic **`IVmaj7 → V7 → iiim7 → vim7`** mediant stand-in chain (using `2` or `4` beats per chord).",
+        "milestoneCue": "Record your stand-in progression in the Looper (R), layer a 3-note guitar melody on top, and Pin to Song Vault.",
+        "timeSignature": "4/4",
+        "recommendedBpm": 86,
+        "progression": [
+          { "chord": "Fmaj7", "roman": "IVmaj7", "beats": 4, "lyric": "" },
+          { "chord": "G13", "roman": "V13", "beats": 4, "lyric": "" },
+          { "chord": "Em7", "roman": "iiim7 (Tonic Stand-In!)", "beats": 4, "lyric": "" },
+          { "chord": "Am9", "roman": "vim9 (Tonic Family)", "beats": 4, "lyric": "" }
+        ]
+      }
+    },
+    "ii-v-i-progressions-plural-substitutes-tritone-substitution-bii7": {
+      "conceptId": "ii-v-i-progressions-plural-substitutes-tritone-substitution-bii7",
+      "theoryParagraphs": [
+        "The **`II – V – I` turnaround** (`Dm7 – G7 – Cmaj7` in Major; `Dm7b5 – G7b9 – Cm7` in Minor) is the universal cadential workhorse of jazz, Neo-Soul, Steely Dan, John Mayer, and sophisticated pop because it unites **all three functional families** (`Subdominant → Dominant → Tonic`) along **two consecutive Circle-of-Fifths steps** [Harrison · CMT 2, p. 51]!",
+        "Once `II – V – I` is in your hands, **Tritone Substitution (`bII7` replacing `V7`)** unlocks one of the silkiest chromatic bass lines on the guitar [Kolb · Theory, p. 91]! Why can **`Db7`** replace **`G7`** resolving to `Cmaj7`? Look at their guide tones: `G7` has `3rd = B` and `b7 = F`; `Db7` (rooted a tritone / `6` frets away from `G`!) has `b7 = Cb (enharmonic B!)` and `3rd = F`—**they share the exact same unstable `B–F` tritone with roles swapped** [Vincent · Three-Note Voicings, PDF p. 131]! Replacing `G7` with `Db7` turns the jumping `D → G → C` root motion into a velvety **chromatic half-step bass slide: `Dm7 → Db7 → Cmaj7`** (`Fret 5 → Fret 4 → Fret 3` on String 5)!",
+        "Mark Harrison expands this further with **Plural Substitutes**: instead of replacing `V7` with just `bII7`, you can insert an entire **tritone-substituted `ii – V` pair** (`Abm7 – Db7 → Cmaj7`) or precede any dominant with its own related `ii7` chord (*backcycling*) to craft effortless, chromatic bridge turnarounds [Harrison · CMT 2, p. 141]!"
+      ],
+      "highlights": [
+        {
+          "term": "Shared-Tritone Equivalence (V7 ↔ bII7)",
+          "explanation": "Two Dominant 7th chords whose roots lie a tritone (6 semitones) apart share identical 3rd and b7 pitches (reversed), making them 100% interchangeable dominant resolvers.",
+          "citation": "[Kolb · Theory, p. 91]"
+        },
+        {
+          "term": "Fret 5 → Fret 4 → Fret 3 Chromatic Slide",
+          "explanation": "In C Major on String 5, Dm9 (fret 5) → Db9/#11 (fret 4) → Cmaj9 (fret 3) glides chromatically down three adjacent frets!",
+          "citation": "[Vincent · Three-Note Voicings, PDF p. 132]"
+        },
+        {
+          "term": "Plural Substitution (Interpolated ii–V)",
+          "explanation": "Expanding a single bII7 tritone sub into its own two-chord ii–V pair (e.g., Dm7 – G7 → Abm7 – Db7 → Cmaj7) creates sleek modern reharmonization.",
+          "citation": "[Harrison · CMT 2, p. 141]"
+        }
+      ],
+      "audioExamples": [
+        {
+          "label": "Compare Standard `Dm9 → G13 → Cmaj9` vs. Tritone Sub `Dm9 → Db9(#11) → Cmaj9`!",
+          "caption": "Hear how Db9 glides down by a single half-step into Cmaj9 while preserving the exact B–F guide-tone tritone!",
+          "playback": "sequence",
+          "midiGroups": [
+            [50, 53, 60, 64], [43, 53, 59, 64], [48, 52, 59, 62],
+            [50, 53, 60, 64], [49, 53, 59, 63], [48, 52, 59, 62]
+          ]
+        },
+        {
+          "label": "Hear Plural Substitute Chain: `Em7 → Eb7 → Dm7 → Db7 → Cmaj9`",
+          "caption": "Replacing both A7 (V7/ii) and G7 (V7) with tritone subs creates a 5-fret continuous chromatic slide (7→6→5→4→3)!",
+          "playback": "sequence",
+          "midiGroups": [
+            [52, 55, 62, 66],
+            [51, 55, 61, 65],
+            [50, 53, 60, 64],
+            [49, 53, 59, 63],
+            [48, 52, 59, 62]
+          ]
+        }
+      ],
+      "visualTable": {
+        "title": "II–V–I & Tritone-Substitution Guitar Blueprint (Key of C)",
+        "caption": "Shared guide tones, chromatic String-5 coordinates, and plural extensions.",
+        "columns": ["Cadence Variant", "Chord Sequence", "Bass Motion (Str 5 Frets)", "Guide Tones on Str 4 & 3", "Sonic Signature"],
+        "rows": [
+          ["Diatonic Major II–V–I", "Dm9 → G13 → Cmaj9", "5 → (Str6: 3) → 3", "(3,5) → (3,4) → (2,4)", "Warm, open classic soul/jazz"],
+          ["Tritone Sub (bII7)", "Dm9 → Db9 → Cmaj9", "Fret 5 → Fret 4 → Fret 3!", "(3,5) → (3,4) → (2,4) [IDENTICAL!]", "Silky half-step bass glide"],
+          ["Chromatic 5-Chord Walk", "Em7 → Eb9 → Dm9 → Db9 → Cmaj9", "7 → 6 → 5 → 4 → 3!", "Continuous 1-fret guide-tone drop", "John Mayer / Neo-Soul turnaround"],
+          ["Minor II–V–i + bII7", "Dm7b5 → Db7(#11) → Cm9", "Fret 5 → Fret 4 → Fret 3", "Phrygian-feeling bII → i slide", "Dark cinematic minor resolution"]
+        ]
+      },
+      "bookFigures": [
+        {
+          "bookMatch": "Kolb · Theory",
+          "pdfPage": 93,
+          "citationLabel": "Kolb · Theory, Ch. 13, p. 91",
+          "caption": "Tritone substitution diagram demonstrating identical B–F guide tones shared by G7 and Db7."
+        },
+        {
+          "bookMatch": "Vincent · Three-Note Voicings",
+          "pdfPage": 136,
+          "citationLabel": "Vincent · Three-Note Voicings, Ch. 7, PDF p. 136",
+          "caption": "3-note shell voicings cycling smoothly through tritone-substituted dominant chains."
+        }
+      ],
+      "quiz": [
+        {
+          "id": "m8-c2-q1",
+          "question": "In the key of `A Major`, the standard `V7` chord is `E7` (`E–G#–B–D`). Which chord is its **Tritone Substitute (`bII7`)** resolving down one half-step into `Amaj7`?",
+          "options": [
+            "`Bb7` (`Bb–D–F–Ab`, sharing the exact `D` and `Ab/G#` tritone with `E7`!)",
+            "`F#m7`",
+            "`Dmaj7`",
+            "`B7`"
+          ],
+          "correctIndex": 0,
+          "explanation": "A tritone (6 semitones) away from E is Bb (one half-step above target A): Bb7 has 3rd = D and b7 = Ab (G#), matching E7's tritone 100%!"
+        },
+        {
+          "id": "m8-c2-q2",
+          "question": "Look at the 3-note shell of `G7` rooted on String 6 (`3–x–3–4–x–x`: `G–F–B`) and the 3-note shell of `Db7` rooted on String 5 (`x–4–3–4–x–x`: `Db–F–Cb`). What do you notice about Strings 4 and 3?",
+          "options": [
+            "Strings 4 and 3 stay on the **exact same frets (`3` and `4`)**—only the bass root moves from `G` to `Db`!",
+            "Every finger jumps 6 frets",
+            "Strings 4 and 3 are muted",
+            "They share zero frets"
+          ],
+          "correctIndex": 0,
+          "explanation": "On guitar, Str-6 G7 (`3–x–3–4`) and Str-5 Db7 (`x–4–3–4`) hold the exact same F (fret 3) and B/Cb (fret 4) on Strings 4 & 3!"
+        },
+        {
+          "id": "m8-c2-q3",
+          "question": "Which scale naturally fits a Tritone-Substituted `bII7` chord (like `Db9#11` resolving to `Cmaj7`) because all its upper tensions (`Eb=9, G=#11, Bb=13`) come straight from C's altered dominant pool?",
+          "options": [
+            "Db Lydian Dominant (4th mode of Ab Melodic Minor: `1–2–3–#4–5–6–b7`)",
+            "C Minor Pentatonic only",
+            "Db Locrian",
+            "G Major Pentatonic"
+          ],
+          "correctIndex": 0,
+          "explanation": "Db Lydian Dominant (`Db–Eb–F–G–Ab–Bb–Cb`) contains zero avoid notes and shares the exact same 7 pitches as G Altered (`7th` mode of Ab Melodic Minor)!"
+        }
+      ],
+      "guidedExercise": {
+        "title": "The 5-Fret Chromatic Neo-Soul Turnaround (`Frets 7 → 6 → 5 → 4 → 3`)",
+        "sourceCitation": "[Vincent · Three-Note Voicings, Ch. 1, PDF p. 13]",
+        "pdfPage": 13,
+        "setup": "All five chords root sequentially down String 5 from Fret 7 to Fret 3 at 80 BPM!",
+        "steps": [
+          "Play standard `Dm9` (`x–5–3–5–5–x`) → `G13` (`3–x–3–4–5–x`) → `Cmaj9` (`x–3–2–4–3–x`).",
+          "Now swap `G13` for **`Db9` (`x–4–3–4–4–x`)** (or **`Db7#11`: `x–4–3–4–2–x`**): play `Dm9` (`x–5–3–5–5–x`) → `Db9` (`x–4–3–4–4–x`) → `Cmaj9` (`x–3–2–4–3–x`), savoring the `D → Db → C` bass slide!",
+          "Extend to the full 5-fret chain (`iii7 → bIII9 → ii9 → bII9 → Imaj9`): `Em9` (`x–7–5–7–7–x`) → `Eb9` (`x–6–5–6–6–x`) → `Dm9` (`x–5–3–5–5–x`) → `Db9` (`x–4–3–4–4–x`) → `Cmaj9` (`x–3–2–4–3–x`)!"
+        ],
+        "preset": {
+          "key": "C",
+          "scaleId": "lydian_dominant",
+          "voicingA": { "root": "D", "templateId": "shell-min7-6" },
+          "voicingB": { "root": "C#", "templateId": "shell-dom7-5" }
+        }
+      },
+      "application": {
+        "challenge": "Use `2 Beats` each on `Em7 → Eb9 → Dm9 → Db9` resolving onto a full 2-bar `Cmaj9` (`8 Beats`) in the Application loop below to craft a silky John Mayer / Neo-Soul turnaround!",
+        "milestoneCue": "Record the chromatic tritone-sub turnaround into the Looper (R) and Pin to Song Vault.",
+        "timeSignature": "4/4",
+        "recommendedBpm": 80,
+        "progression": [
+          { "chord": "Em7", "roman": "iii7", "beats": 2, "lyric": "" },
+          { "chord": "Eb9", "roman": "bIII9 (sub V/ii)", "beats": 2, "lyric": "" },
+          { "chord": "Dm9", "roman": "ii9", "beats": 2, "lyric": "" },
+          { "chord": "Db9", "roman": "bII9 (Tritone Sub!)", "beats": 2, "lyric": "" },
+          { "chord": "Cmaj9", "roman": "Imaj9", "beats": 8, "lyric": "" }
+        ]
+      }
+    },
+    "modal-interchange-mode-mixture-borrowed-chords-picardy-third": {
+      "conceptId": "modal-interchange-mode-mixture-borrowed-chords-picardy-third",
+      "theoryParagraphs": [
+        "**Modal Interchange** (also called **Mode Mixture**) enriches a Major-key song by **borrowing chords from the parallel minor key** sharing the exact same tonic root (e.g., borrowing chords from **C Aeolian** while writing in **C Major**)—without ever changing tonal center [Hutchinson · 21st-Century, p. 245]! Because `C` remains indisputably home, dipping into parallel minor adds instant bittersweet nostalgia, cinema, or heartbreak in a single bar [Kolb · Theory, p. 58]!",
+        "Four borrowed chords from parallel Aeolian appear constantly across Beatles, Radiohead, David Bowie, Oasis, and Elliott Smith songs [Hutchinson · 21st-Century, p. 247]: **1) Minor `iv` (`Fm` / `Fm6` in C)**—the classic half-step `3rd`-of-`IV` sigh (`F → Fm → C`, walking `A → Ab → G`); **2) `bVImaj7` (`Abmaj7` in C)**—epic widescreen lift; **3) `bVII` (`Bb` in C)**—anthemic rock cadence (`Ab → Bb → C`); and **4) `bIIImaj7` (`Ebmaj7` in C)**—cool psychedelic contrast (plus **`iiø7`**, `Dm7b5`, for poignant `Dm7b5 → G7b9 → Cmaj7` mixture)!",
+        "Mode Mixture works in the **opposite direction** too: concluding a dark Minor-key phrase or entire Minor song by raising the tonic chord's `b3` to a bright Major `3rd` (**landing on Major `I` instead of minor `i`**) executes the timeless **Picardy Third**—like sunlight breaking unexpectedly through storm clouds [Hutchinson · 21st-Century, p. 252]!"
+      ],
+      "highlights": [
+        {
+          "term": "Parallel Key Borrowing (Same Root, Borrowed Color)",
+          "explanation": "C Major borrows from C Natural Minor (not A Minor!), bringing lowered degrees b3 (Eb), b6 (Ab), and b7 (Bb) into a C-centered progression.",
+          "citation": "[Kolb · Theory, p. 58]"
+        },
+        {
+          "term": "The b6 Melodic Magnet (Ab → G in C)",
+          "explanation": "Nearly all great Major-key borrowed chords (Fm, Fm6, Abmaj7, Dm7b5, Bb7) feature scale degree b6 (Ab), which yearns downward by half-step into 5 (G) of C!",
+          "citation": "[Hutchinson · 21st-Century, p. 246]"
+        },
+        {
+          "term": "The Picardy Third (Minor Song → Major I Arrival)",
+          "explanation": "Ending a minor progression (e.g., Am – F – Dm7 – E7) on radiant A Major instead of A Minor creates transcendent emotional relief.",
+          "citation": "[Hutchinson · 21st-Century, p. 252]"
+        }
+      ],
+      "audioExamples": [
+        {
+          "label": "Hear Classic Borrowed `IV → iv6 → I` & Epic `bVI → bVII → I` in C Major",
+          "caption": "First Fmaj7 → Fm6 → Cmaj7; then Abmaj7 → Bb6 → Cadd9.",
+          "playback": "sequence",
+          "midiGroups": [
+            [41, 53, 57, 60], [41, 53, 56, 62], [48, 55, 59, 64],
+            [44, 51, 56, 60], [46, 53, 58, 62], [48, 55, 62, 64]
+          ]
+        },
+        {
+          "label": "Hear Picardy Third: Dark Minor Turnaround Melting Into Major Tonic `I`!",
+          "caption": "Am7 → Fmaj7 → Bm7b5 → E7b9 → radiant Aadd9 (C# natural!).",
+          "playback": "sequence",
+          "midiGroups": [
+            [45, 52, 60, 64],
+            [41, 52, 57, 60],
+            [47, 53, 57, 62],
+            [40, 52, 56, 59, 65],
+            [45, 57, 59, 61, 64]
+          ]
+        }
+      ],
+      "visualTable": {
+        "title": "High-Impact Borrowed Chords in a Major Key (C Major Borrowing From C Minor)",
+        "caption": "Chromatic altered degrees, signature guitar progressions, and emotional color.",
+        "columns": ["Borrowed Roman", "Chord in C Major", "Borrowed Pitch(es)", "Classic Songwriting Progression", "Emotional Color"],
+        "rows": [
+          ["iv / iv6", "Fm / Fm6", "b6 (Ab)", "Cmaj7 – Fmaj7 – Fm6 – C", "Bittersweet nostalgic sigh"],
+          ["bVI / bVImaj7", "Ab / Abmaj7", "b6 (Ab), b3 (Eb)", "C – Em7 – Abmaj7 – G7", "Sudden cinematic grandeur"],
+          ["bVII / bVII9", "Bb / Bb9 (Backdoor!)", "b7 (Bb), b6 (Ab in Bb9)", "Fmaj7 – Bb9 – Cmaj9", "Velvety 'Backdoor' resolution to I!"],
+          ["iiø7", "Dm7b5", "b6 (Ab)", "Dm7b5 – G7b9 – Cmaj7", "Dramatic Romantic minor-tinted II–V–I"],
+          ["Picardy I (in Minor)", "Aadd9 (inside A Minor)", "Raised nat 3 (C#)", "Am – F – E7 → Aadd9", "Unexpected rays of hope at cadence"]
+        ]
+      },
+      "bookFigures": [
+        {
+          "bookMatch": "Hutchinson · 21st-Century",
+          "pdfPage": 257,
+          "citationLabel": "Hutchinson · 21st-Century, Ch. 18, p. 247",
+          "caption": "Complete chart of Mode Mixture / Borrowed Chords from parallel minor and Picardy Third usage."
+        }
+      ],
+      "quiz": [
+        {
+          "id": "m8-c3-q1",
+          "question": "If you are writing a song in **`E Major`**, from which scale do you borrow chords to apply parallel **Modal Interchange**?",
+          "options": [
+            "C# Natural Minor (the relative minor, which has the exact same chords as E Major!)",
+            "**E Natural Minor** (`E Aeolian`, the *parallel* minor sharing the E tonic, supplying `Am`, `C Major`, `D Major`, and `G Major`!)",
+            "B Lydian",
+            "F# Locrian"
+          ],
+          "correctIndex": 1,
+          "explanation": "Relative minor (C#m) shares identical diatonic chords with E Major so it adds zero new chords; Parallel minor (E Minor) shares the E root and supplies fresh borrowed colors (iv=Am, bVI=C, bVII=D, bIII=G)!"
+        },
+        {
+          "id": "m8-c3-q2",
+          "question": "What is the famous **'Backdoor Progression' (`iv7 → bVII9 → Imaj7`, e.g., `Fm7 → Bb9 → Cmaj7`)**?",
+          "options": [
+            "A Mode-Mixture cadence borrowing `iv7` and `bVII9` from C Minor so `Ab` and `Bb` step smoothly into `C Major` without using `G7`!",
+            "A 12-bar blues turnaround",
+            "An atonal cluster",
+            "A modulation to F# Minor"
+          ],
+          "correctIndex": 0,
+          "explanation": "Fm7 → Bb9 is a ii–V borrowed from Eb/C-minor that resolves by whole-step up into Cmaj7—one of Paul McCartney, Stevie Wonder, and John Mayer's favorite cadences!"
+        },
+        {
+          "id": "m8-c3-q3",
+          "question": "Ending a brooding E Minor song (`Em – C – Am7 – B7`) on a luminous **`Eadd9` Major chord (`0–2–4–1–0–0`)** exemplifies which historical/modern device?",
+          "options": [
+            "Deceptive Cadence",
+            "The **Picardy Third** (raising the minor tonic's `b3` `G` to major `3` `G#` at the final resolution)",
+            "Tritone Substitution",
+            "Neapolitan Sixth"
+          ],
+          "correctIndex": 1,
+          "explanation": "Substituting a Major I chord for the expected minor i tonic at the end of a minor phrase or piece is a Picardy Third."
+        }
+      ],
+      "guidedExercise": {
+        "title": "Backdoor Cadence (`Fm7 → Bb9 → Cmaj9`) & Borrowed `bVI` Lift",
+        "sourceCitation": "[Kolb · Theory, Ch. 9, p. 59]",
+        "pdfPage": 61,
+        "setup": "Play in E Major and C Major at 82 BPM.",
+        "steps": [
+          "**In E Major (Open-String Mixture!):** Play `E` (`0–2–2–1–0–0`) → borrowed `Cmaj7` (`bVImaj7`: `x–3–2–0–0–0`) → borrowed `Amadd9` (`iv`: `x–0–7–5–0–0`) → `E`! Hear how open `B` and `e` tie borrowed chords effortlessly to E Major!",
+          "**In C Major (The Backdoor Cadence):** Play `Cmaj9` (`x–3–2–4–3–x`) → `Am7` (`5–x–5–5–5–x`) → `Fm9` (`x–8–6–8–8–x`) → `Bb13` (`6–x–6–7–8–x`) → `Cmaj9`!",
+          "Sing the vocal line across the borrowed chord: remember to shift natural `6 → b6` (`A → Ab` in C) so your voice locks cleanly with the borrowed harmony!"
+        ],
+        "preset": {
+          "key": "E",
+          "scaleId": "ionian"
+        }
+      },
+      "application": {
+        "challenge": "Write an unforgettable 4-bar chorus or outro combining Major tonic warmth with either the **Backdoor `iv9 → bVII13 → Imaj9`** cadence or **`bVImaj7 → iv`** mode mixture!",
+        "milestoneCue": "Record your modal-interchange progression in the Looper (R), sing a melody highlighting the `b6 → 5` sigh, and Pin to Song Vault.",
+        "timeSignature": "4/4",
+        "recommendedBpm": 82,
+        "progression": [
+          { "chord": "Cmaj9", "roman": "Imaj9", "beats": 4, "lyric": "" },
+          { "chord": "Am9", "roman": "vim9", "beats": 4, "lyric": "" },
+          { "chord": "Fm9", "roman": "ivm9 (Borrowed)", "beats": 2, "lyric": "" },
+          { "chord": "Bb13", "roman": "bVII13 (Backdoor!)", "beats": 2, "lyric": "" }
+        ]
+      }
+    },
+    "tonicization-vs-modulation-secondary-dominants-v7-x-passing-diminished-chords": {
+      "conceptId": "tonicization-vs-modulation-secondary-dominants-v7-x-passing-diminished-chords",
+      "theoryParagraphs": [
+        "What is the difference between **Tonicization** and **Modulation**? **Modulation** packs its bags and moves permanently (or for a whole section) to a new home key; **Tonicization** briefly spotlights a diatonic chord (`ii, iii, IV, V, or vi`) for `2` to `4` beats as a *temporary micro-tonic* before continuing right along in the original home key [Hutchinson · 21st-Century, p. 225]!",
+        "The #1 tool for tonicization is the **Secondary Dominant (`V7/x`, read 'five-seven of x')**: placing a Major/Dominant 7th chord a **perfect fifth above** any diatonic Major or Minor target chord [Kolb · Theory, p. 90]! In C Major, instead of drifting mildly through `Em7 → Am7`, raising `G → G#` turns `iii7` into **`E7` (`V7/vi`)**, launching `Am7` with irresistible harmonic magnetism! Likewise, **`A7` (`V7/ii`)** pulls into `Dm7`; **`D7` (`V7/V`)** pulls into `G7`; **`C7` (`V7/IV`)** pulls into `Fmaj7`; and **`B7` (`V7/iii`)** pulls into `Em7` [Hutchinson · 21st-Century, p. 228]!",
+        "Equally sleek on guitar are **Chromatic Passing Diminished Seventh Chords (`vii°7/x`)** [Hutchinson · 21st-Century, p. 238]! Because a diminished 7th chord (`1–b3–b5–bb7`) acts functionally like a rootless `V7b9` rooted a half-step below its target, inserting **`C#dim7` (`#i°7 = vii°7/ii`)** between `Cmaj7` and `Dm7`, or **`D#dim7` (`#ii°7 = vii°7/iii`)** between `Dm7` and `Em7`, bridges whole-step diatonic chords with buttery `1`-fret chromatic bass climbs (`C → C# → D → D# → E`)!"
+      ],
+      "highlights": [
+        {
+          "term": "Tonicization vs. Modulation",
+          "explanation": "Tonicization lends brief 1-bar gravitational spotlight to a diatonic chord without overthrowing the overarching home tonic.",
+          "citation": "[Hutchinson · 21st-Century, p. 225]"
+        },
+        {
+          "term": "The Five Secondary Dominants in Major",
+          "explanation": "Any diatonic Major or Minor triad (ii, iii, IV, V, vi) can be preceded by its own V7 (in C: A7→Dm, B7→Em, C7→F, D7→G, E7→Am; vii° cannot be tonicized because it lacks a stable 5th).",
+          "citation": "[Hutchinson · 21st-Century, p. 227]"
+        },
+        {
+          "term": "Ascending Passing Diminished Connectors (#i°7 & #ii°7)",
+          "explanation": "C#dim7 between C and Dm7 (and D#dim7 between Dm7 and Em7, or descending Ebdim7 into Dm7) turns plain diatonic steps into lush soul/Beatles bass walks.",
+          "citation": "[Hutchinson · 21st-Century, p. 240]"
+        }
+      ],
+      "audioExamples": [
+        {
+          "label": "Hear Secondary Dominants Lighting Up Targets (`Cmaj7 → E7 → Am7 → C7 → Fmaj7`)",
+          "caption": "E7 (V7/vi) pulls passionately into Am7, then C7 (V7/IV) pulls straight into Fmaj7!",
+          "playback": "sequence",
+          "midiGroups": [
+            [48, 52, 55, 59],
+            [40, 52, 56, 62],
+            [45, 52, 60, 64],
+            [48, 52, 58, 64],
+            [41, 52, 57, 60]
+          ]
+        },
+        {
+          "label": "Hear Chromatic Passing Diminished Climb: `Cmaj7 → C#dim7 → Dm7 → D#dim7 → Em7`",
+          "caption": "String-5 bass walks chromatically Fret 3 → 4 → 5 → 6 → 7!",
+          "playback": "sequence",
+          "midiGroups": [
+            [48, 52, 55, 59],
+            [49, 52, 55, 58],
+            [50, 53, 57, 60],
+            [51, 54, 57, 60],
+            [52, 55, 59, 62]
+          ]
+        }
+      ],
+      "visualTable": {
+        "title": "Complete Secondary Dominant & Passing Diminished Map (Key of C Major)",
+        "caption": "Chromatic leading tones introduced, Roman function, and exact String-5/6 guitar grips.",
+        "columns": ["Target Chord", "Secondary Dominant", "Passing Dim7 Twin", "Chromatic Note Added", "Songwriting Effect"],
+        "rows": [
+          ["Dm7 (ii)", "A7 (V7/ii)", "C#dim7 (vii°7/ii)", "C# (leads ↑ to D)", "Soulful R&B / jazz-pop turnaround (`C–A7–Dm7–G7`)"],
+          ["Em7 (iii)", "B7 (V7/iii)", "D#dim7 (vii°7/iii)", "D# (& F#)", "Dramatic pre-bridge lift"],
+          ["Fmaj7 (IV)", "C7 (V7/IV)", "Edim7 (vii°7/IV)", "Bb (leads ↓ to A)", "Gospel/Blues push into Chorus IV!"],
+          ["G7 (V)", "D7 (V7/V)", "F#dim7 (vii°7/V)", "F# (leads ↑ to G)", "Bright Beatles / Ragtime bridge drive"],
+          ["Am7 (vi)", "E7 (V7/vi)", "G#dim7 (vii°7/vi)", "G# (leads ↑ to A)", "Passionate yearning pivot into relative minor!"]
+        ]
+      },
+      "bookFigures": [
+        {
+          "bookMatch": "Hutchinson · 21st-Century",
+          "pdfPage": 237,
+          "citationLabel": "Hutchinson · 21st-Century, Ch. 17, p. 227",
+          "caption": "Secondary Dominants and Leading-Tone Diminished Seventh tonicization charts."
+        }
+      ],
+      "quiz": [
+        {
+          "id": "m8-c4-q1",
+          "question": "In the key of `G Major`, you want to pull dramatically into `Em7` (`vi`) at the start of the Pre-Chorus. Which **Secondary Dominant (`V7/vi`)** and **Passing Diminished (`vii°7/vi`)** both tonicize `Em7`?",
+          "options": [
+            "`B7` (`V7/vi`, introducing D#) and `D#dim7` (`vii°7/vi`, approaching E from one fret below!)",
+            "`C7` and `Fdim7`",
+            "`Am7` and `Gmaj7`",
+            "`D7` and `C#dim7`"
+          ],
+          "correctIndex": 0,
+          "explanation": "A fifth above E is B7 (B–D#–F#–A), and one half-step below E is D#dim7 (D#–F#–A–C)—both introducing the D# leading tone to E!"
+        },
+        {
+          "id": "m8-c4-q2",
+          "question": "Why can scale degree `7` (`Bm7b5` / `vii°` in C Major) NOT be tonicized by a Secondary Dominant?",
+          "options": [
+            "Because guitar necks stop at B",
+            "Because `vii°` has a **diminished 5th** (`B–F` tritone), making it acoustically unstable and incapable of sounding like a temporary consonant tonic",
+            "Because F#7 has no 3rd",
+            "Because B is an open string"
+          ],
+          "correctIndex": 1,
+          "explanation": "Only Major and Minor triads possess stable perfect-fifth consonance capable of acting as a temporary tonic target."
+        },
+        {
+          "id": "m8-c4-q3",
+          "question": "At the end of a Verse in C Major, turning tonic `C` into **`C7`** (`x–3–2–3–1–0`, lowering `B → Bb`) for two beats right before `Fmaj7` lands on the Chorus creates which classic device?",
+          "options": [
+            "`V7/IV` (tonicizing the Chorus `IV` chord via the `Bb → A` chordal-seventh pull)",
+            "A Picardy Third",
+            "A Half Cadence to V",
+            "Modulation to B Major"
+          ],
+          "correctIndex": 0,
+          "explanation": "Adding b7 (Bb) to I turns it into V7/IV, propelling the final beats of the Verse straight into the Chorus IV chord!"
+        }
+      ],
+      "guidedExercise": {
+        "title": "String-5 Chromatic Passing-Diminished Walk (`Frets 3 → 4 → 5 → 6 → 7`)",
+        "sourceCitation": "[Hutchinson · 21st-Century, Ch. 17, p. 240]",
+        "pdfPage": 250,
+        "setup": "Play slowly at 76 BPM on Strings 5–4–3–2 so every 1-fret chromatic connection rings like silk!",
+        "steps": [
+          "Walk UP from `I` to `iii` in C Major: `Cmaj7` (`x–3–5–4–5–x`) → **`C#dim7`** (`x–4–5–3–5–x`) → `Dm7` (`x–5–7–5–6–x`) → **`D#dim7`** (`x–6–7–5–7–x`) → `Em7` (`x–7–9–7–8–x`)!",
+          "Now walk back home using **Secondary Dominants**: `Em7` → **`A7b13`** (`5–x–5–6–6–x`, `V7/ii`) → `Dm9` (`x–5–3–5–5–x`) → `G13` (`3–x–3–4–5–x`) → `Cmaj9`!",
+          "Also test the descending passing diminished `Em7` → **`Ebdim7`** (`x–6–7–5–7–x`) → `Dm7`!"
+        ],
+        "preset": {
+          "key": "C",
+          "scaleId": "ionian",
+          "voicingA": { "root": "C", "templateId": "shell-maj7-6" },
+          "voicingB": { "root": "E", "templateId": "shell-dom7-5" }
+        }
+      },
+      "application": {
+        "challenge": "Energize a 4-bar verse or bridge by inserting **`V7/vi` (`E7`)** or an ascending **`#i°7` (`C#dim7`)** chromatic connector!",
+        "milestoneCue": "Record your tonicized progression in the Looper (R), target the chromatic leading tone (`G#` or `C#`) in your guitar/vocal melody, and Pin to Song Vault.",
+        "timeSignature": "4/4",
+        "recommendedBpm": 82,
+        "progression": [
+          { "chord": "Cmaj7", "roman": "Imaj7", "beats": 2, "lyric": "" },
+          { "chord": "E7", "roman": "V7/vi (G# pull!)", "beats": 2, "lyric": "" },
+          { "chord": "Am9", "roman": "vim9", "beats": 4, "lyric": "" },
+          { "chord": "C7", "roman": "V7/IV (Bb pull!)", "beats": 4, "lyric": "" },
+          { "chord": "Fmaj7", "roman": "IVmaj7", "beats": 4, "lyric": "" }
+        ]
+      }
+    },
+    "direct-diatonic-chromatic-pivot-chord-enharmonic-modulation": {
+      "conceptId": "direct-diatonic-chromatic-pivot-chord-enharmonic-modulation",
+      "theoryParagraphs": [
+        "**Modulation** shifts the listener's entire gravitational center to a **new home key**, confirmed by a cadence in that new key [Hutchinson · 21st-Century, p. 281]. Songwriters choose among **four canonical modulation mechanisms** depending on whether they want the key change to feel like a **sudden jolt of electricity** or an **invisible cinematic morph** [Kolb · Theory, p. 57]!",
+        "**1) Direct (Phrase) Modulation** stops in Key A at the end of a phrase and launches Beat 1 of the next section immediately in Key B with zero transition chord (e.g., shifting up a half-step or whole-step for a Final Chorus, or jumping from an E-Minor Verse straight into a G-Major or A-Major Chorus) [Hutchinson · 21st-Century, p. 284]. **2) Diatonic Pivot-Chord Modulation** uses a **shared chord common to both keys** as a smooth hinge: to move from **C Major to G Major** (`1` sharp difference), `Am7` is `vi7` in C Major AND simultaneously `ii7` in G Major—so `Cmaj7 → Am7 (=ii7) → D7 (V7) → Gmaj7` glides seamlessly into G [Hutchinson · 21st-Century, p. 286]! **3) Chromatic / Borrowed Pivot Modulation** uses a borrowed mode-mixture chord (like `Fm` in C Major = `ii` or `iv` in `Eb`/`Cm`, or `Abmaj7` in C Major = `IVmaj7` in `Eb Major`!) to slip smoothly into distant third-related keys!",
+        "**4) Enharmonic Modulation** exploits two symmetrical chords that can resolve into **four different keys at once** simply by respelling one pitch [Hutchinson · 21st-Century, p. 308]: **a) Fully Diminished `°7`** (`Bdim7 = Ddim7 = Fdim7 = G#dim7`—the exact same guitar grip resolves to `C`, `Eb`, `F#`, or `A`!), and **b) Dominant `7` ↔ German Augmented Sixth (`Ger+6`)**, where a `V7` chord (`Ab7`: `Ab–C–Eb–Gb`) respells `Gb` as `F#` (`Ab–C–Eb–F#`) expanding outward onto `G` (`V` of C Minor/Major)!"
+      ],
+      "highlights": [
+        {
+          "term": "Diatonic Pivot Hinge (Old Key Role = New Key Pre-Dominant)",
+          "explanation": "Closely related keys (1 sharp/flat apart) share 4 diatonic triads; pivoting on a chord that becomes ii or IV in the new key sets up V7 → I invisibly.",
+          "citation": "[Hutchinson · 21st-Century, p. 286]"
+        },
+        {
+          "term": "4-Door Symmetrical Diminished Portal (dim7)",
+          "explanation": "Because dim7 divides the octave equally (B–D–F–Ab), lowering ANY ONE of its four notes by 1 fret turns it into a Dominant 7th (G7, Bb7, Db7, or E7), unlocking instant modulation to 4 keys 3 frets apart!",
+          "citation": "[Hutchinson · 21st-Century, p. 309]"
+        },
+        {
+          "term": "Borrowed-Chord Chromatic Pivot (C Major → Eb Major)",
+          "explanation": "Borrowing Abmaj7 (bVImaj7 in C) and reinterpreting it as IVmaj7 of Eb Major (Abmaj7 → Bb7 → Ebmaj7) teleports a minor third away like velvet.",
+          "citation": "[Hutchinson · 21st-Century, p. 302]"
+        }
+      ],
+      "audioExamples": [
+        {
+          "label": "Hear Invisible Pivot-Chord Modulation: `Cmaj7 → Am7 [vi=ii] → D7 → Gmaj7`",
+          "caption": "Am7 acts as a two-way mirror, entering from C Major and exiting smoothly as ii7 of G Major.",
+          "playback": "sequence",
+          "midiGroups": [
+            [48, 52, 55, 59],
+            [45, 52, 55, 60],
+            [50, 54, 60, 66],
+            [43, 54, 59, 62]
+          ]
+        },
+        {
+          "label": "Hear Enharmonic `Bdim7` Portal Resolving to `Cmaj7` AND Then to `F#maj7` (Tritone Away!)",
+          "caption": "The exact same B–D–F–Ab diminished chord unlocks two keys half an octave apart!",
+          "playback": "sequence",
+          "midiGroups": [
+            [47, 53, 56, 62], [48, 55, 59, 64],
+            [47, 53, 56, 62], [49, 56, 59, 65], [42, 53, 58, 61]
+          ]
+        }
+      ],
+      "visualTable": {
+        "title": "The Four Modulation Mechanisms — Smoothness vs. Drama",
+        "caption": "Choosing the right key-change technique for bridges, choruses, and cinematic turns.",
+        "columns": ["Modulation Type", "Mechanism", "Example (Starting in C Major)", "Perceived Smoothness", "Best Musical Moment"],
+        "rows": [
+          ["1. Direct (Phrase)", "Jump straight into new key on Beat 1 (or via new V7)", "G7 → C | [Direct!] Db (or D Major)", "Sudden electric jolt", "Final Chorus lift or Verse→Chorus"],
+          ["2. Diatonic Pivot", "Shared diatonic chord becomes ii/IV of Key B", "C → Am7 [vi=ii] → D7 → Gmaj7", "Seamless & invisible", "Smooth transition into Bridge"],
+          ["3. Borrowed Pivot", "Mode-mixture chord becomes IV/ii of distant Key B", "C → Fm7 [iv=ii] → Bb7 → Ebmaj7", "Lush cinematic glide", "Art-rock key shift (+b3rd up!)"],
+          ["4. Enharmonic °7", "Lower any 1 note of dim7 by 1 fret → 4 different V7s", "Bdim7 → drop D→C# = C#7 → F#maj7!", "Magical portal twist", "Dramatic Bridge return or film cue"]
+        ]
+      },
+      "bookFigures": [
+        {
+          "bookMatch": "Hutchinson · 21st-Century",
+          "pdfPage": 296,
+          "citationLabel": "Hutchinson · 21st-Century, Ch. 20, p. 286",
+          "caption": "Pivot-chord, direct, chromatic, and enharmonic diminished-seventh modulation diagrams."
+        }
+      ],
+      "quiz": [
+        {
+          "id": "m8-c5-q1",
+          "question": "You want to modulate smoothly from **`C Major` to `Eb Major`** (three flats away) using a **Borrowed Pivot Chord**. Which sequence accomplishes this invisibly?",
+          "options": [
+            "Play C Major then F#7",
+            "Borrow **`Fm7`** (`iv7` from C Minor), reinterpret it as **`ii7` of Eb Major**, and follow with **`Bb7 → Ebmaj7`**!",
+            "Hold G7 for 8 bars",
+            "Mute all strings"
+          ],
+          "correctIndex": 1,
+          "explanation": "Fm7 enters naturally as borrowed iv7 of C, and seamlessly exits as ii7 in a ii–V–I (`Fm7 → Bb7 → Ebmaj7`) into Eb Major!"
+        },
+        {
+          "id": "m8-c5-q2",
+          "question": "On guitar, you fret a single `dim7` grip (`x–5–6–4–6–x`, pitches `D–Ab–B–F`). Why can lowering **any one** of your four fingers by **1 fret** launch a modulation into four completely different keys (`C, Eb, Gb, or A`)?",
+          "options": [
+            "Because lowering any one voice of a symmetrical `dim7` by one semitone transforms it into a **Dominant `7b9` / `7` chord** rooted on that lowered note (`Db7→Gb`, `G7→C`, `Bb7→Eb`, `E7→A`)!",
+            "Because diminished chords have no pitch",
+            "Because all keys have the same tonic",
+            "It only resolves to C"
+          ],
+          "correctIndex": 0,
+          "explanation": "Drop B→Bb inside B–D–F–Ab and you get Bb–D–F–Ab = Bb7 (V7 of Eb); drop D→Db and you get Db7 (V7 of Gb); drop F→E = E7 (V7 of A); drop Ab→G = G7 (V7 of C)!"
+        },
+        {
+          "id": "m8-c5-q3",
+          "question": "When analyzing `C Major → Em7 → Am7 → D7 → Gmaj7`, which chord(s) function as the **Diatonic Pivot Zone** bridging C Major and G Major?",
+          "options": [
+            "`D7` (because it has F#)",
+            "`Em7` and `Am7` (`iii7 → vi7` in C Major, simultaneously reinterpreted as `vi7 → ii7` in G Major right before `D7` enters with `F#`!)",
+            "Only `Gmaj7`",
+            "There is no pivot chord"
+          ],
+          "correctIndex": 1,
+          "explanation": "Pivot chords precede the first foreign accidental (F# in D7) and belong diatonically to both the old key and the new key."
+        }
+      ],
+      "guidedExercise": {
+        "title": "The 4-Key Diminished Portal & Borrowed-Pivot Guitar Lab",
+        "sourceCitation": "[Hutchinson · 21st-Century, Ch. 20, p. 309]",
+        "pdfPage": 319,
+        "setup": "Fret `Ddim7` on Strings 5–4–3–2 (`x–5–6–4–6–x`: D–Ab–B–F) at 76 BPM!",
+        "steps": [
+          "**Portal Door 1 (→ Gb/F# Major):** From `x–5–6–4–6–x`, lower String 5 one fret (`x–4–6–4–6–x` = `Db7`) and resolve to `Gbmaj7` (`2–x–3–3–2–x`)!",
+          "**Portal Door 2 (→ Eb Major):** Return to `x–5–6–4–6–x`, lower String 3 one fret (`x–5–6–3–6–x` = `Bb7/D`) and resolve to `Ebmaj7` (`x–6–8–7–8–x`)! Test Doors 3 & 4 by lowering String 4 (`G7 → C`) and String 2 (`E7 → A`)!",
+          "**Borrowed Pivot (`C → Eb`):** Play `Cmaj9` (`x–3–2–4–3–x`) → `Fm9` (`x–8–6–8–8–x`) → `Bb13` (`6–x–6–7–8–x`) → `Ebmaj9` (`x–6–5–7–6–x`)!"
+        ],
+        "preset": {
+          "key": "C",
+          "scaleId": "diminished_wh"
+        }
+      },
+      "application": {
+        "challenge": "Test the lush **Borrowed-Pivot Modulation (`Cmaj9 → Fm9 → Bb13 → Ebmaj9`)** in the loop below—and notice how `Ebmaj9` can smoothly pivot right back to `Cmaj9` via `Dm7b5 → G7b9`!",
+        "milestoneCue": "Record the modulation loop in the Looper (R) and Pin to Song Vault.",
+        "timeSignature": "4/4",
+        "recommendedBpm": 80,
+        "progression": [
+          { "chord": "Cmaj9", "roman": "Imaj9 (Key of C)", "beats": 4, "lyric": "" },
+          { "chord": "Fm9", "roman": "iv9 = ii9 of Eb!", "beats": 4, "lyric": "" },
+          { "chord": "Bb13", "roman": "V13 of Eb", "beats": 4, "lyric": "" },
+          { "chord": "Ebmaj9", "roman": "Imaj9 (New Key Eb!)", "beats": 4, "lyric": "" }
+        ]
+      }
+    },
+    "parallel-key-relative-key-surprising-key-modulation-within-between-sections": {
+      "conceptId": "parallel-key-relative-key-surprising-key-modulation-within-between-sections",
+      "theoryParagraphs": [
+        "While the previous concept taught *how* to execute a key change mechanically, Unit IX of Jimmy Kachulis's *The Songwriter's Workshop: Harmony* teaches **where and why to deploy key changes structurally inside real songs** [Kachulis · Harmony, p. 178]! Rather than tacky half-step truck-driver clichés tacked onto Chorus 3, strategic songwriters choose among **three emotional key relationships** and **two structural placements** [Kachulis · Harmony, p. 180]!",
+        "The **Three Key Relationships**: **1) Relative-Key Modulation** (`A Minor` Verse ↔ `C Major` Chorus, sharing the exact same 7 notes while flipping dark introspection into bright release—or `C Major` Verse → `A Minor` Chorus for sudden gravity!); **2) Parallel-Key Modulation** (`A Minor` Verse → **`A Major`** Chorus, keeping the singer's exact tonal center `A` while lighting up the `3rd`, `6th`, and `7th` like opening blackout curtains into daylight—think *Beatles' 'While My Guitar Gently Weeps'* Bridge or *Foo Fighters*!); and **3) Surprising-Key Modulation** (jumping by minor/major third, e.g., `C Major` → `Eb Major` or `A Major`, for breathtaking art-rock wonder) [Kachulis · Harmony, p. 184]!",
+        "The **Two Structural Placements**: **Modulation BETWEEN Sections** (Verse lives cleanly in Key 1; Chorus launches on Beat 1 in Key 2) creates sharp dramatic architecture; **Modulation WITHIN a Section** (Bars 1–4 of a Verse/Bridge start in Key 1, and Bars 5–8 pivot mid-flight into Key 2—like *Radiohead's 'Paranoid Android'* or *David Bowie's 'Life on Mars'*) creates cinematic, unpredictable storytelling [Kachulis · Harmony, p. 188]!"
+      ],
+      "highlights": [
+        {
+          "term": "Parallel-Key Shift (Same Root: Minor Verse → Major Chorus)",
+          "explanation": "Moving from A Minor in the Verse to A Major in the Chorus preserves your vocal range and tonic anchor while delivering a 10x brighter emotional shift than relative major!",
+          "citation": "[Kachulis · Harmony, p. 179]"
+        },
+        {
+          "term": "Relative-Key Flip (Shared Scale: vi ↔ I)",
+          "explanation": "Zero new accidentals required—re-centering emphasis from Am (i–bVI–bVII) to C Major (I–V–IV) shifts mood organically.",
+          "citation": "[Kachulis · Harmony, p. 181]"
+        },
+        {
+          "term": "Within-Section vs. Between-Section Modulation",
+          "explanation": "Between-section shifts demarcate Verse vs. Chorus cleanly; Within-section shifts surprise the ear mid-phrase inside a Verse or Bridge.",
+          "citation": "[Kachulis · Harmony, p. 188]"
+        }
+      ],
+      "audioExamples": [
+        {
+          "label": "Hear Parallel-Key Sunlight Shift: `Am7 – Fmaj7 – Dm7 – E7` → Radiant `Aadd9 – Dmaj7`!",
+          "caption": "Keeping A as root while flipping from A Minor to A Major feels genuinely transformative.",
+          "playback": "sequence",
+          "midiGroups": [
+            [45, 52, 60, 64],
+            [41, 52, 57, 60],
+            [50, 53, 57, 60],
+            [40, 52, 56, 59],
+            [45, 57, 59, 61, 64],
+            [50, 57, 61, 66]
+          ]
+        },
+        {
+          "label": "Hear Surprising Third-Related Mid-Phrase Shift (`Cmaj7 – Am7` → `Amaj7 – F#m7`!)",
+          "caption": "Sharing C#/C chromatic slide + common-tone E (`3rd` of C becomes `5th` of A Major!).",
+          "playback": "sequence",
+          "midiGroups": [
+            [48, 52, 55, 59],
+            [45, 52, 60, 64],
+            [45, 52, 61, 64],
+            [42, 52, 57, 61]
+          ]
+        }
+      ],
+      "visualTable": {
+        "title": "Songwriting Modulation Strategy Matrix (Kachulis Unit IX)",
+        "caption": "Choosing key relationship and section placement to serve your song's emotional story.",
+        "columns": ["Key Relationship", "Verse Key → Chorus Key", "Shared Connector", "Emotional Arc", "Return-to-Verse Bridge Chord"],
+        "rows": [
+          ["Parallel Minor → Major", "A Minor → A Major", "Same tonic A + shared E7 (V7)!", "Storm clouds parting into daylight", "Dm6 or E7b9 pulls straight back to Am"],
+          ["Parallel Major → Minor", "A Major → A Minor", "Same tonic A + shared E7", "Cheerful facade dropping into dark truth", "E7 resolves brightly back to A Major"],
+          ["Relative Minor → Major", "A Minor → C Major", "100% shared 7-note scale + G7", "Intimate confession → open universal hook", "E7 (V7/vi) pivots C straight back to Am"],
+          ["Surprising Chromatic 3rd", "C Major → A Major (or Eb)", "Common tone E (3rd of C = 5th of A)", "Breathtaking art-rock elevation", "G7 (bVII of A = V7 of C!)"]
+        ]
+      },
+      "bookFigures": [
+        {
+          "bookMatch": "Kachulis · Harmony",
+          "pdfPage": 192,
+          "citationLabel": "Kachulis · Harmony, Unit IX, p. 178",
+          "caption": "Parallel, Relative, and Surprising key modulations placed Within and Between song sections."
+        }
+      ],
+      "quiz": [
+        {
+          "id": "m8-c6-q1",
+          "question": "Why is **Parallel-Key Modulation** (`E Minor` Verse → `E Major` Chorus) so effortless to return from at the end of the Chorus when heading back into Verse 2 (`E Minor`)?",
+          "options": [
+            "Because both E Minor and E Major share the **exact same Dominant `V7` chord (`B7`)**—so ending the E Major Chorus on `B7` resolves completely naturally right back into `E Minor` on Beat 1 of Verse 2!",
+            "Because E Minor and E Major have identical key signatures",
+            "Because B7 has no sharps",
+            "You can never return to E Minor"
+          ],
+          "correctIndex": 0,
+          "explanation": "Parallel Major and Harmonic Minor share the identical V7 chord (B7 in E), acting as a effortless two-way revolving door between E Minor and E Major!"
+        },
+        {
+          "id": "m8-c6-q2",
+          "question": "In a **Surprising-Key Modulation** from `C Major` to `A Major` (`Cmaj7 → Amaj7`), which single sustained melody pitch acts as an anchor **common tone** across both keys so the vocal leap never feels disconnected?",
+          "options": [
+            "Pitch **`E`** (which is the Major `3rd` of `C Major` AND the Perfect `5th` of `A Major`!)",
+            "Pitch `F` natural",
+            "Pitch `Bb`",
+            "Zero pitches are shared"
+          ],
+          "correctIndex": 0,
+          "explanation": "Chromatic-mediant keys (a 3rd apart like C Major and A Major, or C Major and Eb/Ab Major) always share one prominent common tone (`E` in C↔A; `G` in C↔Eb; `C` in C↔Ab)!"
+        },
+        {
+          "id": "m8-c6-q3",
+          "question": "What distinguishes **Modulation Within a Section** from **Modulation Between Sections**?",
+          "options": [
+            "Modulation Between Sections changes key cleanly right at the Verse/Chorus boundary, whereas Modulation Within a Section pivots key midway through a single Verse or Bridge (e.g., Bars 1–4 in C, Bars 5–8 shifting to Eb)",
+            "Within-section modulations only last half a beat",
+            "Between-section modulations never use chords",
+            "They are identical"
+          ],
+          "correctIndex": 0,
+          "explanation": "Pivoting mid-section creates evolving cinematic motion inside one lyric stanza, while shifting at section boundaries sharpens structural contrast."
+        }
+      ],
+      "guidedExercise": {
+        "title": "Parallel Revolving-Door & Common-Tone Chromatic-3rd Song Study",
+        "sourceCitation": "[Kachulis · Harmony, Lessons 49 & 52, p. 180]",
+        "pdfPage": 194,
+        "setup": "Test both key-change architectures at 86 BPM while singing the anchor common tone!",
+        "steps": [
+          "**1. Parallel Revolving Door (`A Minor` ↔ `A Major`):** Play 2 bars of dark Verse (`Am7 – Fmaj7 – Dm7 – E7`), then burst on Bar 3 into bright Chorus (`Aadd9 – C#m7 – Dmaj7 – E7`)—and let that final `E7` drop right back into `Am7`!",
+          "**2. Surprising Chromatic-Mediant Shift (`C Major` → `A Major` Within 4 Bars):** Sing and hold `E4` while playing `Cmaj7` (`x–3–2–0–0–0`) → `Dm7` → **`Amaj7`** (`x–0–2–1–2–0`) → **`Dmaj7`** (`x–x–0–2–2–2`) → **`G7`** (returns straight back to `Cmaj7`!).",
+          "Notice how `G7` (`bVII7` of A = `V7` of C) brings you effortlessly back home to C Major!"
+        ],
+        "preset": {
+          "key": "A",
+          "scaleId": "ionian"
+        }
+      },
+      "application": {
+        "challenge": "Experiment with the **Within-Section Chromatic-3rd Modulation (`Cmaj7 → Fmaj7 → Amaj7 → G13`)** below—singing `E` across the `Fmaj7 → Amaj7` lift!",
+        "milestoneCue": "Record your modulated section loop with R and Pin to Song Vault.",
+        "timeSignature": "4/4",
+        "recommendedBpm": 86,
+        "progression": [
+          { "chord": "Cmaj7", "roman": "Imaj7 (Key of C)", "beats": 4, "lyric": "" },
+          { "chord": "Fmaj7", "roman": "IVmaj7 (Common E)", "beats": 4, "lyric": "" },
+          { "chord": "Amaj7", "roman": "Imaj7 (Surprise Key A!)", "beats": 4, "lyric": "" },
+          { "chord": "G13", "roman": "bVII of A = V13 of C!", "beats": 4, "lyric": "" }
+        ]
+      }
+    }
+  }
+}

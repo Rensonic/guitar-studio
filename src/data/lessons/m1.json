@@ -1,0 +1,2042 @@
+{
+  "moduleId": "fretboard-architecture-navigation",
+  "schemaVersion": "2.0.0",
+  "lessons": {
+    "standard-tuning-the-2d-fretboard-matrix-the-g-b-string-shift": {
+      "conceptId": "standard-tuning-the-2d-fretboard-matrix-the-g-b-string-shift",
+      "theoryParagraphs": [
+        "Unlike a piano keyboard—a linear **one-dimensional pitch array** where every pitch appears at a single physical coordinate—the guitar fretboard is a **two-dimensional pitch matrix** where pitch ascends horizontally by **semitones** along each string and vertically across six parallel strings `[Edwards · Fretboard Logic, p. 8]`. Standard **EADGBE tuning** spaces five of its adjacent string pairs a **perfect fourth** (`5` semitones) apart: `E–A`, `A–D`, `D–G`, and `B–E` `[Kolb · Theory, p. 6]`. Because consecutive strings overlap in register, the exact same **unison pitch** can be played in up to five different string-and-fret locations, transforming fretboard fluency from rote note-by-note memorization into spatial coordinate geometry `[George · Color Theory, p. 23]`.",
+        "The single structural asymmetry in standard tuning occurs between **String 3 (`G`) and String 2 (`B`)**, which are tuned a **major third** (`4` semitones) apart rather than a perfect fourth `[Edwards · Fretboard Logic, p. 6]`. Bill Edwards explains that this single narrowed interval is an ergonomic breakthrough: if all six strings were tuned strictly in fourths (`E–A–D–G–C–F`), full six-string barre chords spanning two octaves would require an impossible finger stretch, whereas lowering the top two strings by one semitone brings the outer `E` strings into a clean **two-octave frame** `[Edwards · Fretboard Logic, p. 42]`.",
+        "That ergonomic gain introduces one universal geometric rule across the entire neck: **the G–B string shift** `[Kolb · Theory, p. 27]`. Whenever any interval shape, triad grip, octave diagonal, or scale fragment crosses ascending from String 3 (`G`) onto String 2 (`B`), every note on String 2 (and String 1 above it) must shift **one fret higher toward the bridge** to preserve the exact same pitch distance `[Edwards · Fretboard Logic, p. 43]`. Conversely, when moving descending from String 2 (`B`) onto String 3 (`G`), shapes shift **one fret lower toward the nut** `[Kolb · Theory, p. 27]`.",
+        "Once you internalize the **perfect-fourth baseline** alongside the **+1 fret G–B compensation**, the fretboard stops behaving like six unrelated strings `[George · Color Theory, p. 23]`. A single two-string interval cell—such as a major third or perfect fifth—becomes completely **transposable across both axes** of the matrix, allowing your hand and ear to predict pitch relationships anywhere on the neck before plucking a note `[Kolb · Theory, p. 27]`."
+      ],
+      "highlights": [
+        {
+          "term": "2D Fretboard Matrix",
+          "explanation": "A Cartesian pitch grid where the horizontal x-axis adds +1 semitone per fret and the vertical y-axis adds +5 semitones per string (+4 across G–B), producing multiple unison coordinates for the same pitch.",
+          "citation": "[George · Color Theory, p. 23]"
+        },
+        {
+          "term": "G–B Major-Third Tuning Asymmetry",
+          "explanation": "Strings 3 and 2 are tuned four semitones apart (G to B) instead of five, aligning Strings 6 and 1 on the same pitch class (E) two octaves apart so full six-string chords fit under four fingers.",
+          "citation": "[Edwards · Fretboard Logic, p. 42]"
+        },
+        {
+          "term": "+1 Fret G–B Compensation Rule",
+          "explanation": "Any movable interval, arpeggio, or chord shape crossing upward from String 3 (G) to String 2 (B) shifts one fret toward the bridge to maintain identical intervallic size.",
+          "citation": "[Kolb · Theory, p. 27]"
+        }
+      ],
+      "audioExamples": [
+        {
+          "label": "Hear Open-String Intervals: P4s vs. the G–B Major 3rd",
+          "caption": "Listen to the four open perfect fourths (E–A, A–D, D–G, and B–e) contrasted with the narrower, sweeter major third between G (MIDI 55) and B (MIDI 59).",
+          "playback": "sequence",
+          "midiGroups": [
+            [40, 45],
+            [45, 50],
+            [50, 55],
+            [55, 59],
+            [59, 64]
+          ]
+        },
+        {
+          "label": "Hear Identical C–E Major 3rd Across Normal vs. G–B Pairs",
+          "caption": "A C–E major 3rd spans fret 3 to fret 2 on Strings 5–4, becomes a same-fret stack (fret 5 to fret 5) on Strings 3–2, and returns to a -1 fret slant on Strings 2–1.",
+          "playback": "sequence",
+          "midiGroups": [
+            [48, 52],
+            [60, 64],
+            [60, 64]
+          ]
+        }
+      ],
+      "visualTable": {
+        "title": "Adjacent String-Pair Tuning & Shape Geometry Across EADGBE",
+        "caption": "How standard tuning alters physical fret offsets for identical musical intervals when crossing the String 3–2 boundary.",
+        "columns": [
+          "String Pair",
+          "Open Tuning Interval",
+          "Unison Offset",
+          "Major 3rd Shape",
+          "Perfect 5th Shape"
+        ],
+        "rows": [
+          [
+            "Strings 6 → 5 (E–A)",
+            "Perfect 4th (5 semitones)",
+            "5 frets lower on Str 5",
+            "-1 fret toward nut",
+            "+2 frets toward bridge"
+          ],
+          [
+            "Strings 5 → 4 (A–D)",
+            "Perfect 4th (5 semitones)",
+            "5 frets lower on Str 4",
+            "-1 fret toward nut",
+            "+2 frets toward bridge"
+          ],
+          [
+            "Strings 4 → 3 (D–G)",
+            "Perfect 4th (5 semitones)",
+            "5 frets lower on Str 3",
+            "-1 fret toward nut",
+            "+2 frets toward bridge"
+          ],
+          [
+            "Strings 3 → 2 (G–B)",
+            "Major 3rd (4 semitones)",
+            "4 frets lower on Str 2",
+            "Same fret (0 offset)",
+            "+3 frets toward bridge"
+          ],
+          [
+            "Strings 2 → 1 (B–e)",
+            "Perfect 4th (5 semitones)",
+            "5 frets lower on Str 1",
+            "-1 fret toward nut",
+            "+2 frets toward bridge"
+          ]
+        ]
+      },
+      "bookFigures": [
+        {
+          "bookMatch": "Edwards · Fretboard Logic",
+          "pdfPage": 43,
+          "citationLabel": "Edwards · Fretboard Logic, p. 43",
+          "caption": "Edwards' diagram of the alternate placement of the 3rd interval across chord forms, illustrating how the G–B major-third tuning shifts upper-string chord geometry by one fret."
+        },
+        {
+          "bookMatch": "George · Color Theory",
+          "pdfPage": 23,
+          "citationLabel": "George · Color Theory, Lesson 16, p. 23",
+          "caption": "Lesson 16 visualizes the guitar fretboard as a continuous Cartesian pitch matrix where horizontal semitones and vertical string offsets interlock."
+        }
+      ],
+      "quiz": [
+        {
+          "id": "m1-c1-q1",
+          "question": "You play a Perfect 5th dyad (G–D) using fret 5 on String 4 (D) and fret 7 on String 3 (G). If you move that exact two-string Perfect 5th geometry onto Strings 3 (G) and 2 (B) starting from C at fret 5 of String 3, where does the upper fifth (G) fall on String 2?",
+          "options": [
+            "Fret 6 on String 2",
+            "Fret 7 on String 2",
+            "Fret 8 on String 2",
+            "Fret 5 on String 2"
+          ],
+          "correctIndex": 2,
+          "explanation": "Because Strings 3 and 2 are tuned a major 3rd (4 semitones) apart instead of a perfect 4th (5 semitones), crossing upward onto String 2 requires shifting +1 fret higher: 5 + 2 + 1 = fret 8 (G)."
+        },
+        {
+          "id": "m1-c1-q2",
+          "question": "Why does standard EADGBE tuning narrow the interval between Strings 3 and 2 to a major third instead of maintaining perfect fourths across all six strings?",
+          "options": [
+            "To eliminate sharps and flats from open-position scales",
+            "To align Strings 6 and 1 on the same pitch class (E) two octaves apart so six-string movable chords remain ergonomically playable",
+            "To make every scale pattern symmetrical across all six strings without fret shifts",
+            "To prevent sympathetic string resonance on open chords"
+          ],
+          "correctIndex": 1,
+          "explanation": "All-fourths tuning (E–A–D–G–C–F) places String 1 a minor ninth/sixteenth above String 6, breaking practical six-string barre shapes; the G–B major third aligns both outer strings on E."
+        },
+        {
+          "id": "m1-c1-q3",
+          "question": "Where are the exact unison equivalents of the note E4 (open String 1) across Strings 2, 3, and 4 on a standard-tuned guitar?",
+          "options": [
+            "String 2 fret 5, String 3 fret 9, String 4 fret 14",
+            "String 2 fret 5, String 3 fret 10, String 4 fret 15",
+            "String 2 fret 4, String 3 fret 9, String 4 fret 14",
+            "String 2 fret 5, String 3 fret 8, String 4 fret 13"
+          ],
+          "correctIndex": 0,
+          "explanation": "From open String 1 (E4), String 2 is a P4 lower (+5 frets = fret 5), String 3 is a M3 below String 2 (+4 frets = fret 9), and String 4 is a P4 below String 3 (+5 frets = fret 14)."
+        }
+      ],
+      "guidedExercise": {
+        "title": "Cross-Axis Unison & Dyad Shift Drill Across All Five String Pairs",
+        "sourceCitation": "[Kolb · Theory, Ch. 4, p. 27]",
+        "pdfPage": 27,
+        "setup": "Standard EADGBE tuning in C Major (Ionian) on the interactive fretboard. Set a calm quarter-note pulse (68 BPM) and listen closely for pitch equivalence and interval consistency.",
+        "steps": [
+          "Locate middle C (C4) at String 2 fret 1, then play its unison twins at String 3 fret 5 (`+4` frets across B→G), String 4 fret 10 (`+5` frets), and String 5 fret 15 (`+5` frets).",
+          "Play a C–E Major 3rd dyad across every adjacent string pair: Str 6–5 (frets 8 & 7), Str 5–4 (frets 3 & 2), Str 4–3 (frets 10 & 9), Str 3–2 (frets 5 & 5 — zero offset!), and Str 2–1 (frets 13 & 12).",
+          "Repeat the same five string-pair transfers using a C–G Perfect 5th dyad, feeling your ring/pinky widen from a 2-fret span to a 3-fret span exclusively on Strings 3–2 (frets 5 & 8).",
+          "Descend back from Strings 2–1 down to Strings 6–5 while naming both pitches aloud before plucking."
+        ],
+        "preset": {
+          "key": "C",
+          "scaleId": "ionian"
+        }
+      },
+      "application": {
+        "challenge": "Over this 4-bar C–Am–F–G loop, voice every chord solely as a 2-note root-plus-third dyad, moving your dyad across Strings 4–3 on bars 1–2 and deliberately crossing onto Strings 3–2 on bars 3–4 using the +1 fret G–B shift.",
+        "milestoneCue": "You smoothly adjust from the slanted major-third grip on Strings 4–3 to the vertical same-fret major-third grip on Strings 3–2 without hesitation or pitch slips.",
+        "timeSignature": "4/4",
+        "recommendedBpm": 76,
+        "progression": [
+          {
+            "chord": "C",
+            "roman": "I",
+            "beats": 4,
+            "lyric": "Map the grid on four and three"
+          },
+          {
+            "chord": "Am",
+            "roman": "vi",
+            "beats": 4,
+            "lyric": "Keep the fourths in symmetry"
+          },
+          {
+            "chord": "F",
+            "roman": "IV",
+            "beats": 4,
+            "lyric": "Cross the G to B and slide"
+          },
+          {
+            "chord": "G",
+            "roman": "V",
+            "beats": 4,
+            "lyric": "One fret up to lock the guide"
+          }
+        ]
+      }
+    },
+    "form-vs-chord-pattern-identity-vs-musical-identity": {
+      "conceptId": "form-vs-chord-pattern-identity-vs-musical-identity",
+      "theoryParagraphs": [
+        "One of the deepest sources of confusion for advancing guitarists is treating a **hand shape** and a **musical chord** as the same thing `[Edwards · Fretboard Logic, p. 10]`. When a beginner learns an open `C` grip in first position, the brain fuses the physical finger triangle with the acoustic sound of `C` major. The moment a capo or index-finger barre moves that exact finger triangle up two frets, players often think they are playing \"a `C` chord two frets up\" rather than hearing and naming what the music actually is: a **`D` major chord played in the `C` Form** `[Edwards · Fretboard Logic, p. 18]`.",
+        "Bill Edwards resolves this permanently by separating **Form** (pattern identity—what the hand sees and grips) from **Chord** (musical identity—the actual root pitch class and harmonic quality heard by the ear) `[Edwards · Fretboard Logic, p. 12]`. On guitar, any single **Chord** (such as `D` major, containing the pitch classes `D–F#–A`) can be realized using five completely different **Forms** (`C`, `A`, `G`, `E`, and `D` forms) distributed across five fretboard **Positions** `[Edwards · Fretboard Logic, p. 12]`.",
+        "Conversely, any single **Form** produces all twelve major **Chords** simply by sliding its **Position** chromatically along the neck `[Edwards · Fretboard Logic, p. 18]`. An **`A` Form** barred at the `2nd` position (`II`) yields a `B` chord; at the `3rd` position (`III`) a `C` chord; at the `5th` position (`V`) a `D` chord; and at the `12th` position (`XII`) an `A` chord one octave higher than open position `[Edwards · Fretboard Logic, p. 18]`. In Edwards' two-part naming convention, specifying **Chord + Form** (or **Form + Position**) pinpoints one unambiguous voicing anywhere on the fretboard `[Edwards · Fretboard Logic, p. 20]`.",
+        "This distinction extends far beyond chords into scales, arpeggios, and modes `[Edwards · Fretboard Logic, p. 28]`. Separating **geometric architecture** from **tonal sound** prevents guitar-shape lock-in: instead of letting habitual finger boxes dictate melodies, you choose the **musical pitch set** your ear wants and select whichever **Form and Position** offers the best register, timbre, and voice-leading economy `[Edwards · Fretboard Logic, p. 8]`."
+      ],
+      "highlights": [
+        {
+          "term": "Form (Pattern Identity)",
+          "explanation": "The physical geometric arrangement of fingers across strings and frets (e.g., C Form, A Form, E Form), independent of which fret position it occupies.",
+          "citation": "[Edwards · Fretboard Logic, p. 12]"
+        },
+        {
+          "term": "Chord (Musical Identity)",
+          "explanation": "The actual sounding pitch collection and harmonic quality heard by the listener (e.g., D Major = D–F#–A), regardless of where or how it is fingered on the neck.",
+          "citation": "[Edwards · Fretboard Logic, p. 18]"
+        },
+        {
+          "term": "Position (Fret Coordinate)",
+          "explanation": "The fret number governed by the index finger (or barre/nut reference) that translates a movable Form into a specific sounding Chord.",
+          "citation": "[Edwards · Fretboard Logic, p. 18]"
+        }
+      ],
+      "audioExamples": [
+        {
+          "label": "Hear One Chord (D Major) Voiced in Three Different Forms",
+          "caption": "Listen to D–F#–A played first in Open D Form, then C Form (2nd position), then A Form (5th position): the register texture shifts while the musical chord identity stays D Major.",
+          "playback": "sequence",
+          "midiGroups": [
+            [50, 57, 62, 66],
+            [50, 54, 57, 62, 66],
+            [50, 57, 62, 66]
+          ]
+        },
+        {
+          "label": "Hear One Form (E Form) Moved Across Three Positions (F, G, A Chords)",
+          "caption": "The hand holds a single E-Form geometry while sliding from Position I (F Major) to Position III (G Major) to Position V (A Major).",
+          "playback": "sequence",
+          "midiGroups": [
+            [41, 48, 53, 57, 60, 65],
+            [43, 50, 55, 59, 62, 67],
+            [45, 52, 57, 61, 64, 69]
+          ]
+        }
+      ],
+      "visualTable": {
+        "title": "Separating Form, Position, and Sounding Chord Identity",
+        "caption": "How moving one Form changes the Chord, while holding one Chord across Positions requires changing Forms.",
+        "columns": [
+          "Movable Form",
+          "Anchor Root String",
+          "Fret Position (Barre)",
+          "Sounding Chord",
+          "Pitch Classes Produced"
+        ],
+        "rows": [
+          [
+            "D Form",
+            "String 4 (open nut at 0)",
+            "Open Position (0)",
+            "D Major",
+            "D – A – D – F#"
+          ],
+          [
+            "C Form",
+            "String 5 (root at fret 5)",
+            "2nd Position (barre fret 2)",
+            "D Major",
+            "D – F# – A – D – F#"
+          ],
+          [
+            "A Form",
+            "String 5 (root at fret 5)",
+            "5th Position (barre fret 5)",
+            "D Major",
+            "D – A – D – F# – A"
+          ],
+          [
+            "G Form",
+            "Strings 6 & 1 (root at fret 10)",
+            "7th Position (barre fret 7)",
+            "D Major",
+            "D – F# – A – D – G muted/F# – D"
+          ],
+          [
+            "E Form",
+            "Strings 6 & 1 (root at fret 10)",
+            "10th Position (barre fret 10)",
+            "D Major",
+            "D – A – D – F# – A – D"
+          ]
+        ]
+      },
+      "bookFigures": [
+        {
+          "bookMatch": "Edwards · Fretboard Logic",
+          "pdfPage": 12,
+          "citationLabel": "Edwards · Fretboard Logic, p. 12",
+          "caption": "Forms and Positions — Chords: comparing the five open chord shapes against their movable barred counterparts in higher positions."
+        },
+        {
+          "bookMatch": "Edwards · Fretboard Logic",
+          "pdfPage": 18,
+          "citationLabel": "Edwards · Fretboard Logic, p. 18",
+          "caption": "Naming Chords by Form and Position: tracking how sliding the A Form chromatically up to the 14th fret generates every major chord."
+        }
+      ],
+      "quiz": [
+        {
+          "id": "m1-c2-q1",
+          "question": "If you barre fret 3 with your index finger and form an open-C finger shape in front of that barre (frets 6, 5, 3, 4, 3 from String 5 to String 1), what is the correct Form-vs.-Chord identification?",
+          "options": [
+            "C Chord in the Eb Form",
+            "Eb Major Chord in the C Form (3rd Position)",
+            "D Major Chord in the C Form (3rd Position)",
+            "F Major Chord in the A Form (3rd Position)"
+          ],
+          "correctIndex": 1,
+          "explanation": "An open C shape has its root at fret 3 of String 5; moving the entire shape up 3 frets places its String-5 root at fret 6 (Eb), producing an Eb Major chord voiced in the C Form."
+        },
+        {
+          "id": "m1-c2-q2",
+          "question": "You need to play an F Major chord in 5th Position (index finger anchored at fret 5). Which CAGED Form places F Major cleanly in 5th Position?",
+          "options": [
+            "E Form",
+            "A Form",
+            "C Form",
+            "G Form"
+          ],
+          "correctIndex": 2,
+          "explanation": "In the C Form, the barre sits 3 frets below the String-5 root: with the root F at String 5 fret 8, the index barre rests at fret 5 (5th Position), yielding F Major in the C Form."
+        },
+        {
+          "id": "m1-c2-q3",
+          "question": "What happens to musical identity vs. pattern identity when you play G Major at fret 3 (E Form) and then G Major at fret 10 (A Form)?",
+          "options": [
+            "Both Pattern Identity and Musical Identity change completely",
+            "Pattern Identity remains E Form while Musical Identity transposes up a fifth",
+            "Musical Identity remains G Major (G–B–D) while Pattern Identity switches from E Form to A Form",
+            "Neither changes because all barre chords share identical voicing intervals"
+          ],
+          "correctIndex": 2,
+          "explanation": "Both grips sound the pitch classes G–B–D (G Major musical identity), while the physical fingering architecture changes from E Form in 3rd position to A Form in 10th position."
+        }
+      ],
+      "guidedExercise": {
+        "title": "Two-Axis Verification: Fixed Form Sliding vs. Fixed Position Re-Voicing",
+        "sourceCitation": "[Edwards · Fretboard Logic, p. 18]",
+        "pdfPage": 18,
+        "setup": "Clean acoustic or electric tone in D Major. Use the fretboard preset to compare D and G open-triad shapes in a single fret zone before sliding.",
+        "steps": [
+          "Axis 1 (Fixed Form, Changing Chord): Grip an A-Form major triad on Strings 4–3–2 at fret 2 (A Major), slide to fret 4 (B), fret 5 (C), fret 7 (D), and fret 9 (E), calling out 'Chord + A Form' at each stop.",
+          "Axis 2 (Fixed Chord, Changing Form): Sustain the pitch D as your tonal reference and play D Major in five distinct positions: Open D Form (pos 0), C Form (pos 2), A Form (pos 5), G Form (pos 7), and E Form (pos 10).",
+          "Axis 3 (Fixed Position, Changing Chords via Forms): Stay locked inside 5th Position (frets 5–8) and play A Major (E Form), D Major (A Form), F Major (C Form), and C Major (G Form) without shifting your wrist.",
+          "Listen to how Axis 3 gives you four distinct major chords in one hand zone simply by switching Forms."
+        ],
+        "preset": {
+          "key": "D",
+          "scaleId": "ionian",
+          "voicingA": {
+            "root": "D",
+            "templateId": "open-triad-maj-root"
+          },
+          "voicingB": {
+            "root": "G",
+            "templateId": "open-triad-maj-root"
+          }
+        }
+      },
+      "application": {
+        "challenge": "Play this D–A–G–D progression without ever leaving the 5th-to-8th fret zone by assigning a different movable Form to each chord: D Major (A Form, pos 5), A Major (E Form, pos 5), and G Major (C Form, pos 7).",
+        "milestoneCue": "Your fretting hand stays calm in one mid-neck region while each chord rings clearly and your mind names both the sounding Chord and its active Form.",
+        "timeSignature": "4/4",
+        "recommendedBpm": 80,
+        "progression": [
+          {
+            "chord": "D",
+            "roman": "I",
+            "beats": 4,
+            "lyric": "D chord inside the A-form frame"
+          },
+          {
+            "chord": "A",
+            "roman": "V",
+            "beats": 4,
+            "lyric": "Same fifth fret, E-form changes name"
+          },
+          {
+            "chord": "G",
+            "roman": "IV",
+            "beats": 4,
+            "lyric": "C-form holds G right underneath"
+          },
+          {
+            "chord": "D",
+            "roman": "I",
+            "beats": 4,
+            "lyric": "Ear hears the chord, hand sees the sheath"
+          }
+        ]
+      }
+    },
+    "the-draw-describe-play-method": {
+      "conceptId": "the-draw-describe-play-method",
+      "theoryParagraphs": [
+        "Many guitarists spend years practicing shapes physically yet collapse the moment a song changes key or a finger slips out of position `[Tagliarino · Workbook, p. 4]`. Barrett Tagliarino compares purely kinesthetic muscle-memory learning to a **maze reflex**: as long as every wall stays in the exact same spot, the hand runs the path automatically, but if a chord changes or a melody starts on an unfamiliar string, the player must retreat to fret one and start over `[Tagliarino · Workbook, p. 4]`.",
+        "To build a durable **cognitive fretboard map** instead of fragile finger reflexes, Tagliarino prescribes a three-channel learning sequence: **Draw, Describe, and Play** `[Tagliarino · Workbook, p. 5]`. First, you **Draw** the root pattern, chord voicing, or scale diagram onto a blank six-string grid from pure memory—understanding standard vertical neck orientation (nut at top, low `E` on left) and horizontal full-neck orientation (nut on left, low `E` at bottom) `[Tagliarino · Workbook, p. 6]`.",
+        "Second, before touching the strings, you **Describe** the spatial and musical coordinates aloud in precise language: string numbers, fret offsets, natural half-step landmarks (`B–C` and `E–F`), and scale degrees `[Tagliarino · Workbook, p. 5]`. Verbalization forces the conscious analytical brain to verify every interval relationship rather than guessing by ear after the fact `[Tagliarino · Workbook, p. 7]`.",
+        "Third, only after the mental image and verbal blueprint are crystal clear, you **Play** the shape on the guitar while singing or naming each pitch or degree `[Tagliarino · Workbook, p. 5]`. By engaging **visual diagramming**, **explicit verbalization**, and **auditory-tactile execution** in strict order, new fretboard concepts lock into long-term recall in a fraction of the repetitions required by mindless up-and-down drilling `[Tagliarino · Workbook, p. 5]`."
+      ],
+      "highlights": [
+        {
+          "term": "Draw (Visual Encoding)",
+          "explanation": "Sketching fretboard shapes onto a blank 6-line diagram from memory—using Roman numerals for fret positions—exposes any fuzzy spots in your mental map immediately.",
+          "citation": "[Tagliarino · Workbook, p. 6]"
+        },
+        {
+          "term": "Describe (Verbal Verification)",
+          "explanation": "Speaking string numbers, fret coordinates, and interval degrees aloud before playing prevents trial-and-error finger hunting.",
+          "citation": "[Tagliarino · Workbook, p. 5]"
+        },
+        {
+          "term": "Play (Deliberate Execution)",
+          "explanation": "Executing the pre-visualized map on the instrument slowly and accurately so muscle memory reinforces a verified mental blueprint rather than random guesses.",
+          "citation": "[Tagliarino · Workbook, p. 5]"
+        }
+      ],
+      "audioExamples": [
+        {
+          "label": "Hear Natural Half-Step Landmarks (E–F & B–C) vs. Whole Steps",
+          "caption": "Listen along String 5 from A to A (A–B–C–D–E–F–G–A), hearing the tight 1-fret semitones between B–C (frets 2–3) and E–F (frets 7–8).",
+          "playback": "melodic",
+          "midiGroups": [
+            [45],
+            [47],
+            [48],
+            [50],
+            [52],
+            [53],
+            [55],
+            [57]
+          ]
+        },
+        {
+          "label": "Hear Pre-Mapped C Major Pentatonic Box (5th Position)",
+          "caption": "Hear the clean 5-note geometry (C–D–E–G–A) in 5th position after visualizing its root coordinates on String 3 fret 5 and String 1 fret 8.",
+          "playback": "melodic",
+          "midiGroups": [
+            [48],
+            [50],
+            [52],
+            [55],
+            [57],
+            [60]
+          ]
+        }
+      ],
+      "visualTable": {
+        "title": "The Draw / Describe / Play Three-Stage Protocol & Diagram Conventions",
+        "caption": "How Tagliarino structures multi-sensory fretboard encoding and diagram orientation.",
+        "columns": [
+          "Protocol Stage",
+          "Sensory Channel",
+          "Concrete Action",
+          "Error Caught Early"
+        ],
+        "rows": [
+          [
+            "1. Orient Grid",
+            "Spatial Reference",
+            "Set Vertical grid (Str 6 left, nut top) or Horizontal full-neck grid (Str 6 bottom, nut left) with Roman numeral fret marker",
+            "Mirror-image string reversal between tab and vertical chord boxes"
+          ],
+          [
+            "2. Draw From Memory",
+            "Visual / Topographic",
+            "Plot circled Roots first, then non-root chord/scale tones on a blank 6-string diagram with reference covered",
+            "Relying on adjacent fret guesses instead of knowing exact shapes"
+          ],
+          [
+            "3. Describe Aloud",
+            "Verbal / Analytical",
+            "State string number, fret number, pitch name, and interval degree aloud in sequence before touching the guitar",
+            "Forgetting the +1 fret G–B shift or natural B–C / E–F half steps"
+          ],
+          [
+            "4. Play Deliberately",
+            "Kinesthetic + Aural",
+            "Place fingers directly onto the spoken coordinates in steady rhythm and verify tone quality by ear",
+            "Mindless fast repetition that ingrains sloppy mistakes"
+          ]
+        ]
+      },
+      "bookFigures": [
+        {
+          "bookMatch": "Tagliarino · Workbook",
+          "pdfPage": 5,
+          "citationLabel": "Tagliarino · Workbook, FAQ, p. 5",
+          "caption": "Tagliarino explains why drawing diagrams and speaking coordinates aloud accelerates real musical freedom compared to trial-and-error playing."
+        },
+        {
+          "bookMatch": "Tagliarino · Workbook",
+          "pdfPage": 6,
+          "citationLabel": "Tagliarino · Workbook, Ch. 1, p. 6",
+          "caption": "Chapter 1 illustrates standard vertical vs. horizontal fretboard diagrams, Roman numeral fret markers, and string numbering."
+        }
+      ],
+      "quiz": [
+        {
+          "id": "m1-c3-q1",
+          "question": "In Tagliarino's horizontal full-neck fretboard diagram convention (when a vertical diagram is tipped 90 degrees onto its left side to span many frets), which line represents String 6 (Low E) and where is the nut?",
+          "options": [
+            "String 6 is the top horizontal line and the nut is on the right",
+            "String 6 is the bottom horizontal line and the nut is on the left",
+            "String 6 is the bottom horizontal line and the nut is on the right",
+            "String 6 is the top horizontal line and the nut is on the left"
+          ],
+          "correctIndex": 1,
+          "explanation": "Tipping a standard vertical chord diagram onto its left side places the nut on the left edge, String 6 (low E) along the bottom horizontal line, and String 1 (high e) along the top—matching standard tablature orientation."
+        },
+        {
+          "id": "m1-c3-q2",
+          "question": "Why does the Draw / Describe / Play method require describing string-and-fret coordinates aloud BEFORE placing your fingers on the fretboard?",
+          "options": [
+            "To practice vocal projection for singing lead vocals while strumming",
+            "To force explicit mental verification of pitch and interval coordinates rather than relying on trial-and-error muscle habits",
+            "Because reading standard staff notation is impossible on guitar",
+            "To memorize fixed fingerings that only work in one key"
+          ],
+          "correctIndex": 1,
+          "explanation": "Verbalizing coordinates before playing ensures your conscious mind owns the spatial map, eliminating trial-and-error hunting on the strings."
+        },
+        {
+          "id": "m1-c3-q3",
+          "question": "When mapping natural notes along a single string using verbal landmarks, which two pairs of natural letters are separated by only 1 fret (a natural half step) rather than 2 frets?",
+          "options": [
+            "A–B and D–E",
+            "C–D and F–G",
+            "B–C and E–F",
+            "G–A and E–F"
+          ],
+          "correctIndex": 2,
+          "explanation": "Across the musical alphabet A–B–C–D–E–F–G, every adjacent natural pair is a whole step (2 frets) apart except B–C and E–F, which are natural half steps (1 fret)."
+        }
+      ],
+      "guidedExercise": {
+        "title": "Blank-Grid Memory Challenge: Draw, Speak, Then Execute C Major Pentatonic",
+        "sourceCitation": "[Tagliarino · Workbook, Ch. 1, p. 7]",
+        "pdfPage": 7,
+        "setup": "Keep a notepad or mental blank 6-string grid ready before looking at the interactive fretboard preset (C Major Pentatonic). Guitar resting quietly in your lap for Steps 1–2.",
+        "steps": [
+          "DRAW: Sketch a 6-string grid at Roman numeral V (5th fret) from memory. Circle the two C roots first (String 3 fret 5 and String 1 fret 8, plus String 6 fret 8), then fill in the remaining pentatonic tones (D, E, G, A).",
+          "DESCRIBE: With hands off the neck, speak each string from String 6 to String 1 aloud: 'String 6 frets 5 and 8 (A, C); String 5 frets 5 and 7 (D, E); String 4 frets 5 and 7 (G, A); String 3 frets 5 and 7 (C, D); String 2 frets 5 and 8 (E, G); String 1 frets 5 and 8 (A, C).'",
+          "PLAY: Now pick up the guitar and play your spoken coordinates slowly in quarter notes, verifying against the interactive fretboard map that every note rings cleanly on the first touch.",
+          "FLIP: Repeat the verbal description descending from String 1 back to String 6 without looking at your fretting hand."
+        ],
+        "preset": {
+          "key": "C",
+          "scaleId": "major_pentatonic"
+        }
+      },
+      "application": {
+        "challenge": "Before starting the audio loop on C–Am–F–G, verbally pre-announce one target chord root and its major/minor 3rd coordinate inside 5th-to-8th position for each bar, then play only those pre-announced two notes cleanly on beat 1 and beat 3.",
+        "milestoneCue": "Every target note lands cleanly on beat 1 with zero searching slides because your mind pictured and named the coordinate ahead of the barline.",
+        "timeSignature": "4/4",
+        "recommendedBpm": 72,
+        "progression": [
+          {
+            "chord": "C",
+            "roman": "I",
+            "beats": 4,
+            "lyric": "See the root at third string five"
+          },
+          {
+            "chord": "Am",
+            "roman": "vi",
+            "beats": 4,
+            "lyric": "Name the A and C alive"
+          },
+          {
+            "chord": "F",
+            "roman": "IV",
+            "beats": 4,
+            "lyric": "Fourth string three or fifth string eight"
+          },
+          {
+            "chord": "G",
+            "roman": "V",
+            "beats": 4,
+            "lyric": "Speak the map and play it straight"
+          }
+        ]
+      }
+    },
+    "five-root-shapes-octaves-note-location": {
+      "conceptId": "five-root-shapes-octaves-note-location",
+      "theoryParagraphs": [
+        "Every scale, arpeggio, and chord voicing radiates outward from its **root note**—the pitch class `1` that gives the harmony its tonal name `[Tagliarino · Workbook, p. 8]`. Trying to memorize all `72` note locations across six strings and twelve frets as isolated trivia leads to hesitation under musical pressure `[Shipway · Complete, Vol. 2 Ch. 1]`. Instead, master guitarists locate any pitch class across the entire neck instantaneously by chaining together **Five Octave Root Shapes** `[Tagliarino · Workbook, p. 8]`.",
+        "Tagliarino defines **Patterns 1 through 5** as two- and three-note octave triangles that connect every occurrence of a single note name from the nut to the `12th` fret `[Tagliarino · Workbook, p. 8]`. **Pattern 1** skips one string upward and adds `+2` frets from String 6 to String 4 (e.g., `G` at Str 6 fret 3 to Str 4 fret 5). **Pattern 2** links String 4 up to String 2 across the `G–B` boundary by skipping String 3 and adding **`+3` frets** (Str 4 fret 5 to Str 2 fret 8) `[Tagliarino · Workbook, p. 8]`.",
+        "Continuing up the neck, **Pattern 3** forms a three-point triangle connecting String 6, String 3 (`-3` frets toward nut), and String 1 (same fret as String 6)—though you visualize its spatial geometry without stretching to hold all three simultaneously `[Tagliarino · Workbook, p. 9]`. **Pattern 4** links String 5 to String 3 (`+2` frets, skipping String 4), and **Pattern 5** links String 5 to String 2 (`-2` frets toward the nut, skipping Strings 4 and 3) `[Tagliarino · Workbook, p. 9]`.",
+        "Every single root on the fretboard belongs simultaneously to **two adjacent Root Shapes**, creating an unbroken daisy-chain `[Tagliarino · Workbook, p. 10]`. Once you memorize the natural notes along **Strings 6 and 5** (anchored by the natural half steps `E–F` and `B–C`), these five octave links project any root—and by extension its color-coded scale degrees around it—onto Strings 4, 3, 2, and 1 in less than a second `[George · Color Theory, p. 7]`."
+      ],
+      "highlights": [
+        {
+          "term": "Five Root Shapes (Patterns 1–5)",
+          "explanation": "Five interlocking octave connectors (Str 6→4 +2, Str 4→2 +3, Str 6/1→3 -3, Str 5→3 +2, and Str 5→2 -2) that map every instance of one pitch across the neck.",
+          "citation": "[Tagliarino · Workbook, p. 8]"
+        },
+        {
+          "term": "Dual-Shape Overlap",
+          "explanation": "Every root coordinate on the fretboard serves as the shared pivot between a lower-fret Root Shape and the next higher-fret Root Shape.",
+          "citation": "[Tagliarino · Workbook, p. 10]"
+        },
+        {
+          "term": "Strings 6 & 5 Launchpad",
+          "explanation": "Knowing natural notes on the low E and A strings instantly unlocks Strings 4, 3, 2, and 1 via +2/+3 forward octaves and -2/-3 backward octaves.",
+          "citation": "[Shipway · Complete, Vol. 2 Ch. 1]"
+        }
+      ],
+      "audioExamples": [
+        {
+          "label": "Hear All Six G Roots Chained Up the Neck via Patterns 1–5",
+          "caption": "Listen to G jump across octaves from String 6 fret 3 → String 4 fret 5 → String 2 fret 8 → String 5 fret 10 → String 3 fret 12 → String 1 fret 15.",
+          "playback": "melodic",
+          "midiGroups": [
+            [43],
+            [55],
+            [67],
+            [55],
+            [67],
+            [79]
+          ]
+        },
+        {
+          "label": "Hear Jazz-Style Octave Dyads Moving Melodically (G–A–B–C)",
+          "caption": "Hear simultaneous octave pairs (String 5 + String 3, +2 frets apart) voice a warm Wes Montgomery-style octave melody.",
+          "playback": "sequence",
+          "midiGroups": [
+            [55, 67],
+            [57, 69],
+            [59, 71],
+            [60, 72]
+          ]
+        }
+      ],
+      "visualTable": {
+        "title": "Tagliarino's Five Octave Root Shapes Across Standard Tuning",
+        "caption": "Exact string skips, fret offsets, and G-root coordinates for chaining any pitch class across the neck.",
+        "columns": [
+          "Root Pattern",
+          "Strings Connected",
+          "Fret Offset Rule",
+          "Example for Pitch G",
+          "Associated CAGED Zone"
+        ],
+        "rows": [
+          [
+            "Pattern 1",
+            "String 6 → String 4 (skip Str 5)",
+            "+2 frets toward bridge",
+            "Str 6 fret 3 → Str 4 fret 5",
+            "E Form root skeleton"
+          ],
+          [
+            "Pattern 2",
+            "String 4 → String 2 (skip Str 3)",
+            "+3 frets toward bridge (G–B shift)",
+            "Str 4 fret 5 → Str 2 fret 8",
+            "D Form root skeleton"
+          ],
+          [
+            "Pattern 3",
+            "Strings 6 & 1 ↔ String 3",
+            "Str 3 is -3 frets toward nut from Str 6/1",
+            "Str 3 fret 0 ↔ Str 6 & 1 fret 3 (or Str 3 fret 12 ↔ Str 6/1 fret 15)",
+            "G Form root skeleton"
+          ],
+          [
+            "Pattern 4",
+            "String 5 → String 3 (skip Str 4)",
+            "+2 frets toward bridge",
+            "Str 5 fret 10 → Str 3 fret 12",
+            "A Form root skeleton"
+          ],
+          [
+            "Pattern 5",
+            "String 5 ↔ String 2 (skip Str 4 & 3)",
+            "Str 2 is -2 frets toward nut from Str 5",
+            "Str 5 fret 10 ↔ Str 2 fret 8",
+            "C Form root skeleton"
+          ]
+        ]
+      },
+      "bookFigures": [
+        {
+          "bookMatch": "Tagliarino · Workbook",
+          "pdfPage": 8,
+          "citationLabel": "Tagliarino · Workbook, Ch. 2, p. 8",
+          "caption": "Chapter 2 introduces the Five Root Shapes, demonstrating how octave geometry links every occurrence of a root across all six strings."
+        },
+        {
+          "bookMatch": "George · Color Theory",
+          "pdfPage": 7,
+          "citationLabel": "George · Color Theory, Lesson 4, p. 7",
+          "caption": "Lesson 4 highlights how recurring root/octave anchors organize scale degrees into repeating visual color blocks."
+        }
+      ],
+      "quiz": [
+        {
+          "id": "m1-c4-q1",
+          "question": "You are holding the root note Eb at fret 6 of String 5 (A string). Using Pattern 4 (forward octave) and Pattern 5 (backward octave), where are the two nearest Eb octave roots on Strings 3 and 2?",
+          "options": [
+            "String 3 fret 8 and String 2 fret 4",
+            "String 3 fret 9 and String 2 fret 4",
+            "String 3 fret 8 and String 2 fret 3",
+            "String 3 fret 7 and String 2 fret 5"
+          ],
+          "correctIndex": 0,
+          "explanation": "From String 5 fret 6 (Eb), Pattern 4 skips String 4 and adds +2 frets to land on String 3 fret 8 (Eb); Pattern 5 skips Strings 4 & 3 and moves -2 frets toward the nut to land on String 2 fret 4 (Eb)."
+        },
+        {
+          "id": "m1-c4-q2",
+          "question": "Why does the forward octave from String 4 to String 2 (Pattern 2) require a +3 fret span instead of the +2 fret span used on Strings 6→4 and 5→3?",
+          "options": [
+            "Because String 2 has thinner wire gauge",
+            "Because the skip crosses the G–B major-third tuning pair (9 semitones across two strings instead of 10), requiring 3 additional frets to reach 12 semitones",
+            "Because Pattern 2 produces a compound ninth instead of an octave",
+            "Because String 4 is tuned a fifth below String 3"
+          ],
+          "correctIndex": 1,
+          "explanation": "Strings 4→3 (5 semitones) plus Strings 3→2 (4 semitones) equals 9 semitones at the same fret, so you must add 3 frets (9 + 3 = 12 semitones) to reach the octave on String 2."
+        },
+        {
+          "id": "m1-c4-q3",
+          "question": "If you locate F# on String 4 at fret 4, which Root Shape connects it backward toward the nut onto String 6, and on which fret?",
+          "options": [
+            "Pattern 3 onto String 6 fret 1",
+            "Pattern 1 onto String 6 fret 2",
+            "Pattern 4 onto String 6 fret 2",
+            "Pattern 2 onto String 6 fret 1"
+          ],
+          "correctIndex": 1,
+          "explanation": "Pattern 1 links String 6 and String 4 with a 2-fret offset: moving backward from String 4 fret 4 by -2 frets lands directly on F# at String 6 fret 2."
+        }
+      ],
+      "guidedExercise": {
+        "title": "All-Strings Root Sweep Using Tagliarino's Five Octave Links",
+        "sourceCitation": "[Tagliarino · Workbook, Ch. 2, p. 10]",
+        "pdfPage": 10,
+        "setup": "Set the interactive fretboard to G Major (Ionian) so all G root dots are illuminated across frets 0–15. Set a crisp metronome at 64 BPM, one root per beat.",
+        "steps": [
+          "Starting on G at String 6 fret 3, walk the unbroken octave chain up the neck: Str 6 fret 3 → (Pat 1) → Str 4 fret 5 → (Pat 2) → Str 2 fret 8 → (Pat 5) → Str 5 fret 10 → (Pat 4) → Str 3 fret 12 → (Pat 3) → Str 1 & 6 fret 15.",
+          "Reverse the chain from fret 15 down to open String 3 (G), naming the connecting Pattern number ('Pattern 3, Pattern 4, Pattern 5...') before each shift.",
+          "Now run the Circle-of-Fourths 6-String Test (C → F → Bb → Eb → Ab → Db): for each new pitch, locate it on all 6 strings between frets 1 and 12 without playing any wrong fret.",
+          "Finish by strumming muted inner strings while plucking simultaneous octave dyads (Str 6+4, then Str 5+3, then Str 4+2) on G."
+        ],
+        "preset": {
+          "key": "G",
+          "scaleId": "ionian"
+        }
+      },
+      "application": {
+        "challenge": "Over this G–Em–C–D progression, create a melodic octave-hook accompaniment (muting the skipped middle string with your index finger underside) using Pattern 4 (Strings 5 & 3) and Pattern 2 (Strings 4 & 2) to outline each chord's root and 5th.",
+        "milestoneCue": "Every octave dyad rings pure with zero accidental noise from the skipped middle string, and you shift effortlessly between +2 fret and +3 fret octave spans.",
+        "timeSignature": "4/4",
+        "recommendedBpm": 84,
+        "progression": [
+          {
+            "chord": "G",
+            "roman": "I",
+            "beats": 4,
+            "lyric": "Octave G from five to eight"
+          },
+          {
+            "chord": "Em",
+            "roman": "vi",
+            "beats": 4,
+            "lyric": "Drop to E and lock the gate"
+          },
+          {
+            "chord": "C",
+            "roman": "IV",
+            "beats": 4,
+            "lyric": "Fifth string C with two frets wide"
+          },
+          {
+            "chord": "D",
+            "roman": "V",
+            "beats": 4,
+            "lyric": "Slide to D and ride the tide"
+          }
+        ]
+      }
+    },
+    "five-basic-chord-forms-contiguous-caged-sequence": {
+      "conceptId": "five-basic-chord-forms-contiguous-caged-sequence",
+      "theoryParagraphs": [
+        "Alphabetically, music offers seven natural chord letters (`A` through `G`), yet when you examine open-position guitar voicings closely, **five foundational geometric shapes** account for every movable full-fretboard voicing: **`C`, `A`, `G`, `E`, and `D`** `[Edwards · Fretboard Logic, p. 10]`. What about `F` and `B`? An `F` barre chord at fret 1 is simply an **`E` Form** moved up one semitone, and a `B` barre chord at fret 2 is simply an **`A` Form** moved up two semitones `[Edwards · Fretboard Logic, p. 10]`.",
+        "The true power of the **CAGED System** emerges when you play a single chord—say `C` Major—continuously up the entire length of the neck `[Edwards · Fretboard Logic, p. 15]`. Starting with open **`C` Form** (frets `0–3`), its String-5 root (`C` at fret `3`) becomes the index-finger anchor for the **`A` Form** (frets `3–5`). The upper `5–3–1` wall of that `A` Form at fret `5` becomes the index-finger barre of the **`G` Form** (frets `5–8`). The String-6/1 roots of that `G` Form at fret `8` become the index-finger barre of the **`E` Form** (frets `8–10`), whose String-4 root (`C` at fret `10`) launches the **`D` Form** (frets `10–13`), which connects seamlessly back into **`C` Form** at the octave (frets `12–15`) `[Edwards · Fretboard Logic, p. 15]`.",
+        "Notice two critical laws of this **contiguous sequence** `[Shipway · Complete, Vol. 3 Ch. 1]`. First, adjacent forms **share physical fret walls** like puzzle pieces—there are zero dead zones or unmapped gaps anywhere on the neck `[Edwards · Fretboard Logic, p. 15]`. Second, the cyclical order **`C → A → G → E → D → C`** is **invariant** for every root pitch class: an `A` chord begins on open `A` Form and cycles `A → G → E → D → C → A`; a `G` chord begins on open `G` Form and cycles `G → E → D → C → A → G` `[Edwards · Fretboard Logic, p. 15]`.",
+        "In practical performance and songwriting, full six-string `G`-Form and `D`-Form barres can feel bulky, so guitarists extract **ergonomic 3- and 4-string sub-voicings** from each CAGED zone `[George · Color Theory, p. 24]`. Even when playing compact triads or double-stops, seeing the underlying five-zone **CAGED chassis** tells you instantly where every root, third, and fifth lives under your fingers `[Shipway · Complete, Vol. 3 Ch. 1]`."
+      ],
+      "highlights": [
+        {
+          "term": "Contiguous Wall-Sharing",
+          "explanation": "The highest-fret notes of each CAGED chord form serve directly as the lowest-fret index anchor of the next form in the C–A–G–E–D chain.",
+          "citation": "[Edwards · Fretboard Logic, p. 15]"
+        },
+        {
+          "term": "Invariant Cyclical Order",
+          "explanation": "Regardless of which open or low-fret Form a chord begins on, ascending the neck always cycles in the fixed clockwise loop C → A → G → E → D → C.",
+          "citation": "[Edwards · Fretboard Logic, p. 15]"
+        },
+        {
+          "term": "Why No Separate F or B Form Exists",
+          "explanation": "F is physically an E Form shifted +1 fret, and B is physically an A Form shifted +2 frets; five geometries exhaust the 6-string matrix.",
+          "citation": "[Edwards · Fretboard Logic, p. 10]"
+        }
+      ],
+      "audioExamples": [
+        {
+          "label": "Hear C Major Ascend Through All Five C–A–G–E–D Voicings",
+          "caption": "Listen to C Major bloom upward in register from Open C Form → A Form (pos 3) → G Form (pos 5) → E Form (pos 8) → D Form (pos 10).",
+          "playback": "sequence",
+          "midiGroups": [
+            [48, 52, 55, 60, 64],
+            [48, 55, 60, 64, 67],
+            [48, 52, 55, 60, 67, 72],
+            [48, 55, 60, 64, 67, 72],
+            [60, 67, 72, 76]
+          ]
+        },
+        {
+          "label": "Hear Mid-Neck Voice-Led C–F–G Inside One Fret Zone (Pos 5–8)",
+          "caption": "Instead of sliding one barre shape wildly, combine C (G Form/E Form), F (C Form), and G (D Form/C Form) in the same mid-neck register.",
+          "playback": "sequence",
+          "midiGroups": [
+            [55, 60, 64, 67],
+            [53, 57, 60, 65],
+            [55, 59, 62, 67],
+            [60, 64, 67, 72]
+          ]
+        }
+      ],
+      "visualTable": {
+        "title": "Complete Contiguous CAGED Map for C Major Across 15 Frets",
+        "caption": "How the five forms interlock by sharing root anchors and fret walls from nut to octave.",
+        "columns": [
+          "Sequence Step",
+          "Fret Span",
+          "Root Coordinates",
+          "Shared Handoff Anchor to Next Form",
+          "Practical 4-String Grip (Str 4–1 or 5–2)"
+        ],
+        "rows": [
+          [
+            "1. C Form",
+            "Frets 0 – 3",
+            "Str 5 fret 3, Str 2 fret 1",
+            "Str 5 fret 3 root becomes A-Form index root",
+            "Str 5–2: 3–2–0–1"
+          ],
+          [
+            "2. A Form",
+            "Frets 3 – 5",
+            "Str 5 fret 3, Str 3 fret 5",
+            "Fret 5 triad wall (Str 4–3–2) becomes G-Form barre",
+            "Str 5–2: 3–5–5–5"
+          ],
+          [
+            "3. G Form",
+            "Frets 5 – 8",
+            "Str 6 fret 8, Str 3 fret 5, Str 1 fret 8",
+            "Str 6 & 1 fret 8 roots become E-Form full barre",
+            "Str 4–1: 5–5–5–8"
+          ],
+          [
+            "4. E Form",
+            "Frets 8 – 10",
+            "Str 6 fret 8, Str 4 fret 10, Str 1 fret 8",
+            "Str 4 fret 10 root becomes D-Form bass root",
+            "Str 4–1: 10–9–8–8"
+          ],
+          [
+            "5. D Form",
+            "Frets 10 – 13",
+            "Str 4 fret 10, Str 2 fret 13",
+            "Str 2 fret 13 & Str 5 fret 15 connect back into octave C Form",
+            "Str 4–1: 10–12–13–12"
+          ]
+        ]
+      },
+      "bookFigures": [
+        {
+          "bookMatch": "Edwards · Fretboard Logic",
+          "pdfPage": 15,
+          "citationLabel": "Edwards · Fretboard Logic, p. 15",
+          "caption": "The CAGED Sequence — Chords: demonstrating how the five basic forms interlock end-to-end up the fretboard without gaps."
+        },
+        {
+          "bookMatch": "George · Color Theory",
+          "pdfPage": 24,
+          "citationLabel": "George · Color Theory, Lesson 17, p. 24",
+          "caption": "Lesson 17 shows how contiguous chord shapes up the neck generate every inversion and upper-register voicing of a single harmony."
+        }
+      ],
+      "quiz": [
+        {
+          "id": "m1-c5-q1",
+          "question": "If you start playing an E Major chord in open position (E Form, frets 0–2) and ascend through every contiguous CAGED zone up to the 12th fret, in what exact order will the Forms appear?",
+          "options": [
+            "E → F → G → A → B → E",
+            "E → D → C → A → G → E",
+            "E → G → A → C → D → E",
+            "E → A → D → G → C → E"
+          ],
+          "correctIndex": 1,
+          "explanation": "The C–A–G–E–D loop never changes order; starting on E simply enters the cycle at E and proceeds E → D (frets 2–5) → C (frets 4–7) → A (frets 7–9) → G (frets 9–12) → octave E (frets 12–14)."
+        },
+        {
+          "id": "m1-c5-q2",
+          "question": "Which physical note acts as the shared pivot wall handing off an F Major chord in E Form (frets 1–3) directly into the next higher F Major Form?",
+          "options": [
+            "F on String 4 fret 3, which becomes the lowest root of F Major in D Form (frets 3–6)",
+            "A on String 3 fret 2, which becomes F Major in A Form",
+            "C on String 5 fret 3, which becomes F Major in C Form",
+            "F on String 6 fret 1, which becomes F Major in G Form"
+          ],
+          "correctIndex": 0,
+          "explanation": "After E Form comes D Form in the C–A–G–E–D sequence; the String-4 root inside E Form (F at String 4 fret 3) serves directly as the String-4 index root of D Form (frets 3–5–6–5)."
+        },
+        {
+          "id": "m1-c5-q3",
+          "question": "You are playing a G Major chord in A Form (anchor root at String 5 fret 10, triad wall across fret 12 on Strings 4–3–2). Which Form occupies frets 12–15 immediately above that fret-12 triad wall?",
+          "options": [
+            "D Form",
+            "E Form",
+            "G Form",
+            "C Form"
+          ],
+          "correctIndex": 2,
+          "explanation": "In C–A–G–E–D, G Form immediately follows A Form: the 5–1–3 wall on Strings 4–3–2 at fret 12 is the exact inner barre of G Form spanning frets 12–15 (with outer G roots on Strings 6 & 1 at fret 15)."
+        }
+      ],
+      "guidedExercise": {
+        "title": "Unbroken 5-Zone CAGED Ascent & Descent in Two Keys (C and G)",
+        "sourceCitation": "[Edwards · Fretboard Logic, p. 15]",
+        "pdfPage": 15,
+        "setup": "Clean guitar tone, interactive fretboard set to C Major with Open Triad and Drop-2 reference grips visible. Metronome at 66 BPM (half notes = 2 beats per zone).",
+        "steps": [
+          "Play C Major smoothly through all five contiguous zones using playable 4- or 5-string voicings: C Form (x-3-2-0-1-0) → A Form (x-3-5-5-5-x) → G Form (x-x-5-5-5-8) → E Form (8-10-10-9-8-8) → D Form (x-x-10-12-13-12).",
+          "At each handoff, keep one common finger or visually watch the shared fret wall before shifting so the transition feels connected rather than a blind leap.",
+          "Descend from D Form (pos 10) back to Open C Form, speaking both the Form name and where the root sits inside your grip.",
+          "Transpose the entire drill to G Major starting at Open G Form (G → E at pos 3 → D at pos 5 → C at pos 7 → A at pos 10 → octave G at pos 12)."
+        ],
+        "preset": {
+          "key": "C",
+          "scaleId": "ionian",
+          "voicingA": {
+            "root": "C",
+            "templateId": "open-triad-maj-root"
+          },
+          "voicingB": {
+            "root": "C",
+            "templateId": "drop2-maj7-4321"
+          }
+        }
+      },
+      "application": {
+        "challenge": "Accompany this C–G–Am–F progression twice through: on pass 1 stay entirely in frets 0–3, and on pass 2 jump straight to frets 7–10 (C in E Form, G in C Form, Am in Em/Dm zone, F in A Form) to create an instant chorus register lift.",
+        "milestoneCue": "Pass 2 sounds like a bright second guitar arrangement an octave higher, executed with zero hesitation between forms in frets 7–10.",
+        "timeSignature": "4/4",
+        "recommendedBpm": 82,
+        "progression": [
+          {
+            "chord": "C",
+            "roman": "I",
+            "beats": 4,
+            "lyric": "Low C-form opens verse one wide"
+          },
+          {
+            "chord": "G",
+            "roman": "V",
+            "beats": 4,
+            "lyric": "Climb the CAGED ladder stride by stride"
+          },
+          {
+            "chord": "Am",
+            "roman": "vi",
+            "beats": 4,
+            "lyric": "Eighth-fret chorus lifts the sky"
+          },
+          {
+            "chord": "F",
+            "roman": "IV",
+            "beats": 4,
+            "lyric": "A-form F rings clear and high"
+          }
+        ]
+      }
+    },
+    "the-1-3-5-nucleus-inside-each-form": {
+      "conceptId": "the-1-3-5-nucleus-inside-each-form",
+      "theoryParagraphs": [
+        "Every full five- or six-string CAGED chord voicing contains **octave doublings**—for example, a six-string `E`-Form barre chord plays six strings yet contains only **three distinct pitch classes**: three roots (`1`), two fifths (`5`), and a single major third (`3`) `[Edwards · Fretboard Logic, p. 55]`. If you try to alter full six-string grips directly into minor, diminished, augmented, suspended, or seventh chords without knowing which finger holds which degree, chord construction becomes a dictionary of thousands of disconnected diagrams `[Edwards · Fretboard Logic, p. 54]`.",
+        "Bill Edwards cuts through that complexity by stripping every CAGED form down to its **three-note `1–3–5` Nucleus**—an irreducible three-string cluster containing exactly **one Root (`1`), one Third (`3`), and one Fifth (`5`)** `[Edwards · Fretboard Logic, p. 56]`. Because a five- or six-string form contains duplicated notes, each basic CAGED form actually houses **two contiguous `1–3–5` nuclear triads** (a lower-string nucleus and an upper-string nucleus), giving you ten compact major triad cells across the five forms `[Edwards · Fretboard Logic, p. 56]`.",
+        "Once you see `1`, `3`, and `5` under your fingertips inside a nuclear cell, **chord derivation becomes live interval surgery** `[Edwards · Fretboard Logic, p. 57]`. Lowering the **`3` by one fret** (`b3`) turns any Major nucleus (`1–3–5`) into **Minor (`1–b3–5`)**; raising the **`5` by one fret** (`#5`) yields **Augmented (`1–3–#5`)** `[Edwards · Fretboard Logic, p. 58]`; lowering both `3` and `5` by one fret (`1–b3–b5`) yields **Diminished**; and moving an octave-doubled **`1` down one or two frets** produces **`maj7` (`7`)** or **dominant `7` (`b7`)** `[Edwards · Fretboard Logic, p. 60]`.",
+        "Edwards notes a vital real-world distinction: **nuclear chords** guarantee playability for every exotic alteration because three fingers can always reach three altered voices, whereas **full common-practice forms** only survive when duplicated degrees can be altered simultaneously without impossible finger contortions (which is why nobody plays a six-string barred `G`-Form minor chord, yet its 3-string `Gm` nucleus is effortless) `[Edwards · Fretboard Logic, p. 57]`."
+      ],
+      "highlights": [
+        {
+          "term": "The 1–3–5 Nucleus",
+          "explanation": "A stripped-down 3-note triad core inside a parent CAGED form containing zero octave doublings—one Root (1), one Third (3), and one Fifth (5).",
+          "citation": "[Edwards · Fretboard Logic, p. 56]"
+        },
+        {
+          "term": "Direct Degree Alteration",
+          "explanation": "Transforming a major nucleus into minor (1–b3–5), augmented (1–3–#5), diminished (1–b3–b5), or sus4 (1–4–5) by shifting individual fingers ±1 fret.",
+          "citation": "[Edwards · Fretboard Logic, p. 57]"
+        },
+        {
+          "term": "Nuclear vs. Full-Form Playability",
+          "explanation": "When altering doubled notes breaks a full 6-string CAGED grip (like G-form minor or C-form minor), isolating its 3- or 4-note nucleus keeps the chord clean and playable.",
+          "citation": "[Edwards · Fretboard Logic, p. 57]"
+        }
+      ],
+      "audioExamples": [
+        {
+          "label": "Hear One A-Form Nucleus Morph: Major → Minor → Diminished → Augmented",
+          "caption": "Anchored on C (Strings 4–3–2 or 5–4–3), hear 1–3–5 (C–E–G) morph to Cm (C–Eb–G), Cdim (C–Eb–Gb), and Caug (C–E–G#) by 1-fret finger shifts.",
+          "playback": "sequence",
+          "midiGroups": [
+            [60, 64, 67],
+            [60, 63, 67],
+            [60, 63, 66],
+            [60, 64, 68]
+          ]
+        },
+        {
+          "label": "Hear Doubled Root Drop to 7 and b7 (C → Cmaj7 → C7)",
+          "caption": "Inside an A-Form or E-Form voicing, dropping the octave-doubled Root (C) by 1 fret creates Cmaj7 (B), and by 2 frets creates C7 (Bb).",
+          "playback": "sequence",
+          "midiGroups": [
+            [48, 55, 60, 64],
+            [48, 55, 59, 64],
+            [48, 55, 58, 64]
+          ]
+        }
+      ],
+      "visualTable": {
+        "title": "Upper-String 1–3–5 Nuclei & Degree-Alteration Map Across CAGED Forms",
+        "caption": "Exact degree order and single-finger alterations on Strings 4–3–2 and 3–2–1 for C roots.",
+        "columns": [
+          "Parent Form",
+          "Nuclear String Set",
+          "Degree Stack (Low→High)",
+          "C Major Frets",
+          "To Minor (b3) & Augmented (#5)"
+        ],
+        "rows": [
+          [
+            "C Form",
+            "Strings 3–2–1",
+            "5 – 1 – 3",
+            "0 – 1 – 0 (or 12–13–12)",
+            "Minor: 12–13–11 | Aug: 13–13–12"
+          ],
+          [
+            "A Form",
+            "Strings 4–3–2",
+            "5 – 1 – 3",
+            "5 – 5 – 5",
+            "Minor: 5–5–4 | Aug: 6–5–5"
+          ],
+          [
+            "G Form",
+            "Strings 4–3–2",
+            "3 – 5 – 1",
+            "2 – 0 – 1 (or 14–12–13)",
+            "Minor: 13–12–13 | Aug: 14–13–13"
+          ],
+          [
+            "E Form",
+            "Strings 3–2–1",
+            "3 – 5 – 1",
+            "9 – 8 – 8",
+            "Minor: 8–8–8 | Aug: 9–9–8"
+          ],
+          [
+            "D Form",
+            "Strings 3–2–1",
+            "5 – 1 – 3",
+            "12 – 13 – 12",
+            "Minor: 12–13–11 | Aug: 13–13–12"
+          ]
+        ]
+      },
+      "bookFigures": [
+        {
+          "bookMatch": "Edwards · Fretboard Logic",
+          "pdfPage": 55,
+          "citationLabel": "Edwards · Fretboard Logic, p. 55",
+          "caption": "Triads — Major Derivation: mapping every 1, 3, and 5 degree inside the five basic chord forms."
+        },
+        {
+          "bookMatch": "Edwards · Fretboard Logic",
+          "pdfPage": 56,
+          "citationLabel": "Edwards · Fretboard Logic, p. 56",
+          "caption": "The ten stripped-down 1–3–5 nuclear triad graphs derived directly from the five parent CAGED forms."
+        }
+      ],
+      "quiz": [
+        {
+          "id": "m1-c6-q1",
+          "question": "In an E-Form barre chord for C Major at 8th position (frets 8-10-10-9-8-8 from String 6 to String 1), which string carries the ONLY 3rd of the entire six-string chord?",
+          "options": [
+            "String 5 (fret 10)",
+            "String 4 (fret 10)",
+            "String 3 (fret 9)",
+            "String 2 (fret 8)"
+          ],
+          "correctIndex": 2,
+          "explanation": "In E Form, the degree stack from String 6 to String 1 is 1–5–1–3–5–1. String 3 (fret 9, E) is the sole 3rd—which is why lifting your middle finger off String 3 converts the entire 6-string chord to C minor (8-10-10-8-8-8)."
+        },
+        {
+          "id": "m1-c6-q2",
+          "question": "You isolate the Strings 4–3–2 nucleus inside an A-Form D Major chord at fret 7 (frets 7–7–7 = A–D–F#, degrees 5–1–3). How do you alter those three frets to produce a D Augmented (D+) triad (1–3–#5)?",
+          "options": [
+            "Frets 8 – 7 – 7 (A# – D – F#)",
+            "Frets 7 – 7 – 8 (A – D – G)",
+            "Frets 7 – 8 – 7 (A – D# – F#)",
+            "Frets 6 – 7 – 6 (Ab – D – F)"
+          ],
+          "correctIndex": 0,
+          "explanation": "Because String 4 holds the 5th (A at fret 7), raising String 4 by +1 fret to A# (fret 8) while keeping 1 (D, Str 3 fret 7) and 3 (F#, Str 2 fret 7) yields D Augmented (8–7–7)."
+        },
+        {
+          "id": "m1-c6-q3",
+          "question": "Why is a full 6-string barred C-Form or G-Form minor chord rarely used in rhythm guitar, whereas their 3-note 1–b3–5 nuclear voicings are used constantly?",
+          "options": [
+            "Because C-Form and G-Form do not contain a 3rd degree",
+            "Because lowering the duplicated 3rds inside full 6-string C and G forms creates unplayable finger stretches, while isolating a single 1–b3–5 nucleus fits comfortably under three fingers",
+            "Because minor chords can only be played on the lowest three strings",
+            "Because C and G forms only work in flat keys"
+          ],
+          "correctIndex": 1,
+          "explanation": "Edwards demonstrates on p. 57 that full C and G forms double the 3rd across awkward spans when flatted, whereas stripping them to a 3-note 1–b3–5 nucleus makes Cm and Gm shapes effortless anywhere."
+        }
+      ],
+      "guidedExercise": {
+        "title": "Nuclear Degree-Surgery Drill: 1–3–5 to Minor, Augmented, Dim & Sus4",
+        "sourceCitation": "[Edwards · Fretboard Logic, p. 56]",
+        "pdfPage": 56,
+        "setup": "Set the interactive workspace to Key of A, comparing A Major and A Minor open-triad presets. Use a clean tone so every single-semitone voice shift stands out.",
+        "steps": [
+          "Fret the E-Form upper nucleus for A Major on Strings 3–2–1: Str 3 fret 6 (`3` = C#), Str 2 fret 5 (`5` = E), Str 1 fret 5 (`1` = A).",
+          "Perform live degree surgery on that 3-note grip while holding the A root stationary: flat the 3rd to C (5–5–5 = `Am`), flat the 5th too (5–4–5 = `Adim`), return to `A` (6–5–5), then sharp the 5th to E# (6–6–5 = `Aaug`) and raise 3 to 4 (7–5–5 = `Asus4`).",
+          "Repeat the exact five-quality surgery on the A-Form nucleus for D Major on Strings 4–3–2 at fret 7 (7–7–7 = 5–1–3): `D` (7–7–7) → `Dm` (7–7–6) → `Ddim` (6–7–6) → `Daug` (8–7–7) → `Dsus4` (7–7–8).",
+          "Sing the moving voice (`3 → b3` or `5 → #5 → 6`) as you pluck each 3-note chord."
+        ],
+        "preset": {
+          "key": "A",
+          "scaleId": "ionian",
+          "voicingA": {
+            "root": "A",
+            "templateId": "open-triad-maj-root"
+          },
+          "voicingB": {
+            "root": "A",
+            "templateId": "open-triad-min-root"
+          }
+        }
+      },
+      "application": {
+        "challenge": "Play the classic chromatic line-cliché progression A – Aaug – A6 – A7 on Strings 4–3–2 (or 3–2–1) by holding the `1` and `3` of your A nucleus completely still while walking the `5th` voice chromatically upward (`E → E# → F# → G`).",
+        "milestoneCue": "The listener hears an unmistakable rising inner melody (`5 → #5 → 6 → b7`) floating inside a compact 3-string chord grip with zero hand jumping.",
+        "timeSignature": "4/4",
+        "recommendedBpm": 74,
+        "progression": [
+          {
+            "chord": "A",
+            "roman": "I",
+            "beats": 4,
+            "lyric": "Hold the nucleus one-three-five"
+          },
+          {
+            "chord": "Aaug",
+            "roman": "I+",
+            "beats": 4,
+            "lyric": "Raise the fifth to come alive"
+          },
+          {
+            "chord": "A6",
+            "roman": "I6",
+            "beats": 4,
+            "lyric": "Step to sixth with steady hand"
+          },
+          {
+            "chord": "A7",
+            "roman": "V7/IV",
+            "beats": 4,
+            "lyric": "Flat the seven at command"
+          }
+        ]
+      }
+    },
+    "five-basic-scale-forms-pentatonic-diatonic-extensions": {
+      "conceptId": "five-basic-scale-forms-pentatonic-diatonic-extensions",
+      "theoryParagraphs": [
+        "Guitarists frequently memorize chord shapes in one mental compartment and five scale \"boxes\" in a completely separate compartment, leaving them unable to target chord tones mid-solo or weave melodic fills inside rhythm playing `[Edwards · Fretboard Logic, p. 24]`. In *Fretboard Logic*, Bill Edwards reveals that **the Five Basic Scale Forms are direct outer shells built around the Five Basic CAGED Chord Forms** `[Edwards · Fretboard Logic, p. 24]`.",
+        "Begin with the **Five Major Pentatonic Scale Forms** (`1–2–3–5–6`), which add just two consonant neighbor degrees (`2` and `6`) to the **`1–3–5` chord skeleton** already under your fingers `[Edwards · Fretboard Logic, p. 24]`. Because every string in each pentatonic box contains exactly **two notes per string**, each of the five CAGED chord grips (`C`, `A`, `G`, `E`, and `D` forms) sits visibly embedded right inside its matching pentatonic box `[Edwards · Fretboard Logic, p. 28]`.",
+        "To expand those five pentatonic skeletons into the **Five Seven-Note Diatonic Major Scale Forms** (`1–2–3–4–5–6–7`), you do not discard your pentatonic map—you simply insert the **two half-step color degrees, `4` and `7`**, into the existing frame `[Edwards · Fretboard Logic, p. 67]`. Visually, the `1–3–5` chord tones remain your structural pillars, `2` and `6` remain your open pentatonic extensions, and `4` (a half step above `3`) plus `7` (a half step below `1`) act as expressive diatonic tendency tones `[Tagliarino · Workbook, p. 23]`.",
+        "Just like the chord forms inside them, the five scale forms connect end-to-end up the fretboard in the exact **invariant `C → A → G → E → D` sequence** `[Edwards · Fretboard Logic, p. 69]`. Furthermore, because **relative major and minor share identical pitch collections** (e.g., `G` Major Pentatonic `G–A–B–D–E` = `E` Minor Pentatonic `E–G–A–B–D`), the familiar \"Box 1\" `E`-minor pentatonic shape at fret 12 (or open) is simply the **`G` Scale Form** when oriented around its `G` major chord tones `[Edwards · Fretboard Logic, p. 28]`."
+      ],
+      "highlights": [
+        {
+          "term": "Chord-Inside-Scale Integration",
+          "explanation": "Every CAGED scale form wraps directly around its matching C, A, G, E, or D chord form so chord tones (1–3–5) stay visibly illuminated inside every position.",
+          "citation": "[Edwards · Fretboard Logic, p. 24]"
+        },
+        {
+          "term": "Pentatonic-to-Diatonic Layering",
+          "explanation": "Adding degrees 4 (one fret above 3) and 7 (one fret below 1) upgrades any 5-note Major Pentatonic form (1–2–3–5–6) into its full 7-note Major Scale form.",
+          "citation": "[Edwards · Fretboard Logic, p. 67]"
+        },
+        {
+          "term": "Relative Major/Minor Box Identity",
+          "explanation": "The same physical 2-note-per-string geometry functions as G-Form Major Pentatonic (rooted on G) or E-Form Minor Pentatonic (rooted on E) depending on tonal gravity.",
+          "citation": "[Edwards · Fretboard Logic, p. 28]"
+        }
+      ],
+      "audioExamples": [
+        {
+          "label": "Hear Layering in G (E-Form Zone, Pos 3): Triad → Pentatonic → Full Major Scale",
+          "caption": "Listen to G Major Triad (1–3–5) expand first into G Major Pentatonic (+2, +6) and then into full 7-note G Ionian (+4, +7) in the exact same fret zone.",
+          "playback": "sequence",
+          "midiGroups": [
+            [43, 47, 50, 55],
+            [43, 45, 47, 50, 52, 55],
+            [43, 45, 47, 48, 50, 52, 54, 55]
+          ]
+        },
+        {
+          "label": "Hear Hendrix/Mayfield Chord-Plus-Fill Phrasing Inside C-Form G Major (Pos 7)",
+          "caption": "Strum the C-Form G triad (frets 9–7–8–7) and immediately weave pentatonic double-stop embellishments from the surrounding C Scale Form.",
+          "playback": "sequence",
+          "midiGroups": [
+            [55, 59, 62, 67],
+            [57, 60],
+            [59, 62],
+            [55, 59, 62, 67]
+          ]
+        }
+      ],
+      "visualTable": {
+        "title": "The Five Contiguous Scale Forms in G Major (Triad + Pentatonic + Diatonic)",
+        "caption": "How all five G Major positions align chord grips, 2NPS pentatonic skeletons, and 7-note diatonic additions.",
+        "columns": [
+          "CAGED Scale Form",
+          "Fret Zone (Key of G)",
+          "Embedded G Chord Roots",
+          "Pentatonic Skeleton (1–2–3–5–6)",
+          "Added Diatonic Half-Step Tones (4 & 7)"
+        ],
+        "rows": [
+          [
+            "G Scale Form",
+            "Frets 0 – 3 (or 12 – 15)",
+            "Str 6 fret 3, Str 3 open/12, Str 1 fret 3",
+            "2 notes/str (same box as Em Pentatonic Box 1)",
+            "Add C (4) adjacent to B (3) & F# (7) below G (1)"
+          ],
+          [
+            "E Scale Form",
+            "Frets 2 – 5",
+            "Str 6 fret 3, Str 4 fret 5, Str 1 fret 3",
+            "2 notes/str around 3rd-fret E-Form G barre",
+            "Add C (Str 5 fr 3, Str 3 fr 5) & F# (Str 4 fr 4, Str 1 fr 2)"
+          ],
+          [
+            "D Scale Form",
+            "Frets 4 – 8",
+            "Str 4 fret 5, Str 2 fret 8",
+            "2 notes/str around Str 4–1 D-Form G grip",
+            "Add C (Str 3 fr 5, Str 1 fr 8) & F# (Str 2 fr 7, Str 5 fr 9)"
+          ],
+          [
+            "C Scale Form",
+            "Frets 7 – 10",
+            "Str 5 fret 10, Str 2 fret 8",
+            "2 notes/str around C-Form G chord (x-10-9-7-8-7)",
+            "Add C (Str 6 fr 8, Str 2 fr 8+5→Str 1 fr 8) & F# (Str 5 fr 9, Str 2 fr 7)"
+          ],
+          [
+            "A Scale Form",
+            "Frets 9 – 12",
+            "Str 5 fret 10, Str 3 fret 12",
+            "2 notes/str around A-Form G chord (x-10-12-12-12-x)",
+            "Add C (Str 4 fr 10, Str 2 fr 13) & F# (Str 3 fr 11, Str 5 fr 9)"
+          ]
+        ]
+      },
+      "bookFigures": [
+        {
+          "bookMatch": "Edwards · Fretboard Logic",
+          "pdfPage": 24,
+          "citationLabel": "Edwards · Fretboard Logic, p. 24",
+          "caption": "The Five Basic Scale Forms: showing each pentatonic scale form built directly over its integrated CAGED chord form."
+        },
+        {
+          "bookMatch": "Edwards · Fretboard Logic",
+          "pdfPage": 67,
+          "citationLabel": "Edwards · Fretboard Logic, p. 67",
+          "caption": "Diatonic Scale Expansion: darkening the 5-note pentatonic core to reveal the exact two added degrees (4 and 7) that complete each 7-note diatonic form."
+        }
+      ],
+      "quiz": [
+        {
+          "id": "m1-c7-q1",
+          "question": "When converting any 5-note Major Pentatonic scale form (1–2–3–5–6) into its full 7-note Major (Ionian) scale form inside the same CAGED position, which two scale degrees are added and where do they sit relative to chord tones?",
+          "options": [
+            "b3 and b7, sitting one fret below 3 and 1",
+            "4 and 7, sitting one fret (half step) above 3 and one fret (half step) below 1",
+            "#4 and b6, sitting two frets above 3 and one fret above 5",
+            "2 and 6, sitting two frets above 1 and 5"
+          ],
+          "correctIndex": 1,
+          "explanation": "Major Pentatonic omits the diatonic tritone pair (4 and 7). Inserting 4 (a half step above 3) and 7 (a half step below 1) completes the 7-note Major scale around the exact same chord skeleton."
+        },
+        {
+          "id": "m1-c7-q2",
+          "question": "You are strumming a G Major barre chord in E Form at 3rd position (frets 3-5-5-4-3-3). Which CAGED Scale Form wraps directly around your hand in frets 2–5?",
+          "options": [
+            "G Scale Form",
+            "C Scale Form",
+            "E Scale Form",
+            "A Scale Form"
+          ],
+          "correctIndex": 2,
+          "explanation": "In Edwards' system, scale forms are named after the chord form embedded inside them: an E-Form G Major barre chord at fret 3 sits inside the E Scale Form of G Major."
+        },
+        {
+          "id": "m1-c7-q3",
+          "question": "A guitarist plays the classic 'Box 1' A Minor Pentatonic shape at frets 5–8 (5-8, 5-7, 5-7, 5-7, 5-8, 5-8). Which Major chord form sits embedded inside that exact fret-5-to-8 pentatonic shape?",
+          "options": [
+            "C Major in the G Form (roots at Strings 6 & 1 fret 8 and String 3 fret 5)",
+            "C Major in the A Form",
+            "A Major in the E Form",
+            "F Major in the D Form"
+          ],
+          "correctIndex": 0,
+          "explanation": "A Minor Pentatonic (A–C–D–E–G) shares identical notes with C Major Pentatonic (C–D–E–G–A); at frets 5–8, C Major's G-Form chord (8-7-5-5-5-8) sits directly inside that box."
+        }
+      ],
+      "guidedExercise": {
+        "title": "Three-Layer Chord-to-Pentatonic-to-Diatonic Overlay Drill",
+        "sourceCitation": "[Tagliarino · Workbook, Ch. 7, p. 25]",
+        "pdfPage": 25,
+        "setup": "Set the interactive fretboard to G Major Pentatonic (and toggle G Ionian to compare) with the G Open Triad reference active. Tempo: 72 BPM.",
+        "steps": [
+          "Choose C-Form G Major in 7th position (x-10-9-7-8-7) and play ONLY its G–B–D chord arpeggio up and down across all six strings inside frets 7–10.",
+          "Layer 2 (Pentatonic): Keep seeing those G–B–D chord pillars while adding A (`2`) and E (`6`) to ascend and descend the 2-note-per-string C-Form G Major Pentatonic box.",
+          "Layer 3 (Diatonic): Add the two half-step tendency notes—C (`4`) one fret above B (`3`) and F# (`7`) one fret below G (`1`)—resolving every `4 → 3` and `7 → 1` by ear.",
+          "Repeat the three-layer sequence one zone higher in A-Form G Major (frets 9–12) without losing sight of the embedded chord tones."
+        ],
+        "preset": {
+          "key": "G",
+          "scaleId": "major_pentatonic",
+          "voicingA": {
+            "root": "G",
+            "templateId": "open-triad-maj-root"
+          }
+        }
+      },
+      "application": {
+        "challenge": "Play rhythm-and-lead simultaneously in Hendrix/Curtis Mayfield style over G–Em–C–D inside frets 7–10: strike each chord's 3-note CAGED triad on beat 1, then fill beats 2–4 with melodic pentatonic hammer-ons from the surrounding Scale Form.",
+        "milestoneCue": "Chords and melodic fills fuse into one fluid texture in a single fretboard zone rather than feeling like separate rhythm and lead modes.",
+        "timeSignature": "4/4",
+        "recommendedBpm": 78,
+        "progression": [
+          {
+            "chord": "G",
+            "roman": "I",
+            "beats": 4,
+            "lyric": "Strike the C-form G and bloom"
+          },
+          {
+            "chord": "Em",
+            "roman": "vi",
+            "beats": 4,
+            "lyric": "Same five notes fill up the room"
+          },
+          {
+            "chord": "C",
+            "roman": "IV",
+            "beats": 4,
+            "lyric": "E-form C right at fret eight"
+          },
+          {
+            "chord": "D",
+            "roman": "V",
+            "beats": 4,
+            "lyric": "Chord and scale integrate"
+          }
+        ]
+      }
+    },
+    "pentatonic-lead-patterns-moving-along-the-neck": {
+      "conceptId": "pentatonic-lead-patterns-moving-along-the-neck",
+      "theoryParagraphs": [
+        "Vertical CAGED scale forms give you complete harmonic coverage inside a four-fret position, yet staying trapped inside a single vertical box often produces predictable, up-and-down \"ladder\" solos `[Edwards · Fretboard Logic, p. 31]`. Notice why: across six strings in a 2-note-per-string pentatonic box, the finger spans alternate asymmetrically between **2-fret whole steps** (`1–2`, `5–6`) and **3-fret minor thirds** (`3–5`, `6–1`), forcing your hand to resize on different strings `[Edwards · Fretboard Logic, p. 32]`.",
+        "When you slice the pentatonic matrix **diagonally along the length of the neck**, a remarkable geometric symmetry appears `[Edwards · Fretboard Logic, p. 32]`. Bill Edwards isolates two lengthwise **Pentatonic Lead Patterns** that repeat the **exact same two-finger spacing on adjacent string pairs** across three octaves, connected by crisp two-fret **horizontal slides** `[Edwards · Fretboard Logic, p. 32]`.",
+        "**Lead Pattern I** pairs the **2-fret whole-step cells** (`1–2` and `5–6`, fingered `1–3` on both strings of a pair) and slides `+2` frets into the next octave's `1–2 / 5–6` rectangle (compensating `+1` additional fret when crossing the `G–B` boundary) `[Edwards · Fretboard Logic, p. 32]`. **Lead Pattern II** pairs the **3-fret minor-third cells** (`6–1` and `3–5`, or `2–3` transitions) and likewise travels diagonally across three CAGED zones in one fluid sweep `[Edwards · Fretboard Logic, p. 33]`.",
+        "Rather than replacing the five vertical scale boxes, the two diagonal **Lead Patterns act as express highways connecting them** `[Edwards · Fretboard Logic, p. 34]`. You can launch a phrase low and warm on String 6 at fret 3, glide effortlessly through middle register on Strings 4 and 3 via an expressive finger slide, and climax high on String 1 at fret 12 or 15—all while using only **two fingers** (`1` and `3`) in total rhythmic control `[Govan · Creative 1, p. 68]`."
+      ],
+      "highlights": [
+        {
+          "term": "Diagonal Lead Pattern I (Whole-Step Pairs)",
+          "explanation": "A symmetrical 2-fret box on adjacent strings (degrees 1–2 on lower string, 5–6 on upper string) repeated in octaves up the neck via 2-fret slides (+1 across G–B).",
+          "citation": "[Edwards · Fretboard Logic, p. 32]"
+        },
+        {
+          "term": "Diagonal Lead Pattern II (Minor-Third Pairs)",
+          "explanation": "The complementary diagonal runway pairing the 3-fret minor-third intervals (6–1 and 3–5) lengthwise across adjacent CAGED positions.",
+          "citation": "[Edwards · Fretboard Logic, p. 33]"
+        },
+        {
+          "term": "Two-Finger Slide Economy",
+          "explanation": "Limiting diagonal runs to index and ring fingers turns every position change into an articulated vocal slide rather than an awkward cross-string jump.",
+          "citation": "[Edwards · Fretboard Logic, p. 32]"
+        }
+      ],
+      "audioExamples": [
+        {
+          "label": "Hear 3-Octave G Major / E Minor Pentatonic Diagonal Ascent (Lead Pattern I)",
+          "caption": "Starting on G–A (Str 6 frets 3–5) and D–E (Str 5 frets 5–7), hear the repeating whole-step/fifth-sixth symmetry climb smoothly all the way to high G5 (Str 1 fret 15).",
+          "playback": "melodic",
+          "midiGroups": [
+            [43],
+            [45],
+            [47],
+            [50],
+            [52],
+            [55],
+            [57],
+            [59],
+            [62],
+            [64],
+            [67],
+            [69],
+            [71],
+            [74],
+            [76],
+            [79]
+          ]
+        },
+        {
+          "label": "Hear Expressive Vocal Slide Motif Across Three CAGED Zones",
+          "caption": "The exact same 3-note melodic cell (1–2→3 slide) echoed across low, middle, and high octaves along the diagonal runway.",
+          "playback": "sequence",
+          "midiGroups": [
+            [43, 45, 47],
+            [55, 57, 59],
+            [67, 69, 71]
+          ]
+        }
+      ],
+      "visualTable": {
+        "title": "Lengthwise Diagonal Pentatonic Runways in G Major / E Minor",
+        "caption": "Exact fret coordinates and G–B shift adjustments for traversing three octaves diagonally.",
+        "columns": [
+          "Octave Tier",
+          "Strings Used",
+          "Lead Pattern I (1–2–3 / 5–6–1 Slides)",
+          "Lead Pattern II (6–1 / 3–5 Cells)",
+          "CAGED Zones Traversed"
+        ],
+        "rows": [
+          [
+            "Low Octave",
+            "Strings 6 & 5",
+            "Str 6: fr 3–5 (G–A) slide→7 (B) | Str 5: fr 5–7 (D–E)",
+            "Str 6: fr 0–3 (E–G) | Str 5: fr 2–5 (B–D)",
+            "G Form → E Form → D Form"
+          ],
+          [
+            "Middle Octave",
+            "Strings 4 & 3",
+            "Str 4: fr 5–7 (G–A) slide→9 (B) | Str 3: fr 7–9 (D–E)",
+            "Str 4: fr 2–5 (E–G) → Str 4: fr 7–9 | Str 3: fr 4–7 (B–D)",
+            "D Form → C Form → A Form"
+          ],
+          [
+            "G–B Shift Bridge",
+            "String 3 → String 2",
+            "From Str 3 fr 9 (E), shift +1 extra fret onto Str 2 fr 8–10 (G–A)",
+            "From Str 3 fr 7 (D), step onto Str 2 fr 5–8 (E–G)",
+            "Compensates for 4-semitone G–B tuning"
+          ],
+          [
+            "High Octave",
+            "Strings 2 & 1",
+            "Str 2: fr 8–10 (G–A) slide→12 (B) | Str 1: fr 10–12 (D–E) → 15 (G)",
+            "Str 2: fr 5–8 (E–G) | Str 1: fr 7–10 (B–D) → 12–15 (E–G)",
+            "C Form → A Form → Octave G Form"
+          ]
+        ]
+      },
+      "bookFigures": [
+        {
+          "bookMatch": "Edwards · Fretboard Logic",
+          "pdfPage": 32,
+          "citationLabel": "Edwards · Fretboard Logic, p. 32",
+          "caption": "Pentatonic Lead Patterns: isolating two-finger index-and-ring symmetrical blocks connected by lengthwise slides along the neck."
+        },
+        {
+          "bookMatch": "Edwards · Fretboard Logic",
+          "pdfPage": 34,
+          "citationLabel": "Edwards · Fretboard Logic, p. 34",
+          "caption": "The CAGED Sequence — Lead Patterns: illustrating how diagonal lead patterns slice across three vertical CAGED scale boxes."
+        }
+      ],
+      "quiz": [
+        {
+          "id": "m1-c8-q1",
+          "question": "In G Major Pentatonic Lead Pattern I, you play G–A on String 4 (frets 5–7) and D–E on String 3 (frets 7–9) using index and ring fingers. When moving into the next octave's G–A whole-step pair on String 2, which frets do you land on?",
+          "options": [
+            "String 2 frets 7–9",
+            "String 2 frets 8–10",
+            "String 2 frets 9–11",
+            "String 2 frets 6–8"
+          ],
+          "correctIndex": 1,
+          "explanation": "On Strings 6→4 the octave jumps +2 frets (frets 3–5 to 5–7), so crossing the G–B boundary onto String 2 adds +1 extra fret (+3 total from String 4), placing G–A cleanly on String 2 frets 8–10."
+        },
+        {
+          "id": "m1-c8-q2",
+          "question": "Why does Edwards restrict the primary diagonal Lead Pattern I drill strictly to the index (1st) and ring (3rd) fingers?",
+          "options": [
+            "Because the middle and pinky fingers cannot press wound strings",
+            "Because keeping a consistent 1–3 finger frame highlights the repeating 2-fret whole-step symmetry and turns every zone crossing into an intentional ring-finger slide",
+            "Because pentatonic scales only contain two notes in total",
+            "To avoid playing any root notes during a solo"
+          ],
+          "correctIndex": 1,
+          "explanation": "Restricting to fingers 1 and 3 reveals the identical whole-step geometry across all three octaves and builds smooth, vocal ring-finger slides between CAGED positions."
+        },
+        {
+          "id": "m1-c8-q3",
+          "question": "How many vertical CAGED positions does a single three-octave diagonal Pentatonic Lead Pattern traverse from low String 6 up to high String 1?",
+          "options": [
+            "Only one vertical box",
+            "Three to four contiguous CAGED zones spanning roughly 12 frets along the neck",
+            "Only open strings",
+            "Two frets in total"
+          ],
+          "correctIndex": 1,
+          "explanation": "Starting at fret 3 on String 6 and ending at fret 15 on String 1 spans 12 frets horizontally, cutting diagonally across E, D, C, A, and octave G CAGED zones."
+        }
+      ],
+      "guidedExercise": {
+        "title": "Two-Finger Symmetrical Diagonal Runway (Fret 3 to Fret 15 in G)",
+        "sourceCitation": "[Edwards · Fretboard Logic, p. 32]",
+        "pdfPage": 32,
+        "setup": "Interactive fretboard set to G Major Pentatonic across all 15 frets. Use only your index (1) and ring (3) fingers; set tempo to 80 BPM in eighth notes.",
+        "steps": [
+          "Octave 1: Play String 6 fret 3 (`1`) → fret 5 (`3`), slide your ring finger smoothly to fret 7 (`3` = B); cross to String 5 fret 5 (`1` = D) → fret 7 (`3` = E).",
+          "Octave 2: Cross straight onto String 4 fret 5 (`1` = G) → fret 7 (`3` = A), slide ring finger to fret 9 (`3` = B); cross to String 3 fret 7 (`1` = D) → fret 9 (`3` = E).",
+          "Octave 3 (+1 G–B shift): Place index on String 2 fret 8 (`1` = G) → fret 10 (`3` = A), slide ring finger to fret 12 (`3` = B); finish on String 1 fret 10 (`1` = D) → fret 12 (`3` = E) → slide to fret 15 (`3` = G).",
+          "Descend from String 1 fret 15 all the way back to String 6 fret 3 using reverse index-finger slides (`12→10` on Str 2, `9→7` on Str 4, `7→5` on Str 6)."
+        ],
+        "preset": {
+          "key": "G",
+          "scaleId": "major_pentatonic"
+        }
+      },
+      "application": {
+        "challenge": "Craft a 4-bar melodic lead hook over G–D–Em–C that begins in the low register (frets 3–5) in bar 1, slides into the middle register (frets 7–9) in bars 2–3, and resolves on high G or B (frets 12–15) in bar 4 using Lead Pattern I.",
+        "milestoneCue": "Your solo tells a three-octave register story along the length of the guitar with audible, singing slides instead of staying boxed in one fret zone.",
+        "timeSignature": "4/4",
+        "recommendedBpm": 86,
+        "progression": [
+          {
+            "chord": "G",
+            "roman": "I",
+            "beats": 4,
+            "lyric": "Start down low on fret number three"
+          },
+          {
+            "chord": "D",
+            "roman": "V",
+            "beats": 4,
+            "lyric": "Slide the third up diagonally"
+          },
+          {
+            "chord": "Em",
+            "roman": "vi",
+            "beats": 4,
+            "lyric": "Cross G-B to fret eight and ten"
+          },
+          {
+            "chord": "C",
+            "roman": "IV",
+            "beats": 4,
+            "lyric": "Soar to fifteen and breathe again"
+          }
+        ]
+      }
+    },
+    "diatonic-lead-patterns-dlp-i-ii-crossover-technique": {
+      "conceptId": "diatonic-lead-patterns-dlp-i-ii-crossover-technique",
+      "theoryParagraphs": [
+        "Just as the five vertical pentatonic boxes connect diagonally via Pentatonic Lead Patterns, the seven-note diatonic major and minor scales possess two master lengthwise highways: **Diatonic Lead Pattern I (`DLP I`)** and **Diatonic Lead Pattern II (`DLP II`)** `[Edwards · Fretboard Logic, p. 70]`. Instead of memorizing seven unrelated three-octave runs, Edwards decomposes the diatonic matrix into **repeating two-string symmetrical sub-groups** that repeat in octaves from the lowest fret to the upper cutaway `[Edwards · Fretboard Logic, p. 70]`.",
+        "**`DLP I`** groups three consecutive scale degrees per string across an adjacent string pair using identical **whole-step + half-step (`W–H`)** finger spacing: degrees **`1–2–3`** on the lower string (`C–D–E`, fingered `1–3–4`) paired directly with degrees **`5–6–7`** on the next higher string (`G–A–B`, also fingered **`1–3–4`**) `[Edwards · Fretboard Logic, p. 71]`. Notice what happened to degree `4` (`F`): skipping over `4` on the first two strings preserves perfect `1–3–4` finger symmetry, while the next octave's `1` (`C`) lands two frets higher via a smooth **position crossover** (or `4` enters effortlessly when weaving melodic turns) `[Edwards · Fretboard Logic, p. 71]`.",
+        "**`DLP II`** builds the complementary **half-step + whole-step (`H–W`)** or **whole-whole (`W–W`)** symmetrical cells—such as **`3–4–5`** (`E–F–G`, fingered `1–2–4`) paired directly with **`7–1–2`** (`B–C–D`, also fingered **`1–2–4`**)—filling the exact diagonal corridor between `DLP I` octaves `[Edwards · Fretboard Logic, p. 72]`. Together, `DLP I` and `DLP II` tile the entire diatonic fretboard with predictable `1–3–4` and `1–2–4` finger shapes `[Edwards · Fretboard Logic, p. 74]`.",
+        "The glue that joins these symmetrical two-string sub-groups without breaking time or tone is **crossover technique** `[Edwards · Fretboard Logic, p. 71]`. Rather than lunging across six strings first and shifting clumsily at String 1, you execute micro-shifts (**index-lead crossovers ascending**, **ring/pinky crossovers descending**) at every octave seam—always adding `+1` fret when crossing from String 3 onto String 2 `[Edwards · Fretboard Logic, p. 73]`."
+      ],
+      "highlights": [
+        {
+          "term": "DLP I (1–3–4 W–H Symmetry)",
+          "explanation": "Pairs 1–2–3 (W–H) on a lower string with 5–6–7 (W–H) on the adjacent higher string—identical 1–3–4 finger spacing—repeating across three octaves.",
+          "citation": "[Edwards · Fretboard Logic, p. 71]"
+        },
+        {
+          "term": "DLP II (1–2–4 H–W Symmetry)",
+          "explanation": "Pairs 3–4–5 (H–W) on a lower string with 7–1–2 (H–W) on the adjacent higher string—identical 1–2–4 finger spacing—bridging the diagonal corridor beside DLP I.",
+          "citation": "[Edwards · Fretboard Logic, p. 72]"
+        },
+        {
+          "term": "Crossover Technique",
+          "explanation": "Leading into the next octave's two-string sub-group with a clean index shift ascending (or pinky/ring crossover descending) at each string-pair boundary.",
+          "citation": "[Edwards · Fretboard Logic, p. 71]"
+        }
+      ],
+      "audioExamples": [
+        {
+          "label": "Hear C Major DLP I Symmetrical Sub-Groups (1–2–3 / 5–6–7) Across Two Octaves",
+          "caption": "Listen to C–D–E (W–H) echoed immediately by G–A–B (W–H) in low octave, crossing cleanly into middle and high octaves to resolve on high C5.",
+          "playback": "melodic",
+          "midiGroups": [
+            [48],
+            [50],
+            [52],
+            [55],
+            [57],
+            [59],
+            [60],
+            [62],
+            [64],
+            [67],
+            [69],
+            [71],
+            [72]
+          ]
+        },
+        {
+          "label": "Hear C Major DLP II Symmetrical Sub-Groups (3–4–5 / 7–1–2) Across Two Octaves",
+          "caption": "Listen to the H–W mirror cell E–F–G paired with B–C–D climbing diagonally from low E2/E3 up to D5/E5.",
+          "playback": "melodic",
+          "midiGroups": [
+            [52],
+            [53],
+            [55],
+            [59],
+            [60],
+            [62],
+            [64],
+            [65],
+            [67],
+            [71],
+            [72],
+            [74]
+          ]
+        }
+      ],
+      "visualTable": {
+        "title": "DLP I & DLP II Symmetrical Two-String Sub-Groups in C Major",
+        "caption": "How W–H (1–3–4) and H–W (1–2–4) cells tile three octaves with +1 fret G–B compensation.",
+        "columns": [
+          "Pattern & Cell Formula",
+          "Fingering",
+          "Low Octave Coordinates",
+          "Mid Octave Coordinates",
+          "High Octave Coordinates (Post G–B Shift)"
+        ],
+        "rows": [
+          [
+            "DLP I (1–2–3 / 5–6–7)",
+            "1 – 3 – 4 on both strings",
+            "Str 5: fr 3–5–7 (C–D–E) | Str 4: fr 5–7–9 (G–A–B)",
+            "Str 3: fr 5–7–9 (C–D–E) | Str 2: fr 8–10–12 (G–A–B)",
+            "Str 1: fr 8–10–12 (C–D–E) → fr 15 (G)"
+          ],
+          [
+            "DLP I Low-6 Entry",
+            "1 – 3 – 4 on Str 6 & 5",
+            "Str 6: fr 8–10–12 (C–D–E) | Str 5: fr 10–12–14 (G–A–B)",
+            "Str 4: fr 10–12–14 (C–D–E) | Str 3: fr 12–14–16 (G–A–B)",
+            "Str 2: fr 13–15–17 | Str 1: fr 15–17–19"
+          ],
+          [
+            "DLP II (3–4–5 / 7–1–2)",
+            "1 – 2 – 4 on both strings",
+            "Str 6: fr 0–1–3 (E–F–G) | Str 5: fr 2–3–5 (B–C–D)",
+            "Str 4: fr 2–3–5 (E–F–G) | Str 3: fr 4–5–7 (B–C–D)",
+            "Str 2: fr 5–6–8 (E–F–G) | Str 1: fr 7–8–10 (B–C–D)"
+          ],
+          [
+            "Full 7-Note Bridge (4–5–6)",
+            "1 – 3 – 4 insertion",
+            "Insert Str 5 fr 8–10–12 (F–G–A) or Str 4 fr 3–5–7 (F–G–A)",
+            "Insert Str 3 fr 10–12–14 or Str 2 fr 6–8–10 (F–G–A)",
+            "Links DLP I & DLP II into seamless 7-note runs"
+          ]
+        ]
+      },
+      "bookFigures": [
+        {
+          "bookMatch": "Edwards · Fretboard Logic",
+          "pdfPage": 71,
+          "citationLabel": "Edwards · Fretboard Logic, p. 71",
+          "caption": "Diatonic Lead Pattern I (DLP I): detailed fingerings and crossover arrows showing how symmetrical sub-groups climb across positions."
+        },
+        {
+          "bookMatch": "Edwards · Fretboard Logic",
+          "pdfPage": 72,
+          "citationLabel": "Edwards · Fretboard Logic, p. 72",
+          "caption": "Diatonic Lead Pattern II (DLP II): the complementary H–W symmetrical sub-group corridor along the fretboard."
+        }
+      ],
+      "quiz": [
+        {
+          "id": "m1-c9-q1",
+          "question": "In C Major DLP I, playing C–D–E on String 5 (frets 3–5–7) and G–A–B on String 4 (frets 5–7–9) gives both strings the exact same 1–3–4 (W–H) finger spacing. Which single C Major scale degree was intentionally bypassed between E and G to preserve that symmetry?",
+          "options": [
+            "B (degree 7)",
+            "F (degree 4)",
+            "A (degree 6)",
+            "D (degree 2)"
+          ],
+          "correctIndex": 1,
+          "explanation": "C–D–E (1–2–3) followed on the next string by G–A–B (5–6–7) skips degree 4 (F) inside that hexatonic symmetrical cell so both strings share identical W–H (1–3–4) spacing; F is supplied immediately whenever crossing via DLP II (3–4–5)."
+        },
+        {
+          "id": "m1-c9-q2",
+          "question": "You play C–D–E on String 3 at frets 5–7–9 (fingers 1–3–4). Using DLP I symmetry plus the G–B tuning shift, which frets on String 2 produce the matching G–A–B (1–3–4) cell?",
+          "options": [
+            "String 2 frets 7–9–11",
+            "String 2 frets 8–10–12",
+            "String 2 frets 6–8–10",
+            "String 2 frets 5–7–9"
+          ],
+          "correctIndex": 1,
+          "explanation": "On normal P4 pairs, 5–6–7 sits +2 frets higher than 1–2–3 on the lower string; crossing String 3 to String 2 adds +1 extra fret (+3 total from fret 5), placing G–A–B on String 2 frets 8–10–12."
+        },
+        {
+          "id": "m1-c9-q3",
+          "question": "Which finger sequence and interval spacing defines the DLP II symmetrical pair 3–4–5 (E–F–G) and 7–1–2 (B–C–D)?",
+          "options": [
+            "Fingers 1–2–4 (Half step followed by Whole step)",
+            "Fingers 1–3–4 (Whole step followed by Half step)",
+            "Fingers 1–2–3 (Two consecutive Half steps)",
+            "Fingers 1–3–4 (Two consecutive Whole steps)"
+          ],
+          "correctIndex": 0,
+          "explanation": "Both E–F–G and B–C–D begin with a natural 1-fret half step (E–F, B–C) followed by a 2-fret whole step (F–G, C–D), producing identical 1–2–4 fingerings."
+        }
+      ],
+      "guidedExercise": {
+        "title": "DLP I & DLP II Symmetrical Crossover Etude in C Major",
+        "sourceCitation": "[Edwards · Fretboard Logic, p. 71]",
+        "pdfPage": 71,
+        "setup": "Set the interactive fretboard to C Major (Ionian) across 15 frets. Play with alternate picking or smooth hammer-on/pull-off legato at 76 BPM (triplets: 3 notes per beat).",
+        "steps": [
+          "Ascend DLP II from low open position in triplets: Str 6 fr 0–1–3 (E–F–G) → Str 5 fr 2–3–5 (B–C–D) → crossover index to Str 4 fr 2–3–5 (E–F–G) → Str 3 fr 4–5–7 (B–C–D) → G–B shift index to Str 2 fr 5–6–8 (E–F–G) → Str 1 fr 7–8–10 (B–C–D).",
+          "At the top (Str 1 fret 10), shift to Str 1 fret 12–10–8 (`E–D–C`) and descend via DLP I (`4–3–1` reverse): Str 2 fr 12–10–8 (B–A–G) → crossover pinky to Str 3 fr 9–7–5 (E–D–C) → Str 4 fr 9–7–5 (B–A–G) → crossover pinky to Str 5 fr 7–5–3 (E–D–C).",
+          "Notice how ascending DLP II (H–W, `1–2–4`) and descending DLP I (W–H, `4–3–1`) covers all 7 diatonic notes across the entire neck with complete finger symmetry.",
+          "Gradually bring the loop up to 96 BPM while keeping crossover shifts completely inaudible."
+        ],
+        "preset": {
+          "key": "C",
+          "scaleId": "ionian"
+        }
+      },
+      "application": {
+        "challenge": "Over this C–Fmaj7–Dm7–G7 loop, improvise flowing eighth-note or triplet phrases using DLP II (`E–F–G / B–C–D`) to highlight the `F` natural over `Fmaj7` and `Dm7`, and DLP I (`C–D–E / G–A–B`) to resolve brightly across `C` and `G7`.",
+        "milestoneCue": "Your crossovers across string pairs feel weightless, letting long lyrical lines arch across 10+ frets without ever stumbling at position boundaries.",
+        "timeSignature": "4/4",
+        "recommendedBpm": 84,
+        "progression": [
+          {
+            "chord": "C",
+            "roman": "I",
+            "beats": 4,
+            "lyric": "One-two-three to five-six-seven"
+          },
+          {
+            "chord": "Fmaj7",
+            "roman": "IVmaj7",
+            "beats": 4,
+            "lyric": "Three-four-five opens Fmaj heaven"
+          },
+          {
+            "chord": "Dm7",
+            "roman": "ii7",
+            "beats": 4,
+            "lyric": "Crossover smoothly up the lane"
+          },
+          {
+            "chord": "G7",
+            "roman": "V7",
+            "beats": 4,
+            "lyric": "Leading tone resolves the strain"
+          }
+        ]
+      }
+    },
+    "three-notes-per-string-3nps-cross-stringing-scales": {
+      "conceptId": "three-notes-per-string-3nps-cross-stringing-scales",
+      "theoryParagraphs": [
+        "Traditional CAGED seven-note diatonic boxes fit inside a compact four-fret span by mixing three-note strings with a single two-note string (usually on String 2 or String 3). While ideal for chord-tone visualization, that uneven note count changes picking direction and legato rhythm mid-run. **Three-Notes-Per-String (`3NPS`) scales** solve this by placing **strictly three consecutive scale tones on every single string** across all six strings (`3 × 6 = 18` notes, spanning two and a half octaves per position) `[Vogl · Scales, p. 19]`.",
+        "Because there are seven degrees in a diatonic scale (`1` through `7`), building a `3NPS` shape from each degree on String 6 generates **seven interlocking 3NPS positions** `[Vogl · Scales, p. 19]`. Every single string across all seven positions uses **only three possible left-hand finger geometries**: **Whole–Half (`W–H`)** spanning 4 frets (`1–3–4` or `1–2–4`), **Half–Whole (`H–W`)** spanning 4 frets (`1–2–4`), and **Whole–Whole (`W–W`)** spanning 5 frets (`1–2–4` wide stretch) `[Vogl · Scales, p. 34]`.",
+        "Uniform three-note groupings unlock effortless **legato phrasing** (one pick stroke followed by two hammer-ons or pull-offs per string), consistent **economy/directional picking**, and symmetrical **scalar sequences** in groups of `3`, `4`, or `6` `[Govan · Creative 2, p. 44]`. Peter Vogl also classifies movable `3NPS` minor shapes as \"generic\" transposable templates: once your fingers master the seven shapes in `G` Major / `E` Natural Minor, sliding the entire seven-pattern grid transposes instantly to all twelve keys `[Vogl · Scales, p. 35]`.",
+        "At the opposite timbral pole from high-velocity `3NPS` symmetry lies **Cross-Stringing Scales**—arranging consecutive scale steps across **alternating fretted and open strings** so notes overlap and sustain into one another like a harp or piano with the sustain pedal depressed `[Vogl · Scales, p. 87]`. By combining fretted notes around frets `2–7` on lower strings with ringing open `G`, `B`, and `e` strings (or cross-picked adjacent strings), even a simple scalar or chromatic passage transforms into a shimmering, cascading harmonic waterfall `[Vogl · Scales, p. 88]`."
+      ],
+      "highlights": [
+        {
+          "term": "Three-Notes-Per-String (3NPS) Uniformity",
+          "explanation": "Placing exactly 3 diatonic notes on all 6 strings creates 18-note runs with identical right-hand picking and left-hand hammer-on mechanics on every string.",
+          "citation": "[Vogl · Scales, p. 19]"
+        },
+        {
+          "term": "Three Universal 3-Note Cells (W–H, H–W, W–W)",
+          "explanation": "Every string in every 3NPS diatonic mode reduces to just three left-hand fingerings: W–H (4 frets), H–W (4 frets), or W–W (5-fret stretch).",
+          "citation": "[Vogl · Scales, p. 34]"
+        },
+        {
+          "term": "Cross-Stringing (Cascading Harp Scales)",
+          "explanation": "Alternating consecutive scale degrees across adjacent fretted and open strings so successive pitches ring simultaneously instead of cutting each other off.",
+          "citation": "[Vogl · Scales, p. 87]"
+        }
+      ],
+      "audioExamples": [
+        {
+          "label": "Hear G Major 3NPS Position 1 (18-Note Uniform Triplet Run)",
+          "caption": "Starting on G2 (Str 6 fret 3), hear six uniform 3-note cells climb two-and-a-half octaves up to C5 (Str 1 fret 8).",
+          "playback": "melodic",
+          "midiGroups": [
+            [43],
+            [45],
+            [47],
+            [48],
+            [50],
+            [52],
+            [54],
+            [55],
+            [57],
+            [59],
+            [60],
+            [62],
+            [64],
+            [66],
+            [67],
+            [69],
+            [71],
+            [72]
+          ]
+        },
+        {
+          "label": "Hear Cascading Cross-String G Major Harp Phrase",
+          "caption": "Alternating fretted notes on Strings 4 and 3 against open G, B, and high e strings creates overlapping piano-like sustain.",
+          "playback": "sequence",
+          "midiGroups": [
+            [54, 55],
+            [55, 57, 59],
+            [59, 60, 62],
+            [62, 64, 66, 67]
+          ]
+        }
+      ],
+      "visualTable": {
+        "title": "G Major 3NPS Position 1 Breakdown vs. Cascading Cross-Stringing",
+        "caption": "Comparing uniform 3-note-per-string fretted geometry against overlapping cross-string harp voicings in G Major.",
+        "columns": [
+          "String",
+          "G Major 3NPS Pos 1 Frets",
+          "Pitches",
+          "3-Note Interval Cell",
+          "G Major Cross-String Harp Alternative"
+        ],
+        "rows": [
+          [
+            "String 6 (Low E)",
+            "Frets 3 – 5 – 7",
+            "G – A – B",
+            "W – W (5-fret stretch)",
+            "Fret 3 (G bass pedal ringing)"
+          ],
+          [
+            "String 5 (A)",
+            "Frets 3 – 5 – 7",
+            "C – D – E",
+            "W – W (5-fret stretch)",
+            "Open A → Str 4 open D / Str 5 fr 3 (C)"
+          ],
+          [
+            "String 4 (D)",
+            "Frets 4 – 5 – 7",
+            "F# – G – A",
+            "H – W (4-fret span)",
+            "Str 4 fr 4 (F#) against Open Str 3 (G)"
+          ],
+          [
+            "String 3 (G)",
+            "Frets 4 – 5 – 7",
+            "B – C – D",
+            "H – W (4-fret span)",
+            "Str 3 fr 2 (A) → Open Str 2 (B) → Str 3 fr 5 (C)"
+          ],
+          [
+            "String 2 (B)",
+            "Frets 5 – 7 – 8",
+            "E – F# – G",
+            "W – H (4-fret span)",
+            "Str 3 fr 7 (D) → Open Str 1 (E) → Str 2 fr 7 (F#)"
+          ],
+          [
+            "String 1 (High e)",
+            "Frets 5 – 7 – 8",
+            "A – B – C",
+            "W – H (4-fret span)",
+            "Open Str 3/Str 1 ringing into Str 1 fr 3 (G) or fr 7 (B)"
+          ]
+        ]
+      },
+      "bookFigures": [
+        {
+          "bookMatch": "Vogl · Scales",
+          "pdfPage": 19,
+          "citationLabel": "Vogl · Scales, p. 19",
+          "caption": "3 Notes Per String Major Scales: complete seven-position fretboard diagrams showing W–W, H–W, and W–H three-note groupings."
+        },
+        {
+          "bookMatch": "Vogl · Scales",
+          "pdfPage": 87,
+          "citationLabel": "Vogl · Scales, p. 87",
+          "caption": "Cross Stringing Scales: weaving adjacent fretted and open strings in logical order to achieve a cascading, harp-like legato sustain."
+        }
+      ],
+      "quiz": [
+        {
+          "id": "m1-c10-q1",
+          "question": "Look at G Major 3NPS Position 1 from String 6 to String 1: Str 6 (3–5–7), Str 5 (3–5–7), Str 4 (4–5–7), Str 3 (4–5–7), Str 2 (5–7–8), Str 1 (5–7–8). What structural symmetry occurs across those six strings?",
+          "options": [
+            "Every string uses the exact same fret numbers 3–5–7",
+            "Adjacent string pairs duplicate identical interval cells in pairs: two W–W strings (6 & 5), two H–W strings (4 & 3), and two W–H strings (2 & 1)",
+            "Each string alternates between 2 notes and 4 notes",
+            "Only pentatonic notes appear on Strings 2 and 1"
+          ],
+          "correctIndex": 1,
+          "explanation": "Position 1 of 3NPS Major pairs identical cells in neat two-string blocks: Strings 6–5 are W–W (3–5–7), Strings 4–3 are H–W (4–5–7), and Strings 2–1 are W–H (5–7–8)."
+        },
+        {
+          "id": "m1-c10-q2",
+          "question": "What produces the signature 'harp-like' resonance of a cross-stringing scale compared to a standard single-string or 3NPS scale?",
+          "options": [
+            "Heavily palm-muting every note at the bridge",
+            "Placing consecutive scale steps on different strings (often alternating fretted notes with open strings) so earlier notes continue vibrating while later notes are plucked",
+            "Using heavy distortion and pitch-shifting pedals",
+            "Strumming all six strings simultaneously on every eighth note"
+          ],
+          "correctIndex": 1,
+          "explanation": "On a single string, fretting a new pitch cuts off the previous pitch; placing consecutive scale steps across alternating fretted and open strings allows consecutive scale degrees to overlap and ring together like a harp."
+        },
+        {
+          "id": "m1-c10-q3",
+          "question": "How many distinct 3NPS positions cover a 7-note diatonic scale across the fretboard before the first pattern repeats at the 12th-fret octave?",
+          "options": [
+            "Four positions",
+            "Five positions",
+            "Seven positions (one starting from each of the seven scale degrees on String 6)",
+            "Twelve positions"
+          ],
+          "correctIndex": 2,
+          "explanation": "Because every scale degree (1 through 7) along String 6 launches its own 3-note-per-string stack, there are seven 3NPS positions per key."
+        }
+      ],
+      "guidedExercise": {
+        "title": "Dual-Texture Study: 3NPS Legato Sixes vs. Cascading Open-String Harp Run",
+        "sourceCitation": "[Vogl · Scales, p. 87]",
+        "pdfPage": 87,
+        "setup": "Set the interactive fretboard to G Major (Ionian). Keep your left-hand thumb centered behind the middle of the neck so the 3–5–7 W–W stretch stays relaxed without wrist tension.",
+        "steps": [
+          "Part A (3NPS Legato Symmetry): Ascend G Major 3NPS Position 1 picking ONLY the first note on each string and hammering on the remaining two notes: Str 6 (`3h5h7`), Str 5 (`3h5h7`), Str 4 (`4h5h7`), Str 3 (`4h5h7`), Str 2 (`5h7h8`), Str 1 (`5h7h8`).",
+          "Weave a 6-note overlapping sequence up the shape: play Strings `6 & 5`, then `5 & 4`, `4 & 3`, `3 & 2`, and `2 & 1` in smooth sextuplets.",
+          "Part B (Cascading Cross-String Harp): Let every string ring openly into the next as you pick: Str 4 fr 4 (`F#`) → Open Str 3 (`G`) → Str 4 fr 7 (`A`) → Open Str 2 (`B`) → Str 3 fr 5 (`C`) → Str 3 fr 7 (`D`) → Open Str 1 (`E`) → Str 2 fr 7 (`F#`) → Str 1 fr 3 (`G`).",
+          "Listen to the dramatic contrast between sleek linear 3NPS speed and lush overlapping harp sustain inside the exact same key."
+        ],
+        "preset": {
+          "key": "G",
+          "scaleId": "ionian"
+        }
+      },
+      "application": {
+        "challenge": "Compose a two-half melodic contrast over G–Bm7–Cmaj7–Dsus4: during bars 1–2 (`G – Bm7`), play a shimmering cross-string cascading harp figure using open G, B, and e strings; during bars 3–4 (`Cmaj7 – Dsus4`), answer with a fluid 3NPS legatotriplet line.",
+        "milestoneCue": "Open-string cross-string notes sustain cleanly without accidental left-hand muting in bars 1–2, and your 3NPS hammer-ons lock evenly into the triplet subdivision in bars 3–4.",
+        "timeSignature": "4/4",
+        "recommendedBpm": 76,
+        "progression": [
+          {
+            "chord": "G",
+            "roman": "I",
+            "beats": 4,
+            "lyric": "Let the open harp strings ring"
+          },
+          {
+            "chord": "Bm7",
+            "roman": "iii7",
+            "beats": 4,
+            "lyric": "Cross the strings and let them sing"
+          },
+          {
+            "chord": "Cmaj7",
+            "roman": "IVmaj7",
+            "beats": 4,
+            "lyric": "Three notes per string glide in time"
+          },
+          {
+            "chord": "Dsus4",
+            "roman": "Vsus4",
+            "beats": 4,
+            "lyric": "Legato triplets crown the climb"
+          }
+        ]
+      }
+    }
+  }
+}

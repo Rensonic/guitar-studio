@@ -67,8 +67,8 @@ function RichCitedText({
   text: string;
   onOpenCitation: (citation: string) => void;
 }) {
-  // Split on `[... · ...]` citation tags first
-  const parts = text.split(/(\[[^[\]]+·[^[\]]+\])/g);
+  // Split on `[... · ...]` citation tags (including optional surrounding backticks)
+  const parts = text.split(/(`?\[[^[\]]+·[^[\]]+\]`?)/g);
 
   const renderBoldAndCode = (segment: string, keyPrefix: string): ReactNode[] => {
     const tokens = segment.split(/(\*\*[^*]+\*\*|`[^`]+`)/g);
@@ -113,8 +113,13 @@ function RichCitedText({
   return (
     <>
       {parts.map((part, idx) => {
-        if (part.startsWith("[") && part.endsWith("]") && part.includes("·")) {
-          const clean = part.slice(1, -1).trim();
+        const stripped = part.replace(/^`|`$/g, "");
+        if (
+          stripped.startsWith("[") &&
+          stripped.endsWith("]") &&
+          stripped.includes("·")
+        ) {
+          const clean = stripped.slice(1, -1).trim();
           return (
             <button
               key={`cite-${idx}`}

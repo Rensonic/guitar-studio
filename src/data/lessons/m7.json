@@ -1,0 +1,1060 @@
+{
+  "moduleId": "progressions-cadences-song-structure",
+  "schemaVersion": "2.0.0",
+  "lessons": {
+    "power-progressions-across-five-key-colors-popular-rock-loops-i-v-vi-iv-i-bvii-bv": {
+      "conceptId": "power-progressions-across-five-key-colors-popular-rock-loops-i-v-vi-iv-i-bvii-bv",
+      "theoryParagraphs": [
+        "In *The Songwriter's Workshop: Harmony*, Jimmy Kachulis groups contemporary harmony into **Five Core Key Colors**—**Major**, **Natural Minor (Aeolian)**, **Mixolydian**, **Dorian**, and **Blues**—each anchored by signature **Power Progressions** that establish its emotional world within four bars [Kachulis · Harmony, p. 60]. Treating these archetypes as flexible vocabulary rather than rigid clichés gives you instant harmonic fluency across genres [Berklee · Songwriting, p. 15].",
+        "In **Major**, the four-chord axis **`I – V – vi – IV`** (and its rotations **`vi – IV – I – V`**, **`I – vi – IV – V`**, and **`IV – I – V – vi`**) balances bright tonic/subdominant lift with relative-minor warmth [Hutchinson · 21st-Century, p. 97]. In **Natural Minor (Aeolian)**, progressions like **`i – bVII – bVI – bVII`** (*'All Along the Watchtower'*, *'Stairway'* coda) or **`i – bVI – bIII – bVII`** surge with epic, fatalistic rock drama [Hutchinson · 21st-Century, p. 99].",
+        "In **Mixolydian**, **`I – bVII – IV – I`** replaces the polite `V` chord with earthy `bVII` rock swagger; in **Dorian**, **`im7 – IV7`** (or **`im7 – Bm7 – Cmaj7 – D7`**? No: **`im7 – iim7 – bIIImaj7 – IV7`**) injects bittersweet soul; and in **Blues**, injecting **`bIII` and `bVII` major chords inside a Major tonic (`I – bIII – IV – I`)** delivers raw guitar grit [Kachulis · Harmony, p. 72]!"
+      ],
+      "highlights": [
+        {
+          "term": "The 4-Chord Axis Rotations (I–V–vi–IV vs. vi–IV–I–V)",
+          "explanation": "Rotating which of the four axis chords lands on Bar 1 completely changes the key perception—from triumphant (I-first) to introspective (vi-first) to yearning (IV-first).",
+          "citation": "[Hutchinson · 21st-Century, p. 98]"
+        },
+        {
+          "term": "Aeolian Shuttle (i – bVII – bVI – bVII)",
+          "explanation": "Descending and rebounding by whole steps through minor tonic, subtonic, and flat-six creates brooding art-rock momentum without needing a V7 cadence.",
+          "citation": "[Kachulis · Harmony, p. 64]"
+        },
+        {
+          "term": "Mixolydian (I–bVII–IV) vs. Dorian (im7–IV7)",
+          "explanation": "Both share the warm IV major chord, while changing only the tonic chord between Major (I) and Minor (im7) flips swagger into soulful minor groove.",
+          "citation": "[Kachulis · Harmony, p. 68]"
+        }
+      ],
+      "audioExamples": [
+        {
+          "label": "Compare Axis Starting on I (`C–G–Am–F`) vs. Starting on IV (`F–C–G–Am`)",
+          "caption": "Identical four chords—starting on Fmaj7 instantly feels more modern and unresolved!",
+          "playback": "sequence",
+          "midiGroups": [
+            [48, 55, 64], [43, 55, 62], [45, 52, 60], [41, 53, 57],
+            [41, 53, 60], [48, 55, 64], [43, 55, 62], [45, 52, 60]
+          ]
+        },
+        {
+          "label": "Hear Aeolian (`Am–G–F–G`) vs. Dorian (`Am7–D7–Am7–Cmaj7`)",
+          "caption": "Notice how Fmaj7 (b6) darkens Aeolian while D7 (F# = nat 6) lifts Dorian.",
+          "playback": "sequence",
+          "midiGroups": [
+            [45, 52, 60], [43, 55, 59], [41, 53, 57], [43, 55, 59],
+            [45, 52, 60, 67], [50, 54, 60, 66]
+          ]
+        }
+      ],
+      "visualTable": {
+        "title": "Power Progressions Across Kachulis's Five Key Colors",
+        "caption": "Canonical progression templates, signature color chords, and how to personalize each on guitar.",
+        "columns": ["Key Color", "Archetype Progression", "Example in A", "Defining Color Chord", "Fresh Guitar Voicing Twist"],
+        "rows": [
+          ["1. Major", "I – V – vi – IV (or IV–I–V–vi)", "A – E/G# – F#m7 – Dadd9", "V & IVmaj7", "Use Open Triads + 1st-inv bass"],
+          ["2. Natural Minor", "i – bVII – bVI – bVII", "Am – G6 – Fmaj7 – G6", "bVImaj7 (F)", "Keep open E/A strings ringing across all 4"],
+          ["3. Mixolydian", "I – bVII – IV – I", "A – G – D/F# – A", "bVII Major (G)", "Voice G and D over an A pedal (G/A → D/A)"],
+          ["4. Dorian", "im7 – IV7 (or im7–bIII–IV)", "Am7 – Cmaj7 – D9 – Am7", "IV7 Major/Dom (D9)", "3-note shells + chromatic passing C#m7"],
+          ["5. Rock Blues", "I – bIII – IV – bVII", "A7 – Cadd9 – D7 – G", "Chromatic bIII Major (C)", "Punchy hybrid-picked triads"]
+        ]
+      },
+      "bookFigures": [
+        {
+          "bookMatch": "Kachulis · Harmony",
+          "pdfPage": 74,
+          "citationLabel": "Kachulis · Harmony, Unit IV, p. 60",
+          "caption": "Power progressions across Major, Minor, Mixolydian, Dorian, and Blues key colors."
+        }
+      ],
+      "quiz": [
+        {
+          "id": "m7-c1-q1",
+          "question": "Which rotation of the four-chord pop/rock axis (`C, G, Am, F`) avoids landing on either tonic (`C` or `Am`) on Beat 1 of Bar 1, giving modern art-pop songs an airborne, searching feel?",
+          "options": [
+            "C – G – Am – F",
+            "Am – F – C – G",
+            "F – C – G – Am (`IV – I – V – vi`, starting on the Subdominant!)",
+            "C – C – C – C"
+          ],
+          "correctIndex": 2,
+          "explanation": "Starting the rotation on IV (F) delays tonic stability and ends on deceptive/relative minor vi (Am), keeping the loop perpetually moving."
+        },
+        {
+          "id": "m7-c1-q2",
+          "question": "What single chord difference separates an **A Aeolian** vamp (`Am – F`) from an **A Dorian** vamp (`Am7 – D7`)?",
+          "options": [
+            "Aeolian features `F` natural (`b6`, producing `Fmaj7` / `Dm`), whereas Dorian raises `F → F#` (`natural 6`, producing bright `D Major / D7`)",
+            "Aeolian has no minor 3rd",
+            "Dorian uses G# major 7th",
+            "They contain identical chords"
+          ],
+          "correctIndex": 0,
+          "explanation": "Natural 6 (F#) vs. flat 6 (F) is the exact boundary between Dorian's IV7 lift and Aeolian's bVImaj7 drama."
+        },
+        {
+          "id": "m7-c1-q3",
+          "question": "In an `A Major` rock riff (`A – C – D – A`), why does the `C Major` (`bIII`) chord sound gritty and blues-inflected rather than out of tune?",
+          "options": [
+            "Because `bIII` (`C Major`) harmonizes the minor-pentatonic blue note (`b3` = C natural) directly against the major tonic center A (Blues Key Color)",
+            "Because C is diatonic to A Ionian",
+            "Because C Major contains G#",
+            "Because D is diminished"
+          ],
+          "correctIndex": 0,
+          "explanation": "Harmonizing the b3 and b7 degrees with major triads (bIII and bVII) against a major I chord is the essence of rock-blues harmony."
+        }
+      ],
+      "guidedExercise": {
+        "title": "5 Key-Color Parallel Transformation on One Root (`A`)",
+        "sourceCitation": "[Kachulis · Harmony, Unit IV, p. 62]",
+        "pdfPage": 76,
+        "setup": "Keep `A` as your tonal home for all 5 progressions at 92 BPM so your ear compares all 5 key colors side-by-side!",
+        "steps": [
+          "Play **A Major** (`Asus2 – E/G# – F#m7 – Dmaj7`), then immediately flip to **A Aeolian** (`Am7 – G6 – Fmaj7 – G6`).",
+          "Now play **A Mixolydian** (`A – G/A – D/A – A`), then **A Dorian** (`Am9 – Cmaj7 – D13 – Am9`).",
+          "Finish with **A Rock-Blues** (`A7 – Cadd9 – D9 – Fmaj7→G`) and notice which key color sparks an immediate vocal melody idea!"
+        ],
+        "preset": {
+          "key": "A",
+          "scaleId": "mixolydian"
+        }
+      },
+      "application": {
+        "challenge": "Pick ONE of the Five Key Colors below, personalize its chords with open triads, inversions, or `add9`/`9` extensions so it sounds zero-cliché, and record a 4-bar groove.",
+        "milestoneCue": "Record your personalized Power Progression in the Looper (R) and Pin to Song Vault.",
+        "timeSignature": "4/4",
+        "recommendedBpm": 92,
+        "progression": [
+          { "chord": "Fmaj7", "roman": "IVmaj7 (IV-led Axis)", "beats": 4, "lyric": "" },
+          { "chord": "Cadd9", "roman": "Iadd9", "beats": 4, "lyric": "" },
+          { "chord": "G6", "roman": "V6", "beats": 4, "lyric": "" },
+          { "chord": "Am9", "roman": "vim9", "beats": 4, "lyric": "" }
+        ]
+      }
+    },
+    "circle-of-fifths-progressions-shorter-derivations": {
+      "conceptId": "circle-of-fifths-progressions-shorter-derivations",
+      "theoryParagraphs": [
+        "**Root motion down by a fifth (or equivalently up by a fourth)**—such as `A → D → G → C`—is the single strongest gravitational engine in tonal music [Hutchinson · 21st-Century, p. 73]. Why? Because every step around the **Diatonic Circle of Fifths** (`I → IV → vii° → iii → vi → ii → V → I`) retains common tones while resolving each chord's `3rd` and `7th` smoothly downward into the next harmony [Harrison · CMT 2, p. 2]!",
+        "In Major (`Cmaj7 → Fmaj7 → Bm7b5 → Em7 → Am7 → Dm7 → G7 → Cmaj7`) and even more famously in **Minor (`Am7 → Dm7 → G7 → Cmaj7 → Fmaj7 → Bm7b5 → E7 → Am7` — *'Autumn Leaves'*, *'I Will Survive'*, *Muse*, *Radiohead*)**, the full 7- or 8-chord cycle sounds unstoppable [Hutchinson · 21st-Century, p. 75]. Notice that one diatonic step (`F → B` in C Major / A Minor) spans a **diminished fifth (tritone)** rather than a perfect fifth, keeping the cycle securely inside the home key instead of spiralling chromatically into all 12 keys!",
+        "You rarely need all 8 chords at once: **shorter 2-, 3-, and 4-chord slices** extracted from the Circle of Fifths generate 80% of classic songwriting turnarounds—including **`ii – V – I`**, **`vi – ii – V – I`**, **`iii – vi – ii – V`**, and **`iv – bVII – bIII – bVI`** in minor [Hutchinson · 21st-Century, p. 80]!"
+      ],
+      "highlights": [
+        {
+          "term": "The Diatonic Tritone Hinge (IV → viiø7)",
+          "explanation": "Jumping a diminished 5th from Fmaj7 to Bm7b5 keeps the Circle-of-Fifths progression inside the 7 diatonic notes of C Major / A Minor.",
+          "citation": "[Hutchinson · 21st-Century, p. 74]"
+        },
+        {
+          "term": "Zig-Zag Alternating-String Guitar Layout",
+          "explanation": "On guitar, root motion down a 5th alternates effortlessly between String 5 and String 6 in the same fret zone: Str 6 fret 5 (A) → Str 5 fret 5 (D) → Str 6 fret 3 (G) → Str 5 fret 3 (C)!",
+          "citation": "[Vincent · Three-Note Voicings, PDF p. 8]"
+        },
+        {
+          "term": "High-Yield 3- & 4-Chord Derivations",
+          "explanation": "Slicing any 3 or 4 consecutive chords out of the 8-chord circle (e.g., Em7–Am7–Dm7–G7 or Dm7–G7–Cmaj7–Fmaj7) yields an instant pre-chorus or bridge turnaround.",
+          "citation": "[Hutchinson · 21st-Century, p. 80]"
+        }
+      ],
+      "audioExamples": [
+        {
+          "label": "Hear Full 8-Chord Minor Circle of Fifths (Am7→Dm7→G7→Cmaj7→Fmaj7→Bm7b5→E7→Am7)",
+          "caption": "Listen to the unstoppable downward harmonic waterfall through A Minor.",
+          "playback": "sequence",
+          "midiGroups": [
+            [45, 52, 60, 64],
+            [50, 53, 60, 65],
+            [43, 53, 59, 62],
+            [48, 52, 59, 64],
+            [41, 52, 57, 60],
+            [47, 53, 57, 62],
+            [40, 52, 56, 59],
+            [45, 52, 60, 64]
+          ]
+        },
+        {
+          "label": "Hear Chromatic Dominant Chain (`E7 → A7 → D7 → G7 → C`)",
+          "caption": "Turning every circle chord into a Dominant 7th creates classic ragtime / Beatles bridge bounce.",
+          "playback": "sequence",
+          "midiGroups": [
+            [40, 52, 56, 62],
+            [45, 52, 55, 61],
+            [50, 54, 60],
+            [43, 53, 59],
+            [48, 52, 60]
+          ]
+        }
+      ],
+      "visualTable": {
+        "title": "Diatonic Circle-of-Fifths Slices & Alternating-String Fretboard Coordinates",
+        "caption": "How 6th- and 5th-string roots alternate in a tight zig-zag down the neck.",
+        "columns": ["Derivation Slice", "Roman Sequence", "Chords in C Maj / A Min", "Alternating Root Coordinates", "Best Song Section"],
+        "rows": [
+          ["3-Chord Cadence", "ii7 – V7 – Imaj7", "Dm7 – G7 – Cmaj7", "Str5(5) → Str6(3) → Str5(3)", "Chorus or Bridge resolution"],
+          ["4-Chord Turnaround", "vi7 – ii7 – V7 – Imaj7", "Am7 – Dm7 – G7 – Cmaj7", "Str6(5) → Str5(5) → Str6(3) → Str5(3)", "Soulful groove or jazz-pop loop"],
+          ["Pre-Chorus Ramp", "iii7 – vi7 – ii7 – V7", "Em7 – Am7 – Dm7 – G7", "Str5(7) → Str6(5) → Str5(5) → Str6(3)", "Open-ended build into Chorus I"],
+          ["Minor Drama Slice", "iv7 – bVII7 – bIIImaj7 – bVImaj7", "Dm7 – G7 – Cmaj7 – Fmaj7", "Str5(5) → Str6(3) → Str5(3) → Str6(1)", "Lush minor chorus lift (+ iiø7–V7)"]
+        ]
+      },
+      "bookFigures": [
+        {
+          "bookMatch": "Hutchinson · 21st-Century",
+          "pdfPage": 85,
+          "citationLabel": "Hutchinson · 21st-Century, Ch. 8, p. 75",
+          "caption": "Major and Minor diatonic Circle-of-Fifths progression diagrams and popular 4-chord derivations."
+        }
+      ],
+      "quiz": [
+        {
+          "id": "m7-c2-q1",
+          "question": "Why does the diatonic Circle-of-Fifths progression in C Major jump from `Fmaj7` (`IV`) to `Bm7b5` (`viiø7`, a tritone) instead of `Bbmaj7` (a perfect fifth)?",
+          "options": [
+            "Because Bbmaj7 does not exist on guitar",
+            "Using the diatonic diminished fifth (`F → B`) keeps all seven chords inside the C Major scale so the cycle returns home to C rather than modulating into flat keys",
+            "Because Bm7b5 is a tonic chord",
+            "Because Fmaj7 has no 3rd"
+          ],
+          "correctIndex": 1,
+          "explanation": "Pure perfect fifths cycle through all 12 chromatic keys; the single diatonic tritone step (IV → vii°) closes the 7-note diatonic loop."
+        },
+        {
+          "id": "m7-c2-q2",
+          "question": "On standard-tuned guitar, if your current chord is rooted on **String 6 at Fret 5 (`A`)**, where does the next chord down the Circle of Fifths (`D`) sit without shifting hand position?",
+          "options": [
+            "Directly one string higher on **String 5 at the exact same Fret 5** (`A` up a 4th = `D`, equivalent to down a 5th!)",
+            "At Fret 12 on String 6",
+            "At Fret 1 on String 1",
+            "Three frets lower on String 6"
+          ],
+          "correctIndex": 0,
+          "explanation": "Because adjacent strings 6→5 are tuned in Perfect 4ths (the inversion of a Perfect 5th), moving across from Str 6 fret N to Str 5 fret N advances one step around the Circle of Fifths!"
+        },
+        {
+          "id": "m7-c2-q3",
+          "question": "Which 4-chord Circle-of-Fifths slice deliberately **avoids landing on `I`** so it works brilliantly as an unresolved Pre-Chorus or Bridge turnaround leading into `I`?",
+          "options": [
+            "`I – I – I – I`",
+            "`iii7 – vi7 – ii7 – V7` (`Em7 – Am7 – Dm7 – G7`, ending poised on V7!)",
+            "`IV – I – IV – I`",
+            "`vi – IV – I – I`"
+          ],
+          "correctIndex": 1,
+          "explanation": "iii7 → vi7 → ii7 → V7 travels four consecutive steps toward tonic without spending the arrival early, launching Beat 1 of the Chorus onto I."
+        }
+      ],
+      "guidedExercise": {
+        "title": "Zig-Zag 6th/5th-String 3-Note Shell Circle-of-Fifths Walk",
+        "sourceCitation": "[Vincent · Three-Note Voicings, Ch. 1, PDF p. 9]",
+        "pdfPage": 9,
+        "setup": "Play in A Minor at 92 BPM (`2` beats per chord = 4 bars for all 8 chords!).",
+        "steps": [
+          "Bar 1: `Am7` (`5–x–5–5–x–x`) → `Dm7` (`x–5–3–5–x–x`). Bar 2: `G7` (`3–x–3–4–x–x`) → `Cmaj7` (`x–3–2–4–x–x`).",
+          "Bar 3: `Fmaj7` (`1–x–2–2–x–x` or jump up to `x–8–7–9–x–x`) → `Bm7b5` (`7–x–7–7–6–x`). Bar 4: `E7` (`x–7–6–7–x–x`) → `Am7` (`5–x–5–5–x–x`)!",
+          "Now extract just the 4-chord Pre-Chorus slice `Em7 – Am7 – Dm7 – G7` (`1` bar each) and feel how urgently it begs to resolve onto `Cmaj7`!"
+        ],
+        "preset": {
+          "key": "A",
+          "scaleId": "aeolian",
+          "voicingA": { "root": "A", "templateId": "shell-min7-6" },
+          "voicingB": { "root": "D", "templateId": "shell-min7-6" }
+        }
+      },
+      "application": {
+        "challenge": "Use 2-beat per-chord durations (`2 Beats` per slot) in the Application loop below to test a brisk 2-chord-per-bar Circle-of-Fifths bridge or turnaround!",
+        "milestoneCue": "Record your zig-zag shell Circle-of-Fifths progression in the Looper (R) and Pin to Song Vault.",
+        "timeSignature": "4/4",
+        "recommendedBpm": 92,
+        "progression": [
+          { "chord": "Dm7", "roman": "iv7", "beats": 2, "lyric": "" },
+          { "chord": "G7", "roman": "bVII7", "beats": 2, "lyric": "" },
+          { "chord": "Cmaj7", "roman": "bIIImaj7", "beats": 2, "lyric": "" },
+          { "chord": "Fmaj7", "roman": "bVImaj7", "beats": 2, "lyric": "" }
+        ]
+      }
+    },
+    "harmonic-rhythm-progression-length-chord-order": {
+      "conceptId": "harmonic-rhythm-progression-length-chord-order",
+      "theoryParagraphs": [
+        "**Harmonic rhythm** is the **rate at which chords change** against the underlying meter—completely distinct from surface strumming speed [Kachulis · Harmony, p. 82]. You can strum frantic sixteenth notes over one chord held for `2` full bars (**slow harmonic rhythm** = spacious, hypnotic stability), or pluck calm half notes where a new chord arrives every `2` beats (**fast harmonic rhythm** = urgent forward acceleration) [Hutchinson · 21st-Century, p. 78]!",
+        "Jimmy Kachulis reveals three zero-new-chord ways to transform a single 4-chord set (`C, Am, F, G`) into contrasting Verse, Pre-Chorus, and Chorus sections [Kachulis · Harmony, p. 84]: **1) Shift Harmonic Rhythm** (Verse holds `1` chord per `2` bars; Pre-Chorus doubles pace to `2` chords per bar; Chorus settles at `1` chord per bar); **2) Asymmetric Split Bars** (e.g., `3` beats on Chord 1 + `5` beats on Chord 2 via an `'&'` of `3` / Beat `4` push, a classic indie/soul groove device!); and **3) Reorder the Same Chords** (`C–Am–F–G` nostalgic climb vs. `F–G–Am–C` ascending lift) [Kachulis · Harmony, p. 88]!",
+        "Even **progression length** (`2`-bar hypnotic ostinato vs. `3`-bar odd-loop vs. `4`-bar standard vs. `6`-bar extended phrase) drastically alters how a song breathes—without requiring a single unfamiliar chord grip!"
+      ],
+      "highlights": [
+        {
+          "term": "Harmonic Rhythm as an Energy Pedal",
+          "explanation": "Accelerating chord changes from 1 chord every 2 bars (Verse) to 2 chords per bar (Pre-Chorus) creates massive perceived momentum at constant BPM.",
+          "citation": "[Kachulis · Harmony, p. 82]"
+        },
+        {
+          "term": "Asymmetric Chord Durations (e.g. 2 + 6 or 3 + 5 Beats)",
+          "explanation": "Giving Chord 1 two beats and letting Chord 2 bloom across six beats breaks predictable squareness and spotlights key lyric arrivals.",
+          "citation": "[Kachulis · Harmony, p. 85]"
+        },
+        {
+          "term": "Chord-Order Polarity Flip",
+          "explanation": "Reordering the exact same four chords changes root motion from falling thirds (C→Am→F) to rising steps (F→G→Am), rewriting emotional direction.",
+          "citation": "[Kachulis · Harmony, p. 88]"
+        }
+      ],
+      "audioExamples": [
+        {
+          "label": "Hear Asymmetric `2 Beats + 6 Beats` Groove (Dm7 quick → G13 → Cmaj9 long hold)",
+          "caption": "Quick 2-beat setup chords launching into a spacious 2-bar tonic/subdominant exhale.",
+          "playback": "sequence",
+          "midiGroups": [[50, 53, 60, 64], [43, 53, 59, 64], [48, 52, 59, 62]]
+        },
+        {
+          "label": "Compare Reordered Chords: `C → Am → F → G` vs. `F → G → Em → Am`",
+          "caption": "Same key palette, completely different emotional story.",
+          "playback": "sequence",
+          "midiGroups": [
+            [48, 55, 64], [45, 52, 60], [41, 53, 57], [43, 55, 59],
+            [41, 53, 60], [43, 55, 62], [40, 52, 59], [45, 52, 60]
+          ]
+        }
+      ],
+      "visualTable": {
+        "title": "Harmonic Rhythm & Duration Architecture Across Song Sections",
+        "caption": "Sculpting section contrast solely by varying chord duration and order.",
+        "columns": ["Section Design", "Harmonic Rhythm (Beats / Chord)", "Example Using {C, Am, F, G}", "Psychological Effect"],
+        "rows": [
+          ["Hypnotic Verse", "8 beats (2 bars each)", "Am7 (8) – Fmaj7 (8)", "Spacious room for storytelling lyrics"],
+          ["Urgent Pre-Chorus", "2 beats (half-bar each)", "Dm7 (2) – Em7 (2) – F (2) – G (2)", "Rapid climb pushing toward Chorus"],
+          ["Asymmetric Hook", "2 beats + 6 beats (or 3 + 5)", "F (2) – G (2) – Cadd9 (4) | F (2) – G (2) – Am7 (4)", "Punchy setup + lingering title hold"],
+          ["3-Bar Odd Loop", "4 + 4 + 4 (= 12 beats total)", "Am7 (4) – Fmaj7 (4) – G6 (4) [repeat!]", "Restless art-rock forward roll"]
+        ]
+      },
+      "bookFigures": [
+        {
+          "bookMatch": "Kachulis · Harmony",
+          "pdfPage": 96,
+          "citationLabel": "Kachulis · Harmony, Unit V Lesson 24, p. 82",
+          "caption": "Rhythm variations of progressions: changing chord durations, split bars, and asymmetric bar counts."
+        }
+      ],
+      "quiz": [
+        {
+          "id": "m7-c3-q1",
+          "question": "If a guitarist strums steady eighth notes throughout a song while the Verse changes chords every `2 bars` and the Pre-Chorus changes chords every `2 beats`, what changed between the sections?",
+          "options": [
+            "The BPM quadrupled",
+            "The **Harmonic Rhythm** accelerated fourfold (from 8 beats per chord to 2 beats per chord), surging forward energy without changing tempo",
+            "The time signature switched to 5/8",
+            "Nothing changed"
+          ],
+          "correctIndex": 1,
+          "explanation": "Harmonic rhythm measures how frequently harmonies change, acting as an independent energy throttle at constant BPM."
+        },
+        {
+          "id": "m7-c3-q2",
+          "question": "What happens when you take a standard 4-chord progression (`Am – F – C – G`) and drop the 4th chord to loop a **3-bar progression (`Am – F – G`)**?",
+          "options": [
+            "The song stops working in 4/4",
+            "The 3-bar hypermeter turns around one bar 'early' against the listener's 4-bar instinct, creating restless forward momentum",
+            "It becomes a waltz in 3/4",
+            "It modulates to F# Major"
+          ],
+          "correctIndex": 1,
+          "explanation": "Three bars of 4/4 is still 4/4 meter, but its 3-bar phrase cycle delightfully subverts symmetric 4-bar predictability."
+        },
+        {
+          "id": "m7-c3-q3",
+          "question": "In the Application loop grid, setting Chord 1 (`Fmaj7`) to `2 Beats`, Chord 2 (`G6`) to `2 Beats`, and Chord 3 (`Am9`) to `4 Beats` creates which classic songwriting rhythm?",
+          "options": [
+            "A 2-bar asymmetric harmonic push: two quick setup chords in Bar 1 resolving onto a full-bar target hold in Bar 2",
+            "A 12-bar blues",
+            "Strict 1-chord drone",
+            "7/4 prog meter"
+          ],
+          "correctIndex": 0,
+          "explanation": "2 + 2 + 4 = 8 beats (2 bars of 4/4), pairing active harmonic motion in Bar 1 with spacious lyric landing room in Bar 2."
+        }
+      ],
+      "guidedExercise": {
+        "title": "3-Speed Harmonic Rhythm Transformation (Same 4 Chords)",
+        "sourceCitation": "[Kachulis · Harmony, Lesson 24, p. 83]",
+        "pdfPage": 97,
+        "setup": "Keep Metronome locked at 92 BPM (`4/4`) using only `{Am7, Fmaj7, C, G}`.",
+        "steps": [
+          "**Verse Feel (8 beats/chord):** Hold `Am7` for 2 full bars, then `Fmaj7` for 2 full bars.",
+          "**Pre-Chorus Ramp (2 beats/chord):** Play `Am7 (2) – G/B (2) – C (2) – F (2)` → `Dm7 (2) – Em7 (2) – F (2) – G (2)`—feel the sudden adrenaline rush!",
+          "**Chorus Asymmetric Hook (`2 + 2 + 4`):** Play `Fmaj7 (2 beats) → G6 (2 beats) → Am9 (4 beats)` → `Fmaj7 (2 beats) → G6 (2 beats) → Cadd9 (4 beats)`!"
+        ],
+        "preset": {
+          "key": "C",
+          "scaleId": "ionian"
+        }
+      },
+      "application": {
+        "challenge": "Experiment directly with the **per-chord beat duration selectors** (`1, 2, 4, 8 Beats`) and **Chord Ordering (`← / →`)** in the Application loop below to craft an asymmetric `2 + 2 + 4` or `3-bar` groove!",
+        "milestoneCue": "Audition your custom-duration chord loop, record it on guitar with R (set Turns to 2 or 3!), and Pin to Song Vault.",
+        "timeSignature": "4/4",
+        "recommendedBpm": 92,
+        "progression": [
+          { "chord": "Fmaj7", "roman": "IVmaj7 (2 Beats)", "beats": 2, "lyric": "" },
+          { "chord": "G6", "roman": "V6 (2 Beats)", "beats": 2, "lyric": "" },
+          { "chord": "Am9", "roman": "vim9 (1 Full Bar)", "beats": 4, "lyric": "" }
+        ]
+      }
+    },
+    "harmonic-heat-maps-split-screen-song-analysis": {
+      "conceptId": "harmonic-heat-maps-split-screen-song-analysis",
+      "theoryParagraphs": [
+        "When learning songs you love to fuel your own songwriting, copying raw fret numbers from internet tablature teaches you **zero reusable composition vocabulary** [Govan · Creative 1, p. 11]. Mike George and Bill Edwards advocate **Split-Screen Song Analysis** paired with **Harmonic Heat Maps**: viewing any great song through **two simultaneous lenses**—a **zoomed-in micro lens** (functional Roman numerals, target melody degrees, voice-leading threads) and a **zoomed-out macro lens** (full-song section bar counts, dynamic contour, and harmonic tension curve) [George · Color Theory, p. 19]!",
+        "A **Harmonic Heat Map** color-codes every measure of a song by its **distance from Tonic rest** [George · Color Theory, p. 11]: **Cool / Grounded (`I, vi`)** → **Warm Departure (`IV, ii`)** → **Hot Dominant Tension (`V7, vii°`)** → **Electric Chromatic Surprise (`Borrowed iv/bVI, Secondary Dominants V7/x`)**! Mapping a favorite Radiohead, Beatles, or John Mayer track immediately exposes *where* they withheld tonic stability and *where* they dropped their single chromatic wildcard!",
+        "Once you extract a song's abstract **architectural blueprint** (e.g., *'8-bar Dorian Verse on 2 chords → 4-bar ascending slash-chord Pre-Chorus → IV-led Chorus with a Bar-7 borrowed `iv6` twist'*), you can **compose a 100% original song** in a new key, tempo, and groove using that proven structural engine [Edwards · Fretboard Logic, p. 99]!"
+      ],
+      "highlights": [
+        {
+          "term": "Harmonic Heat Map (Cool → Warm → Hot → Wildcard)",
+          "explanation": "Visualizing chord tension bar-by-bar reveals why great songs reserve their hottest chromatic or authentic-cadence moments for pivotal lyric peaks.",
+          "citation": "[George · Color Theory, p. 19]"
+        },
+        {
+          "term": "Split-Screen Micro / Macro Lens",
+          "explanation": "Micro asks: 'Which chord degree is the singer hitting over IV?' Macro asks: 'How many bars until the first true I chord arrives?'",
+          "citation": "[George · Color Theory, p. 21]"
+        },
+        {
+          "term": "Ethical Blueprint Extraction",
+          "explanation": "Chord functions and section proportions are universal architectural DNA—extracting them turns every record you admire into a composition teacher.",
+          "citation": "[Edwards · Fretboard Logic, p. 99]"
+        }
+      ],
+      "audioExamples": [
+        {
+          "label": "Hear Cool → Warm → Hot → Chromatic Wildcard Heat-Map Arc",
+          "caption": "Cool Cmaj7 → Warm Fmaj7 → Wildcard borrowed Abmaj7 → Hot G7sus4→G7!",
+          "playback": "sequence",
+          "midiGroups": [
+            [48, 52, 55, 59],
+            [41, 52, 57, 60],
+            [44, 51, 56, 60],
+            [43, 53, 59, 62]
+          ]
+        },
+        {
+          "label": "Hear Macro Tension Release: 3 Bars Withholding Tonic → Bar 4 Arrival",
+          "caption": "Dm9 → Em7 → Fm6 → Cmaj9.",
+          "playback": "sequence",
+          "midiGroups": [
+            [50, 53, 60, 64],
+            [40, 52, 55, 59],
+            [41, 53, 56, 62],
+            [48, 52, 59, 62]
+          ]
+        }
+      ],
+      "visualTable": {
+        "title": "Split-Screen Song Deconstruction & Harmonic Heat-Map Rubric",
+        "caption": "A 4-zone analytical rubric for reverse-engineering any favorite art-rock or pop song.",
+        "columns": ["Heat Zone", "Functional Chords", "Tension Level", "Questions to Ask When Analyzing a Song"],
+        "rows": [
+          ["1. Cool (Home)", "I, vi, iii", "Low / Resolved", "Does the Verse or Chorus actually start on I, or withhold I until the end?"],
+          ["2. Warm (Motion)", "IV, ii, bVII (modal)", "Medium / Floating", "How long does the progression float in Subdominant space?"],
+          ["3. Hot (Pull)", "V7, viiø7, V7sus4", "High / Directional", "Does V7 resolve home (Full), pause (Half), or twist to vi/bVI (Deceptive)?"],
+          ["4. Electric (Chromatic)", "iv, bVI, bIII, V7/x, bII7", "Peak Surprise!", "Which exact lyric word triggers this single non-diatonic chord?"]
+        ]
+      },
+      "bookFigures": [
+        {
+          "bookMatch": "George · Color Theory",
+          "pdfPage": 21,
+          "citationLabel": "George · Color Theory, Lesson 15, p. 21",
+          "caption": "Color-coded Harmonic Heat Map and split-screen song structure overview."
+        }
+      ],
+      "quiz": [
+        {
+          "id": "m7-c4-q1",
+          "question": "Why does learning a song purely as fret numbers (`3–2–0–0–3–3`) fail to expand your songwriting skills compared to **Split-Screen Analysis**?",
+          "options": [
+            "Tab numbers don't tell you the chord's functional Roman role, which chord degree the vocal melody is targeting, or how section contrast was engineered—so you cannot transpose or adapt the device to original music",
+            "Tablature is always out of tune",
+            "Fret numbers only work on acoustic guitar",
+            "Roman numerals change the tempo"
+          ],
+          "correctIndex": 0,
+          "explanation": "Translating raw grips into functional roles + macro energy arcs turns passive cover playing into active compositional vocabulary."
+        },
+        {
+          "id": "m7-c4-q2",
+          "question": "On a Harmonic Heat Map of a Major-key song, if the Verse oscillates strictly between `I` and `IV` (Cool/Warm) and the Chorus introduces `V7/vi` (`III7`) and `iv` (Electric Chromatic), what does the map reveal?",
+          "options": [
+            "The song has a mistake in the chorus",
+            "The songwriter deliberately saved high chromatic heat and secondary-dominant pull to elevate the Chorus emotional stakes",
+            "The verse is in 5/4",
+            "The chorus has no melody"
+          ],
+          "correctIndex": 1,
+          "explanation": "Reserving chromatic 'high-heat' harmonies for the Chorus or Bridge creates unmistakable macro emotional contrast."
+        },
+        {
+          "id": "m7-c4-q3",
+          "question": "Which two observations capture BOTH halves of a **Split-Screen Analysis**?",
+          "options": [
+            "Guitar brand and string gauge",
+            "Micro: 'Vocal hits the 9th over Fmaj7 before dropping to 3rd of Fm6' + Macro: '8-bar open Verse leads into a 6-bar Chorus delaying tonic C until Bar 6'",
+            "Font size and page count",
+            "Pick thickness and cable length"
+          ],
+          "correctIndex": 1,
+          "explanation": "Pairing zoomed-in note-against-chord mechanics (Micro) with zoomed-out section proportions and cadence goals (Macro) captures the whole compositional design."
+        }
+      ],
+      "guidedExercise": {
+        "title": "Blueprint Extraction & Original Re-Cast Exercise",
+        "sourceCitation": "[George · Color Theory, Lesson 15, p. 21]",
+        "pdfPage": 21,
+        "setup": "Analyze the classic art-rock blueprint `I – III7 (V7/vi) – IV – iv` (*'Creep'* / *'Space Oddity'* / Beatles lineage), then recast it into an unrecognizable original!",
+        "steps": [
+          "Play the raw blueprint in G Major (`G – B7 – C – Cm`) and trace its Heat Map: Cool (`I`) → Electric (`V7/vi` chromatic `D#`) → Warm (`IV` `E`) → Electric (`iv` `Eb` → `D`!).",
+          "Now **re-cast** that exact Heat-Map blueprint in **D Major in `3/4` or `6/8` meter** using Open Triads / 9th grips and asymmetric durations: `Dmaj7 (1 bar) → F#7b13 (1 bar) → Gmaj7 (1 bar) → Gm6 (1 bar)`!",
+          "Notice how changing key, meter, voicing spread, and harmonic rhythm births a 100% original art-rock piece from the same functional skeleton."
+        ],
+        "preset": {
+          "key": "D",
+          "scaleId": "ionian"
+        }
+      },
+      "application": {
+        "challenge": "Test the recast `6/8` Heat-Map progression (`Imaj7 → III7 → IVmaj7 → ivm6`) below, write down your own Micro/Macro observations in the Sketchpad, and record a take.",
+        "milestoneCue": "Switch Meter to `6/8` (or `3/4`), record your guitar take with R, and Pin to Song Vault.",
+        "timeSignature": "6/8",
+        "recommendedBpm": 108,
+        "progression": [
+          { "chord": "Dmaj7", "roman": "Imaj7 (Cool)", "beats": 6, "lyric": "" },
+          { "chord": "F#7", "roman": "V7/vi (Electric)", "beats": 6, "lyric": "" },
+          { "chord": "Gmaj7", "roman": "IVmaj7 (Warm)", "beats": 6, "lyric": "" },
+          { "chord": "Gm6", "roman": "ivm6 (Heartbreak)", "beats": 6, "lyric": "" }
+        ]
+      }
+    },
+    "subtract-add-replace-add-a-pedal-point": {
+      "conceptId": "subtract-add-replace-add-a-pedal-point",
+      "theoryParagraphs": [
+        "Every guitarist knows the frustration of writing an addictive **4-bar loop**—and then getting stuck there for twenty minutes unable to turn it into a full song with a Verse, Pre-Chorus, Chorus, and Bridge! In Unit VI of *The Songwriter's Workshop: Harmony*, Jimmy Kachulis solves loop paralysis permanently with **Four Surgical Pitch-Variation Operations** that derive brand-new sections directly from your existing 4-bar loop [Kachulis · Harmony, p. 102]!",
+        "**1) Subtract Chords:** Strip your 4-chord Chorus loop (`Am – F – C – G`) down to just its first **2 chords** (`Am – F`, held 2 bars each) to create an immediate, spacious **Verse**! **2) Add Chords:** Insert a passing/connecting chord between existing bars (e.g., `Am – G/B – C – Dm7 – F – G`) to build an accelerating **Pre-Chorus** [Kachulis · Harmony, p. 106]!",
+        "**3) Replace Chords:** Keep `3` of your `4` chords identical and swap **just `1` chord**—especially Bar 1 or Bar 4 (e.g., replacing `C` with `Dm7`, or `G` with `E7` / `Fm6`)—to reframe the Chorus or Bridge while preserving 75% DNA unity [Kachulis · Harmony, p. 114]! **4) Add a Pedal Point:** Anchor a **single unmoving bass note** (like `A` or `C` or `G`) beneath all four shifting upper chords (`Am → F/A → C/A? [Am7] → G/A`), building irresistible coiled-spring tension for an Intro, Pre-Chorus, or Bridge climax [Kachulis · Harmony, p. 120]!"
+      ],
+      "highlights": [
+        {
+          "term": "1. Subtract (Chorus → Verse Generator)",
+          "explanation": "Deleting 1 or 2 chords from a rich 4-chord chorus loop and doubling the remaining chord durations creates a cohesive, understated Verse in 10 seconds.",
+          "citation": "[Kachulis · Harmony, p. 102]"
+        },
+        {
+          "term": "2 & 3. Add & Replace (75% Unity + 25% Surprise)",
+          "explanation": "Inserting a stepping-stone chord or swapping Bar 4's chord refreshes emotional trajectory without sounding glued together from two different songs.",
+          "citation": "[Kachulis · Harmony, p. 114]"
+        },
+        {
+          "term": "4. Add a Bass Pedal Point",
+          "explanation": "Refusing to let the bass note move while upper triads change builds hypnotic harmonic friction—when the bass finally breaks free at Beat 1 of the Chorus, the floor drops out gloriously!",
+          "citation": "[Kachulis · Harmony, p. 120]"
+        }
+      ],
+      "audioExamples": [
+        {
+          "label": "Compare Original Loop (`Dm7–G7–Cmaj7–Am7`) vs. D-Pedal Version (`Dm7–G/D–C/D–Am/D`)",
+          "caption": "Hear how locking D in the bass turns a relaxed progression into a coiled Pre-Chorus build!",
+          "playback": "sequence",
+          "midiGroups": [
+            [50, 57, 60, 65], [43, 55, 59, 62], [48, 55, 59, 64], [45, 52, 60, 64],
+            [50, 57, 60, 65], [50, 55, 59, 62], [50, 55, 60, 64], [50, 57, 60, 64]
+          ]
+        },
+        {
+          "label": "Hear 'Subtract' (2-Chord Verse) Opening Into Full 4-Chord Chorus",
+          "caption": "Holding Am7 → Fmaj7 spaciously before revealing C and G.",
+          "playback": "sequence",
+          "midiGroups": [[45, 52, 60], [41, 52, 57, 60], [48, 55, 64], [43, 55, 62]]
+        }
+      ],
+      "visualTable": {
+        "title": "Kachulis's Four Loop-Breaker Operations (Applied to Seed Loop `Am – F – C – G`)",
+        "caption": "Generating an entire 4-section song from one 4-chord seed without losing organic unity.",
+        "columns": ["Operation", "Transformation Rule", "Derived Progression", "Generated Song Section"],
+        "rows": [
+          ["Seed Loop", "Original 4-bar idea", "Am – F – C – G", "Main Chorus"],
+          ["1. Subtract", "Keep only Chords 1 & 2 (2 bars each)", "Am (2 bars) – Fmaj7 (2 bars)", "Spacious Verse"],
+          ["2. Add", "Insert stepping-stone chords at half-bar", "Dm7 – Em7 – F – F#dim7 – Gsus4 – G", "Rising Pre-Chorus"],
+          ["3. Replace", "Swap Chord 3 or 4 for stand-in/chromatic", "Am – F – Dm9 – E7 (Harm. Min twist!)", "Chorus 2 / Bridge"],
+          ["4. Pedal Point", "Hold 5th-string A under all 4 chords", "Am – F/A – G/A – E/A", "Hypnotic Intro or Breakdown"]
+        ]
+      },
+      "bookFigures": [
+        {
+          "bookMatch": "Kachulis · Harmony",
+          "pdfPage": 116,
+          "citationLabel": "Kachulis · Harmony, Unit VI, p. 102",
+          "caption": "Pitch variations of progressions: Subtract, Add, Replace, and Pedal-Point section derivation."
+        }
+      ],
+      "quiz": [
+        {
+          "id": "m7-c5-q1",
+          "question": "You just came up with a rich 4-chord Chorus (`Em7 – Cmaj7 – G – D`). Which Kachulis operation gives you an instant, organically unified **Verse** that leaves room for storytelling?",
+          "options": [
+            "Write 4 completely unrelated chords in F# Major",
+            "**Subtract**: pare the loop down to 2 chords (`Em7` for 2 bars → `Cmaj7` for 2 bars), saving the `G – D` bright lift for the Chorus!",
+            "Play the chorus backwards at 200 BPM",
+            "Mute the guitar for the entire verse"
+          ],
+          "correctIndex": 1,
+          "explanation": "Subtracting half the chorus progression creates a spacious Verse using shared harmonic DNA while holding back the full payoff for the Chorus."
+        },
+        {
+          "id": "m7-c5-q2",
+          "question": "Why is **Adding a Dominant Bass Pedal** (e.g., voicing `Dm/G – Em/G – F/G – G7` over a pulsing `G` bass note) one of the most effective Pre-Chorus devices in songwriting?",
+          "options": [
+            "Holding scale degree `5` (`G`) stubbornly in the bass while upper triads climb builds tremendous dominant suspense that explodes when the bass finally drops to `1` (`C`) on Beat 1 of the Chorus",
+            "Pedal points eliminate rhythm",
+            "Dominant pedals resolve inside Bar 1",
+            "Only bassists can play pedal points"
+          ],
+          "correctIndex": 0,
+          "explanation": "A dominant (5) pedal traps harmonic motion above an unresolved floor, making the eventual tonic bass release hit with maximum impact."
+        },
+        {
+          "id": "m7-c5-q3",
+          "question": "Notice the four **Loop-Breaker Operation buttons** right inside Guitar Studio's Step-5 Application bench (`− Subtract`, `+ Add Borrowed`, `⇄ Stand-In`, `━ Pedal Point`). What do they let you audition non-destructively?",
+          "options": [
+            "Version B section variations derived directly from your Version A seed loop",
+            "Drum samples",
+            "Amp cabinet impulse responses",
+            "Guitar tunings"
+          ],
+          "correctIndex": 0,
+          "explanation": "Clicking any Loop-Breaker button generates a non-destructive Version B tab so you can A/B your Verse and Pre-Chorus/Bridge instantly!"
+        }
+      ],
+      "guidedExercise": {
+        "title": "1 Seed Loop → 3 Connected Song Sections in 5 Minutes",
+        "sourceCitation": "[Kachulis · Harmony, Unit VI, p. 122]",
+        "pdfPage": 136,
+        "setup": "Start from Seed Loop `Dm7 – Bbadd9 – F – C` at 90 BPM.",
+        "steps": [
+          "**Verse (Subtract):** Play ONLY `Dm7` (2 bars) → `Bbadd9` (2 bars) with sparse fingerpicking.",
+          "**Pre-Chorus (Dominant C Pedal Point):** Let `C` (String 5 fret 3) pulse underneath rising upper triads on Strings 4–3–2: `Gm/C (x–3–5–3–3) → Am/C (x–3–7–5–5) → Bb/C (x–3–8–7–6) → C (x–3–10–9–8)`!",
+          "**Chorus (Full Seed + Replace Twist):** Launch into full open chords `F – C/E – Dm7 – Bbm6` (replacing `Bb` with borrowed `Bbm6` on Bar 4!)."
+        ],
+        "preset": {
+          "key": "F",
+          "scaleId": "ionian"
+        }
+      },
+      "application": {
+        "challenge": "Click at least TWO **Loop-Breaker Operations** (`− Subtract`, `⇄ Stand-In`, or `━ Pedal Point`) in the Application bench below to pair your Version A loop with a contrasting Version B section, then play both back-to-back (`4` or `8 Turns`) into the Looper!",
+        "milestoneCue": "Record your connected 2-section A→B guitar performance with R and Pin to Song Vault.",
+        "timeSignature": "4/4",
+        "recommendedBpm": 90,
+        "progression": [
+          { "chord": "Dm7", "roman": "vim7", "beats": 4, "lyric": "" },
+          { "chord": "Bbadd9", "roman": "IVadd9", "beats": 4, "lyric": "" },
+          { "chord": "F", "roman": "I", "beats": 4, "lyric": "" },
+          { "chord": "C", "roman": "V", "beats": 4, "lyric": "" }
+        ]
+      }
+    },
+    "full-authentic-half-deceptive-incl-bvi-plagal-mixed-cadences": {
+      "conceptId": "full-authentic-half-deceptive-incl-bvi-plagal-mixed-cadences",
+      "theoryParagraphs": [
+        "**Cadences** are the **harmonic punctuation marks** at the end of 4- and 8-bar phrases—telling the listener whether a musical sentence just ended with a **period (Home)**, a **question mark (Away)**, or an **unexpected plot twist** [Kachulis · Harmony, p. 142]! Controlling cadences consciously gives you master control over when a song relaxes and when it leans forward.",
+        "Robert Hutchinson and Jimmy Kachulis define the **five essential songwriting cadences** [Hutchinson · 21st-Century, p. 59]: **1) Full / Authentic Cadence (`V → I` or `V7 → i`)**—a decisive period declaring total arrival home (strongest as a *Perfect Authentic Cadence* when both roots are in the bass and the melody lands on `1`); **2) Half Cadence (`any → V`)**—an open comma or question mark pausing 'Away' on dominant suspense; and **3) Plagal Cadence (`IV → I` or `iv → I`)**—the warm, unhurried 'Amen' exhale (made heart-melting as a **Minor Plagal `iv → I`**, e.g., `Fm → C`) [Hutchinson · 21st-Century, p. 254]!",
+        "When `V7` builds up full expectation of landing on `I`, diverting instead to another chord creates a **4) Deceptive Cadence**: classically **`V7 → vi`** (`G7 → Am` in C Major, turning triumph into tender reflection) or, even more dramatically in modern rock/film music, **`V7 → bVI`** (`G7 → Abmaj7` in C Major / C Minor—a breathtaking cinematic lift!) [Kachulis · Harmony, p. 148]! **5) Mixed / Rock Modal Cadences** blend steps (`IV → V → I`, `bVI → bVII → I`, or `bVII → IV → I`)."
+      ],
+      "highlights": [
+        {
+          "term": "Home (Authentic / Plagal) vs. Away (Half)",
+          "explanation": "Home cadences resolve tension onto I; Away cadences park unresolved on V (or IV), forcing the listener to lean into the next section.",
+          "citation": "[Kachulis · Harmony, p. 142]"
+        },
+        {
+          "term": "Deceptive Cadence to vi vs. Cinematic bVI",
+          "explanation": "G7 → Am (V → vi) pivots gently to relative minor; G7 → Abmaj7 (V → bVI) slides the bass up a single fret while retaining G as the maj7!",
+          "citation": "[Hutchinson · 21st-Century, p. 254]"
+        },
+        {
+          "term": "Minor Plagal Exhale (IV → iv → I)",
+          "explanation": "Inserting borrowed minor iv between IV and I (F → Fm → C) creates a half-step A → Ab → G sigh beloved across Beatles, Oasis, and Radiohead ballads.",
+          "citation": "[Hutchinson · 21st-Century, p. 255]"
+        }
+      ],
+      "audioExamples": [
+        {
+          "label": "Compare Authentic (`G7→C`), Deceptive (`G7→Am7`), & Cinematic `bVI` (`G7→Abmaj7`)!",
+          "caption": "Identical G7 setup resolving three radically different ways!",
+          "playback": "sequence",
+          "midiGroups": [
+            [43, 53, 59, 62], [48, 55, 60, 64],
+            [43, 53, 59, 62], [45, 52, 60, 64],
+            [43, 53, 59, 62], [44, 51, 60, 67]
+          ]
+        },
+        {
+          "label": "Hear Warm Plagal (`F → C`) vs. Minor Plagal Heartbreak (`Fmaj7 → Fm6 → C`)",
+          "caption": "Listen to A → Ab → G melt home into C.",
+          "playback": "sequence",
+          "midiGroups": [
+            [41, 53, 57, 60], [48, 55, 60, 64],
+            [41, 53, 57, 60], [41, 53, 56, 62], [48, 55, 60, 64]
+          ]
+        }
+      ],
+      "visualTable": {
+        "title": "The Songwriter's Cadence Punctuation Guide (Key of C)",
+        "caption": "Formula, punctuation equivalent, voice-leading secret, and where to place each cadence in a song.",
+        "columns": ["Cadence Type", "Formula (in C)", "Punctuation Mark", "Emotional Effect", "Strategic Song Placement"],
+        "rows": [
+          ["Authentic (Full)", "G7 → C (V7 → I)", "Period ( . )", "Complete closure & certainty", "End of Chorus title hook"],
+          ["Half Cadence", "Dm7 → G7 (→ V)", "Question ( ? )", "Suspenseful cliffhanger ('Away')", "End of Verse or Pre-Chorus!"],
+          ["Deceptive (Diatonic)", "G7 → Am7 (V → vi)", "Ellipsis / Twist ( ... )", "Bittersweet deflection; keeps story going", "Bar 8 of Chorus 1 to extend into tag"],
+          ["Deceptive to bVI", "G7 → Abmaj7 (V → bVI)", "Exclamation Twist ( !? )", "Widescreen awe (bass G↑Ab, G stays as maj7)", "Bridge climax or Final Chorus tag"],
+          ["Plagal / Minor Plagal", "F → (Fm6) → C (IV/iv → I)", "Warm Sigh ( — )", "Gentle, intimate acceptance", "Outro coda or tender ballad refrain"]
+        ]
+      },
+      "bookFigures": [
+        {
+          "bookMatch": "Kachulis · Harmony",
+          "pdfPage": 156,
+          "citationLabel": "Kachulis · Harmony, Unit VIII, p. 142",
+          "caption": "Home and Away cadences: Full, Half, Deceptive, Plagal, and Mixed cadences in songwriting."
+        }
+      ],
+      "quiz": [
+        {
+          "id": "m7-c6-q1",
+          "question": "Why does the cinematic deceptive cadence `G7 → Abmaj7` (`V7 → bVImaj7` in C) connect so smoothly on guitar despite `Abmaj7` being borrowed from C Minor?",
+          "options": [
+            "They share no notes at all",
+            "The bass steps smoothly upward by 1 fret (`G → Ab`), `G` stays as a common tone becoming the `maj7` of `Abmaj7`, and `B`/`D` step by half-steps to `C`/`Eb`!",
+            "Abmaj7 is actually a C power chord",
+            "G7 has no leading tone"
+          ],
+          "correctIndex": 1,
+          "explanation": "Half-step bass motion G → Ab combined with G sustaining as the major 7th of Abmaj7 makes V7 → bVImaj7 both shocking and velvety."
+        },
+        {
+          "id": "m7-c6-q2",
+          "question": "If you want the end of your Pre-Chorus to leave the listener hanging on an unresolved cliffhanger right before Beat 1 of the Chorus lands on `I`, which cadence should conclude the Pre-Chorus?",
+          "options": [
+            "Perfect Authentic Cadence (`V7 → I`) ending on tonic I",
+            "**Half Cadence** (pausing unresolved on `V` or `V7sus4`)",
+            "Plagal Cadence (`IV → I`)",
+            "Sustaining `I` for 4 bars"
+          ],
+          "correctIndex": 1,
+          "explanation": "Ending the Pre-Chorus on V (Half Cadence = 'Away') stores maximum dominant potential energy so Beat 1 of the Chorus hits I like a tidal wave."
+        },
+        {
+          "id": "m7-c6-q3",
+          "question": "At the end of a Chorus (`Dm7 → G7 → ???`), substituting `Am7` (`vi`) in place of expected `C` (`I`) executes a **Deceptive Cadence** primarily useful for:",
+          "options": [
+            "Ending the song immediately",
+            "Evading premature finality so you can add a poignant 2- or 4-bar lyric tag before finally resolving home via `F → Fm → C`!",
+            "Changing meter to 5/4",
+            "Muting the vocals"
+          ],
+          "correctIndex": 1,
+          "explanation": "Deceptive resolution (V → vi) extends the phrase emotionally, giving you room to repeat or deepen the chorus hook."
+        }
+      ],
+      "guidedExercise": {
+        "title": "5-Ending Cadence Lab From One Setup (`Dm9 → G7`)",
+        "sourceCitation": "[Kachulis · Harmony, Unit VIII, p. 144]",
+        "pdfPage": 158,
+        "setup": "Play the identical 2-bar setup `Cmaj7 → Dm9 → G13` five times at 80 BPM, testing all 5 cadential punctuation marks on Bar 3!",
+        "steps": [
+          "**Ending 1 (Full Authentic):** Resolve `G13` (`3–x–3–4–5–x`) → `Cmaj9` (`x–3–2–4–3–x`). **Ending 2 (Half Cadence):** Stop and hold `G7sus4 → G7` across Bar 3–4!",
+          "**Ending 3 (Diatonic Deceptive):** Resolve `G7` → `Am9` (`5–x–5–5–5–7`). **Ending 4 (Cinematic `bVI` Deceptive):** Slide `G7` up 1 fret into `Abmaj7` (`4–x–5–5–4–x`)!",
+          "**Ending 5 (Minor Plagal Tag):** From `Abmaj7` or `Am9`, sigh home via `Fmaj7` (`1–x–2–2–1–x`) → `Fm6` (`1–x–0–1–1–x`) → `C6/9` (`x–3–2–2–3–x`)."
+        ],
+        "preset": {
+          "key": "C",
+          "scaleId": "ionian",
+          "voicingA": { "root": "G", "templateId": "shell-dom7-5" },
+          "voicingB": { "root": "A", "templateId": "shell-min7-6" }
+        }
+      },
+      "application": {
+        "challenge": "Compose a 4-bar chorus ending that uses a **Deceptive (`V → vi` or `V → bVI`)** twist on Bar 3 followed by a **Minor Plagal (`iv6 → I`)** tag!",
+        "milestoneCue": "Audition the deceptive-to-plagal cadence loop, record your voicings with R, and Pin to Song Vault.",
+        "timeSignature": "4/4",
+        "recommendedBpm": 80,
+        "progression": [
+          { "chord": "Dm9", "roman": "iim9", "beats": 4, "lyric": "" },
+          { "chord": "G13", "roman": "V13", "beats": 4, "lyric": "" },
+          { "chord": "Abmaj7", "roman": "bVImaj7 (Deceptive!)", "beats": 4, "lyric": "" },
+          { "chord": "Fm6", "roman": "ivm6 (Plagal → C)", "beats": 4, "lyric": "" }
+        ]
+      }
+    },
+    "harmonically-closed-vs-open-sections": {
+      "conceptId": "harmonically-closed-vs-open-sections",
+      "theoryParagraphs": [
+        "Zooming out from single cadences to entire 8- or 16-bar song sections reveals a structural master-switch taught by Robert Hutchinson and Jimmy Kachulis: **Harmonically Closed vs. Harmonically Open Sections** [Hutchinson · 21st-Century, p. 146]. A **Harmonically Closed Section** ends settled on the **Tonic chord (`I` or `i`)** via an Authentic or Plagal cadence—feeling self-contained and complete. A **Harmonically Open Section** ends **off-tonic** (typically on **`V`**, **`IV`**, or **`bVII`**)—demanding continuation into whatever section follows [Berklee · Songwriting, p. 7]!",
+        "Why do some original songs stall awkwardly at the boundary between Verse and Chorus? Because **making your Verse Harmonically Closed** (ending Bar 8 of the Verse comfortably on `I` with the vocal resting on scale degree `1`) drains all harmonic tension right before the Chorus starts [Berklee · Songwriting, p. 7]!",
+        "Conversely, designing an **Open Verse** (ending Bar 8 on `V` or `IV`) or an **Open Pre-Chorus** (climbing `ii → iii → IV → V`) acts like drawing back a bowstring: the listener *physically craves* tonic resolution, so when **Beat 1 of the Harmonically Closed Chorus** lands on `I` (or lands `I` at its final title cadence), the transition feels effortless and electrifying!"
+      ],
+      "highlights": [
+        {
+          "term": "Harmonically Open Section (Ends Off-Tonic)",
+          "explanation": "Concluding a Verse, Pre-Chorus, or Bridge on V, IV, or iiø7/V7 propels momentum across the section boundary like a cliffhanger chapter ending.",
+          "citation": "[Hutchinson · 21st-Century, p. 146]"
+        },
+        {
+          "term": "Harmonically Closed Section (Ends On Tonic)",
+          "explanation": "Concluding a Chorus or AABA refrain on I delivers emotional satisfaction and title closure.",
+          "citation": "[Berklee · Songwriting, p. 7]"
+        },
+        {
+          "term": "The Open-Verse → Closed-Chorus Engine",
+          "explanation": "Avoiding strong tonic closure at the end of the Verse guarantees that the Chorus entrance owns the song's primary arrival.",
+          "citation": "[Berklee · Songwriting, p. 7]"
+        }
+      ],
+      "audioExamples": [
+        {
+          "label": "Hear Open Pre-Chorus (`Dm7 → Em7 → Fmaj7 → G7sus4`) Launching Into Chorus `C`!",
+          "caption": "Four rising non-tonic chords storing tension until Beat 1 of C Major!",
+          "playback": "sequence",
+          "midiGroups": [
+            [50, 53, 60],
+            [52, 55, 59],
+            [53, 57, 60],
+            [55, 60, 62, 65],
+            [48, 55, 64, 72]
+          ]
+        },
+        {
+          "label": "Compare Prematurely Closed Verse Ending (`G7→C`) vs. Open Cliffhanger (`F→G`)",
+          "caption": "Notice how ending on C kills forward urgency while ending on G begs for the next downbeat.",
+          "playback": "sequence",
+          "midiGroups": [[43, 53, 59], [48, 52, 60], [41, 53, 57], [43, 55, 59]]
+        }
+      ],
+      "visualTable": {
+        "title": "Open vs. Closed Section Architecture Across Song Forms",
+        "caption": "Engineering section endings so your song never loses forward propulsion.",
+        "columns": ["Song Section", "Recommended Closure", "Ending Chord Options (in G)", "Transition Effect Into Next Section"],
+        "rows": [
+          ["Verse", "Harmonically OPEN", "Dsus4 (V), Cmaj7 (IV), or Bm7", "Keeps story moving into Verse 2 or Pre-Chorus"],
+          ["Pre-Chorus", "Strongly OPEN", "Am7 → G/B → C → D7 (rising → V7)", "Maximum slingshot into Chorus Beat 1!"],
+          ["Chorus", "Harmonically CLOSED (at end)", "Ends on G (I) [or starts on IV, closes Bar 8 on I]", "Satisfying title payoff & emotional anchor"],
+          ["Bridge", "Strongly OPEN", "Ends on D7 / B7 (V7 or V7/vi)", "Makes return to Final Chorus feel monumental"]
+        ]
+      },
+      "bookFigures": [
+        {
+          "bookMatch": "Hutchinson · 21st-Century",
+          "pdfPage": 156,
+          "citationLabel": "Hutchinson · 21st-Century, Ch. 12, p. 146",
+          "caption": "Harmonically closed versus harmonically open sections in song form analysis."
+        }
+      ],
+      "quiz": [
+        {
+          "id": "m7-c7-q1",
+          "question": "If your Chorus starts on a big `G Major` (`I`) chord, why is ending the preceding Verse or Pre-Chorus on `G Major` for two full bars usually a structural mistake?",
+          "options": [
+            "Because G Major cannot be played twice",
+            "Ending the Verse/Pre-Chorus closed on `G` (`I`) spends the tonic arrival prematurely, robbing Beat 1 of the Chorus of harmonic contrast and lift",
+            "Because verses must be in a different key",
+            "Because G has no 7th"
+          ],
+          "correctIndex": 1,
+          "explanation": "Leaving the end of the Verse/Pre-Chorus open on D (V) or C (IV) makes the Chorus Beat-1 arrival on G feel fresh and earned."
+        },
+        {
+          "id": "m7-c7-q2",
+          "question": "A Bridge in the key of A Major meanders through `F#m7 – Dmaj7 – Bm7` and concludes by holding an `E7sus4 → E7` chord for two bars. Is this Bridge harmonically open or closed?",
+          "options": [
+            "Harmonically Closed",
+            "Harmonically Open (concluding unresolved on the Dominant `V7` to slingshot back into the Final Chorus)",
+            "Atonal",
+            "Plagally closed"
+          ],
+          "correctIndex": 1,
+          "explanation": "Ending on V7 (`E7` in A Major) leaves the Bridge maximally open, demanding resolution into the Final Chorus."
+        },
+        {
+          "id": "m7-c7-q3",
+          "question": "What happens if a Chorus **starts off-tonic on `IV`** (`Cmaj7` in G Major) and **withholds `G` (`I`) until its final Bar-8 title cadence**?",
+          "options": [
+            "It combines an airborne, yearning entrance with a deeply satisfying Harmonically Closed payoff right on the final title line!",
+            "Listeners lose track of the rhythm",
+            "It becomes a Half Cadence",
+            "It modulates to F Minor"
+          ],
+          "correctIndex": 0,
+          "explanation": "Starting away (IV) and closing home (I) at Bar 8 gives a Chorus continuous motion plus unmistakable resolution on the final hook."
+        }
+      ],
+      "guidedExercise": {
+        "title": "Open-Ramp Pre-Chorus → Closed Chorus Slingshot",
+        "sourceCitation": "[Berklee · Songwriting, Kachulis, p. 7]",
+        "pdfPage": 7,
+        "setup": "Play an 8-bar transition (`4-bar Open Pre-Chorus` → `4-bar Closed Chorus`) in G Major at 92 BPM.",
+        "steps": [
+          "**Bars 1–4 (Open Pre-Chorus — Zero `G` Root Allowed!):** Climb steadily `Am7` (`x–0–2–0–1–0`) → `G/B` (`x–2–0–0–3–x`) → `Cmaj7` (`x–3–2–0–0–0`) → `D7sus4 → D` (`x–x–0–2–1–3 → 2`), pausing for 1 beat of breathless silence on Beat 4 of Bar 4!",
+          "**Bars 5–8 (Closed Chorus):** Land firmly on wide `G` (`3–2–0–0–3–3`) → `Em7` → `Cadd9` → `D → G`, singing a high sustained note on Beat 1 of Bar 5 and resolving to `G` on Bar 8!",
+          "Feel how withholding root-position `G` throughout Bars 1–4 makes Bar 5 explode."
+        ],
+        "preset": {
+          "key": "G",
+          "scaleId": "ionian"
+        }
+      },
+      "application": {
+        "challenge": "Set Bottom Looper to `4 Turns` (`4` bars) or `8 Turns`: record an **Open 4-Bar Ramp** ending on `V7sus4` or `IV`, and test how strongly it pulls back into Beat 1!",
+        "milestoneCue": "Record your Open-Section slingshot loop with R and Pin to Song Vault.",
+        "timeSignature": "4/4",
+        "recommendedBpm": 92,
+        "progression": [
+          { "chord": "Am7", "roman": "iim7 (Open start)", "beats": 4, "lyric": "" },
+          { "chord": "G/B", "roman": "I6 (Stepwise climb)", "beats": 4, "lyric": "" },
+          { "chord": "Cmaj7", "roman": "IVmaj7", "beats": 4, "lyric": "" },
+          { "chord": "D7sus4", "roman": "V7sus4 (Open cliffhanger!)", "beats": 4, "lyric": "" }
+        ]
+      }
+    },
+    "verse-pre-chorus-chorus-seven-chorus-types-bridge": {
+      "conceptId": "verse-pre-chorus-chorus-seven-chorus-types-bridge",
+      "theoryParagraphs": [
+        "Complete songs organize sections into proven macro-blueprints: **Verse–Chorus** (with optional **Pre-Chorus** and **Bridge**), **Verse–Refrain / `AABA` (`32`-bar standard)** (where the title refrain sits inside the end of each `A` verse, broken by a contrasting `B` Bridge—e.g., *'Yesterday'*, *'Somewhere Over the Rainbow'*), and **`ABAC`** [Hutchinson · 21st-Century, p. 209]. Every section owns a distinct dramatic job: the **Verse** advances the specific sensory story; the **Pre-Chorus** destabilizes and ramps tension; the **Chorus** delivers the central emotional thesis and title; and the **Bridge** provides a one-time peak perspective shift (`'Away/Away'`) before the final Chorus [Berklee · Songwriting, p. 6]!",
+        "To prevent sections from blurring into one monotone flatline, Jimmy Kachulis prescribes **5 Contrast Levers** between adjacent sections: **1) Vocal/Guitar Register** (low/mid Verse → higher Chorus), **2) Note & Lyric Density** (conversational 8ths → sustained title notes), **3) Starting Chord & Key Color** (`vi` minor Verse → `I` or `IV` major Chorus), **4) Harmonic Rhythm**, and **5) Accompanimental Texture** [Berklee · Songwriting, p. 7]!",
+        "In *The Songwriter's Workshop: Harmony*, Kachulis also catalogs **Seven Distinct Chorus Types** based on where the title hook lands (Title-First Chorus, Title-Last Chorus, Bookend Chorus, Repeated-Motif Chorus, Call-and-Response Riff+Vocal Chorus, Long-Line Soaring Chorus, and Anthemic Chant Chorus)—reminding guitarists that your **guitar hook can literally serve as the Call or Response partner inside a Chorus** [Kachulis · Harmony, p. 160]!"
+      ],
+      "highlights": [
+        {
+          "term": "The 5 Section-Contrast Levers",
+          "explanation": "Contrast adjacent sections across Register, Note Length, Starting Chord, Harmonic Rhythm, and Guitar Texture so the listener knows instantly when the Chorus has arrived.",
+          "citation": "[Berklee · Songwriting, p. 7]"
+        },
+        {
+          "term": "Bridge 'Away / Away' Rule",
+          "explanation": "Start the Bridge on an unexplored chord (like IV, iii, ii, or borrowed bVI) AND end it Open on V7 so it feels like a fresh vantage point pulling straight back to the Chorus.",
+          "citation": "[Kachulis · Harmony, p. 168]"
+        },
+        {
+          "term": "Call-and-Response Guitar + Vocal Chorus",
+          "explanation": "Singing a 1.5-bar title line and answering immediately in Bars 2 & 4 with a 3-note guitar hook weaves your instrument directly into the song's signature identity.",
+          "citation": "[Kachulis · Harmony, p. 162]"
+        }
+      ],
+      "audioExamples": [
+        {
+          "label": "Hear Low Minor Verse (`F#m7–D`) Opening Into High Relative-Major Chorus (`A–E–D`)",
+          "caption": "Flipping from vi-minor low register to I-major higher voicings creates effortless sunlight.",
+          "playback": "sequence",
+          "midiGroups": [
+            [42, 49, 57], [50, 54, 57],
+            [45, 57, 61, 69], [40, 56, 59, 68], [50, 57, 62, 66]
+          ]
+        },
+        {
+          "label": "Hear Bridge 'Away' Pivot (`Bm7 → C#7 → F#m7 → E7sus4`)",
+          "caption": "Starting on ii (Bm7) and secondary dominant V7/vi before suspending on V7sus4.",
+          "playback": "sequence",
+          "midiGroups": [
+            [47, 54, 57, 62],
+            [49, 56, 59, 65],
+            [42, 52, 57, 61],
+            [40, 52, 57, 62]
+          ]
+        }
+      ],
+      "visualTable": {
+        "title": "Master Song-Section Contrast Matrix (Verse · Pre-Chorus · Chorus · Bridge)",
+        "caption": "Coordinating all five musical levers across a complete original song.",
+        "columns": ["Section", "Lyric Focus", "Starting Harmony", "Section Ending", "Guitar & Vocal Texture"],
+        "rows": [
+          ["Verse", "External sensory scenes", "i / vi or I vamp (slow HR)", "Open (IV or V)", "Low-mid register, sparse riff or shells"],
+          ["Pre-Chorus", "Rising internal conflict", "ii, iii, or IV (off-tonic!)", "Strongly Open (V / Vsus4)", "Accelerating HR, rising bass or pedal"],
+          ["Chorus", "Central thesis + Title focus", "I (or big IVmaj7 lift)", "Closed on I (at Bar 8)", "Widest spread triads + long high vocal + riff tag"],
+          ["Bridge", "New angle / revelation", "Unheard chord (iii, ii, bVI)", "Open cliffhanger on V7", "Contrasting texture (chorale or chromatic walk)"]
+        ]
+      },
+      "bookFigures": [
+        {
+          "bookMatch": "Berklee · Songwriting",
+          "pdfPage": 6,
+          "citationLabel": "Berklee · Songwriting, Kachulis, p. 6",
+          "caption": "Song building blocks: contrasting Verse, Pre-Chorus, Chorus, and Bridge design."
+        },
+        {
+          "bookMatch": "Hutchinson · 21st-Century",
+          "pdfPage": 219,
+          "citationLabel": "Hutchinson · 21st-Century, Ch. 15, p. 209",
+          "caption": "AABA (32-bar) versus Verse–Pre-Chorus–Chorus–Bridge form diagrams."
+        }
+      ],
+      "quiz": [
+        {
+          "id": "m7-c8-q1",
+          "question": "If your Verse begins on `F#m7` (`vi` in A Major) with low eighth-note storytelling over a palm-muted pulse, which Chorus design maximizes all 5 Contrast Levers?",
+          "options": [
+            "Start the Chorus on `F#m7` in the exact same octave with palm muting",
+            "Launch the Chorus on bright `A Major` (`I`) or `Dmaj7` (`IV`) using wide Open Triads, longer sustained higher-register vocal notes, and a Closed Bar-8 cadence!",
+            "Drop the Chorus an octave lower and whisper",
+            "Remove harmony from the Chorus"
+          ],
+          "correctIndex": 1,
+          "explanation": "Flipping relative minor (vi) → major (I/IV), palm-muted riff → wide open triads, and short low notes → sustained higher title notes engages every contrast lever simultaneously."
+        },
+        {
+          "id": "m7-c8-q2",
+          "question": "Why does Jimmy Kachulis describe an effective **Bridge** as **'Away / Away'**?",
+          "options": [
+            "Because it is recorded in another studio",
+            "It **begins Away** from tonic (on an unexplored chord like `ii`, `iii`, `IV`, or `bVI`) AND **ends Away** (harmonically open on `V7`) to refresh the ear and slingshot into the Final Chorus",
+            "Because bridges never contain vocals",
+            "Because bridges must modulate to three keys"
+          ],
+          "correctIndex": 1,
+          "explanation": "Starting on a fresh non-tonic chord and ending poised on V7 gives the Bridge maximum contrast and return propulsion."
+        },
+        {
+          "id": "m7-c8-q3",
+          "question": "What distinguishes **`AABA` (`Verse–Refrain`) form** from modern **`Verse–Chorus` form**?",
+          "options": [
+            "In `AABA`, there is no separate standalone Chorus section—instead, each `A` verse concludes with a 1- or 2-line title Refrain, contrasted once in the middle by the `B` Bridge",
+            "AABA has no bridge",
+            "Verse–Chorus songs are limited to 12 bars",
+            "AABA never repeats lyrics"
+          ],
+          "correctIndex": 0,
+          "explanation": "In AABA form (e.g., 'Yesterday'), the title hook lives inside the A section's opening or closing refrain, with B serving as the contrasting bridge."
+        }
+      ],
+      "guidedExercise": {
+        "title": "Architect a Complete 3-Section Mini-Song (`Verse → Pre-Chorus → Chorus`) in A Major",
+        "sourceCitation": "[Berklee · Songwriting, Kachulis, p. 7]",
+        "pdfPage": 7,
+        "setup": "Play through all three 4-bar sections continuously at 90 BPM to feel the macro architectural arc!",
+        "steps": [
+          "**Verse (`vi`-Minor Intimate):** Fingerpick `F#m7` (2 bars) → `Dadd9` (2 bars) quietly while humming a low conversational phrase.",
+          "**Pre-Chorus (Open Ascending Ramp):** Climb `Bm7 (1 bar) → A/C# (1 bar) → Dmaj7 (1 bar) → E7sus4 (1 bar)` with rising intensity.",
+          "**Chorus (Wide Major Arrival + Call-and-Response Riff):** Hit open `Aadd9 – E/G# – F#m7 – Dmaj7`, singing a sustained high hook in Bars 1 & 3 and answering with a 3-note String-2 guitar motif in Bars 2 & 4!"
+        ],
+        "preset": {
+          "key": "A",
+          "scaleId": "ionian"
+        }
+      },
+      "application": {
+        "challenge": "Sketch a contrasting **Bridge ('Away / Away')** progression below (starting on an unexplored chord and ending poised on `V7`), loop it with `R`, and improvise a soaring vocal + guitar peak!",
+        "milestoneCue": "Record your Bridge take in the Looper (R) and document your Verse/Chorus pairing in the Sketchpad before pinning to Song Vault.",
+        "timeSignature": "4/4",
+        "recommendedBpm": 90,
+        "progression": [
+          { "chord": "Bm7", "roman": "iim7 (Bridge Away start)", "beats": 4, "lyric": "" },
+          { "chord": "C#7", "roman": "V7/vi (Chromatic lift)", "beats": 4, "lyric": "" },
+          { "chord": "Dmaj7", "roman": "IVmaj7", "beats": 4, "lyric": "" },
+          { "chord": "E7sus4", "roman": "V7sus4 (Away cliffhanger!)", "beats": 4, "lyric": "" }
+        ]
+      }
+    }
+  }
+}
